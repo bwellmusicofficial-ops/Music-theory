@@ -32,7 +32,7 @@ export function expressionRoom(passage: Passage, bars: number[]): ExpressionRoom
       else top = true;
     }
     for (const c of x.tempoChanges ?? []) {
-      const at = c.kind === 'a-tempo' ? c.at : c.from;
+      const at = 'from' in c ? c.from : c.at;
       if (inSystem.has(at.bar)) top = true;
     }
   }

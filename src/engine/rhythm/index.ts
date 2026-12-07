@@ -1,12 +1,14 @@
 import type { RhythmEngine } from '../api';
 import type { Bar, Fraction, TimeSignature } from '../types';
 import { beamGroups } from './beams';
+import { beatInfo, countLength, describeBeat } from './beat-info';
 import { NOTE_VALUES, durationLength, eventsLength, noteValueName, restName } from './duration';
 import { add, cmp, normalise } from './fraction';
 import { groupingProblems } from './grouping';
 import { barLength, beatLength, beatsPerBar, isWholeBarRest, metreKind, metreName } from './metre';
 import { onsetTimes } from './onsets';
 import { restsToFill } from './rest-fill';
+import { tupletGroups } from './tuplets';
 
 function checkBarLength(
   bar: Bar,
@@ -36,9 +38,13 @@ export const rhythm: RhythmEngine = {
   beatsPerBar,
   beatLength,
   metreName,
+  beatInfo,
+  countLength,
+  describeBeat,
   checkBarLength,
   beamGroups,
   groupingProblems,
   restsToFill,
+  tupletGroups,
   onsetTimes,
 };
