@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { GENERATOR_SKILLS, START_HERE_SKILLS } from './coverage';
+import { GENERATOR_SKILLS, PROPOSED_SKILLS, START_HERE_SKILLS } from './coverage';
 import { APPENDIX_GLOSSARY_IDS } from './shared/glossary-ids';
 import { generators } from './index';
 
@@ -48,9 +48,20 @@ describe('generator skill coverage', () => {
     const coveredIds = covered.flatMap((r) => r.skills);
     const guideSet = new Set(guideSkills);
     for (const id of [...coveredIds, ...authored]) expect(guideSet.has(id), id).toBe(true);
-    const accounted = new Set([...coveredIds, ...authored]);
+    const accounted = new Set([...coveredIds, ...authored, ...PROPOSED_SKILLS]);
     expect([...guideSet].filter((id) => !accounted.has(id))).toEqual([]);
     expect(new Set(coveredIds).size).toBe(coveredIds.length);
+  });
+
+  it('proposed skills are in the authoring guide and no generator declares them yet', () => {
+    const declared = new Set(Object.values(GENERATOR_SKILLS).flat());
+    const coveredSet = new Set(covered.flatMap((r) => r.skills));
+    const guideSet = new Set(guideSkills);
+    for (const skill of PROPOSED_SKILLS) {
+      expect(guideSet.has(skill), `${skill} is not in the guide`).toBe(true);
+      expect(declared.has(skill), `${skill} is declared by a generator`).toBe(false);
+      expect(coveredSet.has(skill), `${skill} is in the covered table`).toBe(false);
+    }
   });
 
   it('the Start here skills are in the authoring guide table', () => {

@@ -149,3 +149,55 @@ export const START_HERE_SKILLS: readonly string[] = [
   'rhythm.perform.patterns',
   'pitch.keyboard.note-names',
 ];
+
+/**
+ * Grade 2 and 3 skills that are in the authoring guide but have no generator yet
+ * (plan Appendix A). They are proposed, not covered. `coverage.test.ts` checks that no
+ * generator in GENERATOR_SKILLS declares one of them. When a generator is built,
+ * move its id from here into that generator's GENERATOR_SKILLS entry and into the
+ * doc's covered table.
+ */
+export const PROPOSED_SKILLS: readonly string[] = [
+  'rhythm.time.minim-beat',
+  'rhythm.time.quaver-beat',
+  'rhythm.time.symbols',
+  'rhythm.time.rewrite-values',
+  'rhythm.time.compound',
+  'rhythm.time.classify',
+  'rhythm.note-values.breve',
+  'rhythm.note-values.triplet',
+  'rhythm.note-values.demisemiquaver',
+  'rhythm.grouping.minim-and-quaver-beats',
+  'rhythm.grouping.compound',
+  'rhythm.perform.minim-beat',
+  'rhythm.perform.triplet',
+  'rhythm.perform.compound',
+  'pitch.treble.two-ledger',
+  'pitch.bass.two-ledger',
+  'pitch.treble.many-ledger',
+  'pitch.bass.many-ledger',
+  'pitch.clefs.choose',
+  'pitch.clefs.compare',
+  'pitch.transpose.octave',
+  'scales-keys.major.a',
+  'scales-keys.major.b-flat',
+  'scales-keys.major.e-flat',
+  'scales-keys.major.e',
+  'scales-keys.major.a-flat',
+  'scales-keys.minor.relative',
+  'scales-keys.minor.harmonic',
+  'scales-keys.minor.melodic',
+  'scales-keys.signature.read-minor',
+  'scales-keys.key.identify',
+  'scales-keys.accidentals.needed',
+  'scales-keys.degrees.minor',
+  'intervals.quality.perfect',
+  'intervals.quality.major-minor',
+  'intervals.quality.write',
+  'intervals.quality.hear',
+  'harmony.tonic-triad.minor',
+  'terms.words.modifiers',
+  'terms.signs.octave',
+  'terms.signs.bars-and-endings',
+  'score-reading.passage.key-and-shape',
+];
