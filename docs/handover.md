@@ -444,6 +444,17 @@ Nothing here stops the site working. Roughly in order of how much it matters.
 5. Run the concurrency test for code names on the real database.
 6. P1-17: security review (Opus), performance check, release.
 
+### Owner decision, 7 Dec 2026: build everything before launch
+
+The owner is happy with the design and the Grade 1 content and wants the whole
+course built (Phases 2 to 5) before launch, with the legal checks (A2 account
+questions, A4 legal review) revisited at the end. Accounts stay switched off in
+production until then. New lessons are still written as drafts and reviewed by
+him (CLAUDE.md rule 4). Phase 2 started with two Opus design tasks:
+`docs/grades-2-3-plan.md` (curriculum and gaps for Grades 2 and 3) and
+`docs/mastery-and-retention.md` (mastery model, review queue, motivation,
+placement test).
+
 ### Later phases, from the plan
 
 **Phase 2, retention:** design the mastery model (strength per skill, fading,
