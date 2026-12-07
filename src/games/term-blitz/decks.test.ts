@@ -55,12 +55,32 @@ describe('deck membership', () => {
       'Dynamics',
       'Articulation and signs',
       'Note values and rests',
+      'Speed words, Grades 2 and 3',
+      'Mood and character, Grades 2 and 3',
+      'Force and weight, Grades 2 and 3',
+      'Signs and endings, Grades 2 and 3',
+      'Rhythm and time, Grades 2 and 3',
+      'Small words, Grades 2 and 3',
       'Everything in Grade 1',
+      'Everything in Grade 2',
+      'Everything in Grade 3',
     ]);
     console.log(decks.map((d) => `${d.name}: ${d.entryIds.length} cards`).join('\n'));
   });
   it('shows no grade that has no glossary file', () => {
-    expect(decks.some((d) => d.id === 'grade-2')).toBe(false);
+    expect(decks.some((d) => d.id === 'grade-2')).toBe(true);
+    expect(decks.some((d) => d.id === 'grade-3')).toBe(true);
+    expect(decks.some((d) => d.id === 'grade-4')).toBe(false);
+  });
+  it('builds the Grade 2 and 3 decks from their curated words', () => {
+    expect(members('speed-2-3')).toEqual(expect.arrayContaining(['grave', 'presto', 'prestissimo', 'andantino', 'ritenuto']));
+    expect(members('speed-2-3')).not.toContain('forte');
+    expect(members('character-2-3')).toEqual(expect.arrayContaining(['grazioso', 'triste', 'sostenuto']));
+    expect(members('force-2-3')).toEqual(expect.arrayContaining(['maestoso', 'energico', 'sforzando']));
+    expect(members('signs-2-3')).toEqual(expect.arrayContaining(['tenuto', 'ottava', 'volta-bracket', 'multi-bar-rest', 'fortepiano']));
+    expect(members('rhythm-2-3')).toEqual(expect.arrayContaining(['breve', 'triplet', 'demisemiquaver', 'compound-time']));
+    expect(members('small-words-2-3')).toEqual(expect.arrayContaining(['piu', 'meno', 'senza', 'subito']));
+    expect(members('small-words-2-3')).not.toContain('grave');
   });
   it('builds each deck by its rule', () => {
     expect(members('start').every((id) => entries.find((e) => e.id === id)!.grade === 'start')).toBe(true);

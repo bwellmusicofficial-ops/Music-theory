@@ -105,7 +105,15 @@ describe('start screen', () => {
       'Dynamics',
       'Articulation and signs',
       'Note values and rests',
+      'Speed words, Grades 2 and 3',
+      'Mood and character, Grades 2 and 3',
+      'Force and weight, Grades 2 and 3',
+      'Signs and endings, Grades 2 and 3',
+      'Rhythm and time, Grades 2 and 3',
+      'Small words, Grades 2 and 3',
       'Everything in Grade 1',
+      'Everything in Grade 2',
+      'Everything in Grade 3',
     ]);
     expect(screen.getAllByRole('radio')[0]).toBeChecked();
     expect(screen.getByRole('button', { name: 'Start' })).toBeInTheDocument();
@@ -113,7 +121,8 @@ describe('start screen', () => {
   });
   it('shows no deck for a grade without a glossary file', () => {
     setup();
-    expect(screen.queryByRole('radio', { name: /Grade 2/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('radio', { name: /Grade 4/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: /Everything in Grade 2/ })).toBeInTheDocument();
     expect(screen.getByRole('radio', { name: /Everything in Grade 1/ })).toBeInTheDocument();
   });
   it('shows the card count and the personal best of each deck', () => {
