@@ -1,0 +1,278 @@
+[
+  {
+    "id": "compound-time",
+    "term": "compound time",
+    "language": "en",
+    "definition": "Time in which each [[beat|beat]] splits into three equal parts, such as 6/8, 9/8 or 12/8. Each beat is a [[dotted-note|dotted note]], so you feel the pulse in threes.",
+    "grade": "3",
+    "strand": "rhythm"
+  },
+  {
+    "id": "demisemiquaver",
+    "term": "demisemiquaver",
+    "us": "thirty-second note",
+    "language": "en",
+    "definition": "A note with a filled-in head and a stem with three hooks. It lasts half as long as a [[semiquaver|semiquaver]]: an eighth of a [[beat|beat]].",
+    "grade": "3",
+    "strand": "rhythm"
+  },
+  {
+    "id": "demisemiquaver-rest",
+    "term": "demisemiquaver rest",
+    "us": "thirty-second rest",
+    "language": "en",
+    "definition": "A rest that lasts as long as a [[demisemiquaver|demisemiquaver]], an eighth of a [[beat|beat]]. It has one more hook than a [[semiquaver-rest|semiquaver rest]].",
+    "grade": "3",
+    "strand": "rhythm"
+  },
+  {
+    "id": "transpose",
+    "term": "transpose",
+    "language": "en",
+    "definition": "Move a tune to a new pitch while keeping every interval the same, so the tune keeps its shape. Moving a tune an octave lower or higher is a transposition.",
+    "grade": "3",
+    "strand": "pitch"
+  },
+  {
+    "id": "melodic-minor-scale",
+    "term": "melodic minor scale",
+    "language": "en",
+    "definition": "A [[minor|minor]] scale that raises its 6th and 7th notes going up, then comes back down as the [[natural-minor-scale|natural minor]] does.",
+    "grade": "3",
+    "strand": "scales-keys"
+  },
+  {
+    "id": "perfect-interval",
+    "term": "perfect interval",
+    "language": "en",
+    "definition": "An interval that is a 4th, a 5th or an [[8th|octave]] above the tonic. Perfect intervals sound clear and steady, and they are never called major or minor.",
+    "grade": "3",
+    "strand": "intervals"
+  },
+  {
+    "id": "major-interval",
+    "term": "major interval",
+    "language": "en",
+    "definition": "A 2nd, 3rd, 6th or 7th above the tonic that is one [[semitone|semitone]] wider than its minor form. Major intervals often sound bright.",
+    "grade": "3",
+    "strand": "intervals"
+  },
+  {
+    "id": "minor-interval",
+    "term": "minor interval",
+    "language": "en",
+    "definition": "A 2nd, 3rd, 6th or 7th above the tonic that is one [[semitone|semitone]] narrower than its major form. Minor intervals often sound darker.",
+    "grade": "3",
+    "strand": "intervals"
+  },
+  {
+    "id": "ottava",
+    "term": "8va",
+    "language": "it",
+    "definition": "Ottava, meaning eighth. Play the marked notes an octave higher than written. A dashed line shows how far the sign reaches.",
+    "grade": "3",
+    "strand": "terms"
+  },
+  {
+    "id": "volta-bracket",
+    "term": "first-time and second-time bars",
+    "us": "first and second endings",
+    "language": "en",
+    "definition": "Brackets over the end of a repeated section, marked 1 and 2. Play the [[bar|first-time bars]], go back and repeat, then skip them and play the [[bar|second-time bars]].",
+    "grade": "3",
+    "strand": "terms"
+  },
+  {
+    "id": "multi-bar-rest",
+    "term": "multi-bar rest",
+    "us": "multimeasure rest",
+    "language": "en",
+    "definition": "A thick line across the [[stave|stave]] that stands for several silent [[bar|bars]] in a row. A number above it shows how many [[bar|bars]] to count.",
+    "grade": "3",
+    "strand": "terms"
+  },
+  {
+    "id": "andantino",
+    "term": "andantino",
+    "language": "it",
+    "definition": "Slightly faster than [[andante|andante]].",
+    "grade": "3",
+    "strand": "terms"
+  },
+  {
+    "id": "prestissimo",
+    "term": "prestissimo",
+    "language": "it",
+    "definition": "Extremely fast, faster than [[presto|presto]].",
+    "grade": "3",
+    "strand": "terms"
+  },
+  {
+    "id": "animato",
+    "term": "animato",
+    "language": "it",
+    "definition": "Lively and full of spirit.",
+    "grade": "3",
+    "strand": "terms"
+  },
+  {
+    "id": "maestoso",
+    "term": "maestoso",
+    "language": "it",
+    "definition": "Majestic and stately.",
+    "grade": "3",
+    "strand": "terms"
+  },
+  {
+    "id": "sostenuto",
+    "term": "sostenuto",
+    "language": "it",
+    "definition": "Sustained: each note is held for its full length.",
+    "grade": "3",
+    "strand": "terms"
+  },
+  {
+    "id": "agitato",
+    "term": "agitato",
+    "language": "it",
+    "definition": "Agitated and restless, with a sense of urgency.",
+    "grade": "3",
+    "strand": "terms"
+  },
+  {
+    "id": "con-forza",
+    "term": "con forza",
+    "language": "it",
+    "definition": "With force: powerful and strong.",
+    "grade": "3",
+    "strand": "terms"
+  },
+  {
+    "id": "energico",
+    "term": "energico",
+    "language": "it",
+    "definition": "Energetic and vigorous.",
+    "grade": "3",
+    "strand": "terms"
+  },
+  {
+    "id": "pesante",
+    "term": "pesante",
+    "language": "it",
+    "definition": "Heavy and weighty.",
+    "grade": "3",
+    "strand": "terms"
+  },
+  {
+    "id": "risoluto",
+    "term": "risoluto",
+    "language": "it",
+    "definition": "Bold and resolute.",
+    "grade": "3",
+    "strand": "terms"
+  },
+  {
+    "id": "marcato",
+    "term": "marcato",
+    "language": "it",
+    "definition": "Marked: each note is stressed clearly and played separately. It is often shortened to marc.",
+    "grade": "3",
+    "strand": "terms"
+  },
+  {
+    "id": "giocoso",
+    "term": "giocoso",
+    "language": "it",
+    "definition": "Playful and merry.",
+    "grade": "3",
+    "strand": "terms"
+  },
+  {
+    "id": "leggiero",
+    "term": "leggiero",
+    "language": "it",
+    "definition": "Light and delicate.",
+    "grade": "3",
+    "strand": "terms"
+  },
+  {
+    "id": "scherzando",
+    "term": "scherzando",
+    "language": "it",
+    "definition": "Playful, as if joking.",
+    "grade": "3",
+    "strand": "terms"
+  },
+  {
+    "id": "semplice",
+    "term": "semplice",
+    "language": "it",
+    "definition": "Simple and plain.",
+    "grade": "3",
+    "strand": "terms"
+  },
+  {
+    "id": "tranquillo",
+    "term": "tranquillo",
+    "language": "it",
+    "definition": "Calm and peaceful.",
+    "grade": "3",
+    "strand": "terms"
+  },
+  {
+    "id": "triste",
+    "term": "triste",
+    "language": "it",
+    "definition": "Sad and sorrowful. Tristamente means sadly.",
+    "grade": "3",
+    "strand": "terms"
+  },
+  {
+    "id": "ben",
+    "term": "ben",
+    "language": "it",
+    "definition": "Well. It adds emphasis to the word after it, such as well marked.",
+    "grade": "3",
+    "strand": "terms"
+  },
+  {
+    "id": "sempre",
+    "term": "sempre",
+    "language": "it",
+    "definition": "Always. The marking keeps going throughout the passage, for example always forte.",
+    "grade": "3",
+    "strand": "terms"
+  },
+  {
+    "id": "subito",
+    "term": "subito",
+    "language": "it",
+    "definition": "Suddenly. It appears before another marking, for example suddenly quiet.",
+    "grade": "3",
+    "strand": "terms"
+  },
+  {
+    "id": "simile",
+    "term": "simile",
+    "language": "it",
+    "definition": "In the same way: keep playing the same pattern as before.",
+    "grade": "3",
+    "strand": "terms"
+  },
+  {
+    "id": "prima",
+    "term": "prima",
+    "language": "it",
+    "definition": "First. Prima volta means the first time through, and primo is the same word used for the first part.",
+    "grade": "3",
+    "strand": "terms"
+  },
+  {
+    "id": "sforzando",
+    "term": "sforzando",
+    "language": "it",
+    "definition": "Forced: play the note with a sudden, strong accent. It is shown as sf or sfz, also called sforzato.",
+    "grade": "3",
+    "strand": "terms"
+  }
+]

@@ -2,7 +2,7 @@
  * The test battery every generator runs (docs/generators-grade-1.md section 4).
  * Not a test file itself: each generator's `generate.test.ts` calls `runBattery`.
  */
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { pitch } from '@/engine/pitch';
@@ -32,10 +32,11 @@ export interface BatteryOptions {
 type Obj = Record<string, unknown>;
 const isObj = (v: unknown): v is Obj => typeof v === 'object' && v !== null && !Array.isArray(v);
 
+const GLOSSARY_DIR = join(process.cwd(), 'content', 'glossary');
 const GLOSSARY_IDS = new Set<string>([
-  ...(JSON.parse(readFileSync(join(process.cwd(), 'content', 'glossary', '1.json'), 'utf8')) as { id: string }[]).map(
-    (e) => e.id,
-  ),
+  ...readdirSync(GLOSSARY_DIR)
+    .filter((file) => file.endsWith('.json'))
+    .flatMap((file) => (JSON.parse(readFileSync(join(GLOSSARY_DIR, file), 'utf8')) as { id: string }[]).map((e) => e.id)),
   ...APPENDIX_GLOSSARY_IDS,
 ]);
 
