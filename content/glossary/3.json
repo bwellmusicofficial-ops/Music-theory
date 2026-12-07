@@ -12,7 +12,7 @@
     "term": "demisemiquaver",
     "us": "thirty-second note",
     "language": "en",
-    "definition": "A note with a filled-in head and a stem with three hooks. It lasts half as long as a [[semiquaver|semiquaver]]: an eighth of a [[beat|beat]].",
+    "definition": "A note with a filled-in head and a stem with three hooks. It lasts half as long as a [[semiquaver|semiquaver]]: an eighth of a [[crotchet|crotchet]].",
     "grade": "3",
     "strand": "rhythm"
   },
@@ -21,7 +21,7 @@
     "term": "demisemiquaver rest",
     "us": "thirty-second rest",
     "language": "en",
-    "definition": "A rest that lasts as long as a [[demisemiquaver|demisemiquaver]], an eighth of a [[beat|beat]]. It has one more hook than a [[semiquaver-rest|semiquaver rest]].",
+    "definition": "A rest that lasts as long as a [[demisemiquaver|demisemiquaver]], an eighth of a [[crotchet|crotchet]]. It has one more hook than a [[semiquaver-rest|semiquaver rest]].",
     "grade": "3",
     "strand": "rhythm"
   },

@@ -4,7 +4,7 @@
     "term": "alla breve",
     "us": "cut time",
     "language": "it",
-    "definition": "The sign ¢ at the start of the music, meaning 2/2. Each [[bar|bar]] holds two [[minim|minim]] beats, so the music moves in long, broad steps.",
+    "definition": "The sign ¢ at the start of the music, meaning 2/2. You count two [[minim|minim]] beats in each [[bar|bar]].",
     "grade": "2",
     "strand": "rhythm"
   },
@@ -318,7 +318,7 @@
     "id": "strong-accent",
     "term": "strong accent",
     "language": "en",
-    "definition": "A sharp, upright wedge mark, drawn as a point, asking for a firm, pointed attack. It is stronger than an [[accent|accent]], and is also called marcato.",
+    "definition": "A mark shaped like a pointed roof above the note, asking for a firm, strong attack. It is stronger than an [[accent|accent]], and is also called marcato.",
     "grade": "2",
     "strand": "terms"
   }
