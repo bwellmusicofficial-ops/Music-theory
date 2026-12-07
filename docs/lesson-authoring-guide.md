@@ -453,6 +453,38 @@ lesson text, including the 60-word limit.
 
 For Italian, French and German terms set `language` and leave `us` out.
 
+
+### US terms at Grades 2 and 3
+
+Owner ruling 20: UK names are the default everywhere. US names are shown only
+to learners who switch to US terminology. The Grade 2 and 3 entries that have
+a `us` field are:
+
+| UK (canonical) | US | Glossary id | Grade |
+| --- | --- | --- | --- |
+| alla breve | cut time | `alla-breve` | 2 |
+| breve | double whole note | `breve` | 2 |
+| breve rest | double whole rest | `breve-rest` | 2 |
+| demisemiquaver | thirty-second note | `demisemiquaver` | 3 |
+| demisemiquaver rest | thirty-second rest | `demisemiquaver-rest` | 3 |
+| first-time and second-time bars | first and second endings | `volta-bracket` | 3 |
+| multi-bar rest | multimeasure rest | `multi-bar-rest` | 3 |
+
+Every other new Grade 2 and 3 term has no US form: its glossary entry has no
+`us` field, so it reads the same in both settings. That includes the minor
+key words (minor, relative minor, harmonic minor scale, three semitones),
+the triad names, the Italian terms and the signs. Check the entry's `us`
+field, not the table above, when you are unsure.
+
+Two rules from this section apply to Grade 2 and 3 text:
+
+- The gap between the 6th and 7th notes of a harmonic minor scale is called
+  **three semitones** (owner ruling 9). Link `[[semitone|semitones]]` as usual;
+  US learners then see "half steps" with no entry of its own to change.
+- The "a" rule of step 4 still holds. The new US forms ("a thirty-second
+  note", "a double whole note") read correctly after "a", but a linked
+  "demisemiquaver" must not follow "a" directly.
+
 ## 8. Ids and files
 
 Every new lesson file has `"status": "draft"`. Only the product owner's review
@@ -613,6 +645,88 @@ where a lesson reaches them.
 
 **composition**: no skills at Grade 1.
 
+### Grade 2 and Grade 3 skill ids
+
+These are new at Grades 2 and 3 (plan Appendix A). Existing ids reused at
+these grades keep their ids.
+
+**rhythm**
+
+| Skill id | The learner can |
+| --- | --- |
+| `rhythm.time.minim-beat` | read and count bars in 2/2, 3/2 and 4/2 |
+| `rhythm.time.quaver-beat` | read and count bars in 3/8 |
+| `rhythm.time.symbols` | read C as 4/4 and ¢ as 2/2 |
+| `rhythm.time.rewrite-values` | rewrite a rhythm in notes of half or twice the value, with the matching time signature |
+| `rhythm.time.compound` | read 6/8, 9/8 and 12/8: how many dotted beats, and what fills them |
+| `rhythm.time.classify` | name a time signature as simple or compound, and duple, triple or quadruple |
+| `rhythm.note-values.breve` | recognise the breve and the breve rest |
+| `rhythm.note-values.triplet` | read triplets and say how long a triplet group lasts |
+| `rhythm.note-values.demisemiquaver` | recognise demisemiquavers and their rest and exchange them for longer values |
+| `rhythm.grouping.minim-and-quaver-beats` | beam notes and write rests correctly in 2/2, 3/2, 4/2 and 3/8 |
+| `rhythm.grouping.compound` | beam notes and write rests correctly in compound time |
+| `rhythm.perform.minim-beat` | tap rhythms against a minim pulse |
+| `rhythm.perform.triplet` | tap rhythms that include triplets |
+| `rhythm.perform.compound` | tap rhythms in compound time |
+
+**pitch**
+
+| Skill id | The learner can |
+| --- | --- |
+| `pitch.treble.two-ledger` | read and write notes up to two ledger lines above and below the treble stave |
+| `pitch.bass.two-ledger` | read and write notes up to two ledger lines above and below the bass stave |
+| `pitch.treble.many-ledger` | read notes more than two ledger lines from the treble stave |
+| `pitch.bass.many-ledger` | read notes more than two ledger lines from the bass stave |
+| `pitch.clefs.choose` | choose the clef that makes a written note a named pitch |
+| `pitch.clefs.compare` | say which of two notes in different clefs sounds higher |
+| `pitch.transpose.octave` | rewrite a melody an octave lower in bass clef or an octave higher in treble clef |
+
+**scales-keys**
+
+| Skill id | The learner can |
+| --- | --- |
+| `scales-keys.major.a` | write and play the scale of A major |
+| `scales-keys.major.b-flat` | write and play the scale of B♭ major |
+| `scales-keys.major.e-flat` | write and play the scale of E♭ major |
+| `scales-keys.major.e` | write and play the scale of E major |
+| `scales-keys.major.a-flat` | write and play the scale of A♭ major |
+| `scales-keys.minor.relative` | find the relative minor of a major key, and the relative major of a minor key |
+| `scales-keys.minor.harmonic` | write, play and recognise harmonic minor scales |
+| `scales-keys.minor.melodic` | write, play and recognise melodic minor scales, up and down |
+| `scales-keys.signature.read-minor` | name the minor key that a key signature belongs to |
+| `scales-keys.key.identify` | say which key a melody is in, major or relative minor |
+| `scales-keys.accidentals.needed` | find the notes that need an accidental when there is no key signature |
+| `scales-keys.degrees.minor` | number the degrees of a minor scale, including the raised 7th |
+
+**intervals**
+
+| Skill id | The learner can |
+| --- | --- |
+| `intervals.quality.perfect` | recognise perfect 4ths, 5ths and octaves above the tonic |
+| `intervals.quality.major-minor` | tell major from minor 2nds, 3rds, 6ths and 7ths above the tonic |
+| `intervals.quality.write` | write the note a named interval above the tonic |
+| `intervals.quality.hear` | hear the difference between major and minor, and recognise perfect intervals |
+
+**harmony**
+
+| Skill id | The learner can |
+| --- | --- |
+| `harmony.tonic-triad.minor` | build and recognise the tonic triad of a minor key |
+
+**terms**
+
+| Skill id | The learner can |
+| --- | --- |
+| `terms.words.modifiers` | give the meaning of the small words that change other terms (*più, meno, con, senza, sempre, subito*) |
+| `terms.signs.octave` | read the 8va sign |
+| `terms.signs.bars-and-endings` | read volta brackets and multi-bar rests |
+
+**score-reading**
+
+| Skill id | The learner can |
+| --- | --- |
+| `score-reading.passage.key-and-shape` | answer questions about a melody's key, degrees, bars and range |
+
 ## 10. Lesson lists
 
 These lists are the plan. Write lessons in this order; a lesson may use any
@@ -679,6 +793,79 @@ Notes on the order:
   page may alternate the two strands.
 - Intervals and tonic triads share one unit because each has one lesson at
   this grade.
+
+### Grade 2 (25 lessons)
+
+| # | Lesson id | Title | Strand | Unit | Summary |
+| --- | --- | --- | --- | --- | --- |
+| 1 | `g2-rhythm-01-two-two-and-alla-breve` | 2/2 and alla breve | rhythm | `rhythm-3` | Feel two minim beats in a bar, read 2/2, and learn that ¢ means 2/2 and C means 4/4. |
+| 2 | `g2-rhythm-02-three-two-and-four-two` | 3/2 and 4/2 | rhythm | `rhythm-3` | Count three and four minim beats in a bar, and use the breve rest for a silent bar of 4/2. |
+| 3 | `g2-rhythm-03-three-eight` | 3/8: a quaver beat | rhythm | `rhythm-3` | Count three quaver beats in a bar and hear how 3/8 differs from 3/4. |
+| 4 | `g2-rhythm-04-grouping-in-new-time-signatures` | Grouping in 2/2, 3/2, 4/2 and 3/8 | rhythm | `rhythm-3` | Beam notes and use rests so the minim or quaver beats can be seen. |
+| 5 | `g2-rhythm-05-half-the-value` | Same rhythm, half the value | rhythm | `rhythm-3` | Rewrite a bar in notes and rests of half the value, and choose the new time signature. |
+| 6 | `g2-rhythm-06-triplets` | Triplets | rhythm | `rhythm-4` | Fit three quavers into one crotchet beat and tap them evenly. |
+| 7 | `g2-rhythm-07-more-triplets` | Triplet groups and rests | rhythm | `rhythm-4` | Read triplets of other values, triplets with a rest in them, and a crotchet-and-quaver triplet. |
+| 8 | `g2-rhythm-08-which-time-signature` | Which time signature? | rhythm | `rhythm-4` | Work out the time signature of a bar in any Grade 2 simple time, and add missing bar lines. |
+| 9 | `g2-pitch-01-two-ledger-lines` | Two ledger lines | pitch | `pitch-2` | Read and write notes up to two ledger lines above and below both staves. |
+| 10 | `g2-pitch-02-same-pitch-other-clef` | Same note, other clef | pitch | `pitch-2` | Rewrite a note in the other clef at the same pitch, and choose the clef that makes a note a named pitch. |
+| 11 | `g2-scales-keys-01-a-major` | A major | scales-keys | `scales-2` | Build A major, find its three sharps and write its key signature. |
+| 12 | `g2-scales-keys-02-b-flat-and-e-flat-major` | B♭ major and E♭ major | scales-keys | `scales-2` | Build the two flat keys that start on black keys and write their signatures. |
+| 13 | `g2-scales-keys-03-key-signature-or-accidentals` | Key signature or accidentals | scales-keys | `scales-2` | Write a scale with its key signature or with accidentals, and find the notes in a melody that need an accidental. |
+| 14 | `g2-scales-keys-04-the-relative-minor` | The relative minor | scales-keys | `scales-3` | Hear the minor sound and find the minor key that shares a major key's signature. |
+| 15 | `g2-scales-keys-05-the-harmonic-minor-scale` | The harmonic minor scale | scales-keys | `scales-3` | Raise the 7th note of A minor and hear the three-semitone gap it makes. |
+| 16 | `g2-scales-keys-06-e-minor-and-d-minor` | E minor and D minor | scales-keys | `scales-3` | Build E and D harmonic minor and write their key signatures. |
+| 17 | `g2-scales-keys-07-major-or-minor` | Major or minor? | scales-keys | `scales-3` | Decide whether a melody is in the major key or its relative minor, using the raised 7th as the clue. |
+| 18 | `g2-intervals-01-intervals-and-degrees-in-new-keys` | Intervals and degrees in new keys | intervals | `harmony-2` | Number intervals above the tonic and the degrees of the scale in every Grade 2 key, major and minor. |
+| 19 | `g2-harmony-01-major-and-minor-tonic-triads` | Major and minor tonic triads | harmony | `harmony-2` | Build and name tonic triads in the Grade 2 keys, and hear major from minor. |
+| 20 | `g2-terms-01-very-slow-to-very-fast` | Very slow to very fast | terms | `terms-2` | Hear and name the slowest and fastest speed words. |
+| 21 | `g2-terms-02-holding-back-and-moving-on` | Holding back and moving on | terms | `terms-2` | Hear a sudden hold-back, a broadening, and "more" or "less" movement. |
+| 22 | `g2-terms-03-little-words` | The little words | terms | `terms-2` | Read the small words that join and change other terms. |
+| 23 | `g2-terms-04-character-and-style` | Character and style | terms | `terms-2` | Hear and name expressive, graceful and march-like playing, and the fp sign. |
+| 24 | `g2-terms-05-new-signs` | More articulation signs | terms | `terms-2` | Hear and read tenuto, staccatissimo, semi-staccato and the strong accent. |
+| 25 | `g2-score-reading-01-music-in-context` | Reading a whole melody | score-reading | `reading-1` | Answer questions about one melody: its key, time, highest note, softest place, degrees and rhythms. |
+
+### Grade 3 (26 lessons)
+
+| # | Lesson id | Title | Strand | Unit | Summary |
+| --- | --- | --- | --- | --- | --- |
+| 1 | `g3-rhythm-01-six-eight` | 6/8: beats in threes | rhythm | `rhythm-5` | Feel two dotted-crotchet beats, each split into three quavers, and read 6/8. |
+| 2 | `g3-rhythm-02-nine-eight-and-twelve-eight` | 9/8 and 12/8 | rhythm | `rhythm-5` | Count three and four dotted beats, and name every time signature as simple or compound, duple, triple or quadruple. |
+| 3 | `g3-rhythm-03-compound-rhythms` | Rhythms inside a dotted beat | rhythm | `rhythm-5` | Read and tap the common patterns that fill a dotted beat. |
+| 4 | `g3-rhythm-04-grouping-in-compound-time` | Grouping in compound time | rhythm | `rhythm-5` | Beam in dotted beats and write rests the standard way in 6/8, 9/8 and 12/8. |
+| 5 | `g3-rhythm-05-demisemiquavers` | Demisemiquavers | rhythm | `rhythm-6` | Read the demisemiquaver and its rest, and exchange it for longer values. |
+| 6 | `g3-rhythm-06-simple-or-compound` | Simple or compound? | rhythm | `rhythm-6` | Work out any Grade 3 time signature from a bar, tell 3/8 from 6/8, and add bar lines in compound time. |
+| 7 | `g3-rhythm-07-twice-the-value` | Same rhythm, twice the value | rhythm | `rhythm-6` | Rewrite a bar with notes of twice the value and choose the new time signature. |
+| 8 | `g3-pitch-01-beyond-two-ledger-lines` | More ledger lines | pitch | `pitch-3` | Read notes up to three ledger lines above and below both staves. |
+| 9 | `g3-pitch-02-octave-transposition` | Moving a tune an octave | pitch | `pitch-3` | Rewrite a melody an octave lower in the bass clef or an octave higher in the treble clef. |
+| 10 | `g3-scales-keys-01-e-major-and-a-flat-major` | E major and A♭ major | scales-keys | `scales-4` | Build the two keys with four sharps and four flats. |
+| 11 | `g3-scales-keys-02-key-signatures-to-four` | Key signatures up to four | scales-keys | `scales-4` | Write and read every major key signature up to four sharps or flats, in order. |
+| 12 | `g3-scales-keys-03-b-f-sharp-and-c-sharp-minor` | B, F♯ and C♯ minor | scales-keys | `scales-5` | Find the relative minors of D, A and E major and build their harmonic minor scales. |
+| 13 | `g3-scales-keys-04-g-c-and-f-minor` | G, C and F minor | scales-keys | `scales-5` | Find the relative minors of B♭, E♭ and A♭ major and build their harmonic minor scales. |
+| 14 | `g3-scales-keys-05-the-melodic-minor-scale` | The melodic minor scale | scales-keys | `scales-5` | Raise the 6th and 7th going up, and come down with the key signature's own notes. |
+| 15 | `g3-scales-keys-06-harmonic-or-melodic` | Harmonic or melodic? | scales-keys | `scales-5` | Tell the two minor forms apart and correct a wrongly written minor scale. |
+| 16 | `g3-scales-keys-07-finding-the-key` | Finding the key | scales-keys | `scales-5` | Name the key of a melody in any Grade 3 key, say which notes need no accidental, and number degrees. |
+| 17 | `g3-intervals-01-perfect-intervals` | Perfect intervals | intervals | `harmony-3` | Hear and name the perfect 4th, 5th and octave above the tonic. |
+| 18 | `g3-intervals-02-major-and-minor-intervals` | Major and minor intervals | intervals | `harmony-3` | Tell major from minor 2nds, 3rds, 6ths and 7ths above the tonic, in major and minor keys. |
+| 19 | `g3-intervals-03-writing-intervals` | Writing intervals | intervals | `harmony-3` | Write the note a named interval above the tonic, using the raised 7th where the key needs it. |
+| 20 | `g3-harmony-01-tonic-triads-in-every-key` | Tonic triads in every key | harmony | `harmony-3` | Build, complete and name tonic triads in every key up to four sharps or flats. |
+| 21 | `g3-terms-01-speed-and-stature` | Speed and stature | terms | `terms-3` | Hear and name new speed and bearing words. |
+| 22 | `g3-terms-02-strong-and-heavy` | Strong and heavy | terms | `terms-3` | Hear and name forceful playing. |
+| 23 | `g3-terms-03-light-and-gentle` | Light, playful and calm | terms | `terms-3` | Hear and name light, playful, plain, calm and sad playing. |
+| 24 | `g3-terms-04-always-suddenly-and-sforzando` | Always, suddenly, and forced | terms | `terms-3` | Read sempre, subito, simile, ben and prima, and hear a sforzando. |
+| 25 | `g3-terms-05-signs-for-long-scores` | Signs for long scores | terms | `terms-3` | Read the 8va sign, volta brackets and multi-bar rests. |
+| 26 | `g3-score-reading-01-music-in-context` | Reading a longer melody | score-reading | `reading-2` | Answer questions about one melody in a Grade 3 key and time signature. |
+
+Notes on Grades 2 and 3:
+
+- Natural minor is taught alongside harmonic and melodic minor (owner ruling
+  8). The plan does not yet place it in a lesson. It has a glossary entry
+  (`natural-minor-scale`), and the lesson that first uses it needs an owner
+  decision on where it goes.
+- Andantino is taught as "slightly faster than andante", with no caveat
+  (owner ruling 13). The harmonic minor gap is "three semitones" (ruling 9).
+- Learners tap quaver triplets only, and demisemiquavers are never tapped
+  (rulings 15 and 16). Breve is shown with its rest and never tapped (ruling 2).
+- Grade 3 questions use up to three ledger lines (ruling 19).
 
 ## 11. Pre-publication checklist
 
