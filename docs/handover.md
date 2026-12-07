@@ -68,6 +68,10 @@ These are settled. Do not reopen them without a reason.
   section at the end of `docs/grades-2-3-plan.md`. Notably: natural minor IS
   taught; the harmonic minor gap is "three semitones"; Andantino is "slightly
   faster than andante"; UK terms default, US terms only behind the switch.
+- Migration numbering (orchestrator decision, 7 Dec 2026): `0006` adds the
+  `place-notes` question type; `0007` adds the mastery tables
+  (`skill_mastery`, `learner_totals`). The mastery plan's references to
+  "0006" mean 0007.
 - Retention design ruled on 7 Dec 2026: see the end of
   `docs/mastery-and-retention.md` (badges yes, levels plain numbers, games do
   not count towards skills).
