@@ -64,6 +64,13 @@ These are settled. Do not reopen them without a reason.
   doesn't jeopardise the project".
 
 **Music rulings (he is the music specialist)**
+- Grades 2 and 3 conventions ruled on 7 Dec 2026: see the "Owner rulings"
+  section at the end of `docs/grades-2-3-plan.md`. Notably: natural minor IS
+  taught; the harmonic minor gap is "three semitones"; Andantino is "slightly
+  faster than andante"; UK terms default, US terms only behind the switch.
+- Retention design ruled on 7 Dec 2026: see the end of
+  `docs/mastery-and-retention.md` (badges yes, levels plain numbers, games do
+  not count towards skills).
 - Writing key signatures is marked strictly: each sharp or flat must sit at its
   standard position (F♯ on the top line in treble, not the bottom space). Ruled
   19 Nov 2026.

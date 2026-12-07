@@ -963,3 +963,19 @@ anything:
   (rule 2.6).
 
 Task M2 replaces this with a proper, tested harness and reports the table for the final parameters.
+
+### Owner rulings, 7 Dec 2026
+
+1. Mastered after about a week of spaced reviews: yes.
+2. Daily Mix about 5 minutes: yes.
+3. Weekly goal as the headline, forgiving and hideable streak: yes. Learners earn
+   badges ("emblems" in the owner's words): they only ever go up, with no
+   comparison with other learners.
+4. Levels are plain numbers.
+5. Placement marks earlier lessons complete: yes.
+6. Games do NOT count as evidence for skills.
+7. Delete raw answers after 13 months, keeping the skill summary: yes (to be
+   confirmed at the legal check).
+8. Build a terms generator from the approved glossary: yes.
+9. Tune parameters only from anonymous on-device figures: yes.
+10. When reviews pile up, show the Daily Mix above the next lesson; nothing locked.

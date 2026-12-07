@@ -739,3 +739,36 @@ glossary file automatically (`src/games/term-blitz/decks.ts`).
 the new US forms causes the "a eighth note" problem of guide section 7, rule 4:
 "a thirty-second note", "a double whole note" and "a step and a half" all read
 correctly after "a".
+
+### Owner rulings, 7 Dec 2026 (these override the recommendations above)
+
+1. Signs by grade as proposed: C and ¢, staccatissimo, tenuto, semi-staccato and
+   the strong accent at Grade 2; 8va, first- and second-time bars (volta) and
+   multi-bar rests at Grade 3.
+2. Breve at Grade 2: shown with its rest, never tapped.
+3. Semiquavers in 2/2, 3/2, 4/2: beamed in fours, one group per crotchet.
+4. In a dotted beat a crotchet rest may cover the first two quavers, not the last two.
+5. Dotted rests in simple time: non-standard, never shown as correct.
+6. Silent beats in 3/2, 3/8, 9/8: one rest per beat.
+7. Counting wording: compound time "three quavers in each dotted crotchet beat";
+   2/2 "minim beats".
+8. CHANGED: natural minor IS included and taught (alongside harmonic and melodic).
+9. CHANGED: the gap between the 6th and 7th notes of the harmonic minor is called
+   "three semitones" (not "a tone and a half").
+10. Minor 7th degree: accept either form when naming the degree; name the form
+    when asking for the note.
+11. Minor-key intervals: key always named; either form of the 6th and 7th accepted
+    where both make sense.
+12. Writing scales: one octave, ascending and descending, treble and bass, key
+    signature or accidentals.
+13. CHANGED: Andantino is taught simply as "slightly faster than andante" (no
+    caveat about slower interpretations).
+14. 4/8 only ever appears as a wrong answer.
+15. Learners tap quaver triplets only; other triplets are read only.
+16. Tapping speeds: triplets at 72 or slower, compound time 50 to 66, never
+    demisemiquavers.
+17. Doubling and halving only for 2/4-2/2, 3/4-3/2, 4/4-4/2, 3/8-3/4.
+18. Same-clef octave transposition: practice only, not in the mock.
+19. Up to three ledger lines in Grade 3 questions.
+20. US terms as proposed, shown only to learners who switch to US terminology;
+    UK names stay the default everywhere.
