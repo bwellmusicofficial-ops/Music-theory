@@ -29,6 +29,12 @@ const CURATED_TEXT: Record<CuratedDeckId, { name: string; blurb: string }> = {
   dynamics: { name: 'Dynamics', blurb: 'Loud, quiet, and getting louder or quieter.' },
   'articulation-signs': { name: 'Articulation and signs', blurb: 'Smooth, short, and the signs that steer a piece.' },
   'note-values-rests': { name: 'Note values and rests', blurb: 'How long each note and rest lasts.' },
+  'speed-2-3': { name: 'Speed words, Grades 2 and 3', blurb: 'From very slow to very fast, and holding back or moving on.' },
+  'character-2-3': { name: 'Mood and character, Grades 2 and 3', blurb: 'Graceful, playful, calm and sad playing.' },
+  'force-2-3': { name: 'Force and weight, Grades 2 and 3', blurb: 'Strong, heavy and forceful playing.' },
+  'signs-2-3': { name: 'Signs and endings, Grades 2 and 3', blurb: 'Articulation signs, the 8va sign, and endings in long scores.' },
+  'rhythm-2-3': { name: 'Rhythm and time, Grades 2 and 3', blurb: 'Breves, triplets, demisemiquavers, compound time and the C signs.' },
+  'small-words-2-3': { name: 'Small words, Grades 2 and 3', blurb: 'The little words that change other terms.' },
 };
 
 /** Ids of an entry list in glossary order, restricted to a set. */

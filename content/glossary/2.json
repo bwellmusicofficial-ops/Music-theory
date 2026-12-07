@@ -1,0 +1,325 @@
+[
+  {
+    "id": "alla-breve",
+    "term": "alla breve",
+    "us": "cut time",
+    "language": "it",
+    "definition": "The sign ¢ at the start of the music, meaning 2/2. You count two [[minim|minim]] beats in each [[bar|bar]].",
+    "grade": "2",
+    "strand": "rhythm"
+  },
+  {
+    "id": "common-time",
+    "term": "common time",
+    "language": "en",
+    "definition": "The sign C at the start of the music, meaning 4/4. Each [[bar|bar]] holds four [[crotchet|crotchet]] beats.",
+    "grade": "2",
+    "strand": "rhythm"
+  },
+  {
+    "id": "breve",
+    "term": "breve",
+    "us": "double whole note",
+    "language": "en",
+    "definition": "A long note with a hollow head and a line at each side. It lasts two [[semibreve|semibreves]], which fills a whole [[bar|bar]] of 4/2.",
+    "grade": "2",
+    "strand": "rhythm"
+  },
+  {
+    "id": "breve-rest",
+    "term": "breve rest",
+    "us": "double whole rest",
+    "language": "en",
+    "definition": "A rest that lasts a whole [[breve|breve]]. It shows a silent [[bar|bar]] of 4/2, which is four [[minim|minim]] beats of silence.",
+    "grade": "2",
+    "strand": "rhythm"
+  },
+  {
+    "id": "triplet",
+    "term": "triplet",
+    "language": "en",
+    "definition": "Three equal notes played in the time of two notes of the same value. Triplet [[quaver|quavers]] fit three into one [[crotchet|crotchet]] [[beat|beat]], and a small 3 marks the group.",
+    "grade": "2",
+    "strand": "rhythm"
+  },
+  {
+    "id": "minor",
+    "term": "minor",
+    "language": "en",
+    "definition": "A word for a key, scale or chord whose third above its starting note is one [[semitone|semitone]] smaller than a major third. It sounds darker and more thoughtful.",
+    "grade": "2",
+    "strand": "scales-keys"
+  },
+  {
+    "id": "minor-key",
+    "term": "minor key",
+    "language": "en",
+    "definition": "A key built on a [[minor|minor]] scale, such as A minor. It shares its key signature with one major key, which is its relative major.",
+    "grade": "2",
+    "strand": "scales-keys"
+  },
+  {
+    "id": "relative-minor",
+    "term": "relative minor",
+    "language": "en",
+    "definition": "The minor key that shares its key signature with a major key. It starts a minor third below that major key's [[tonic|tonic]]: A minor is the relative minor of C major.",
+    "grade": "2",
+    "strand": "scales-keys"
+  },
+  {
+    "id": "relative-major",
+    "term": "relative major",
+    "language": "en",
+    "definition": "The major key that shares its key signature with a minor key. It starts a minor third above that minor key's [[tonic|tonic]]: C major is the relative major of A minor.",
+    "grade": "2",
+    "strand": "scales-keys"
+  },
+  {
+    "id": "harmonic-minor-scale",
+    "term": "harmonic minor scale",
+    "language": "en",
+    "definition": "A [[minor|minor]] scale with its 7th note raised by a [[semitone|semitone]], so the 7th sits just below the [[tonic|tonic]]. Going up, it leaves [[three-semitones|three semitones]] between the 6th and 7th notes.",
+    "grade": "2",
+    "strand": "scales-keys"
+  },
+  {
+    "id": "three-semitones",
+    "term": "three semitones",
+    "language": "en",
+    "definition": "The wide gap between the 6th and 7th notes of a [[harmonic-minor-scale|harmonic minor scale]]. It is one [[semitone|semitone]] wider than a [[tone|tone]], and it gives the scale its distinctive sound.",
+    "grade": "2",
+    "strand": "scales-keys"
+  },
+  {
+    "id": "natural-minor-scale",
+    "term": "natural minor scale",
+    "language": "en",
+    "definition": "A [[minor|minor]] scale that uses only the notes of its key signature. Its pattern is [[tone|tone]], [[semitone|semitone]], [[tone|tone]], [[tone|tone]], [[semitone|semitone]], [[tone|tone]], [[tone|tone]], and it sounds gentler than the harmonic form.",
+    "grade": "2",
+    "strand": "scales-keys"
+  },
+  {
+    "id": "major-triad",
+    "term": "major triad",
+    "language": "en",
+    "definition": "A [[triad|triad]] with a major third at the bottom and a minor third on top, such as C, E and G. It sounds bright and happy.",
+    "grade": "2",
+    "strand": "harmony"
+  },
+  {
+    "id": "minor-triad",
+    "term": "minor triad",
+    "language": "en",
+    "definition": "A [[triad|triad]] with a minor third at the bottom and a major third on top, such as A, C and E. It sounds darker and more thoughtful.",
+    "grade": "2",
+    "strand": "harmony"
+  },
+  {
+    "id": "grave",
+    "term": "grave",
+    "language": "it",
+    "definition": "Very slow and solemn.",
+    "grade": "2",
+    "strand": "terms"
+  },
+  {
+    "id": "largo",
+    "term": "largo",
+    "language": "it",
+    "definition": "Slow and broad, with a stately feel.",
+    "grade": "2",
+    "strand": "terms"
+  },
+  {
+    "id": "presto",
+    "term": "presto",
+    "language": "it",
+    "definition": "Very fast, faster than [[allegro|allegro]].",
+    "grade": "2",
+    "strand": "terms"
+  },
+  {
+    "id": "vivace",
+    "term": "vivace",
+    "language": "it",
+    "definition": "Lively and quick.",
+    "grade": "2",
+    "strand": "terms"
+  },
+  {
+    "id": "vivo",
+    "term": "vivo",
+    "language": "it",
+    "definition": "Lively and full of spirit.",
+    "grade": "2",
+    "strand": "terms"
+  },
+  {
+    "id": "ritenuto",
+    "term": "ritenuto",
+    "language": "it",
+    "definition": "Slower straight away, unlike [[ritardando|ritardando]], which slows gradually. Its short forms are riten. and rit.",
+    "grade": "2",
+    "strand": "terms"
+  },
+  {
+    "id": "allargando",
+    "term": "allargando",
+    "language": "it",
+    "definition": "Getting broader and slower, with the sound opening out.",
+    "grade": "2",
+    "strand": "terms"
+  },
+  {
+    "id": "piu",
+    "term": "più",
+    "language": "it",
+    "definition": "More. It appears in phrases such as più mosso, which means more movement.",
+    "grade": "2",
+    "strand": "terms"
+  },
+  {
+    "id": "meno",
+    "term": "meno",
+    "language": "it",
+    "definition": "Less. It appears in phrases such as meno mosso, which means less movement.",
+    "grade": "2",
+    "strand": "terms"
+  },
+  {
+    "id": "piu-mosso",
+    "term": "più mosso",
+    "language": "it",
+    "definition": "More movement: a little faster than before.",
+    "grade": "2",
+    "strand": "terms"
+  },
+  {
+    "id": "meno-mosso",
+    "term": "meno mosso",
+    "language": "it",
+    "definition": "Less movement: a little slower than before.",
+    "grade": "2",
+    "strand": "terms"
+  },
+  {
+    "id": "con",
+    "term": "con",
+    "language": "it",
+    "definition": "With. Before the word il it is written col.",
+    "grade": "2",
+    "strand": "terms"
+  },
+  {
+    "id": "e",
+    "term": "e",
+    "language": "it",
+    "definition": "And. Before a vowel it is written ed.",
+    "grade": "2",
+    "strand": "terms"
+  },
+  {
+    "id": "ma",
+    "term": "ma",
+    "language": "it",
+    "definition": "But. Allegro ma non troppo means fast, but not too fast.",
+    "grade": "2",
+    "strand": "terms"
+  },
+  {
+    "id": "senza",
+    "term": "senza",
+    "language": "it",
+    "definition": "Without. For example, without vibrato.",
+    "grade": "2",
+    "strand": "terms"
+  },
+  {
+    "id": "non-troppo",
+    "term": "non troppo",
+    "language": "it",
+    "definition": "Not too much. Allegro ma non troppo means fast, but not too fast.",
+    "grade": "2",
+    "strand": "terms"
+  },
+  {
+    "id": "poco-a-poco",
+    "term": "poco a poco",
+    "language": "it",
+    "definition": "Little by little: change gradually, a small amount at a time.",
+    "grade": "2",
+    "strand": "terms"
+  },
+  {
+    "id": "espressivo",
+    "term": "espressivo",
+    "language": "it",
+    "definition": "With expression. It is often shortened to espress.",
+    "grade": "2",
+    "strand": "terms"
+  },
+  {
+    "id": "grazioso",
+    "term": "grazioso",
+    "language": "it",
+    "definition": "Graceful and elegant, with a light, flowing charm.",
+    "grade": "2",
+    "strand": "terms"
+  },
+  {
+    "id": "alla-marcia",
+    "term": "alla marcia",
+    "language": "it",
+    "definition": "In the style of a march: steady and bold.",
+    "grade": "2",
+    "strand": "terms"
+  },
+  {
+    "id": "con-moto",
+    "term": "con moto",
+    "language": "it",
+    "definition": "With movement: lively and moving forward.",
+    "grade": "2",
+    "strand": "terms"
+  },
+  {
+    "id": "fortepiano",
+    "term": "fp",
+    "language": "it",
+    "definition": "Short for fortepiano: loud at once, then quiet straight away.",
+    "grade": "2",
+    "strand": "terms"
+  },
+  {
+    "id": "tenuto",
+    "term": "tenuto",
+    "language": "it",
+    "definition": "Hold the note for its full value, leaning on it a little. It is shown by a short line over or under the note.",
+    "grade": "2",
+    "strand": "terms"
+  },
+  {
+    "id": "staccatissimo",
+    "term": "staccatissimo",
+    "language": "it",
+    "definition": "Very short and detached. It is shown by a small wedge above or below the note.",
+    "grade": "2",
+    "strand": "terms"
+  },
+  {
+    "id": "semi-staccato",
+    "term": "semi-staccato",
+    "language": "en",
+    "definition": "Played between tenuto and staccato: held nearly to its full length, with a small gap after it. It is shown by a dot under a short line. It is also called mezzo staccato.",
+    "grade": "2",
+    "strand": "terms"
+  },
+  {
+    "id": "strong-accent",
+    "term": "strong accent",
+    "language": "en",
+    "definition": "A mark shaped like a pointed roof above the note, asking for a firm, strong attack. It is stronger than an [[accent|accent]], and is also called marcato.",
+    "grade": "2",
+    "strand": "terms"
+  }
+]

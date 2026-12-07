@@ -10,7 +10,17 @@
  * The `strand` is 'terms' for all of them, so a rule on the data alone cannot split them.
  */
 
-export type CuratedDeckId = 'tempo' | 'dynamics' | 'articulation-signs' | 'note-values-rests';
+export type CuratedDeckId =
+  | 'tempo'
+  | 'dynamics'
+  | 'articulation-signs'
+  | 'note-values-rests'
+  | 'speed-2-3'
+  | 'character-2-3'
+  | 'force-2-3'
+  | 'signs-2-3'
+  | 'rhythm-2-3'
+  | 'small-words-2-3';
 
 /** Ids in each curated deck, in glossary order. An id in a grade without a glossary file yet is ignored. */
 export const CURATED_DECKS: Readonly<Record<CuratedDeckId, readonly string[]>> = {
@@ -78,6 +88,78 @@ export const CURATED_DECKS: Readonly<Record<CuratedDeckId, readonly string[]>> =
     'quaver-rest',
     'semiquaver-rest',
   ],
+  'speed-2-3': [
+    'grave',
+    'largo',
+    'vivace',
+    'vivo',
+    'presto',
+    'prestissimo',
+    'andantino',
+    'ritenuto',
+    'allargando',
+    'piu-mosso',
+    'meno-mosso',
+  ],
+  'character-2-3': [
+    'grazioso',
+    'espressivo',
+    'alla-marcia',
+    'con-moto',
+    'animato',
+    'sostenuto',
+    'giocoso',
+    'leggiero',
+    'scherzando',
+    'semplice',
+    'tranquillo',
+    'triste',
+  ],
+  'force-2-3': [
+    'maestoso',
+    'agitato',
+    'con-forza',
+    'energico',
+    'pesante',
+    'risoluto',
+    'marcato',
+    'sforzando',
+  ],
+  'signs-2-3': [
+    'tenuto',
+    'staccatissimo',
+    'semi-staccato',
+    'strong-accent',
+    'fortepiano',
+    'ottava',
+    'volta-bracket',
+    'multi-bar-rest',
+  ],
+  'rhythm-2-3': [
+    'alla-breve',
+    'common-time',
+    'breve',
+    'breve-rest',
+    'triplet',
+    'demisemiquaver',
+    'demisemiquaver-rest',
+    'compound-time',
+  ],
+  'small-words-2-3': [
+    'piu',
+    'meno',
+    'con',
+    'e',
+    'ma',
+    'senza',
+    'non-troppo',
+    'poco-a-poco',
+    'sempre',
+    'subito',
+    'simile',
+    'ben',
+    'prima',
+  ],
 };
 
 /**
@@ -102,6 +184,24 @@ export const FAMILIES: Readonly<Record<string, string>> = {
   poco: 'modifiers',
   molto: 'modifiers',
   mezzo: 'modifiers',
+  // Grade 2 and 3 speed and character words
+  largo: 'tempo-words',
+  grave: 'tempo-words',
+  vivace: 'tempo-words',
+  vivo: 'tempo-words',
+  presto: 'tempo-words',
+  prestissimo: 'tempo-words',
+  andantino: 'tempo-words',
+  ritenuto: 'tempo-changes',
+  allargando: 'tempo-changes',
+  'piu-mosso': 'tempo-changes',
+  'meno-mosso': 'tempo-changes',
+  piu: 'modifiers',
+  meno: 'modifiers',
+  'non-troppo': 'modifiers',
+  'poco-a-poco': 'modifiers',
+  sempre: 'modifiers',
+  subito: 'modifiers',
   // dynamics
   pianissimo: 'dynamic-levels',
   piano: 'dynamic-levels',
@@ -205,6 +305,14 @@ export const EQUIVALENTS: readonly (readonly string[])[] = [
   ['interval', '5th'],
   ['interval', '6th'],
   ['interval', '7th'],
+  // Grade 2 and 3 speed words that a learner could fairly argue about.
+  ['vivace', 'vivo'],
+  ['presto', 'prestissimo'],
+  ['largo', 'grave'],
+  ['largo', 'lento'],
+  ['allargando', 'rallentando'],
+  ['ritenuto', 'ritardando'],
+  ['piu-mosso', 'accelerando'],
 ];
 
 /** Terms where a US word replaces the UK one are listed in the glossary (`us`); nothing to keep here. */
