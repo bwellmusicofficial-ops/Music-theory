@@ -9,7 +9,7 @@ import { z } from 'zod';
 import { expression } from '@/engine/expression';
 import { pitch } from '@/engine/pitch';
 import { rhythm } from '@/engine/rhythm';
-import type { Passage, ScoreEvent } from '@/engine/types';
+import type { Bar, Passage, ScoreEvent } from '@/engine/types';
 import { richTextSchema } from '@/lesson/schema';
 import type { Face, Glyph } from '@/lesson/questions/shared';
 
@@ -40,10 +40,21 @@ export const pitchSchema = z.strictObject({
 });
 export const clefSchema = z.enum(['treble', 'bass', 'alto', 'tenor']);
 export const keySchema = z.strictObject({ tonic: pitchClassSchema, mode: z.enum(['major', 'minor']) });
-export const timeSchema = z.strictObject({
-  beats: z.number().int().min(1),
-  beatUnit: z.union([z.literal(1), z.literal(2), z.literal(4), z.literal(8), z.literal(16)]),
-});
+export const timeSchema = z
+  .strictObject({
+    beats: z.number().int().min(1),
+    beatUnit: z.union([z.literal(1), z.literal(2), z.literal(4), z.literal(8), z.literal(16)]),
+    /** C (4/4 only) or alla breve (2/2 only): drawing and description only. */
+    symbol: z.enum(['common', 'cut']).optional(),
+  })
+  .refine((t) => t.symbol !== 'common' || (t.beats === 4 && t.beatUnit === 4), {
+    message: 'The common time symbol (C) is only for 4/4',
+    path: ['symbol'],
+  })
+  .refine((t) => t.symbol !== 'cut' || (t.beats === 2 && t.beatUnit === 2), {
+    message: 'The alla breve symbol is only for 2/2',
+    path: ['symbol'],
+  });
 export const tupletSchema = z.strictObject({
   actual: z.number().int().min(1),
   normal: z.number().int().min(1),
@@ -56,7 +67,7 @@ export const durationSchema = z.strictObject({
 /** A note value with dots and no tuplet: glyphs, tap-rhythm and generator params. */
 export const plainDurationSchema = z.strictObject({ value: noteValueSchema, dots: dotsSchema });
 
-export const articulationSchema = z.enum(['staccato', 'accent', 'tenuto']);
+export const articulationSchema = z.enum(['staccato', 'accent', 'tenuto', 'staccatissimo', 'marcato']);
 export const endBarlineSchema = z.enum(['single', 'double', 'final', 'repeat-end']);
 export const barMarkerSchema = z.enum(['segno', 'fine', 'dc', 'dc-al-fine', 'ds', 'ds-al-fine']);
 export const dynamicLevelSchema = z.enum(['pp', 'p', 'mp', 'mf', 'f', 'ff']);
@@ -99,7 +110,8 @@ export const expressionSchema = z.strictObject({
   tempoChanges: z
     .array(
       z.union([
-        z.strictObject({ ...eventSpanShape, kind: z.enum(['accel', 'rit', 'rall']), toBpm: z.number().optional() }),
+        z.strictObject({ ...eventSpanShape, kind: z.enum(['accel', 'rit', 'rall', 'allargando']), toBpm: z.number().optional() }),
+        z.strictObject({ at: eventRefSchema, kind: z.enum(['riten', 'piu-mosso', 'meno-mosso']), toBpm: z.number().optional() }),
         z.strictObject({ at: eventRefSchema, kind: z.literal('a-tempo') }),
       ]),
     )
@@ -113,6 +125,21 @@ export const expressionSchema = z.strictObject({
         lang: z.enum(['it', 'en', 'fr', 'de']).optional(),
       }),
     )
+    .optional(),
+  dynamicAccents: z.array(z.strictObject({ at: eventRefSchema, kind: z.enum(['fp', 'sf', 'sfz']) })).optional(),
+  ottava: z.array(z.strictObject({ ...eventSpanShape, kind: z.literal('8va') })).optional(),
+  voltas: z
+    .array(
+      z.strictObject({
+        fromBar: z.number().int().min(0),
+        toBar: z.number().int().min(0),
+        endings: z.array(z.number().int().min(1)).min(1),
+        open: z.boolean().optional(),
+      }),
+    )
+    .optional(),
+  multiBarRests: z
+    .array(z.strictObject({ bar: z.number().int().min(0), count: z.number().int().min(2) }))
     .optional(),
 });
 
@@ -198,6 +225,19 @@ export const passageShapeSchema: z.ZodType<Passage> = z
         }
         previous = tuplet;
       }
+    });
+
+    // Rule 14 (docs/grades-2-3-platform.md 2.8): every tuplet group is complete (by length, not note count).
+    passage.bars.forEach((bar, index) => {
+      if (!bar.events.some((event) => event.duration.tuplet)) return;
+      rhythm.tupletGroups(bar as Bar).forEach((group) => {
+        if (group.complete) return;
+        ctx.addIssue({
+          code: 'custom',
+          path: ['bars', index],
+          message: `Bar ${index + 1}, notes ${group.from + 1} to ${group.to + 1}: this ${group.actual}:${group.normal} tuplet group is not complete; fill it to its full length`,
+        });
+      });
     });
 
     // Dynamics, hairpins, slurs, tempo, repeats and signs (docs/expression.md section 2).

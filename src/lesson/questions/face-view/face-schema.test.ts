@@ -175,7 +175,7 @@ describe('passageSchema: expression (docs/expression.md)', () => {
   });
 
   it('rejects unknown articulations, bar markers, levels and keys', () => {
-    expect(messages(passage([{ events: [note('crotchet', { articulations: ['marcato'] }), note(), note(), note()] }]))).not.toEqual([]);
+    expect(messages(passage([{ events: [note('crotchet', { articulations: ['trill'] }), note(), note(), note()] }]))).not.toEqual([]);
     expect(messages(passage([{ ...fourCrotchets, marker: 'coda' } as unknown as Bar]))).not.toEqual([]);
     expect(messages({ ...passage(bars()), expression: { dynamics: [{ at: ref(0, 0), level: 'fff' }] } })).not.toEqual([]);
     expect(messages({ ...passage(bars()), expression: { trills: [] } })).not.toEqual([]);

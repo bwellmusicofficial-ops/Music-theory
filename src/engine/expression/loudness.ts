@@ -1,4 +1,5 @@
 import type { DynamicLevel, Passage } from '../types';
+import { tempoSpans } from './tempo';
 import { exprOf, layoutOf, num, resolve } from './util';
 import { wordKind } from './words';
 
@@ -7,6 +8,16 @@ export const LEVEL_DB: Record<DynamicLevel, number> = { pp: -15, p: -10, mp: -5,
 /** Quietest to loudest. */
 export const LEVEL_LADDER: DynamicLevel[] = ['pp', 'p', 'mp', 'mf', 'f', 'ff'];
 export const ACCENT_DB = 5;
+/** Strong accent (marcato), sf and sfz: extra dB on that note (docs/grades-2-3-platform.md 8). Accents never stack: the largest applies. */
+export const MARCATO_DB = 8;
+export const SFORZANDO_DB = 8;
+/**
+ * Owner question 6: allargando also gets slightly louder (broadening). The gain
+ * rises linearly by onset from 0 at the span's first event to this many dB at
+ * the end of its last event, and is not kept afterwards. Set to 0 to make
+ * allargando slower only.
+ */
+export const ALLARGANDO_LOUDER_DB: number = 2;
 
 interface Ramp {
   i0: number;
@@ -39,7 +50,13 @@ function shiftLevel(value: number, steps: number): number {
  *   event before the next dynamic, or, with none, to the end of the bar after
  *   next (bar + 2, clamped). They are ignored when they start inside a hairpin
  *   or inside an earlier word-hairpin.
- * - An accent adds 5 dB to that note only (slurs change nothing).
+ * - An accent adds 5 dB to that note only (slurs change nothing). A strong accent
+ *   (marcato) and sf / sfz add 8 dB above the level in force, that note only; the
+ *   largest of these applies (they do not stack).
+ * - fp: that note sounds at the f level whatever is in force, then p holds from
+ *   the next event until the next dynamic. For a hairpin that begins after it,
+ *   the fp counts as p; for a hairpin heading for it, as f.
+ * - allargando (explicit or the word) adds ALLARGANDO_LOUDER_DB, rising across its span.
  * - A tied continuation reports the same value as the first note of its tie
  *   (the tie sounds as one note at the first note's loudness, accent included).
  */
@@ -53,6 +70,15 @@ export function loudnessAt(passage: Passage): (number | null)[][] {
     const i = resolve(layout, d.at);
     if (i !== undefined && !dyn.has(i)) dyn.set(i, LEVEL_DB[d.level]);
   }
+  // fp: the event itself is a dynamic at f (what a hairpin heading for it reaches); p starts at the next event.
+  const fpAt = new Set<number>();
+  for (const a of x.dynamicAccents) {
+    const i = resolve(layout, a.at);
+    if (a.kind !== 'fp' || i === undefined || dyn.has(i)) continue;
+    fpAt.add(i);
+    dyn.set(i, LEVEL_DB.f);
+  }
+  for (const i of fpAt) if (i + 1 < n && !dyn.has(i + 1)) dyn.set(i + 1, LEVEL_DB.p);
   const dynIndexes = [...dyn.keys()].sort((a, b) => a - b);
 
   const ramps: Ramp[] = [];
@@ -107,13 +133,30 @@ export function loudnessAt(passage: Passage): (number | null)[][] {
     i = ramp.i1 + 1;
   }
 
+  const forced = new Set<number>();
+  for (const a of x.dynamicAccents) {
+    const i = resolve(layout, a.at);
+    if (i !== undefined && (a.kind === 'sf' || a.kind === 'sfz')) forced.add(i);
+  }
+  const broadening: number[] = new Array<number>(n).fill(0);
+  for (const s of tempoSpans(passage, layout)) {
+    if (s.kind !== 'allargando' || ALLARGANDO_LOUDER_DB === 0) continue;
+    const t0 = num(layout.start[s.i0]!);
+    const t1 = num(layout.start[s.i1]!) + num(layout.length[s.i1]!);
+    for (let k = s.i0; k <= s.i1; k++) broadening[k] = ALLARGANDO_LOUDER_DB * ((num(layout.start[k]!) - t0) / (t1 - t0));
+  }
+
   const out: (number | null)[][] = passage.bars.map((bar) => bar.events.map(() => null));
   layout.flat.forEach((f, k) => {
     if (f.ev.kind === 'rest') return;
     const h = layout.head[k]!;
     const headEv = layout.flat[h]!.ev;
-    const accent = headEv.kind === 'note' && (headEv.articulations ?? []).includes('accent');
-    out[f.bar]![f.event] = base[h]! + (accent ? ACCENT_DB : 0);
+    const arts = headEv.kind === 'note' ? (headEv.articulations ?? []) : [];
+    let extra = arts.includes('accent') ? ACCENT_DB : 0;
+    if (arts.includes('marcato')) extra = Math.max(extra, MARCATO_DB);
+    if (forced.has(h)) extra = Math.max(extra, SFORZANDO_DB);
+    const level = fpAt.has(h) ? LEVEL_DB.f : base[h]!;
+    out[f.bar]![f.event] = level + extra + (broadening[h] ?? 0);
   });
   return out;
 }

@@ -5,9 +5,22 @@ import { performanceOrder } from './order';
 import { exprOf, layoutOf, num, resolve, type Layout } from './util';
 import { wordKind } from './words';
 
-export const DEFAULT_TEMPO_FACTOR = { accel: 1.35, rit: 0.7, rall: 0.65 } as const;
+export const DEFAULT_TEMPO_FACTOR = { accel: 1.35, rit: 0.7, rall: 0.65, allargando: 0.7 } as const;
+/** Sudden changes (docs/grades-2-3-platform.md 8): the new tempo, relative to the tempo in force, from the event on. */
+export const SUDDEN_TEMPO_FACTOR = { riten: 0.8, 'piu-mosso': 1.2, 'meno-mosso': 0.8 } as const;
 
-export type TempoSpanKind = 'accel' | 'rit' | 'rall';
+export type TempoSpanKind = 'accel' | 'rit' | 'rall' | 'allargando';
+export type SuddenKind = keyof typeof SUDDEN_TEMPO_FACTOR;
+
+/** A tempo change that takes effect at once at one event, in flat event position. */
+export interface SuddenChange {
+  kind: SuddenKind;
+  i: number;
+  toBpm?: number;
+  fromWords: boolean;
+}
+
+const GRADUAL_KINDS: readonly string[] = ['accel', 'rit', 'rall', 'allargando'];
 
 /** A gradual change in flat event positions (both inclusive), from explicit `tempoChanges` or from `words`. */
 export interface TempoSpan {
@@ -28,9 +41,7 @@ export function tempoSpans(passage: Passage, layout: Layout): TempoSpan[] {
   const spans: TempoSpan[] = [];
   for (const c of x.tempoChanges) {
     if (!('from' in c)) continue;
-    // allargando (Grades 2-3) is timed by task B2; ignored until then.
     const kind = c.kind;
-    if (kind !== 'accel' && kind !== 'rit' && kind !== 'rall') continue;
     const i0 = resolve(layout, c.from);
     const i1 = resolve(layout, c.to);
     if (i0 === undefined || i1 === undefined || i1 < i0) continue;
@@ -40,14 +51,50 @@ export function tempoSpans(passage: Passage, layout: Layout): TempoSpan[] {
   for (const w of x.words) {
     const kind = wordKind(w.text);
     const i0 = resolve(layout, w.at);
-    if (i0 === undefined || (kind !== 'rit' && kind !== 'rall' && kind !== 'accel')) continue;
+    if (i0 === undefined || kind === null || !GRADUAL_KINDS.includes(kind)) continue;
     const lastBar = Math.min(w.at.bar + 1, passage.bars.length - 1);
     const i1 = (layout.index[lastBar]?.at(-1) as number | undefined) ?? i0;
-    words.push({ kind, i0, i1, fromWords: true });
+    words.push({ kind: kind as TempoSpanKind, i0, i1, fromWords: true });
   }
   words.sort((a, b) => a.i0 - b.i0);
   for (const w of words) if (!spans.some((s) => w.i0 >= s.i0 && w.i0 <= s.i1)) spans.push(w);
   return spans.sort((a, b) => a.i0 - b.i0);
+}
+
+/**
+ * Every sudden change (riten., più mosso, meno mosso), sorted by position, from
+ * explicit `tempoChanges` and from `words`. As with spans, an explicit change wins:
+ * a word is dropped when it sits inside any gradual span or on the same event as an
+ * explicit change. An explicit change inside a span is kept here (the tempo map
+ * ignores it and validateExpression reports it).
+ */
+export function suddenChanges(passage: Passage, layout: Layout): SuddenChange[] {
+  const x = exprOf(passage);
+  const out: SuddenChange[] = [];
+  const explicitAt = new Set<number>();
+  for (const c of x.tempoChanges) {
+    if ('from' in c || c.kind === 'a-tempo') {
+      if (!('from' in c)) {
+        const i = resolve(layout, c.at);
+        if (i !== undefined) explicitAt.add(i);
+      }
+      continue;
+    }
+    const i = resolve(layout, c.at);
+    if (i === undefined) continue;
+    explicitAt.add(i);
+    out.push({ kind: c.kind, i, ...(c.toBpm !== undefined ? { toBpm: c.toBpm } : {}), fromWords: false });
+  }
+  const spans = tempoSpans(passage, layout);
+  for (const w of x.words) {
+    const kind = wordKind(w.text);
+    const i = resolve(layout, w.at);
+    if (i === undefined || (kind !== 'riten' && kind !== 'piu-mosso' && kind !== 'meno-mosso')) continue;
+    if (explicitAt.has(i) || spans.some((s) => i >= s.i0 && i <= s.i1)) continue;
+    explicitAt.add(i);
+    out.push({ kind, i, fromWords: true });
+  }
+  return out.sort((a, b) => a.i - b.i);
 }
 
 interface Segment {
@@ -67,8 +114,12 @@ interface Segment {
  *   at the start of the first event to `toBpm` (or x1.35, x0.7, x0.65) at the
  *   end of the last event, then holds. Time over a ramp of L beats from v0 to
  *   v1 is 60 * L / (v1 - v0) * ln(v1 / v0).
+ * - allargando is a gradual change like rit (default x0.7).
+ * - riten / piu-mosso / meno-mosso: a step at the event's onset, to `toBpm` or
+ *   x0.8, x1.2, x0.8 of the tempo in force, held until a-tempo or the next change.
+ *   Changes stack (meno mosso then riten is slower still).
  * - a-tempo: from its event, back to the tempo in force before the first change
- *   since the previous a-tempo (or the start).
+ *   (gradual or sudden) since the previous a-tempo (or the start).
  * - fermata: the event takes twice as long (the tempo at that point); later
  *   events move back by the extra.
  * - A change that starts inside an earlier one is ignored (validateExpression reports it).
@@ -83,8 +134,9 @@ export function tempoMap(passage: Passage, baseBpm: number): TempoMap {
   const beatEnd = (i: number) => (num(layout.start[i]!) + num(layout.length[i]!)) / beat;
 
   const spans = tempoSpans(passage, layout);
-  type Item = { at: number; span?: TempoSpan };
+  type Item = { at: number; span?: TempoSpan; sudden?: SuddenChange };
   const items: Item[] = spans.map((s) => ({ at: s.i0, span: s }));
+  for (const c of suddenChanges(passage, layout)) items.push({ at: c.i, sudden: c });
   for (const c of exprOf(passage).tempoChanges) {
     if (c.kind !== 'a-tempo') continue;
     const i = resolve(layout, c.at);
@@ -118,6 +170,10 @@ export function tempoMap(passage: Passage, baseBpm: number): TempoMap {
       t += target === cur ? L * (60 / cur) : ((60 * L) / (target - cur)) * Math.log(target / cur);
       cursor = end;
       cur = target;
+    } else if (item.sudden) {
+      constant(at);
+      if (reference === null) reference = cur;
+      cur = item.sudden.toBpm ?? cur * SUDDEN_TEMPO_FACTOR[item.sudden.kind];
     } else if (reference !== null) {
       constant(at);
       cur = reference;
