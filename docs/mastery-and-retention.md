@@ -18,7 +18,7 @@ by taking a day off, and nobody is compared with anybody else.
 5. The mistake bank
 6. Motivation: XP, levels, streak, weekly goal, badges
 7. Placement test
-8. Data: device, account, migration 0006, caps
+8. Data: device, account, migration 0007, caps
 9. Phone UI outline
 10. Build tasks
 11. Test strategy
@@ -645,7 +645,7 @@ learning progress about the learner's own use of the site, of the same kind alre
 `lesson_progress`, and all of it can be computed again from the answers. No free text, no contact details, no
 inferred traits (no "ability score", no age use, no profiling for anything but choosing review questions).
 
-### 8.4 Account: migration 0006 (future)
+### 8.4 Account: migration 0007 (future)
 
 Two tables, planned in `docs/accounts-and-data.md` ("Later phases add `skill_mastery` ... `achievements`"). The
 plan's `review_queue` is **not needed**: what is due is computed from `skill_mastery`. `achievements` becomes a
@@ -716,7 +716,7 @@ Rules in the database, not only the app:
 **Sync.** New wire kinds `mastery` (up to 100 rows a request) and `totals` (1) in `src/sync/wire.ts`, the outbox
 and the sync route; the snapshot (`GET /progress`) adds both tables; the skill id pattern matches
 `skillIdSchema`. A checkpoint is written at most once per app open after settling, so this is a few dozen row
-writes a day. Until 0006 is applied, the app keeps checkpoints on the device only (like the four question types
+writes a day. Until 0007 is applied, the app keeps checkpoints on the device only (like the four question types
 before 0003), and everything works signed out exactly as signed in.
 
 **No change** is needed to `attempts` (review answers use source lesson ids and existing steps), to
@@ -732,7 +732,7 @@ device).
 | sync requests | outbox batches of up to 200 | 1800 an hour | fine |
 | lesson_progress, placement | up to about 40 rows at once (one batch, `LIMITS.syncLessons` is 100) | 1500 writes an hour, 1000 rows | fine; 270 lessons planned in total |
 | lesson_progress, mastered upgrades | a few a week | as above | fine |
-| skill_mastery | up to 65 rows now, about 400 by Grade 8, once per app open | 2000 writes an hour, 1000 rows (0006) | fine |
+| skill_mastery | up to 65 rows now, about 400 by Grade 8, once per app open | 2000 writes an hour, 1000 rows (0007) | fine |
 | snapshot | newest 1000 attempts | covers the 7-day settle window up to about 140 answers a day | fine; the checkpoint covers the rest |
 
 ### 8.6 Data minimisation: keep fewer raw answers
@@ -798,7 +798,7 @@ Each sized for one sub-agent, in its own worktree, owning the folders named. Mod
 | M1 | Mastery core: `types`, `params`, `model` (runs, quality, sessions, apply, recall, strength, due, status), `checkpoint` (fold, settle, merge). Property tests (section 11) | `src/mastery/{types,params,model,checkpoint}.ts` and tests | none | Sonnet (Opus reviews the merge rules) |
 | M3 | Extract question resolution from the player into `src/lesson/player/resolve.ts` with no behaviour change; `buildItemIndex` | `src/lesson/player/resolve.ts`, `machine.ts` (import only), `src/mastery/review.ts` (index part) | M1's types | Sonnet |
 | M5 | Motivation functions: XP, levels, practice days, streak with weekly freeze, weekly goal, badges | `src/mastery/motivation.ts` | M1 | Sonnet |
-| D1 | Migration `0006_mastery.sql` and its PGlite tests; `supabase/README.md` "Apply 0006" | `supabase/migrations/0006_*`, `src/db/*mastery*` | M1's types frozen | **Opus** (security design, like P1-01) |
+| D1 | Migration `0007_mastery.sql` and its PGlite tests; `supabase/README.md` "Apply 0007" | `supabase/migrations/0007_*`, `src/db/*mastery*` | M1's types frozen | **Opus** (security design, like P1-01) |
 | M2 | Simulated-learner harness and the parameter report (section 11) | `src/mastery/sim/**` | M1 | Sonnet |
 | M4 | Mistake bank and `buildDailyMix` | `src/mastery/{mistakes,review}.ts` | M1, M3 | Sonnet |
 | M9 | Placement engine (pure): tracks from lessons, probes, search, outcome | `src/mastery/placement.ts` | M1, M3 | Sonnet (Opus reviews the search) |
