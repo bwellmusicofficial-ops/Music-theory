@@ -60,7 +60,7 @@ describe('expression.octaveShifts', () => {
 });
 
 describe('passages with the Grades 2-3 fields still behave as before in the Grade 1 functions', () => {
-  // B2 gives these fields sound. Until then they must not change anything that exists.
+  // Timing and order ignore the loudness, 8va and symbol fields.
   const plain = passage(['c c c c', 'c c c c']);
   const marked: Passage = {
     ...plain,
@@ -76,10 +76,5 @@ describe('passages with the Grades 2-3 fields still behave as before in the Grad
   it('timing and order are unchanged', () => {
     expect(expression.performanceOrder(marked)).toEqual(expression.performanceOrder(plain));
     expect(expression.performedEvents(marked, 90)).toEqual(expression.performedEvents(plain, 90));
-  });
-
-  it('a new tempo change kind is ignored by the Grade 1 tempo map for now', () => {
-    const riten: Passage = { ...plain, expression: { tempoChanges: [{ at: ref(1, 0), kind: 'riten' }] } };
-    expect(expression.tempoMap(riten, 60).totalSeconds).toBeCloseTo(expression.tempoMap(plain, 60).totalSeconds, 9);
   });
 });

@@ -18,7 +18,8 @@ const cases: [string, string[], Expression | undefined, Extras, (number | null)[
   ['tenuto is full length, the others plain', [four], undefined, { '0:1': art('tenuto') }, [[0.85, 1, 0.85, 0.85]]],
   ['an accent alone changes loudness, not length, but the rest are plain', [four], undefined, { '0:2': art('accent') }, [[0.85, 0.85, 0.85, 0.85]]],
   ['accent with staccato: staccato length', [four], undefined, { '0:2': art('accent', 'staccato') }, [[0.85, 0.85, 0.4, 0.85]]],
-  ['staccato beats tenuto when both are written', [four], undefined, { '0:0': art('tenuto', 'staccato') }, [[0.4, 0.85, 0.85, 0.85]]],
+  // Staccato with tenuto is one of the two printed forms of semi-staccato (owner question 1 default).
+  ['staccato with tenuto is semi-staccato: 0.65', [four], undefined, { '0:0': art('tenuto', 'staccato') }, [[0.65, 0.85, 0.85, 0.85]]],
   [
     'a slur: all but the last note are full length',
     [four],

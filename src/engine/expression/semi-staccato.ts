@@ -2,6 +2,15 @@ import type { Passage } from '../types';
 import { exprOf, layoutOf, resolve } from './util';
 
 /**
+ * Owner question 1 (docs/grades-2-3-platform.md 7): which printed forms count as
+ * semi-staccato. Default (until the owner rules): both. Set one to false to drop it.
+ */
+export const SEMI_STACCATO_FORMS: { staccatoWithTenuto: boolean; dotsUnderSlur: boolean } = {
+  staccatoWithTenuto: true,
+  dotsUnderSlur: true,
+};
+
+/**
  * api.ts `ExpressionEngine.semiStaccato` (docs/grades-2-3-platform.md 2.2).
  * Semi-staccato is written in one of two printed ways, and both count:
  * - staccato and tenuto on the same note;
@@ -21,10 +30,10 @@ export function semiStaccato(passage: Passage): boolean[][] {
   layout.flat.forEach((f) => {
     if (f.ev.kind !== 'note') return;
     const arts = f.ev.articulations ?? [];
-    if (arts.includes('staccato') && arts.includes('tenuto')) out[f.bar]![f.event] = true;
+    if (SEMI_STACCATO_FORMS.staccatoWithTenuto && arts.includes('staccato') && arts.includes('tenuto')) out[f.bar]![f.event] = true;
   });
 
-  for (const s of x.slurs) {
+  for (const s of SEMI_STACCATO_FORMS.dotsUnderSlur ? x.slurs : []) {
     const a = resolve(layout, s.from);
     const b = resolve(layout, s.to);
     if (a === undefined || b === undefined || b < a) continue;

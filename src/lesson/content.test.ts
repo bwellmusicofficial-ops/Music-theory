@@ -198,14 +198,19 @@ function allowedWrongBars(question: Question, payloadPath: string): Map<string, 
   return allowed;
 }
 
-/** True when a passage-shaped value carries any dynamics, articulation, pause, tempo, repeat or sign. */
+/** True when a passage-shaped value carries any dynamics, articulation, pause, tempo, repeat, sign, tuplet or time symbol. */
 function hasExpressionMarkings(value: Record<string, unknown>): boolean {
   if (value.expression !== undefined) return true;
+  if (isRecord(value.time) && value.time.symbol !== undefined) return true;
   return (value.bars as unknown[]).some((bar) => {
     if (!isRecord(bar)) return false;
     if (bar.repeatStart !== undefined || bar.endBarline !== undefined || bar.marker !== undefined) return true;
     return (Array.isArray(bar.events) ? bar.events : []).some(
-      (event) => isRecord(event) && (event.fermata !== undefined || event.articulations !== undefined),
+      (event) =>
+        isRecord(event) &&
+        (event.fermata !== undefined ||
+          event.articulations !== undefined ||
+          (isRecord(event.duration) && event.duration.tuplet !== undefined)),
     );
   });
 }

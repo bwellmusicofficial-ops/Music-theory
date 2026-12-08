@@ -80,6 +80,10 @@ export function exprOf(passage: Passage) {
     slurs: x.slurs ?? [],
     tempoChanges: x.tempoChanges ?? [],
     words: x.words ?? [],
+    dynamicAccents: x.dynamicAccents ?? [],
+    ottava: x.ottava ?? [],
+    voltas: x.voltas ?? [],
+    multiBarRests: x.multiBarRests ?? [],
     tempo: x.tempo,
   };
 }
