@@ -691,6 +691,7 @@ these grades keep their ids.
 | `scales-keys.major.e` | write and play the scale of E major |
 | `scales-keys.major.a-flat` | write and play the scale of A♭ major |
 | `scales-keys.minor.relative` | find the relative minor of a major key, and the relative major of a minor key |
+| `scales-keys.minor.natural` | write, play and recognise natural minor scales |
 | `scales-keys.minor.harmonic` | write, play and recognise harmonic minor scales |
 | `scales-keys.minor.melodic` | write, play and recognise melodic minor scales, up and down |
 | `scales-keys.signature.read-minor` | name the minor key that a key signature belongs to |
@@ -859,8 +860,8 @@ Notes on Grades 2 and 3:
 
 - Natural minor is taught alongside harmonic and melodic minor (owner ruling
   8). The plan does not yet place it in a lesson. It has a glossary entry
-  (`natural-minor-scale`), and the lesson that first uses it needs an owner
-  decision on where it goes.
+  (`natural-minor-scale`) and a skill (`scales-keys.minor.natural`), and the
+  lesson that first uses it needs an owner decision on where it goes.
 - Andantino is taught as "slightly faster than andante", with no caveat
   (owner ruling 13). The harmonic minor gap is "three semitones" (ruling 9).
 - Learners tap quaver triplets only, and demisemiquavers are never tapped

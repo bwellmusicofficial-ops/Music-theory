@@ -9,8 +9,10 @@ import { fixBeaming } from './fix-beaming';
 import { intervalPlace } from './interval-place';
 import { keyFacts } from './key-facts';
 import { keyboardFind } from './keyboard-find';
+import { majorOrMinorByEar } from './major-or-minor-by-ear';
 import { matchNoteValues } from './match-note-values';
 import { nameNoteOnStave } from './name-note-on-stave';
+import { needsAccidental } from './needs-accidental';
 import { orderNoteValues } from './order-note-values';
 import { placeBarLines } from './place-bar-lines';
 import { playScaleOrTriad } from './play-scale-or-triad';
@@ -35,8 +37,10 @@ export const generators: GeneratorRegistry = {
   [intervalPlace.id]: intervalPlace,
   [keyFacts.id]: keyFacts,
   [keyboardFind.id]: keyboardFind,
+  [majorOrMinorByEar.id]: majorOrMinorByEar,
   [matchNoteValues.id]: matchNoteValues,
   [nameNoteOnStave.id]: nameNoteOnStave,
+  [needsAccidental.id]: needsAccidental,
   [orderNoteValues.id]: orderNoteValues,
   [placeBarLines.id]: placeBarLines,
   [playScaleOrTriad.id]: playScaleOrTriad,

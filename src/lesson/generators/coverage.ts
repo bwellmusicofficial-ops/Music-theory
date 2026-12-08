@@ -138,6 +138,12 @@ export const GENERATOR_SKILLS: Readonly<Record<string, readonly string[]>> = {
     'pitch.direction.hear',
     'rhythm.long-short.hear',
   ],
+  // Grade 2 and 3 generators. Their skills (docs/generators-grades-2-3.md section 1) are still in
+  // PROPOSED_SKILLS: task C5 moves them here with the quick-reference rows and the doc's covered table.
+  // needs-accidental serves scales-keys.accidentals.needed; major-or-minor-by-ear serves
+  // intervals.quality.hear, intervals.quality.perfect, harmony.tonic-triad.minor and scales-keys.key.identify.
+  'needs-accidental': [],
+  'major-or-minor-by-ear': [],
 };
 
 export const START_HERE_SKILLS: readonly string[] = [
@@ -185,6 +191,7 @@ export const PROPOSED_SKILLS: readonly string[] = [
   'scales-keys.major.e',
   'scales-keys.major.a-flat',
   'scales-keys.minor.relative',
+  'scales-keys.minor.natural',
   'scales-keys.minor.harmonic',
   'scales-keys.minor.melodic',
   'scales-keys.signature.read-minor',

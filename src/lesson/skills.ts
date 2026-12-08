@@ -106,6 +106,7 @@ export const SKILLS = [
   { id: "scales-keys.major.e", strand: "scales-keys", description: "The learner can write and play the scale of E major" },
   { id: "scales-keys.major.a-flat", strand: "scales-keys", description: "The learner can write and play the scale of A♭ major" },
   { id: "scales-keys.minor.relative", strand: "scales-keys", description: "The learner can find the relative minor of a major key, and the relative major of a minor key" },
+  { id: "scales-keys.minor.natural", strand: "scales-keys", description: "The learner can write, play and recognise natural minor scales" },
   { id: "scales-keys.minor.harmonic", strand: "scales-keys", description: "The learner can write, play and recognise harmonic minor scales" },
   { id: "scales-keys.minor.melodic", strand: "scales-keys", description: "The learner can write, play and recognise melodic minor scales, up and down" },
   { id: "scales-keys.signature.read-minor", strand: "scales-keys", description: "The learner can name the minor key that a key signature belongs to" },

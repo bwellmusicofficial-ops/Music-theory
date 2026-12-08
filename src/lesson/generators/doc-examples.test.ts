@@ -10,9 +10,16 @@ const rows = quickReferenceRows();
 /** Written before P1-04 under the older conventions (no prompt, an unlinked "stave"): parsed and generated, not held to the new text rules. */
 const EXISTING = new Set(['name-note-on-stave', 'tap-note-values']);
 
+/**
+ * Generators that exist only from Grade 2. Their quick-reference rows are in docs/generators-grades-2-3.md,
+ * which this test does not read yet (task C5 extends it to read both docs and removes this list).
+ */
+const GRADES_2_3_ONLY = new Set(['needs-accidental', 'major-or-minor-by-ear']);
+
 describe("docs/generators-grade-1.md author's quick reference", () => {
   it('has an example for every registered generator', () => {
-    expect([...new Set(rows.map((r) => r.id))].sort()).toEqual(Object.keys(generators).sort());
+    const grade1 = Object.keys(generators).filter((id) => !GRADES_2_3_ONLY.has(id));
+    expect([...new Set(rows.map((r) => r.id))].sort()).toEqual(grade1.sort());
   });
 
   it('lists the same skills as the coverage map and the right question type', () => {
