@@ -26,7 +26,6 @@ const correct: [string, TimeSignature, string][] = [
   ['12/8 beats 2-3 silent as two dotted crotchet rests', T(12, 8), 'c. rc. rc. c.'],
   ['4/4 syncopated quaver-crotchet-quaver', T(4, 4), 'q c q c c'],
   ['4/4 crotchet rest, minim, crotchet', T(4, 4), 'rc m c'],
-  ['4/4 dotted crotchet rest on beat 1', T(4, 4), 'rc. q m'],
   ['3/4 minim and crotchet', T(3, 4), 'm c'],
   ['3/4 crotchet then two crotchet rests', T(3, 4), 'c rc rc'],
   ['3/4 rests on beats 1 and 2', T(3, 4), 'rc rc c'],
@@ -59,6 +58,9 @@ const wrong: [string, TimeSignature, string, number][] = [
   ['3/4 minim rest on beat 2', T(3, 4), 'c rm', 1],
   ['6/8 quaver rest then crotchet rest for a silent beat', T(6, 8), 'rq rc c.', 0],
   ['6/8 three quaver rests for a silent beat', T(6, 8), 'rq rq rq c.', 0],
+  // Owner ruling 5 (7 Dec 2026): a dotted rest is never correct in simple time
+  // (this bar was in the correct list until then).
+  ['4/4 dotted crotchet rest on beat 1', T(4, 4), 'rc. q m', 0],
   ['4/4 dotted minim rest crosses the middle', T(4, 4), 'rm. c', 0],
   ['2/4 minim rest as a whole bar', T(2, 4), 'rm', 0],
   ['4/4 four crotchet rests as a whole bar', T(4, 4), 'rc rc rc rc', 0],

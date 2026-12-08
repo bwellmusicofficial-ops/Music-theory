@@ -34,6 +34,17 @@ export function beamGroups(bar: Bar, time: TimeSignature): number[][] {
 
   const beatSpan = (i: number): Span => [mul(beat, frac(i)), mul(beat, frac(i + 1))];
 
+  const minimBeats = metreKind(time) === 'simple' && time.beatUnit === 2;
+  const holdsShortNote = (i: number): boolean => {
+    const [bs, be] = beatSpan(i);
+    return events.some(
+      (e, j) =>
+        le(bs, pos[j].start) &&
+        lt(pos[j].start, be) &&
+        (e.duration.value === 'semiquaver' || e.duration.value === 'demisemiquaver'),
+    );
+  };
+
   const spans: Span[] = [];
   const mergedPlan: [number, number][] =
     metreKind(time) === 'simple' && time.beatUnit >= 4
@@ -68,7 +79,19 @@ export function beamGroups(bar: Bar, time: TimeSignature): number[][] {
       }
     }
   } else {
-    for (let i = 0; i < nBeats; i++) spans.push(beatSpan(i));
+    for (let i = 0; i < nBeats; i++) {
+      // Owner ruling 3 (7 Dec 2026): in 2/2, 3/2 and 4/2 a minim beat holding a
+      // semiquaver or shorter is beamed per crotchet (half-beat), so eight
+      // semiquavers are two groups of four. A minim beat of plain quavers
+      // stays one group of four.
+      if (minimBeats && holdsShortNote(i)) {
+        const half = mul(beat, frac(1, 2));
+        spans.push([mul(beat, frac(i)), add(mul(beat, frac(i)), half)]);
+        spans.push([add(mul(beat, frac(i)), half), mul(beat, frac(i + 1))]);
+      } else {
+        spans.push(beatSpan(i));
+      }
+    }
   }
 
   const groups: number[][] = [];

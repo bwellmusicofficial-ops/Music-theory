@@ -11,6 +11,21 @@ export function validateTime(time: TimeSignature): void {
   if (!BEAT_UNITS.includes(time.beatUnit)) {
     throw new TheoryError(`Beat unit must be 1, 2, 4, 8 or 16, got ${String(time.beatUnit)}`);
   }
+  // The symbol only changes how the time signature is drawn (platform notes 2.1):
+  // C is 4/4 and alla breve is 2/2, so a symbol on any other time is an error.
+  const symbol: unknown = time.symbol;
+  if (symbol === undefined) return;
+  if (symbol === 'common') {
+    if (time.beats !== 4 || time.beatUnit !== 4) {
+      throw new TheoryError(`The common time symbol (C) belongs to 4/4 only, not ${time.beats}/${time.beatUnit}`);
+    }
+  } else if (symbol === 'cut') {
+    if (time.beats !== 2 || time.beatUnit !== 2) {
+      throw new TheoryError(`The alla breve symbol belongs to 2/2 only, not ${time.beats}/${time.beatUnit}`);
+    }
+  } else {
+    throw new TheoryError(`Unknown time signature symbol "${String(symbol)}"`);
+  }
 }
 
 export function barLength(time: TimeSignature): Fraction {

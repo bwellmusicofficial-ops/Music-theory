@@ -12,6 +12,7 @@ import {
   mul,
   sub,
 } from './fraction';
+import { restsToFill } from './rest-fill';
 import { barLength, beatsPerBar, feltBeat, isWholeBarRest, metreKind, validateTime } from './metre';
 
 export interface GroupingProblem {
@@ -129,6 +130,38 @@ export function groupingProblems(bar: Bar, time: TimeSignature): GroupingProblem
     }
 
     // Rests.
+    // Owner ruling 5: a dotted rest is never written in simple time.
+    if (kind !== 'compound' && e.duration.dots > 0 && !e.duration.tuplet) {
+      let pair = '';
+      try {
+        const parts = restsToFill(s, len, time).map((d) => `a ${restName(d, 'uk')}`);
+        pair = parts.length > 1 ? ` as ${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}` : '';
+      } catch {
+        pair = '';
+      }
+      flag(i, `Dotted rests are not used in simple time. Write this ${name}${pair || ' as plain rests'}.`);
+      return;
+    }
+    // Owner ruling 4: in a dotted beat a rest two divisions long may cover the
+    // first two divisions, not the last two. (A wholly silent beat is judged by
+    // the silent-beat rule below.)
+    if (kind === 'compound' && !e.duration.tuplet) {
+      const div1 = frac(1, time.beatUnit);
+      const k = beatIndex(s);
+      const bs = beatStart(k);
+      const be = beatStart(k + 1);
+      const silentBeat = events.every((ev, j) => ev.kind === 'rest' || !(lt(pos[j].start, be) && lt(bs, pos[j].end)));
+      if (eq(len, mul(div1, frac(2))) && eq(sub(s, bs), div1) && !silentBeat) {
+        const d = plainDuration(div1);
+        const divName = d ? noteValueName(d, 'uk') : 'division';
+        const divRest = d ? restName(d, 'uk') : 'rest';
+        flag(
+          i,
+          `This ${name} covers the last two ${divName}s of ${ordinal(k + 1)}. In compound time it may cover the first two, not the last two: write two ${divRest}s.`,
+        );
+        return;
+      }
+    }
     const twoBeats = eq(len, mul(beat, frac(2)));
     if (quad && twoBeats && !(onBeat(s) && (beatIndex(s) === 0 || beatIndex(s) === 2))) {
       flag(
