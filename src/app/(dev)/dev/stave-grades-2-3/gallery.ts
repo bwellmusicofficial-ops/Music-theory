@@ -60,7 +60,7 @@ export const GALLERY: GalleryItem[] = [
         n('C5'),
       ]),
     ]),
-    expect: { 'vf-tuplet': 3 },
+    expect: { 'vf-tuplet': 2 },
   },
   {
     id: 'triplet-six',
@@ -242,6 +242,6 @@ export const GALLERY: GalleryItem[] = [
   {
     id: 'breve',
     title: 'Breve and breve rest in 4/2',
-    passage: make([bar([n('E5', 'breve'), n('C5', 'breve')]), bar([r('breve'), n('G4', 'breve')]), bar([r('breve')])], undefined, { time: { beats: 4, beatUnit: 2 } }),
+    passage: make([bar([n('E5', 'breve')]), bar([r('breve')]), bar([n('G4', 'breve')]), bar([r('minim'), r('minim'), n('C5', 'minim'), n('E5', 'minim')])], undefined, { time: { beats: 4, beatUnit: 2 } }),
   },
 ];

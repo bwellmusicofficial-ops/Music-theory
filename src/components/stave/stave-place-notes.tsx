@@ -53,7 +53,6 @@ const FALLBACK_WIDTH_PX = 640;
 /** The narrowest a blank's column may be on screen (CSS px): a comfortable touch target. */
 export const BLANK_COLUMN_MIN_PX = 44;
 const SIGN_GLYPHS: Record<number, string> = { [-1]: FLAT_GLYPH, 0: NATURAL_GLYPH, 1: SHARP_GLYPH };
-const LETTERS: Letter[] = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
 
 /** One place a learner can write: the column of one event, holding one or more blanks (chord heads share a column). */
 export interface BlankColumn {
@@ -124,8 +123,7 @@ interface Drawn {
   display: PlaceDisplay;
 }
 
-const TOOL_IDS = ['prev', 'next', 'up', 'down', 'flat', 'natural', 'sharp', 'clear'] as const;
-type ToolId = (typeof TOOL_IDS)[number];
+type ToolId = 'prev' | 'next' | 'up' | 'down' | 'flat' | 'natural' | 'sharp' | 'clear';
 
 /**
  * Stave for `edit.kind: 'place-notes'` (docs/question-payloads.md 2.14): the passage is locked music with blanks the learner
@@ -356,11 +354,12 @@ export function StavePlaceNotesView(props: StaveProps) {
       announce(PLACE_NOTES_MESSAGES.noBlanks);
       return;
     }
-    if (end && target === l.active) {
+    const clamped = Math.min(l.blanks.length - 1, Math.max(0, target));
+    if (end && clamped === l.active) {
       announce(end === 'first' ? PLACE_NOTES_MESSAGES.first : PLACE_NOTES_MESSAGES.last);
       return;
     }
-    activate(Math.min(l.blanks.length - 1, Math.max(0, target)));
+    activate(clamped);
   };
 
   /** The position a blank starts from: where it is, else near the music before it. */
@@ -495,7 +494,6 @@ export function StavePlaceNotesView(props: StaveProps) {
       window.removeEventListener('resize', onBlur);
     };
     // abortGesture only touches refs and setters
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   /** The column under a point (units), and which of its blanks a touch means. */
