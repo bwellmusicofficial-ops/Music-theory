@@ -94,6 +94,7 @@ export const SKILL_LABELS: Readonly<Record<string, string>> = {
   'scales-keys.major.e': 'E major',
   'scales-keys.major.a-flat': 'A flat major',
   'scales-keys.minor.relative': 'Relative major and minor',
+  'scales-keys.minor.natural': 'Natural minor scales',
   'scales-keys.minor.harmonic': 'Harmonic minor scales',
   'scales-keys.minor.melodic': 'Melodic minor scales',
   'scales-keys.signature.read-minor': 'Minor key signatures',
