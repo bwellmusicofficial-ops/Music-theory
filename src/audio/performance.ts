@@ -1,4 +1,5 @@
 import { expression } from '@/engine/expression';
+import { pitch as pitchEngine } from '@/engine/pitch';
 import { rhythm } from '@/engine/rhythm';
 import type { Passage, Pitch } from '@/engine/types';
 import { midiToFrequency, pitchToMidi } from './pitch';
@@ -138,6 +139,7 @@ export function performPassage(
     : plainTimes(passage, bpm);
   const dbs = expression.loudnessAt(passage);
   const details = expression.soundingDetails(passage);
+  const shifts = expression.octaveShifts(passage);
 
   let loudest = 0;
   for (const row of dbs) for (const db of row) if (db !== null && db > loudest) loudest = db;
@@ -179,7 +181,9 @@ export function performPassage(
         detail = continues && before ? before : PLAIN;
       }
       detailOfEvent.set(key, detail);
-      for (const pitch of ev.pitches) {
+      const octaves = shifts[p.bar]?.[p.event] ?? 0;
+      for (const written of ev.pitches) {
+        const pitch = soundingPitch(written, octaves);
         const midi = pitchToMidi(pitch);
         const tied = continues ? open.get(midi) : undefined;
         let entry: { attack: PerformedAttack; chain: number; detail: DetailOf };
@@ -223,6 +227,13 @@ export function performPassage(
     totalSeconds: last ? last.start + last.length : countInSeconds,
     mfVelocity,
   };
+}
+
+/** Pitches are stored as written; under an 8va sign they sound `octaves` octaves higher (engine `octaveShifts`). */
+function soundingPitch(written: Pitch, octaves: number): Pitch {
+  let p = written;
+  for (let i = 0; i < octaves; i++) p = pitchEngine.transpose(p, { quality: 'perfect', number: 8 }, 'up');
+  return p;
 }
 
 type DetailOf = NonNullable<ReturnType<typeof expression.soundingDetails>[number][number]>;
