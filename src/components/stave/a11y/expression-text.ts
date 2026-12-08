@@ -86,7 +86,8 @@ export function eventMarkText(passage: Passage, bar: number, event: number, t: T
   for (const c of x?.tempoChanges ?? []) {
     if (c.kind === 'a-tempo') {
       if (key(c.at) === key(at)) parts.push(`back to the original speed (${italian('a tempo')})`);
-    } else if (key(c.from) === key(at)) {
+    } else if ((c.kind === 'accel' || c.kind === 'rit' || c.kind === 'rall') && key(c.from) === key(at)) {
+      // allargando, riten., più mosso and meno mosso (Grades 2-3) are described by task B3.
       const what = c.kind === 'accel' ? ['getting faster', 'accelerando'] : c.kind === 'rit' ? ['getting slower', 'ritardando'] : ['getting slower', 'rallentando'];
       parts.push(`${what[0]} (${italian(what[1])}) from ${placeText(passage, c.from, at, t)} to ${placeText(passage, c.to, at, t)}`);
     }

@@ -27,11 +27,14 @@ export function tempoSpans(passage: Passage, layout: Layout): TempoSpan[] {
   const x = exprOf(passage);
   const spans: TempoSpan[] = [];
   for (const c of x.tempoChanges) {
-    if (c.kind === 'a-tempo') continue;
+    if (!('from' in c)) continue;
+    // allargando (Grades 2-3) is timed by task B2; ignored until then.
+    const kind = c.kind;
+    if (kind !== 'accel' && kind !== 'rit' && kind !== 'rall') continue;
     const i0 = resolve(layout, c.from);
     const i1 = resolve(layout, c.to);
     if (i0 === undefined || i1 === undefined || i1 < i0) continue;
-    spans.push({ kind: c.kind, i0, i1, ...(c.toBpm !== undefined ? { toBpm: c.toBpm } : {}), fromWords: false });
+    spans.push({ kind, i0, i1, ...(c.toBpm !== undefined ? { toBpm: c.toBpm } : {}), fromWords: false });
   }
   const words: TempoSpan[] = [];
   for (const w of x.words) {

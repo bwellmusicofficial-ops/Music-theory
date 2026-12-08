@@ -72,7 +72,10 @@ export function addNoteMarks(vf: VF, note: Note, ev: ScoreEvent, dir: 1 | -1, at
   const where = { 'data-bar': String(attrs.bar), 'data-event': String(attrs.event) };
   if (ev.kind === 'note') {
     for (const a of ev.articulations ?? []) {
-      const art = new vf.Articulation(ARTICULATION_CODES[a]);
+      // staccatissimo and marcato (Grades 2-3) are drawn by task B3; skipped until then.
+      const code = (ARTICULATION_CODES as Partial<Record<string, string>>)[a];
+      if (code === undefined) continue;
+      const art = new vf.Articulation(code);
       art.setPosition(dir === 1 ? vf.Modifier.Position.BELOW : vf.Modifier.Position.ABOVE);
       // Above a stem-down note VexFlow sets the sign close to the head: lift it a little.
       const dy = dir === 1 ? 0 : -ARTIC_ABOVE_LIFT;
@@ -468,6 +471,8 @@ export function drawExpression(inp: ExpressionInput): ExpressionOverflow {
     words.push({ at: w.at, text: w.text, place: w.place ?? 'above', lang: w.lang ?? (ITALIAN.test(w.text.trim()) ? 'it' : 'en') });
   }
   for (const c of x?.tempoChanges ?? []) {
+    // allargando, riten., più mosso and meno mosso (Grades 2-3) are drawn by task B3.
+    if (c.kind !== 'a-tempo' && c.kind !== 'accel' && c.kind !== 'rit' && c.kind !== 'rall') continue;
     const at = c.kind === 'a-tempo' ? c.at : c.from;
     if (!noteAt(at)) continue;
     const text = c.kind === 'a-tempo' ? 'a tempo' : `${c.kind}.`;

@@ -21,6 +21,7 @@
 
 import type {
   Bar,
+  BeatInfo,
   Clef,
   Degree,
   Duration,
@@ -40,6 +41,7 @@ import type {
   TimeSignature,
   Triad,
   TriadQuality,
+  TupletGroup,
 } from './types';
 
 export class TheoryError extends Error {
@@ -159,6 +161,25 @@ export interface RhythmEngine {
   beatLength(time: TimeSignature): Fraction;
   /** uk: "simple triple", "compound duple". */
   metreName(time: TimeSignature): string;
+  /**
+   * The felt beat, what it divides into, and the unit lengths are counted in
+   * (docs/grades-2-3-platform.md 3.2). 6/8: beat dotted crotchet, division and
+   * count unit quaver. 2/2: beat and count unit minim, division crotchet.
+   * Irregular metres throw.
+   */
+  beatInfo(time: TimeSignature): BeatInfo;
+  /**
+   * A length as a number of `beatInfo(time).countUnit`s: in 6/8 a dotted
+   * crotchet is 3 (quavers), in 2/2 a semibreve is 2 (minims), in 3/4 a quaver
+   * is 1/2 (crotchets). Irregular metres throw.
+   */
+  countLength(length: Fraction, time: TimeSignature): Fraction;
+  /**
+   * The pulse in words, for explanations and screen readers, no markup.
+   * uk 6/8: "two dotted crotchet beats in a bar, with three quavers in each beat";
+   * uk 2/2: "two minim beats in a bar"; us 3/4: "three quarter note beats in a measure".
+   */
+  describeBeat(time: TimeSignature, terminology: Terminology): string;
 
   // --- bar validation and grouping ----------------------------------------
   /** Exactly full, under or over, with the difference. */
@@ -184,6 +205,15 @@ export interface RhythmEngine {
   ): { eventIndex: number; message: string }[];
   /** Fewest correctly grouped rests that fill a gap starting at `offset` in the bar. */
   restsToFill(offset: Fraction, length: Fraction, time: TimeSignature): Duration[];
+  /**
+   * Tuplet groups in a bar, found by LENGTH, not by counting notes: a run of
+   * events with the same ratio closes as soon as its written length is
+   * `actual` times a plain note value (three triplet quavers; a triplet crotchet
+   * and quaver; a triplet with a rest in it). Events without a tuplet are in no
+   * group. A run cut short by the bar end, a plain event or another ratio is
+   * returned with `complete: false`. Ordered by `from`.
+   */
+  tupletGroups(bar: Bar): TupletGroup[];
 
   // --- performance timing (for the rhythm pad and playback) -----------------
   /**
@@ -241,6 +271,19 @@ export interface ExpressionEngine {
   tempoMap(passage: Passage, baseBpm: number): TempoMap;
   /** Every event in playing order with its time and duration. */
   performedEvents(passage: Passage, baseBpm: number): PerformedEvent[];
+  /**
+   * Which notes are semi-staccato, `[bar][event]` (docs/grades-2-3-platform.md 2.2):
+   * a note with both staccato and tenuto, or a staccato note under a slur whose
+   * every note (tie continuations aside) is staccato. Rests are false.
+   */
+  semiStaccato(passage: Passage): boolean[][];
+  /**
+   * Octaves between written and sounding pitch for every event, `[bar][event]`:
+   * 1 under an 8va sign, else 0 (rests included). Sounding pitch = written pitch
+   * transposed up that many octaves. Audio, and any question about how high a
+   * note sounds, must apply it; the stave draws the written pitch.
+   */
+  octaveShifts(passage: Passage): number[][];
   /** The staccato floor, 0.06 s. */
   staccatoMinSeconds: number;
   /** The slur overlap, 0.02 s. */

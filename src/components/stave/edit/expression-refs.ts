@@ -140,7 +140,8 @@ export function remapExpression(before: Passage, after: Passage, barIdx: number,
   }
   if (x.tempoChanges) {
     const kept = x.tempoChanges.flatMap<Change>((c) => {
-      if (c.kind === 'a-tempo') {
+      if (!('from' in c)) {
+        // a tempo, and the sudden changes (riten., più mosso, meno mosso): one event.
         const r = at(c.at);
         return r ? [{ ...c, at: r }] : [];
       }

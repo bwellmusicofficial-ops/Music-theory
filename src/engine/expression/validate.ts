@@ -123,14 +123,17 @@ export function validateExpression(passage: Passage): string[] {
   }
   const changeRanges: { range: [number, number]; from: EventRef; kind: 'accel' | 'rit' | 'rall' }[] = [];
   for (const c of x.tempoChanges) {
-    if (c.kind === 'a-tempo') continue;
-    const range = span(c.from, c.to, `this ${KIND_NAME[c.kind]}`);
+    if (!('from' in c)) continue;
+    // allargando, riten., più mosso and meno mosso (Grades 2-3) are validated by task B2.
+    const kind = c.kind;
+    if (kind !== 'accel' && kind !== 'rit' && kind !== 'rall') continue;
+    const range = span(c.from, c.to, `this ${KIND_NAME[kind]}`);
     if (c.toBpm !== undefined && !bpmOk(c.toBpm)) {
       problems.push(
-        `${place(passage, c.from)}: the target tempo of this ${KIND_NAME[c.kind]} must be ${BPM_MIN} to ${BPM_MAX} beats a minute (got ${String(c.toBpm)})`,
+        `${place(passage, c.from)}: the target tempo of this ${KIND_NAME[kind]} must be ${BPM_MIN} to ${BPM_MAX} beats a minute (got ${String(c.toBpm)})`,
       );
     }
-    if (range) changeRanges.push({ range, from: c.from, kind: c.kind });
+    if (range) changeRanges.push({ range, from: c.from, kind });
   }
   changeRanges.forEach((c, k) => {
     const earlier = changeRanges.slice(0, k).find((o) => c.range[0] <= o.range[1] && o.range[0] <= c.range[1]);

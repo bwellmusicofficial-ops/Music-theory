@@ -1297,6 +1297,349 @@ notes", "the bar with no minim".
 ```
 
 
+### 2.14 `place-notes`
+
+Added 7 December 2026 (task A2; built by B6, stave mode by B3). One type for
+every question where the learner writes pitches beside music already written:
+complete a scale, add the missing note of a triad, write an interval above a
+shown tonic, rewrite a note or melody in the other clef, and transpose a
+melody by an octave. The rhythm is fixed. The given notes are locked; each
+blank takes one pitch. A blank may be a whole note, or one note added to a
+chord.
+
+**Database: migration 0006.** Attempts are stored with `type` from the
+`question_type` enum, which does not contain `place-notes` yet. Migration
+`supabase/migrations/0006_place_notes.sql` (task B6) adds it, in the shape
+of 0003:
+
+```sql
+-- 0006: the place-notes question type (docs/question-payloads.md 2.14).
+-- Additive and idempotent: safe to run twice; changes no existing row.
+-- After it is applied, add 'place-notes' to DB_QUESTION_TYPES in src/sync/wire.ts.
+alter type public.question_type add value if not exists 'place-notes';
+```
+
+The owner applies 0006; only after that is `'place-notes'` added to
+`DB_QUESTION_TYPES` (until then the app keeps those attempts on the device,
+as it did for the 0003 types). B6 adds 0006 to `src/db/test-harness.ts` and
+the "app and database list the same types" test. The mastery tables of
+`docs/mastery-and-retention.md` 8.4 are migration **0007**, not 0006.
+
+Contract and registry changes the orchestrator makes when B6 merges:
+`'place-notes'` in `QUESTION_TYPES` (`src/lesson/schema.ts`), the module in
+`src/lesson/questions/index.ts`, and this row in section 4's quick
+reference: `| place-notes | writes pitches into blanks | { notes } | fraction of blanks | template, plus author's why |`.
+
+#### The five tasks
+
+| Task | `passage` (with the model answer) | `blanks` | `source` | `speech` |
+| --- | --- | --- | --- | --- |
+| Complete a scale | One octave, in crotchets across two 4/4 bars (as `spot-scale-note` writes scales), or semibreves with `hideTime`; with the key signature, or C major and accidentals (ruling 12) | the missing notes | none | `names` |
+| Add the missing note of a triad | one chord, a semibreve | one head (two for "add the 3rd and 5th") | none | `names` |
+| Write an interval above a tonic | the tonic then the upper note (melodic), or a two-note chord (harmonic) | the upper note (a head, for harmonic) | none | `names` |
+| Same pitch in the other clef | the note or melody in the target clef | every note | the original, its own clef | `positions` |
+| Transpose by an octave | the melody in the target clef, an octave away | every note | the original | `positions` |
+
+`passage` is always the **finished** music: the blank notes in it are the
+model answer. The component never draws them until the answer is checked.
+This keeps every passage a valid passage (section 1.3) and gives one
+obvious right answer to show.
+
+#### Payload and answer
+
+```ts
+import type { Accidental, Passage, Pitch } from '@/engine/types';
+import type { RichText } from '../shared';
+
+export interface PlaceNotesPayload {
+  /** The stave the learner writes on, with the model answer filled in. Every note is shown and fixed except the blanks. */
+  passage: Passage;
+  /** The places the learner fills: 1 to 12, ordered by bar, event, head (left to right, low to high). */
+  blanks: PlaceNotesBlank[];
+  /** Music to copy, drawn above `passage`, read only. Omit for none. */
+  source?: { passage: Passage; hideTime?: boolean };
+  /** Offer flat, natural and sharp. Default true. */
+  accidentals?: boolean;
+  /** Draw `passage` without its time signature (scales in semibreves). Default false. */
+  hideTime?: boolean;
+  /**
+   * How the stave speaks pitches: 'names' ("G sharp 5") or 'positions' ("space above
+   * the stave, with a sharp"). Default 'names'. Use 'positions' when reading the stave
+   * is the skill (other clef, octave transposition), so a screen reader does not name the answer.
+   */
+  speech?: 'names' | 'positions';
+}
+
+export interface PlaceNotesBlank {
+  bar: number;
+  event: number;
+  /**
+   * Omit: the whole note is blank. A number: only this head of the chord is blank
+   * (an index into the event's `pitches`, which are lowest first); the other heads are shown.
+   */
+  head?: number;
+  /** Other pitches marked right here as well as the model answer in `passage` (owner rulings 10 and 11). */
+  alsoAccept?: Pitch[];
+  /** What goes here, a noun phrase for the reason: "the 7th note", "the 5th of the triad", "a 7th above A". */
+  role: RichText;
+  /** One sentence added to the reason when this blank is wrong: "The harmonic minor raises the 7th note." */
+  why?: RichText;
+}
+
+export interface PlaceNotesAnswer {
+  /** One per blank, in payload order. */
+  notes: {
+    /** The pitch as written: its letter and octave from the stave position, its accidental by the stave's reading rule. */
+    pitch: Pitch;
+    /** The sign drawn beside it: -1 flat, 0 natural, 1 sharp, or null for none. */
+    sign: Accidental | null;
+  }[];
+}
+```
+
+`pitch` is the sounding meaning of what is on the page (docs/stave-interaction.md
+4.2, reading rule): the sign if one is drawn, otherwise an accidental shown
+earlier in the bar on the same line or space in the same octave, otherwise
+the key signature. So a plain notehead on the top line in D major is F♯5.
+`sign` is kept so that an answer can be restored exactly (a drawn natural
+looks different from no sign) and so that reasons can say where an
+accidental came from.
+
+#### Validation
+
+1. `passage` and `source.passage` follow section 1.3. `passage` has no
+   `ottava` and no `multiBarRests` (written and sounding pitch must agree,
+   and every blank must be drawn).
+2. 1 to 12 blanks, ordered by bar, then event, then head. Each points at a
+   note event that exists. A blank without `head` is the only blank on its
+   event and its event has exactly one pitch. Blanks with `head` on the same
+   event have different heads; `head` is less than the number of pitches;
+   that event's pitches are strictly ascending (`pitch.comparePitch`).
+3. No blank event is tied to the next note, and none is the continuation of
+   a tie.
+4. Every accepted pitch (the model and each `alsoAccept`) has accidental -1,
+   0 or 1 and a stave position from -6 to 14 in `passage.clef` (owner ruling
+   19: three ledger lines). `alsoAccept` entries differ from the model and
+   from each other, and for a chord head none equals another head of the chord.
+5. With `accidentals: false`, every accepted pitch can be written without a
+   sign: its accidental equals what the reading rule gives at that place with
+   no sign.
+6. `role` is 1 to 8 words and starts with a lower-case letter (the template
+   capitalises it). `why` is 1 to 12 words.
+
+#### Component
+
+- `source`, when given, is drawn first in read mode (`role="img"`, with its
+  description, `pitchSpeech` matching `speech`). Then the work stave in the
+  place-notes edit mode (below), then the note tools, then Check.
+- Every blank starts empty. Tapping in a blank's column puts a note there at
+  the tapped line or space, or moves it; the note tools move it and set its
+  sign. Check is enabled once every blank has a note.
+- `onAnswerChange` gets the answer whenever every blank is filled, and null
+  otherwise. `initialAnswer` restores each note at the stave position of its
+  `pitch` with its `sign`; an answer of the wrong length is ignored.
+- After the result each blank is marked `correct` or `wrong` (stave marks:
+  badges differ in shape, not only colour). A pure helper
+  `blankResults(payload, answer): boolean[]`, exported beside `mark` and used
+  by both, decides which. The model answer is not drawn (the reason names
+  the first wrong note; showing every model note is a possible later addition).
+- Notes the learner writes sound as they are placed and moved (the stave's
+  `sound` prop), so the learner hears the scale or chord take shape.
+
+#### Stave mode for B3: `edit.kind: 'place-notes'`
+
+New props, all optional (nothing changes for existing callers):
+
+```ts
+interface StavePlaceNotes {
+  /** Which notes are blanks: { bar, event } is the whole note; with `head`, one head of a chord. */
+  blanks: { bar: number; event: number; head?: number }[];
+  /** What the learner has written in each blank, parallel to `blanks`; null when empty. The parent owns it. */
+  values: ({ position: number; sign: Accidental | null } | null)[];
+  /** Index of the blank the tools act on. */
+  active: number;
+  /** Every change: new values and the active blank. */
+  onChange(values: StavePlaceNotes['values'], active: number): void;
+}
+// StaveProps gains: placeNotes?: StavePlaceNotes  (used with mode 'edit', edit.kind 'place-notes')
+```
+
+and a pure export `readPlacedPitches(passage, blanks, values): (Pitch | null)[]`
+that applies the reading rule (given notes and earlier blanks in the bar
+count) so the question component can build its answer.
+
+- **Drawing.** `passage` is drawn with the blank notes (or blank heads)
+  left out. An empty whole-note blank keeps its rhythmic space (a VexFlow
+  `GhostNote` of its duration) and is shown by a dashed rounded rectangle
+  over its column, full stave height. A filled blank is drawn as a real note
+  of the event's duration in `--stave-accent`, with a short solid accent bar
+  under the stave at its column, so learner notes differ from given notes by
+  shape as well as colour. An empty chord-head blank draws the given heads
+  and a dashed rectangle round the chord's column. The active blank has the
+  2 px rounded focus outline. Given notes are drawn normally (not faded):
+  they are the music being read.
+- **Pointer.** Pointer down, drag and up anywhere in a blank's column
+  (full system height) makes it active and sets its position to the
+  nearest line or space, clamped to -6..14 (and `range`), with the loupe and
+  hysteresis of section 3.4 while dragging. Taps elsewhere do nothing. A
+  chord head may not land on a position another head of that chord uses
+  ("That note is already in the chord.").
+- **Touch targets (390 px).** Each blank's column is at least 44 CSS px
+  wide: it extends into the neighbouring given notes' columns (which are not
+  interactive) as far as needed. If two neighbouring blanks still cannot
+  both have 44 px, the layout puts fewer bars on each line (section 1.7)
+  until they can. A one-octave scale in two 4/4 bars of crotchets then sits
+  one bar to a line at 390 px. Vertical precision comes from the Up and Down
+  tools, so a rough tap is enough.
+- **Keyboard** (the surface is `role="application"`, one Tab stop; the
+  tools are the second):
+
+  | Key | Effect |
+  | --- | --- |
+  | Left / Right | previous / next blank ("First blank." / "Last blank." at the ends) |
+  | Home / End | first / last blank |
+  | Up / Down | active note up / down one position; on an empty blank, writes it at the reference position (the nearest given note before it in this passage, else the middle line) |
+  | Shift + Up / Down | seven positions (an octave) |
+  | `A` to `G` | write that letter at the position nearest the active note (or the reference position) |
+  | `+` or `=`, `-`, `N` | sharp, flat, natural; pressing the sign the note already has removes it (only when `palette.accidentals`) |
+  | Backspace / Delete | clear the active blank |
+  | Space | sound the active note |
+
+- **Without a keyboard** (section 6.2): a toolbar "Note tools" with
+  Previous blank, Next blank, Up, Down, Flat, Natural, Sharp and Clear, each
+  a 44 px button with roving tabindex, doing exactly what the keys do, with
+  the same announcements. At 390 px it wraps into two rows (moving: Previous,
+  Next, Up, Down; signs: Flat, Natural, Sharp, Clear). This path is complete.
+- **Announcements** (one polite live region; `speech` 'names' / 'positions'):
+  activating: "Blank 2 of 4, bar 1, note 3: empty." or "...: G sharp 5." /
+  "...: space above the stave, with a sharp."; writing or moving: "G sharp
+  5." / "Space above the stave, with a sharp."; clearing: "Cleared."; limits:
+  "Too high for this stave." / "Too low for this stave."; US says "measure"
+  and "staff".
+- **Description**: the usual passage description with each blank in place:
+  "Bar 1: A4 crotchet; B4 crotchet; blank 1, crotchet, empty; D5 crotchet."
+  In 'positions' mode every pitch, given or written, is a position. Marks
+  are appended after the result ("blank 1, crotchet, C5, marked correct").
+- Focus ring, reduced motion and theming as the rest of the stave.
+
+#### Marking
+
+For blank *i*, the learner's pitch is right when its letter, accidental and
+octave all equal the model (the blank's note or head in `passage`) or one
+of `alsoAccept`. `score` is the number of right blanks divided by the number
+of blanks; `correct` is true when every blank is right.
+
+`mark` throws `TheoryError` when `notes` is not an array as long as
+`blanks`, a pitch is malformed, a `sign` is not null and not equal to its
+pitch's accidental, a pitch is outside stave positions -6..14, or a chord
+head equals another head of its chord.
+
+#### Reasons
+
+When some blank is wrong, the reason is: the count (only when there is more
+than one blank), then the template for the **first** wrong blank, then its
+`why` if given. Helpers: `name` and `where` from section 1.4 (`where` is
+measured in `passage.clef`); `Role` is `role` with its first letter
+capitalised. `m` is the accepted pitch to compare with: the accepted pitch
+with the same letter as the learner's, if there is one, else the model.
+`ksig(letter)` is the key signature's accidental for that letter.
+
+Count: `{right} of {n} notes {is|are} right.`, or `None of the {n} notes are right.`
+
+Templates, first that applies:
+
+| Wrong answer | Template | Example |
+| --- | --- | --- |
+| Wrong letter | `{Role} is {name(m)}, {where(m)}. Yours is {name(answer)}, {where(answer)}.` | "The 7th note is G♯, just above the top line. Yours is F, on the top line." |
+| Right letter, wrong octave | `That {letter} is in the wrong octave. {Role} is {name(m)}, {where(m)}, {higher\|lower} than yours.` | "That C is in the wrong octave. The 3rd note is C, in the third space, higher than yours." |
+| Right place, no sign, an accidental earlier in the bar still applies (the answer's accidental is not `ksig`) | `Right place, but the {sharp\|flat\|natural} earlier in the {BAR} still applies, so yours is {name(answer)}. {Role} is {name(m)}: write a {sign of m} sign.` | "Right place, but the sharp earlier in the [[bar\|bar]] still applies, so yours is C♯. The 2nd note down is C: write a natural sign." (D melodic minor, up then down in one bar) |
+| Right place, no sign, and the key signature has a sign for this letter | `Right place, but the key signature makes yours {name(answer)}. {Role} is {name(m)}, so it needs a {sign of m} sign.` | "Right place, but the key signature makes yours B♭. The 7th note is B, so it needs a natural sign." (C harmonic minor) |
+| Right place, no sign, and the key signature has none for this letter | `Right place, but {role} is {name(m)}, so it needs a {sharp\|flat} sign in front of it.` | "Right place, but the 7th note is G♯, so it needs a sharp sign in front of it." |
+| Right place, a wrong sign written | `Right place, but {role} is {name(m)}, not {name(answer)}.` | "Right place, but the 5th of the triad is G♯, not G♭." |
+
+`{sign of m}` is `sharp`, `flat` or `natural` from `m.accidental`.
+"Right place" means the same letter and octave (the same line or space).
+The whole reason must stay within 40 words (rule 1.4.2). A template is at
+most 32 words with an 8-word role and the longest `where()` texts, and the
+count adds 6, so: when count, template and `why` together would pass 40
+words, `why` is left out. Example in full, a scale with two blanks, one right: "1 of 2 notes is right. Right place, but the 7th
+note is G♯, so it needs a sharp sign in front of it. The harmonic minor
+raises the 7th note."
+
+**UK and US terms.** Reasons are written in UK terms; the renderer swaps
+linked terms for US learners (rule 1.4.5):
+
+| In a reason | US learners see | How |
+| --- | --- | --- |
+| `[[bar\|bar]]` | measure | link in the template |
+| "stave" inside `where()` | staff | `where()` is shared with every type; B5 makes its "stave" a `[[stave\|stave]]` link when it widens `where()` to three ledger lines |
+| tone, semitone in `role` or `why` | whole step, half step | the author or generator writes them as links (ruling 9's "three semitones" included) |
+| sharp, flat, natural, key signature, octave, note, triad, 3rd, 5th, 7th | the same | no link needed |
+
+Note values never appear in these templates.
+
+#### Examples
+
+Complete A harmonic minor (pitches from `pitch.scale(A, 'harmonic-minor', 4)`):
+the 3rd and the 7th are blank.
+
+```json
+{
+  "passage": {
+    "clef": "treble",
+    "key": {"tonic": {"letter": "A", "accidental": 0}, "mode": "minor"},
+    "time": {"beats": 4, "beatUnit": 4},
+    "bars": [
+      {"events": [
+        {"kind": "note", "pitches": [{"letter": "A", "accidental": 0, "octave": 4}], "duration": {"value": "crotchet", "dots": 0}},
+        {"kind": "note", "pitches": [{"letter": "B", "accidental": 0, "octave": 4}], "duration": {"value": "crotchet", "dots": 0}},
+        {"kind": "note", "pitches": [{"letter": "C", "accidental": 0, "octave": 5}], "duration": {"value": "crotchet", "dots": 0}},
+        {"kind": "note", "pitches": [{"letter": "D", "accidental": 0, "octave": 5}], "duration": {"value": "crotchet", "dots": 0}}
+      ]},
+      {"events": [
+        {"kind": "note", "pitches": [{"letter": "E", "accidental": 0, "octave": 5}], "duration": {"value": "crotchet", "dots": 0}},
+        {"kind": "note", "pitches": [{"letter": "F", "accidental": 0, "octave": 5}], "duration": {"value": "crotchet", "dots": 0}},
+        {"kind": "note", "pitches": [{"letter": "G", "accidental": 1, "octave": 5}], "duration": {"value": "crotchet", "dots": 0}},
+        {"kind": "note", "pitches": [{"letter": "A", "accidental": 0, "octave": 5}], "duration": {"value": "crotchet", "dots": 0}}
+      ]}
+    ]
+  },
+  "blanks": [
+    {"bar": 0, "event": 2, "role": "the 3rd note"},
+    {"bar": 1, "event": 2, "role": "the 7th note", "why": "The harmonic minor raises the 7th note."}
+  ]
+}
+```
+
+Write a 7th above the tonic of A minor, by number (Grade 2): either form of
+the 7th is right (ruling 11). The model is `pitch.degree(A minor, 7)`, G♯;
+`alsoAccept` is G.
+
+```json
+{
+  "passage": {
+    "clef": "treble",
+    "key": {"tonic": {"letter": "A", "accidental": 0}, "mode": "minor"},
+    "time": {"beats": 4, "beatUnit": 4},
+    "bars": [
+      {"events": [
+        {"kind": "note", "pitches": [{"letter": "A", "accidental": 0, "octave": 4}], "duration": {"value": "minim", "dots": 0}},
+        {"kind": "note", "pitches": [{"letter": "G", "accidental": 1, "octave": 5}], "duration": {"value": "minim", "dots": 0}}
+      ]}
+    ]
+  },
+  "blanks": [
+    {"bar": 0, "event": 1, "role": "a 7th above A", "alsoAccept": [{"letter": "G", "accidental": 0, "octave": 5}]}
+  ]
+}
+```
+
+For a triad, the blank names a head: a C♯ minor tonic triad (C♯4 E4 G♯4,
+from `pitch.triadPitches`) as one semibreve chord with `"head": 2`, role
+"the 5th of the triad". For an octave transposition, `source` holds the
+treble melody and `passage` the same rhythm an octave lower in the bass
+clef, every note a blank, `"speech": "positions"`.
+
 ## 3. Generators
 
 A generator turns `params` from a lesson file into a payload, using only the
