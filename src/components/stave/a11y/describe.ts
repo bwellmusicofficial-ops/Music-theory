@@ -13,6 +13,11 @@ export interface DescribeOptions {
   marks?: Record<string, StaveMark>;
   /** Bars the learner may edit; only mentioned when this is a strict subset. */
   editableBars?: number[];
+  /**
+   * Replaces the whole inline text of an event (its marks included) when it returns a string; used by place-notes,
+   * where a blank is described as "blank 1, crotchet, empty".
+   */
+  eventText?: (bar: number, event: number) => string | undefined;
 }
 
 const ACC_WORDS: Record<number, string> = { [-2]: ' double flat', [-1]: ' flat', 0: '', 1: ' sharp', 2: ' double sharp' };
@@ -47,7 +52,7 @@ export function pitchText(e: Engines, p: Pitch, clef: Passage['clef'], o: Pick<D
   return spokenPitch(p);
 }
 
-function capital(s: string): string {
+export function capital(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
@@ -62,7 +67,7 @@ function tupletWord(ev: ScoreEvent): string {
 }
 
 /** Pitch part of an event: "F sharp 4", "chord D4, F sharp 4, A4", or "" for a rest. */
-function pitchPart(e: Engines, passage: Passage, bar: number, ev: NoteEvent, event: number, o: DescribeOptions): string {
+export function pitchPart(e: Engines, passage: Passage, bar: number, ev: NoteEvent, event: number, o: DescribeOptions): string {
   const signs = signsForBar(e, passage.bars[bar], passage.key, tieInFor(passage, bar))[event] ?? [];
   const names = ev.pitches.map((p, i) => pitchText(e, p, passage.clef, o, signs[i]));
   return names.length > 1 ? `chord ${names.join(', ')}` : names[0];
@@ -73,7 +78,7 @@ function tieInFor(passage: Passage, bar: number): NoteEvent | undefined {
   return last && last.kind === 'note' && last.tieToNext ? last : undefined;
 }
 
-function markSuffix(o: DescribeOptions, key: string): string {
+export function markSuffix(o: DescribeOptions, key: string): string {
   const m = o.marks?.[key];
   if (!m) return '';
   if (m === 'highlight') return ', highlighted';
@@ -97,6 +102,8 @@ export function describeEvent(e: Engines, passage: Passage, bar: number, event: 
 
 /** Event text inside the passage description: "F sharp 4 crotchet", "crotchet rest". */
 function inline(e: Engines, passage: Passage, bar: number, event: number, o: DescribeOptions): string {
+  const own = o.eventText?.(bar, event);
+  if (own !== undefined) return own;
   const ev = passage.bars[bar].events[event];
   const name = durationName(e, ev, o.terminology);
   let t = ev.kind === 'rest' ? name : `${pitchPart(e, passage, bar, ev, event, o)} ${name}`;

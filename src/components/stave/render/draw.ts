@@ -44,6 +44,10 @@ export interface DrawInput {
   readRange?: { lowest: number; highest: number } | null;
   show: { clef: boolean; keySignature: boolean; timeSignature: boolean; finalBarline: boolean };
   /** Filled in by `draw`: height of each volta bracket above the top line, parallel to `expression.voltas`. */
+  /** Least width, in screen px, wanted for each event of the listed bars (place-notes blanks need 44 px columns). */
+  minEventPx?: Record<number, number>;
+  /** Never scale the notation down to keep a passage on one line (place-notes: 44 px columns must stay 44 px). */
+  noFit?: boolean;
   voltaLifts?: number[];
   /** Filled in by `draw`: multi-bar rests to draw as one, first bar to bar count (see multiRestRanges). */
   restRanges?: Map<number, number>;
@@ -352,7 +356,11 @@ export function draw(raw: DrawInput): DrawOutput {
       endExtra = Math.max(0, plain.getNoteEndX() - sFirst.getNoteEndX());
     }
     const restCount = ranges.get(i);
-    const wanted = notesWidth(minTotal, passage.bars[i].events.length, input.scale, input.editableBars[i]);
+    const minPx = input.minEventPx?.[i];
+    const wanted = Math.max(
+      notesWidth(minTotal, passage.bars[i].events.length, input.scale, input.editableBars[i]),
+      minPx ? (passage.bars[i].events.length * minPx) / input.scale : 0,
+    );
     measures.push({
       notes: (restCount ? Math.max(wanted, multiRestNotesWidth(restCount)) : wanted) + endExtra,
       modFirst: sFirst.getNoteStartX() - sFirst.getX(),
@@ -375,6 +383,7 @@ export function draw(raw: DrawInput): DrawOutput {
     availablePx: input.availablePx - MARGIN * 2 * input.scale - hang,
     scale: input.scale,
     avoidBreakBefore,
+    noFit: input.noFit,
   });
   // The plan counts drawn bars; the rest of the drawing speaks in bar numbers.
   const plan = { ...planned, systems: planned.systems.map((sys) => ({ ...sys, bars: sys.bars.map((k) => visible[k]) })) };

@@ -33,9 +33,10 @@ export interface StaveEditOptions {
   /**
    * 'single-note': the editable bar holds one note of palette.durations[0]; a tap sets its pitch.
    * 'key-signature': no notes; the learner places key-signature signs (see `keySignatureSigns`).
+   * 'place-notes': the passage is locked music with blanks the learner writes pitches into (see `placeNotes`).
    * Default 'free'.
    */
-  kind?: 'free' | 'single-note' | 'key-signature';
+  kind?: 'free' | 'single-note' | 'key-signature' | 'place-notes';
   /**
    * Bars the learner may change. Default: every bar, nothing locked.
    * The first `lockedPrefix` and last `lockedSuffix` events of a listed bar are fixed.
@@ -83,6 +84,31 @@ export interface KeySignatureSign {
   position: number;
 }
 
+/** What the learner has written in one blank: a stave position (0 = bottom line) and the sign drawn beside it. */
+export interface PlacedNote {
+  position: number;
+  sign: Accidental | null;
+}
+
+/** A blank in the music: the whole note at { bar, event }, or with `head` one head (an index into the event's pitches) of a chord. */
+export interface PlaceBlank {
+  bar: number;
+  event: number;
+  head?: number;
+}
+
+/** Props for `edit.kind: 'place-notes'` (docs/question-payloads.md 2.14). The parent owns the values. */
+export interface StavePlaceNotes {
+  /** Which notes are blanks: { bar, event } is the whole note; with `head`, one head of a chord. */
+  blanks: PlaceBlank[];
+  /** What the learner has written in each blank, parallel to `blanks`; null when empty. */
+  values: (PlacedNote | null)[];
+  /** Index of the blank the tools act on. */
+  active: number;
+  /** Every change: new values and the active blank. */
+  onChange(values: (PlacedNote | null)[], active: number): void;
+}
+
 export interface StaveProps {
   passage: Passage;
   /** 'read' shows notation only; 'edit' accepts input as designed in docs/stave-interaction.md. */
@@ -105,6 +131,8 @@ export interface StaveProps {
   pressed?: string[];
   /** Read mode only. Toggleable places between consecutive events (bar lines, beam joins). */
   gaps?: StaveGaps;
+  /** With edit.kind 'place-notes' (and mode 'edit'): the blanks, what is written in them, and the active blank. */
+  placeNotes?: StavePlaceNotes;
   /** With edit.kind 'key-signature': the signs drawn instead of the passage's key signature, left to right. */
   keySignatureSigns?: KeySignatureSign[];
   /** With edit.kind 'key-signature': the learner tapped (or pressed Enter on) this stave position, -1 to 9. */

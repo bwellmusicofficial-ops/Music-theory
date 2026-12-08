@@ -2,6 +2,9 @@ export { Stave } from './stave';
 export { NOTE_SPRITE_HEAD_X, NoteSprite, staveMetrics, type NoteSpriteProps, type StaveMetrics } from './note-sprite';
 export type {
   KeySignatureSign,
+  PlaceBlank,
+  PlacedNote,
+  StavePlaceNotes,
   StaveEditOptions,
   StaveGapRef,
   StaveGaps,
@@ -24,3 +27,4 @@ export type {
 } from './edit/actions';
 export { buildConstraints } from './edit/constraints';
 export { loadVexFlow, type VexFlowModule } from './vexflow-loader';
+export { readPlacedPitches } from './edit/place-notes';

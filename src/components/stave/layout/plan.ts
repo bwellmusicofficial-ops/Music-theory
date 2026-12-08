@@ -133,7 +133,7 @@ function breakBars(
 export function planSystems(
   measures: BarMeasure[],
   editable: boolean[],
-  opts: { availablePx: number; scale: number; avoidBreakBefore?: ReadonlySet<number> },
+  opts: { availablePx: number; scale: number; avoidBreakBefore?: ReadonlySet<number>; noFit?: boolean },
 ): Plan {
   let scale = opts.scale;
   let available = Math.floor(opts.availablePx / scale);
@@ -148,7 +148,7 @@ export function planSystems(
   }
   // Fit the whole passage on one line by scaling down, never below the limit and never in edit mode.
   const oneLine = measures.length > 1 && measures.length <= MAX_BARS_PER_SYSTEM ? systemNatural(measures, editable, 0, measures.length) : 0;
-  if (oneLine > available && !editable.some(Boolean) && !scrolls) {
+  if (oneLine > available && !editable.some(Boolean) && !scrolls && !opts.noFit) {
     const fitted = opts.availablePx / oneLine;
     if (fitted >= MIN_SCALE_FACTOR * opts.scale) {
       scale = Math.min(scale, fitted);

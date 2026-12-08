@@ -67,6 +67,7 @@
 }
 
 /* Cursor and selection first: a mark (a result) wins over them when both apply. */
+.mtn-placed,
 .mtn-ev--playing,
 .mtn-ev--selected,
 .mtn-ev--lit {
@@ -282,4 +283,15 @@
 .mtn-stave__notation .mtn-repeat text,
 .mtn-stave__notation .mtn-tempo text {
   word-spacing: 0.3em;
+}
+
+/* Place-notes: the tools sit in two rows (moving, then signs) so each button keeps 44 px at 390 px wide. */
+.mtn-stave__palette--place {
+  flex-direction: column;
+  gap: 4px;
+}
+.mtn-stave__tool-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
 }
