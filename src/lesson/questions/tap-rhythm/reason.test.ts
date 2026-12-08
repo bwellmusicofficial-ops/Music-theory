@@ -28,13 +28,13 @@ describe('beats', () => {
     [f(7, 16), T44, '1¾ beats'],
     [f(1, 1), T44, '4 beats'],
     [f(3, 4), T44, '3 beats'],
-    [f(1, 2), { beats: 2, beatUnit: 2 as const }, '1 beat'],
-    [f(1, 1), { beats: 2, beatUnit: 2 as const }, '2 beats'],
-    [f(1, 8), T68, '1 beat'],
-    [f(1, 4), T68, '2 beats'],
-    [f(1, 12), T44, '0.33 beat'],
-    [f(1, 6), T44, '0.67 beat'],
-    [f(5, 12), T44, '1.67 beats'],
+    [f(1, 2), { beats: 2, beatUnit: 2 as const }, '1 [[minim|minim]] beat'],
+    [f(1, 1), { beats: 2, beatUnit: 2 as const }, '2 [[minim|minim]] beats'],
+    [f(1, 8), T68, '1 [[quaver|quaver]]'],
+    [f(1, 4), T68, '2 [[quaver|quavers]]'],
+    [f(1, 12), T44, '⅓ beat'],
+    [f(1, 6), T44, '⅔ beat'],
+    [f(5, 12), T44, '1⅔ beats'],
   ])('%j in %j is "%s"', (len, time, expected) => {
     expect(beats(len, time)).toBe(expected);
   });

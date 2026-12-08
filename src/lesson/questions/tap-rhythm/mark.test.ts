@@ -189,7 +189,7 @@ describe('tap-rhythm mark: timing reasons', () => {
   it('uses the first mistimed tap and counts beats by the bottom number of the time', () => {
     const t68 = payloadOf([bar(note('crotchet'), note('crotchet'), note('crotchet'))], { time: { beats: 6, beatUnit: 8 } });
     expect(mark(t68, ans([0, 400, 400])).reason).toBe(
-      'Tap 2 came late. The [[crotchet|crotchet]] before it lasts only 2 beats, so the next note follows sooner.',
+      'Tap 2 came late. The [[crotchet|crotchet]] before it lasts only 2 [[quaver|quavers]], so the next note follows sooner.',
     );
     expect(mark(cc_m, ans([0, 300, -300])).reason).toMatch(/^Tap 2 came late/);
   });
