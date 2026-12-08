@@ -109,3 +109,16 @@ export const PLACEMENT = {
   testedSkill: { halfLifeDays: 8, accuracy: 0.9 },
   untestedSkill: { halfLifeDays: 3, accuracy: 0.75 },
 } as const;
+
+// --- badges, goal limits (6.3, 6.4) -------------------------------------------------
+/** Weekly goal days are always kept within these (Totals.weeklyGoalDays is 1..7). */
+export const WEEKLY_GOAL_MIN_DAYS = 1;
+export const WEEKLY_GOAL_MAX_DAYS = 7;
+/** "N skills mastered" badges. */
+export const MASTERED_SKILL_BADGE_COUNTS = [10, 25, 50] as const;
+/** "N weeks with the goal met" badges (not necessarily in a row). */
+export const GOAL_WEEKS_BADGE_COUNTS = [4, 12] as const;
+/** "Steady N" badges: best day streak. */
+export const STEADY_BADGE_DAYS = [7, 30] as const;
+/** Welcome back: practising again after at least this many whole days without a practice day. */
+export const WELCOME_BACK_AWAY_DAYS = 14;
