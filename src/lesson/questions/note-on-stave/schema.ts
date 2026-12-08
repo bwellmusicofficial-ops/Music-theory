@@ -55,11 +55,11 @@ const identifySchema = z
       });
     }
     const position = pitch.stavePosition(data.pitch, data.clef);
-    if (position < -4 || position > 12) {
+    if (position < -6 || position > 14) {
       ctx.addIssue({
         code: 'custom',
         path: ['pitch'],
-        message: `The note must sit between the second ledger line below and the second ledger line above the stave (position ${position})`,
+        message: `The note must sit between the third ledger line below and the third ledger line above the stave (position ${position})`,
       });
     }
   });

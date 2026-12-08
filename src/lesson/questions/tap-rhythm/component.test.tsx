@@ -6,7 +6,7 @@ import { DEFAULT_SETTINGS } from '@/lesson/contracts';
 import { LessonContextProvider } from '@/lesson/player';
 import { mark } from './mark';
 import { TapRhythm, describeRhythm, setTapRhythmNotationRenderer, toPassage, type TapRhythmNotationLive } from './component';
-import { bar, note, payloadOf, rest } from './test-helpers';
+import { bar, note, payloadOf, rest, triplet } from './test-helpers';
 import { matchWindowMs, type TapRhythmPayload } from './types';
 
 const fake = vi.hoisted(() => ({
@@ -490,5 +490,72 @@ describe('TapRhythm: restoring and reporting an answer', () => {
     expect(onAnswer).toHaveBeenCalledTimes(1);
     expect(onAnswerChange).toHaveBeenCalledTimes(1);
     expect(onAnswerChange).toHaveBeenCalledWith(onAnswer.mock.calls[0]![0]);
+  });
+});
+
+describe('TapRhythm: triplets and compound time (owner rulings 15 and 16)', () => {
+  const triplets = payloadOf([bar(triplet('quaver'), triplet('quaver'), triplet('quaver'), note('crotchet'))], {
+    time: { beats: 2, beatUnit: 4 },
+    bpm: 72,
+    toleranceMs: 60,
+  });
+  // crotchet, quaver, dotted crotchet: onsets at quavers 0, 2 and 3, that is beats 0, 2/3 and 1.
+  const sixEight = payloadOf([bar(note('crotchet'), note('quaver'), note('crotchet', 1))], {
+    time: { beats: 6, beatUnit: 8 },
+    bpm: 60,
+    toleranceMs: 60,
+  });
+
+  /** Start, tap at `beats` (felt beats after the count-in), run to the end; the answer and its mark. */
+  async function perform(payload: TapRhythmPayload, beats: number[]) {
+    const { onAnswer } = setup(payload);
+    await clickButton('Start');
+    const spb = 60 / payload.bpm;
+    const perBar = payload.time.beats === 6 ? 2 : payload.time.beats;
+    for (const beat of beats) tapAt(START + (perBar + beat) * spb);
+    advanceTo(START + (perBar + payload.bars.length * perBar + 1) * spb + 0.2);
+    const answer = onAnswer.mock.calls[0]?.[0] as TapResult;
+    return { answer, marked: mark(payload, answer) };
+  }
+
+  it('a 2/4 bar of three triplet quavers and a crotchet at 72 bpm is matched and marked right', async () => {
+    const { answer, marked } = await perform(triplets, [0, 1 / 3, 2 / 3, 1]);
+    expect(answer.errorsMs).toHaveLength(4);
+    answer.errorsMs.forEach((e) => expect(Math.abs(e as number)).toBeLessThan(40));
+    expect(answer.extraTaps).toBe(0);
+    expect(marked.correct).toBe(true);
+  });
+
+  it('a late tap on a triplet is reported, and the reason names the triplet and its length', async () => {
+    const { marked } = await perform(triplets, [0, 1 / 3 + 0.12, 2 / 3, 1]);
+    expect(marked.correct).toBe(false);
+    expect(marked.reason).toMatch(/^Tap 2 came late\. The triplet \[\[quaver\|quaver\]\] before it lasts only ⅓ beat/);
+  });
+
+  it('a 6/8 bar at 60 counts two dotted crotchet beats in and clicks in dotted crotchets', async () => {
+    setTapRhythmNotationRenderer(() => <p data-testid="stave-stub">STAVE</p>);
+    setup(sixEight);
+    await clickButton('Start');
+    expect(fake.startMetronome).toHaveBeenCalledWith({ beats: 6, beatUnit: 8 }, 60);
+    const cue = () => screen.queryByTestId('count-in-cue')?.textContent ?? null;
+    advanceTo(START + 0.03);
+    expect(cue()).toBe('1');
+    advanceTo(START + 1 + 0.03); // 60 bpm: a second a dotted crotchet
+    expect(cue()).toBe('2');
+    advanceTo(START + 2 + 0.03); // 6/8 has two beats a bar, so the count-in is two beats
+    expect(cue()).toBe('Tap!');
+  });
+
+  it('a 6/8 bar tapped on time is marked right', async () => {
+    const { answer, marked } = await perform(sixEight, [0, 2 / 3, 1]);
+    expect(answer.errorsMs).toHaveLength(3);
+    answer.errorsMs.forEach((e) => expect(Math.abs(e as number)).toBeLessThan(40));
+    expect(marked.correct).toBe(true);
+  });
+
+  it('a 6/8 note tapped late is reported in quavers', async () => {
+    const { marked } = await perform(sixEight, [0, 2 / 3 + 0.1, 1]);
+    expect(marked.correct).toBe(false);
+    expect(marked.reason).toMatch(/^Tap 2 came late\. The \[\[crotchet\|crotchet\]\] before it lasts only 2 \[\[quaver\|quavers\]\]/);
   });
 });

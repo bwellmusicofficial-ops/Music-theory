@@ -32,6 +32,22 @@ const place = (
 const named = (s: string) => ({ mode: 'identify' as const, name: PC(s) });
 const placed = (s: string) => ({ mode: 'place' as const, pitch: P(s) });
 
+describe('note-on-stave mark: the third ledger line', () => {
+  it.each([
+    ['F3', 'treble', 'on the third ledger line below the [[stave|stave]]'],
+    ['G3', 'treble', 'just below the second ledger line below the [[stave|stave]]'],
+    ['E6', 'treble', 'on the third ledger line above the [[stave|stave]]'],
+    ['D6', 'treble', 'just above the second ledger line above the [[stave|stave]]'],
+    ['A1', 'bass', 'on the third ledger line below the [[stave|stave]]'],
+    ['G4', 'bass', 'on the third ledger line above the [[stave|stave]]'],
+  ] as const)('%s in the %s clef is named by position', (note, clef, words) => {
+    const wrong = note.startsWith('A') ? 'B' : 'A';
+    expect(mark(identify(note, { clef }), named(wrong)).reason).toBe(
+      `That note is ${words} of the ${clef} [[stave|stave]], which is ${note[0]}, not ${wrong}.`,
+    );
+  });
+});
+
 describe('note-on-stave mark: identify', () => {
   it('is right when letter and accidental match', () => {
     expect(mark(identify('G4'), named('G'))).toEqual({ correct: true, score: 1 });

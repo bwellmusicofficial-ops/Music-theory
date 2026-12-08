@@ -94,13 +94,23 @@ describe('note-on-stave payloadSchema', () => {
     expect(payloadSchema.safeParse(withChange(identify, { key: impossible, accidentals: true })).success).toBe(false);
   });
 
-  it('limits an identify note to stave positions -4 to 12', () => {
-    // Treble: E4 is position 0, so A3 is -4 and G3 is -5; C6 is 12 and D6 is 13.
+  it('limits an identify note to stave positions -6 to 14 (three ledger lines, owner ruling 19)', () => {
+    // Treble: E4 is position 0, so A3 is -4, G3 -5, F3 -6 and E3 -7; C6 is 12, D6 13, E6 14 and F6 15.
     const at = (letter: string, octave: number) => withChange(identify, { pitch: { letter, accidental: 0, octave } });
-    expect(payloadSchema.safeParse(at('A', 3)).success).toBe(true);
-    expect(payloadSchema.safeParse(at('C', 6)).success).toBe(true);
-    expect(payloadSchema.safeParse(at('G', 3)).success).toBe(false);
-    expect(payloadSchema.safeParse(at('D', 6)).success).toBe(false);
+    for (const [letter, octave] of [['A', 3], ['G', 3], ['F', 3], ['C', 6], ['D', 6], ['E', 6]] as const) {
+      expect(payloadSchema.safeParse(at(letter, octave)).success, `${letter}${octave}`).toBe(true);
+    }
+    expect(payloadSchema.safeParse(at('E', 3)).success).toBe(false);
+    expect(payloadSchema.safeParse(at('F', 6)).success).toBe(false);
+  });
+
+  it('reaches the same positions in the bass clef', () => {
+    // Bass: G2 is position 0, so A1 is -6 and G1 -7; E4 is 12 and G4 is 14 and A4 is 15.
+    const at = (letter: string, octave: number) => withChange(identify, { clef: 'bass', pitch: { letter, accidental: 0, octave } });
+    expect(payloadSchema.safeParse(at('G', 4)).success).toBe(true);
+    expect(payloadSchema.safeParse(at('A', 4)).success).toBe(false);
+    expect(payloadSchema.safeParse(at('A', 1)).success).toBe(true);
+    expect(payloadSchema.safeParse(at('G', 1)).success).toBe(false);
   });
 
   it('does not limit the position in place mode', () => {
