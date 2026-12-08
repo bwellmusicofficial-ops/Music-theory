@@ -264,6 +264,11 @@ describe('beamGroups in minim beats (ruling 3)', () => {
     ['4/2 eight semiquavers then minims', T(4, 2), 'x x x x x x x x m m m', [[0, 1, 2, 3], [4, 5, 6, 7]]],
     ['4/2 quaver, two semiquavers, two quavers in beat 4', T(4, 2), 'm m m q x x q q', [[3, 4, 5], [6, 7]]],
     ['4/2 plain quavers stay four to a minim beat', T(4, 2), 'q q q q q q q q m m', [[0, 1, 2, 3], [4, 5, 6, 7]]],
+    ['2/2 six triplet quavers: two groups of three', T(2, 2), 'q3 q3 q3 q3 q3 q3 m', [[0, 1, 2], [3, 4, 5]]],
+    ['¢ six triplet quavers: two groups of three', CUT, 'q3 q3 q3 q3 q3 q3 m', [[0, 1, 2], [3, 4, 5]]],
+    ['3/2 triplet quavers in beat 2', T(3, 2), 'm q3 q3 q3 q3 q3 q3 m', [[1, 2, 3], [4, 5, 6]]],
+    ['4/2 triplet quavers in beat 4', T(4, 2), 'm m m q3 q3 q3 q3 q3 q3', [[3, 4, 5], [6, 7, 8]]],
+    ['2/2 triplet with a rest, then a second triplet', T(2, 2), 'q3 rq3 q3 q3 q3 q3 m', [[3, 4, 5]]],
     ['2/2 a rest breaks the crotchet group', T(2, 2), 'x x rx x x x x x m', [[0, 1], [4, 5, 6, 7]]],
   ])('%s', (_n, time, text, want) => {
     expect(rhythm.beamGroups(bar(text), time)).toEqual(want);

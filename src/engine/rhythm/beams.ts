@@ -41,7 +41,9 @@ export function beamGroups(bar: Bar, time: TimeSignature): number[][] {
       (e, j) =>
         le(bs, pos[j].start) &&
         lt(pos[j].start, be) &&
-        (e.duration.value === 'semiquaver' || e.duration.value === 'demisemiquaver'),
+        (e.duration.value === 'semiquaver' ||
+          e.duration.value === 'demisemiquaver' ||
+          (e.duration.value === 'quaver' && e.duration.tuplet !== undefined)),
     );
   };
 
@@ -81,7 +83,7 @@ export function beamGroups(bar: Bar, time: TimeSignature): number[][] {
   } else {
     for (let i = 0; i < nBeats; i++) {
       // Owner ruling 3 (7 Dec 2026): in 2/2, 3/2 and 4/2 a minim beat holding a
-      // semiquaver or shorter is beamed per crotchet (half-beat), so eight
+      // semiquaver or shorter, or a triplet quaver, is beamed per crotchet (half-beat), so eight
       // semiquavers are two groups of four. A minim beat of plain quavers
       // stays one group of four.
       if (minimBeats && holdsShortNote(i)) {
