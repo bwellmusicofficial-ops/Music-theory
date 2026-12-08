@@ -3,7 +3,18 @@
  * and returns a plain-data LayoutModel (docs/stave-interaction.md 1.3 and 1.4).
  */
 import type { Bar, Duration, NoteValue, Passage, ScoreEvent } from '@/engine/types';
-import { DYN_RIGHT_ROOM, EXPR_BOTTOM_RESERVED_MIN, EXPR_TOP_RESERVED_MAX, LINE_GAP, POSITION_UNITS, SYSTEM_GAP } from '../constants';
+import {
+  DYN_RIGHT_ROOM,
+  EXPR_BOTTOM_RESERVED_MIN,
+  EXPR_TOP_RESERVED_MAX,
+  LINE_GAP,
+  MULTIREST_MAX_WIDTH,
+  MULTIREST_MIN_WIDTH,
+  MULTIREST_PER_BAR,
+  POSITION_UNITS,
+  SYSTEM_GAP,
+  TUPLET_ROOM,
+} from '../constants';
 import { signsForBar } from '../edit/accidentals';
 import { tiePairs } from '../edit/ties';
 import { finishBarColumns } from '../layout/hit-test';
@@ -11,10 +22,11 @@ import { expressionRoom } from '../layout/expression-room';
 import { notesWidth, planSystems, reservedFor, systemBox, type BarMeasure } from '../layout/plan';
 import { stemDirections } from '../notation/stems';
 import { accidentalType, beamIndexGroups, durationCode, keySpec, restKey, timeSpec, vexKey } from '../notation/to-vexflow';
-import { tupletChunks } from '../notation/tuplets';
+import { hiddenRestBars, multiRestRanges } from '../notation/multi-rests';
+import { tupletBrackets } from '../notation/tuplets';
 import type { BarLayout, Engines, EventLayout, LayoutModel, SystemLayout } from '../types';
 import type { VexFlowModule } from '../vexflow-loader';
-import { addMarker, addNoteMarks, addTempo, drawExpression, dynamicWidth, letterWidth, tagBarlines } from './expression';
+import { addMarker, addNoteMarks, addTempo, addVolta, drawExpression, dynamicRow, dynamicWidth, letterWidth, tagBarlines, voltaLiftFor } from './expression';
 
 export interface DrawInput {
   vf: VexFlowModule;
@@ -31,6 +43,10 @@ export interface DrawInput {
   /** Read mode: an explicit `range` prop reserves room for those positions (Note Rush alignment). */
   readRange?: { lowest: number; highest: number } | null;
   show: { clef: boolean; keySignature: boolean; timeSignature: boolean; finalBarline: boolean };
+  /** Filled in by `draw`: height of each volta bracket above the top line, parallel to `expression.voltas`. */
+  voltaLifts?: number[];
+  /** Filled in by `draw`: multi-bar rests to draw as one, first bar to bar count (see multiRestRanges). */
+  restRanges?: Map<number, number>;
 }
 
 export interface EventElements {
@@ -86,7 +102,7 @@ function dynamicRoom(input: DrawInput, barIndex: number): number[] {
   const { vf, passage } = input;
   const bar = passage.bars[barIndex];
   const levels = new Map<number, number>();
-  for (const d of passage.expression?.dynamics ?? []) {
+  for (const d of dynamicRow(passage)) {
     if (d.at.bar === barIndex && d.at.event < bar.events.length) levels.set(d.at.event, dynamicWidth(vf, d.level));
   }
   const extra = bar.events.map(() => 0);
@@ -115,7 +131,7 @@ function dynamicRoom(input: DrawInput, barIndex: number): number[] {
 }
 
 function buildBar(input: DrawInput, barIndex: number): BarBuild {
-  const room = input.passage.expression?.dynamics?.length ? dynamicRoom(input, barIndex) : null;
+  const room = dynamicRow(input.passage).length ? dynamicRoom(input, barIndex) : null;
   return buildBarRaw(input, barIndex, room ?? []);
 }
 
@@ -171,7 +187,7 @@ function buildBarRaw(input: DrawInput, barIndex: number, extra: number[]): BarBu
     return note;
   });
 
-  const tuplets = tupletChunks(bar).map(
+  const tuplets = tupletBrackets(e, bar).map(
     (c) =>
       new vf.Tuplet(notes.slice(c.start, c.start + c.count), { numNotes: c.actual, notesOccupied: c.normal }),
   );
@@ -197,13 +213,34 @@ function buildBarRaw(input: DrawInput, barIndex: number, extra: number[]): BarBu
 
 type BarlineCode = number;
 
+/** One drawn bar of rest standing for `count` bars, with the number above it. */
+function drawMultiRest(vf: VexFlowModule, ctx: unknown, stave: InstanceType<VexFlowModule['Stave']>, count: number, bar: number): void {
+  const rest = new vf.MultiMeasureRest(count, { numberOfMeasures: count, showNumber: true, numberLine: -0.2, numberGlyphPoint: 24 });
+  rest.setStave(stave);
+  rest.setContext(ctx as never);
+  const g = (ctx as { openGroup(): SVGElement }).openGroup();
+  g.setAttribute('class', 'mtn-multirest');
+  g.setAttribute('data-bar', String(bar));
+  g.setAttribute('data-count', String(count));
+  try {
+    rest.draw();
+  } finally {
+    (ctx as { closeGroup(): void }).closeGroup();
+  }
+}
+
+/** The last bar a drawn bar stands for: itself, or the end of its multi-bar rest. */
+function lastBarOf(input: DrawInput, barIndex: number): number {
+  return barIndex + (input.restRanges?.get(barIndex) ?? 1) - 1;
+}
+
 /** Bar lines asked for by the passage (repeat signs, double and final lines). `end` is undefined when nothing is asked for. */
 function barlines(vf: VexFlowModule, input: DrawInput, barIndex: number): { beg?: BarlineCode; end?: BarlineCode } {
   const bar = input.passage.bars[barIndex];
   const B = vf.BarlineType;
   const out: { beg?: BarlineCode; end?: BarlineCode } = {};
   if (bar.repeatStart) out.beg = B.REPEAT_BEGIN;
-  switch (bar.endBarline) {
+  switch (input.passage.bars[lastBarOf(input, barIndex)].endBarline) {
     case 'double':
       out.end = B.DOUBLE;
       break;
@@ -237,6 +274,7 @@ function addModifiers(
   if (barIndex === 0) addTempo(vf, stave, passage);
   const marker = passage.bars[barIndex].marker;
   if (marker) addMarker(vf, stave, marker);
+  (passage.expression?.voltas ?? []).forEach((v, vi) => addVolta(vf, stave, v, barIndex, lastBarOf(input, barIndex), input.voltaLifts?.[vi] ?? 24));
 }
 
 function headRange(input: DrawInput, barIdx: number[]): { lowest: number; highest: number } | null {
@@ -264,13 +302,42 @@ function withReadRange(
   return { lowest: Math.min(heads.lowest, input.readRange.lowest), highest: Math.max(heads.highest, input.readRange.highest) };
 }
 
-export function draw(input: DrawInput): DrawOutput {
+/** Height above the top line of each volta bracket: clear of the highest head or stem tip in its bars. */
+function voltaLifts(input: DrawInput): number[] {
+  const { passage, engines: e } = input;
+  return (passage.expression?.voltas ?? []).map((v) => {
+    let top: number | null = null;
+    for (let b = Math.max(0, v.fromBar); b <= Math.min(v.toBar, passage.bars.length - 1); b++) {
+      for (const ev of passage.bars[b].events) {
+        if (ev.kind !== 'note') continue;
+        for (const p of ev.pitches) {
+          const pos = e.pitch.stavePosition(p, passage.clef);
+          // Notes below the middle line have stems up, which reach about seven positions above the head.
+          const ink = pos < 4 && ev.duration.value !== 'semibreve' && ev.duration.value !== 'breve' ? pos + 7 : pos + 1;
+          top = top === null ? ink : Math.max(top, ink);
+        }
+      }
+    }
+    return voltaLiftFor(top);
+  });
+}
+
+/** The width a multi-bar rest wants for its notes area: a little more for each bar beyond two. */
+function multiRestNotesWidth(count: number): number {
+  return Math.min(MULTIREST_MAX_WIDTH, MULTIREST_MIN_WIDTH + MULTIREST_PER_BAR * Math.max(0, count - 2));
+}
+
+export function draw(raw: DrawInput): DrawOutput {
+  const ranges = raw.edit ? new Map<number, number>() : multiRestRanges(raw.passage);
+  const input: DrawInput = { ...raw, voltaLifts: voltaLifts(raw), restRanges: ranges };
   const { vf, passage } = input;
-  const nBars = passage.bars.length;
+  const hidden = hiddenRestBars(ranges);
+  // Bars that get a place on the page: every bar but those inside a multi-bar rest.
+  const visible = passage.bars.map((_, i) => i).filter((i) => !hidden.has(i));
 
   // --- stage 1: measure ----------------------------------------------------
   const measures: BarMeasure[] = [];
-  for (let i = 0; i < nBars; i++) {
+  for (const i of visible) {
     const build = buildBar(input, i);
     const minTotal = build.count > 0 ? build.formatter.preCalculateMinTotalWidth(build.voices) : 0;
     const sFirst = new vf.Stave(0, 0, 500);
@@ -284,23 +351,33 @@ export function draw(input: DrawInput): DrawOutput {
       addModifiers(input, plain, true, i, { withEnd: false });
       endExtra = Math.max(0, plain.getNoteEndX() - sFirst.getNoteEndX());
     }
+    const restCount = ranges.get(i);
+    const wanted = notesWidth(minTotal, passage.bars[i].events.length, input.scale, input.editableBars[i]);
     measures.push({
-      notes: notesWidth(minTotal, passage.bars[i].events.length, input.scale, input.editableBars[i]) + endExtra,
+      notes: (restCount ? Math.max(wanted, multiRestNotesWidth(restCount)) : wanted) + endExtra,
       modFirst: sFirst.getNoteStartX() - sFirst.getX(),
       modOther: sOther.getNoteStartX() - sOther.getX(),
     });
   }
 
   // A dynamic under the last note of a line can run past the bar line: keep some room at the right for it.
-  const hang = passage.expression?.dynamics?.length ? DYN_RIGHT_ROOM * input.scale : 0;
+  const hang = dynamicRow(passage).length ? DYN_RIGHT_ROOM * input.scale : 0;
   // Prefer line breaks that do not cut a hairpin in two.
   const avoidBreakBefore = new Set<number>();
-  for (const h of passage.expression?.hairpins ?? []) for (let b = h.from.bar + 1; b <= h.to.bar; b++) avoidBreakBefore.add(b);
-  const plan = planSystems(measures, input.editableBars, {
+  const slot = new Map(visible.map((bar, k) => [bar, k]));
+  for (const h of passage.expression?.hairpins ?? []) {
+    for (let b = h.from.bar + 1; b <= h.to.bar; b++) {
+      const k = slot.get(b);
+      if (k !== undefined) avoidBreakBefore.add(k);
+    }
+  }
+  const planned = planSystems(measures, visible.map((i) => input.editableBars[i]), {
     availablePx: input.availablePx - MARGIN * 2 * input.scale - hang,
     scale: input.scale,
     avoidBreakBefore,
   });
+  // The plan counts drawn bars; the rest of the drawing speaks in bar numbers.
+  const plan = { ...planned, systems: planned.systems.map((sys) => ({ ...sys, bars: sys.bars.map((k) => visible[k]) })) };
   const scale = plan.scale;
 
   // --- stage 2: draw (at most two passes: the second only when boxes overflow) ---
@@ -381,15 +458,17 @@ function drawPass(
       stave.setDefaultLedgerLineStyle({ strokeStyle: 'currentColor', lineWidth: 1.5 });
       addModifiers(input, stave, first, barIndex);
       const asked = barlines(vf, input, barIndex);
-      if (barIndex === passage.bars.length - 1 && input.show.finalBarline && asked.end === undefined) stave.setEndBarType(vf.BarlineType.END);
+      if (lastBarOf(input, barIndex) === passage.bars.length - 1 && input.show.finalBarline && asked.end === undefined) stave.setEndBarType(vf.BarlineType.END);
       // The end of one repeat and the start of the next, side by side, share one bar line (:||:).
       const nextStarts = sys.bars[k + 1] !== undefined && passage.bars[sys.bars[k + 1]].repeatStart;
-      if (nextStarts && passage.bars[barIndex].endBarline === 'repeat-end') stave.setEndBarType(vf.BarlineType.REPEAT_BOTH);
-      if (k > 0 && passage.bars[barIndex].repeatStart && passage.bars[sys.bars[k - 1]].endBarline === 'repeat-end') stave.setBegBarType(vf.BarlineType.NONE);
+      if (nextStarts && passage.bars[lastBarOf(input, barIndex)].endBarline === 'repeat-end') stave.setEndBarType(vf.BarlineType.REPEAT_BOTH);
+      if (k > 0 && passage.bars[barIndex].repeatStart && passage.bars[lastBarOf(input, sys.bars[k - 1])].endBarline === 'repeat-end') stave.setBegBarType(vf.BarlineType.NONE);
       if (asked.beg !== undefined || asked.end !== undefined || nextStarts) tagBarlines(vf, stave);
       stave.setContext(ctx).draw();
       staves.set(barIndex, stave);
       barSystem.set(barIndex, si);
+      const restCount = input.restRanges?.get(barIndex);
+      if (restCount) drawMultiRest(vf, ctx, stave, restCount, barIndex);
 
       const bar = passage.bars[barIndex];
       const evLayouts: EventLayout[] = [];
@@ -400,7 +479,20 @@ function drawPass(
         build.formatter.format(build.voices, avail);
         build.voice.draw(ctx, stave);
         build.beams.forEach((b) => b.setContext(ctx).draw());
-        build.tuplets.forEach((t) => t.setContext(ctx).draw());
+        build.tuplets.forEach((t) => {
+          t.setContext(ctx).draw();
+          // The bracket and its number sit beyond the notes' own boxes: make room for them.
+          const tt = t as unknown as { location?: number; notes?: { getBoundingBox(): { y: number; h: number } }[] };
+          const boxes = (tt.notes ?? []).map((nn) => nn.getBoundingBox());
+          if (boxes.length === 0) return;
+          if (tt.location === -1) {
+            const low = Math.max(...boxes.map((b) => b.y + b.h)) + TUPLET_ROOM;
+            if (low > systemTop + box.height) overflows[si].down = Math.max(overflows[si].down, Math.ceil((low - systemTop - box.height) / POSITION_UNITS));
+          } else {
+            const high = Math.min(...boxes.map((b) => b.y)) - TUPLET_ROOM;
+            if (high < systemTop) overflows[si].up = Math.max(overflows[si].up, Math.ceil((systemTop - high) / POSITION_UNITS));
+          }
+        });
         build.notes.forEach((raw, ei) => {
           const note = raw as InstanceType<VexFlowModule['StaveNote']>;
           staveNotes.set(eventKey(barIndex, ei), note);
@@ -453,6 +545,16 @@ function drawPass(
         first ? stave.getNoteStartX() : x,
       );
       barLayouts.push(layout);
+      // The bars inside a multi-bar rest share this bar's box, so marks and hit-testing on them land here.
+      for (let m = 1; m < (restCount ?? 1); m++) {
+        barLayouts.push({
+          ...layout,
+          bar: barIndex + m,
+          mergedInto: barIndex,
+          events: layout.events.map((ev) => ({ ...ev, bar: barIndex + m })),
+        });
+        barSystem.set(barIndex + m, si);
+      }
       x += w;
     });
     width = Math.max(width, x + MARGIN);
@@ -485,6 +587,7 @@ function drawPass(
     notes: staveNotes as never,
     staves: staves as never,
     systems: plan.systems.map((sys, si) => ({ bars: sys.bars, top: systems[si].top, height: systems[si].height })),
+    voltaLifts: input.voltaLifts,
   }) : { up: [], down: [], right: 0 };
   width = Math.max(width, ex.right + MARGIN);
   ex.up.forEach((u, si) => {
@@ -510,6 +613,8 @@ function drawPass(
     }
     elements.set(key, { group, stem });
   });
+  // The whole-bar rest of a multi-bar rest is replaced by the drawn bar of rest; its group stays for marks only.
+  input.restRanges?.forEach((_, first) => elements.get(eventKey(first, 0))?.group?.setAttribute('visibility', 'hidden'));
 
   const model: LayoutModel = { width, height, scale, clef: passage.clef, systems, bars: barLayouts, headWidth };
   return {

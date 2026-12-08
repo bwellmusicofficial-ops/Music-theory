@@ -173,6 +173,11 @@ export interface BarLayout {
   noteEndX: number;
   events: EventLayout[];
   slotX: number[];
+  /**
+   * Set on a bar that is drawn inside a multi-bar rest: the first bar of the range, whose box and events this
+   * bar shares. Hit-testing and marks find it by bar number; buttons are made for the first bar only.
+   */
+  mergedInto?: number;
 }
 export interface SystemLayout {
   index: number;

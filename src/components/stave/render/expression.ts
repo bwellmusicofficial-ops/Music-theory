@@ -5,7 +5,7 @@
  * Every mark is wrapped in an SVG group carrying its class (mtn-artic, mtn-fermata, mtn-tempo,
  * mtn-repeat, mtn-dyn, mtn-hairpin, mtn-slur, mtn-words), so tests can find it and CSS colours it.
  */
-import type { BarMarker, DynamicLevel, EventRef, Passage, ScoreEvent } from '@/engine/types';
+import type { BarMarker, DynamicAccent, DynamicLevel, EventRef, Passage, ScoreEvent, TempoChange } from '@/engine/types';
 import { wordKind } from '@/engine/expression/words';
 import {
   DYN_ASCENT,
@@ -21,6 +21,12 @@ import {
   SLUR_SIGN_CLEAR,
   ARTIC_ABOVE_LIFT,
   ARTIC_INK,
+  MARCATO_INK,
+  MULTIREST_ROOM,
+  TEMPO_WORD_LANE,
+  OTTAVA_CLEAR,
+  OTTAVA_LINE_HEIGHT,
+  VOLTA_LIFT,
   FERMATA_INK,
   SLUR_MAX_HEIGHT,
   SLUR_MIN_HEIGHT,
@@ -72,9 +78,7 @@ export function addNoteMarks(vf: VF, note: Note, ev: ScoreEvent, dir: 1 | -1, at
   const where = { 'data-bar': String(attrs.bar), 'data-event': String(attrs.event) };
   if (ev.kind === 'note') {
     for (const a of ev.articulations ?? []) {
-      // staccatissimo and marcato (Grades 2-3) are drawn by task B3; skipped until then.
-      const code = (ARTICULATION_CODES as Partial<Record<string, string>>)[a];
-      if (code === undefined) continue;
+      const code = ARTICULATION_CODES[a];
       const art = new vf.Articulation(code);
       art.setPosition(dir === 1 ? vf.Modifier.Position.BELOW : vf.Modifier.Position.ABOVE);
       // Above a stem-down note VexFlow sets the sign close to the head: lift it a little.
@@ -109,7 +113,7 @@ function signReach(note: Note, side: 'above' | 'below'): number {
     if (!signShift.has(m)) continue;
     const isAbove = art.getPosition() === 3;
     if ((side === 'above') !== isAbove || art.y === undefined) continue;
-    const ink = art.articulation?.code === 'a@a' ? FERMATA_INK : ARTIC_INK;
+    const ink = art.articulation?.code === 'a@a' ? FERMATA_INK : art.articulation?.code === 'a^' ? MARCATO_INK : ARTIC_INK;
     const y = art.y + (signShift.get(m) ?? 0);
     reach = Math.max(reach, side === 'above' ? base - (y - ink) : y + ink - base);
   }
@@ -197,6 +201,38 @@ export function addMarker(vf: VF, stave: Stave, marker: BarMarker): void {
   stave.addModifier(rep);
 }
 
+/** "1.", "2.", "1, 2." */
+export const voltaLabel = (endings: number[]): string => `${endings.join(', ')}.`;
+
+type VoltaSpec = NonNullable<NonNullable<Passage['expression']>['voltas']>[number];
+
+/**
+ * The bracket piece for one drawn bar of a first- or second-time bar: begin, middle, end, or begin-and-end for a single bar.
+ * A drawn bar stands for bars `b0` to `b1` (more than one only for a multi-bar rest).
+ */
+export function addVolta(vf: VF, stave: Stave, v: VoltaSpec, b0: number, b1: number, lift: number): void {
+  if (v.fromBar > b1 || v.toBar < b0) return;
+  const T = vf.Volta.type;
+  const first = v.fromBar >= b0;
+  const last = v.toBar <= b1;
+  // `open` leaves off the closing hook: the last bar of an open bracket is a middle piece.
+  const type = first && last ? (v.open ? T.BEGIN : T.BEGIN_END) : first ? T.BEGIN : last ? (v.open ? T.MID : T.END) : T.MID;
+  // VexFlow puts the line 60 units above the top stave line; bring it down to `lift` above it.
+  const volta = new vf.Volta(type, first ? voltaLabel(v.endings) : '', stave.getX(), 60 - lift);
+  classed(volta as unknown as Drawable, 'mtn-volta', { 'data-endings': v.endings.join(','), 'data-part': first && last ? 'whole' : first ? 'first' : last ? 'last' : 'middle' });
+  stave.addModifier(volta);
+}
+
+/**
+ * How high a bracket's line sits above the top stave line: clear of the highest stem tip or head in its bars.
+ * `positions` are the stave positions (0 = bottom line) of every head in those bars, with the stem direction where known.
+ */
+export function voltaLiftFor(topInk: number | null): number {
+  if (topInk === null) return VOLTA_LIFT;
+  // Hook height (15) plus a little air above the ink.
+  return Math.max(VOLTA_LIFT, (topInk - 8) * 5 + 19);
+}
+
 // --- everything placed by position after the notes exist ------------------------------
 
 export interface ExpressionInput {
@@ -208,6 +244,8 @@ export interface ExpressionInput {
   staves: Map<number, Stave>;
   /** Bars in each system, and the absolute y of its box top and height. */
   systems: { bars: number[]; top: number; height: number }[];
+  /** Height of each first- and second-time bracket's line above the top stave line, parallel to `expression.voltas`. */
+  voltaLifts?: number[];
 }
 
 export interface ExpressionOverflow {
@@ -220,13 +258,42 @@ export interface ExpressionOverflow {
 
 const key = (r: EventRef) => `${r.bar}:${r.event}`;
 
+/** Bravura glyphs for the signs that act on one note: fp (dynamicFortePiano), sf (dynamicSforzando1), sfz (dynamicSforzato). */
+const ACCENT_GLYPHS: Record<DynamicAccent, string> = { fp: '\u{E534}', sf: '\u{E536}', sfz: '\u{E539}' };
+
+/** The music-font text of a dynamic letter group ('mf') or of fp, sf and sfz. */
+function dynamicGlyphs(vf: VF, level: DynamicLevel | DynamicAccent): string {
+  if (level in ACCENT_GLYPHS) return ACCENT_GLYPHS[level as DynamicAccent];
+  return [...level].map((c) => vf.TextDynamics.GLYPHS[c]).join('');
+}
+
 /** Width of a dynamic's glyphs, and of one letter of the dynamic font (the least gap allowed beside a dynamic). */
-export function dynamicWidth(vf: VF, level: DynamicLevel): number {
+export function dynamicWidth(vf: VF, level: DynamicLevel | DynamicAccent): number {
   const el = new vf.Element('TextDynamics');
-  el.setText([...level].map((c) => vf.TextDynamics.GLYPHS[c]).join(''));
+  el.setText(dynamicGlyphs(vf, level));
   return el.getWidth();
 }
 export const letterWidth = (vf: VF): number => dynamicWidth(vf, 'p');
+
+/** Every sign that sits in the dynamics row: levels, then the fp, sf and sfz marks. */
+export function dynamicRow(passage: Passage): { at: EventRef; level: DynamicLevel | DynamicAccent; accent: boolean }[] {
+  const x = passage.expression;
+  return [
+    ...(x?.dynamics ?? []).map((d) => ({ at: d.at, level: d.level as DynamicLevel | DynamicAccent, accent: false })),
+    ...(x?.dynamicAccents ?? []).map((d) => ({ at: d.at, level: d.kind as DynamicLevel | DynamicAccent, accent: true })),
+  ];
+}
+
+/** The text printed for each written tempo change (Italian). */
+const TEMPO_WORDS: Record<Exclude<TempoChange['kind'], 'a-tempo'>, string> = {
+  accel: 'accel.',
+  rit: 'rit.',
+  rall: 'rall.',
+  allargando: 'allarg.',
+  riten: 'riten.',
+  'piu-mosso': 'più mosso',
+  'meno-mosso': 'meno mosso',
+};
 
 const ITALIAN = /^(cresc|dim|decresc|rit|rall|accel|a tempo|dolce|cantabile|poco|molto|legato|staccato|marcato|sempre|meno|pi[uù]|mezzo|forte|piano|pesante|con |espress|subito|morendo|calando|tempo|largo|lento|andante|moderato|allegro|vivace|presto|adagio)/i;
 
@@ -386,22 +453,61 @@ export function drawExpression(inp: ExpressionInput): ExpressionOverflow {
     return Math.min(topLine - WORDS_ABOVE_OFFSET, highest - 5);
   });
 
+  // --- 8va brackets ------------------------------------------------------------------------
+  // Above the notes, clear of the highest thing the span draws (heads, stems, signs); the words row goes above it.
+  for (const o of x?.ottava ?? []) {
+    const a = flatIndex.get(key(o.from));
+    const b = flatIndex.get(key(o.to));
+    if (a === undefined || b === undefined || !noteAt(o.from) || !noteAt(o.to)) continue;
+    const sFrom = sysOf(o.from);
+    const sTo = sysOf(o.to);
+    for (let sIdx = sFrom; sIdx <= sTo; sIdx++) {
+      const inSystem = flat.slice(a, b + 1).filter((r) => sysOf(r) === sIdx && noteAt(r));
+      if (inSystem.length === 0) continue;
+      const start = noteAt(inSystem[0]) as Note;
+      const stop = noteAt(inSystem[inSystem.length - 1]) as Note;
+      const lastSegment = sIdx === sTo;
+      const bracket = new vf.TextBracket({ start, stop, text: sIdx === sFrom ? '8va' : '', position: vf.TextBracket.Position.TOP });
+      bracket.setFont('Academico', 12, 'normal', 'italic');
+      bracket.setDashed(true, [4, 3]);
+      bracket.renderOptions.showBracket = lastSegment;
+      bracket.renderOptions.bracketHeight = 10;
+      bracket.renderOptions.color = 'currentColor';
+      const st = staveOf(sIdx);
+      const highest = Math.min(...inSystem.map((r) => (noteAt(r) as Note).getBoundingBox().y), st.getYForLine(0));
+      let line = 1;
+      while (st.getYForTopText(line) > highest - OTTAVA_CLEAR && line < 40) line++;
+      bracket.setLine(line);
+      const baseline = st.getYForTopText(line);
+      bracket.setContext(ctx);
+      classed(bracket as unknown as Drawable, 'mtn-ottava', { 'data-from': key(o.from), 'data-to': key(o.to), 'data-part': sFrom === sTo ? 'whole' : sIdx === sFrom ? 'first' : lastSegment ? 'last' : 'middle' });
+      bracket.draw();
+      const top = baseline - OTTAVA_LINE_HEIGHT;
+      growUp(sIdx, top);
+      aboveBase[sIdx] = Math.min(aboveBase[sIdx], top - 3);
+      reachRight = Math.max(reachRight, stop.getAbsoluteX() + stop.getGlyphWidth());
+    }
+  }
+
   // --- dynamics ---------------------------------------------------------------------------
   const LW = letterWidth(vf);
   const dynRects = new Map<string, Rect>();
-  const dynBySystem = systems.map(() => [] as { at: EventRef; level: DynamicLevel }[]);
-  for (const d of x?.dynamics ?? []) if (noteAt(d.at)) dynBySystem[sysOf(d.at)].push(d);
+  const dynBySystem = systems.map(() => [] as ReturnType<typeof dynamicRow>);
+  for (const d of dynamicRow(passage)) if (noteAt(d.at)) dynBySystem[sysOf(d.at)].push(d);
   dynBySystem.forEach((list, si) => {
     list.sort((p, q) => (flatIndex.get(key(p.at)) ?? 0) - (flatIndex.get(key(q.at)) ?? 0));
     let prevRight = -Infinity;
     for (const d of list) {
-      const glyphs = [...d.level].map((c) => vf.TextDynamics.GLYPHS[c]).join('');
       const el = new vf.Element('TextDynamics');
-      el.setText(glyphs);
+      el.setText(dynamicGlyphs(vf, d.level));
       const w = el.getWidth();
       const px = Math.max(left(d.at), prevRight + LW);
       const y = belowBase[si];
-      openGroup(ctx, 'mtn-dyn', { 'data-level': d.level, 'data-bar': String(d.at.bar), 'data-event': String(d.at.event) });
+      openGroup(ctx, 'mtn-dyn', {
+        ...(d.accent ? { 'data-kind': d.level } : { 'data-level': d.level }),
+        'data-bar': String(d.at.bar),
+        'data-event': String(d.at.event),
+      });
       el.renderText(ctx, px, y);
       closeGroup(ctx);
       dynRects.set(key(d.at), { x0: px, x1: px + w });
@@ -471,17 +577,28 @@ export function drawExpression(inp: ExpressionInput): ExpressionOverflow {
     words.push({ at: w.at, text: w.text, place: w.place ?? 'above', lang: w.lang ?? (ITALIAN.test(w.text.trim()) ? 'it' : 'en') });
   }
   for (const c of x?.tempoChanges ?? []) {
-    // allargando, riten., più mosso and meno mosso (Grades 2-3) are drawn by task B3.
-    if (c.kind !== 'a-tempo' && c.kind !== 'accel' && c.kind !== 'rit' && c.kind !== 'rall') continue;
-    const at = c.kind === 'a-tempo' ? c.at : c.from;
+    const at = 'from' in c ? c.from : c.at;
     if (!noteAt(at)) continue;
-    const text = c.kind === 'a-tempo' ? 'a tempo' : `${c.kind}.`;
+    const text = c.kind === 'a-tempo' ? 'a tempo' : TEMPO_WORDS[c.kind];
     // A word already written at the same event says the same thing.
     const same = words.some((w) => key(w.at) === key(at) && (c.kind === 'a-tempo' ? w.text.trim().toLowerCase() === 'a tempo' : wordKind(w.text) === c.kind));
     if (!same) words.push({ at, text, place: 'above', lang: 'it', tempoChange: true });
   }
   words.sort((p, q) => (flatIndex.get(key(p.at)) ?? 0) - (flatIndex.get(key(q.at)) ?? 0));
   const aboveRight = systems.map(() => -Infinity);
+  // Where the tempo mark ends (x), so words can keep clear of it.
+  let tempoRight = 0;
+  if (systems.length > 0 && x?.tempo && (x.tempo.text || x.tempo.bpm !== undefined)) {
+    let wText = 0;
+    if (x.tempo.text) {
+      const el = new vf.Element('StaveTempo');
+      el.setFont(vf.Metrics.getFontInfo('StaveTempo.name'));
+      el.setText(x.tempo.text);
+      wText = el.getWidth() + 7;
+    }
+    const wMark = x.tempo.bpm !== undefined ? 62 + 9 * String(x.tempo.bpm).length : 0;
+    tempoRight = staveOf(0).getX() + 10 + wText + wMark + 6;
+  }
   const belowRects = systems.map(() => [] as Rect[]);
   for (const w of words) {
     const s = sysOf(w.at);
@@ -495,6 +612,8 @@ export function drawExpression(inp: ExpressionInput): ExpressionOverflow {
       px = Math.max(px, aboveRight[s] + DYN_GAP);
       aboveRight[s] = px + width;
       y = aboveBase[s];
+      // The tempo mark at the start of the first system sits above the words row: a word under it goes above it.
+      if (s === 0 && tempoRight > 0 && px < tempoRight) y = Math.min(y, staveOf(0).getYForLine(0) - TEMPO_WORD_LANE);
       growUp(s, y - WORDS_FONT_PT * 1.1);
     } else {
       let lane = 0;
@@ -516,6 +635,10 @@ export function drawExpression(inp: ExpressionInput): ExpressionOverflow {
   // The tempo and navigation signs are stave modifiers; account for the room they take above.
   systems.forEach((s, si) => {
     const top = staveOf(si).getYForLine(0);
+    (x?.voltas ?? []).forEach((v, vi) => {
+      if (s.bars.some((b) => b >= v.fromBar && b <= v.toBar)) growUp(si, top - (inp.voltaLifts?.[vi] ?? VOLTA_LIFT) - 2);
+    });
+    if ((x?.multiBarRests ?? []).some((m) => s.bars.includes(m.bar))) growUp(si, top - MULTIREST_ROOM);
     if (si === 0 && x?.tempo && (x.tempo.text || x.tempo.bpm !== undefined)) growUp(si, top - TEMPO_BASELINE_ABOVE - 19);
     for (const b of s.bars) {
       const m = passage.bars[b].marker;

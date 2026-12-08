@@ -253,13 +253,21 @@
 .mtn-stave__notation .mtn-tempo,
 .mtn-stave__notation .mtn-repeat,
 .mtn-stave__notation .mtn-artic,
-.mtn-stave__notation .mtn-fermata {
+.mtn-stave__notation .mtn-fermata,
+.mtn-stave__notation .mtn-ottava text,
+.mtn-stave__notation .mtn-volta text,
+.mtn-stave__notation .mtn-multirest text {
   fill: currentColor;
   stroke: none;
 }
-.mtn-stave__notation .mtn-hairpin path {
+.mtn-stave__notation .mtn-hairpin path,
+.mtn-stave__notation .mtn-ottava path {
   fill: none;
   stroke: currentColor;
+}
+.mtn-stave__notation .mtn-volta rect {
+  fill: currentColor;
+  stroke: none;
 }
 .mtn-stave__notation .mtn-slur path {
   fill: currentColor;
