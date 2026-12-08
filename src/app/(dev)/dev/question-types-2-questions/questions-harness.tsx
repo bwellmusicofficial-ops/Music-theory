@@ -14,7 +14,7 @@ import { AUTHORED, GENERATORS } from './fixtures';
 
 const fresh = (): QuestionRun => ({ phase: 'answering', attempt: 1, startedAt: 0, result: null, outcome: null });
 
-interface Item {
+export interface Item {
   /** Test id suffix: `qt2q-<id>`. */
   id: string;
   type: string;
@@ -23,7 +23,7 @@ interface Item {
   seed?: number;
 }
 
-function Playing({ item, glossary, settings }: { item: Item; glossary: GlossaryEntry[]; settings: ReturnType<typeof useSettings>['settings'] }) {
+export function Playing({ item, glossary, settings }: { item: Item; glossary: GlossaryEntry[]; settings: ReturnType<typeof useSettings>['settings'] }) {
   const [run, setRun] = useState<QuestionRun>(fresh);
   const [epoch, setEpoch] = useState(0);
   const resolved: ResolvedQuestion = {
