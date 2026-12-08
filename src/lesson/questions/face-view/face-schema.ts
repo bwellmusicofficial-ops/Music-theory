@@ -249,7 +249,14 @@ export const passageShapeSchema: z.ZodType<Passage> = z
 /** A passage in a payload: the structure above, and every bar exactly full (1.3). */
 export const passageSchema: z.ZodType<Passage> = passageShapeSchema.superRefine((passage, ctx) => {
   passage.bars.forEach((bar, index) => {
-    const check = rhythm.checkBarLength(bar, passage.time);
+    let check: ReturnType<typeof rhythm.checkBarLength>;
+    try {
+      check = rhythm.checkBarLength(bar, passage.time);
+    } catch (error) {
+      // A time signature the engine refuses (for example C on 3/4) is reported once, not thrown.
+      if (index === 0) ctx.addIssue({ code: 'custom', path: ['time'], message: error instanceof Error ? error.message : String(error) });
+      return;
+    }
     if (check.status !== 'complete') {
       ctx.addIssue({
         code: 'custom',
