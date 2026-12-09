@@ -171,7 +171,8 @@ function lessonPassages(): { name: string; passage: Passage }[] {
       else if (entry.endsWith('.json')) files.push(full);
     }
   };
-  walk(root);
+  // Frozen before the Grades 2-3 work: Start here and Grade 1 only, so new grades can add lessons freely.
+  for (const grade of ['start', '1']) walk(join(root, grade));
   const out: { name: string; passage: Passage }[] = [];
   for (const file of files) {
     const found: Passage[] = [];

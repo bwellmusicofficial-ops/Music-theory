@@ -85,11 +85,13 @@ describe("every content passage is performed exactly as before the Grades 2-3 au
     string
   >;
 
-  it("the baseline covers every content file that has a passage", () => {
-    expect(Object.keys(baseline).sort()).toEqual(Object.keys(current).sort());
+  // New content files are allowed (they have nothing to stay identical to); a file
+  // in the baseline must still exist. Refresh with the env flag when content is retired.
+  it("every content file in the baseline still exists and has a passage", () => {
+    expect(Object.keys(baseline).filter((n) => !(n in current))).toEqual([]);
   });
 
-  it.each(Object.keys(current).map((n) => [n] as const))("%s", (name) => {
+  it.each(Object.keys(current).filter((n) => n in baseline).map((n) => [n] as const))("%s", (name) => {
     expect(current[name]).toBe(baseline[name]);
   });
 });
