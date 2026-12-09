@@ -17,7 +17,7 @@ const MIN_PX = 24;
 
 /** Read + tap: one transparent button per event, roving tabindex (5.3). */
 export function StaveEventButtons({ model, labels, onTap, onOutline, ariaLabel, pressed }: StaveEventButtonsProps) {
-  const flat = model.bars.flatMap((b) => b.events.map((e) => ({ bar: b.bar, event: e.event })));
+  const flat = model.bars.filter((b) => b.mergedInto === undefined).flatMap((b) => b.events.map((e) => ({ bar: b.bar, event: e.event })));
   const [active, setActive] = useState(0);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -45,7 +45,7 @@ export function StaveEventButtons({ model, labels, onTap, onOutline, ariaLabel, 
   let index = -1;
   return (
     <div role="group" aria-label={ariaLabel} className="mtn-stave__buttons">
-      {model.bars.map((b) => {
+      {model.bars.filter((b) => b.mergedInto === undefined).map((b) => {
         const sys = model.systems[b.system];
         return b.events.map((ev) => {
           index++;

@@ -55,6 +55,8 @@ export interface StaveOverlayProps {
   outline?: { bar: number; event: number } | null;
   armed?: Armed | null;
   handleRef?: Ref<OverlayHandle>;
+  /** Extra shapes drawn in the overlay's own units, under the ghost (place-notes blanks). */
+  extra?: React.ReactNode;
 }
 
 const HEAD_RX = 6;
@@ -303,6 +305,7 @@ export function StaveOverlay(p: StaveOverlayProps) {
         </pattern>
       </defs>
       {out}
+      {p.extra}
       <g ref={ghostRef} className="mtn-ghost" visibility="hidden" opacity={0.6}>
         <rect ref={bandRef} fill="var(--stave-accent)" opacity={0.33} />
         <g ref={ledgerRef} />

@@ -25,6 +25,10 @@ export function expressionRoom(passage: Passage, bars: number[]): ExpressionRoom
   if (x) {
     if (inSystem.has(0) && (x.tempo?.text || x.tempo?.bpm !== undefined)) top = true;
     if (x.dynamics?.some((d) => inSystem.has(d.at.bar))) bottom = true;
+    if (x.dynamicAccents?.some((d) => inSystem.has(d.at.bar))) bottom = true;
+    if (x.ottava?.some((o) => bars.some((b) => b >= o.from.bar && b <= o.to.bar))) top = true;
+    if (x.voltas?.some((v) => bars.some((b) => b >= v.fromBar && b <= v.toBar))) top = true;
+    if (x.multiBarRests?.some((m) => inSystem.has(m.bar))) top = true;
     if (x.hairpins?.some((h) => bars.some((b) => b >= h.from.bar && b <= h.to.bar))) bottom = true;
     for (const w of x.words ?? []) {
       if (!inSystem.has(w.at.bar)) continue;

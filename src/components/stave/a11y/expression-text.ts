@@ -3,7 +3,8 @@
  * Accessibility). Italian terms are wrapped in language markers so the component can give
  * them lang="it"; `plain` removes the markers again.
  */
-import type { BarMarker, DynamicLevel, Duration, EventRef, NoteValue, Passage, Terminology } from '@/engine/types';
+import { semiStaccato } from '@/engine/expression/semi-staccato';
+import type { Articulation, BarMarker, DynamicAccent, DynamicLevel, Duration, EventRef, NoteValue, Passage, Terminology } from '@/engine/types';
 import type { Engines } from '../types';
 import { strings } from './strings';
 
@@ -50,6 +51,32 @@ const DYNAMIC_WORDS: Record<DynamicLevel, string> = {
   ff: 'fortissimo',
 };
 
+const ACCENT_WORDS: Record<DynamicAccent, string> = { fp: 'fortepiano', sf: 'sforzando', sfz: 'sforzando' };
+
+/** What a screen reader says for each articulation sign (the strong accent is the marcato sign, ^). */
+const ARTICULATION_WORDS: Record<Articulation, string> = {
+  staccato: 'staccato',
+  accent: 'accent',
+  tenuto: 'tenuto',
+  staccatissimo: 'staccatissimo',
+  marcato: 'strong accent',
+};
+
+/** Which notes are semi-staccato, worked out once per passage (the engine owns the definition). */
+const semiCache = new WeakMap<Passage, boolean[][]>();
+function isSemiStaccato(passage: Passage, bar: number, event: number): boolean {
+  let m = semiCache.get(passage);
+  if (!m) {
+    try {
+      m = semiStaccato(passage);
+    } catch {
+      m = passage.bars.map((b) => b.events.map(() => false));
+    }
+    semiCache.set(passage, m);
+  }
+  return m[bar]?.[event] === true;
+}
+
 const MARKER_TEXT: Record<BarMarker, { sign: string; then: string }> = {
   segno: { sign: 'segno', then: ' sign' },
   fine: { sign: 'Fine', then: '' },
@@ -57,6 +84,18 @@ const MARKER_TEXT: Record<BarMarker, { sign: string; then: string }> = {
   'dc-al-fine': { sign: 'D.C. al Fine', then: ': go back to the beginning and stop at Fine' },
   ds: { sign: 'D.S.', then: ': go back to the segno' },
   'ds-al-fine': { sign: 'D.S. al Fine', then: ': go back to the segno and stop at Fine' },
+};
+
+const GRADUAL_WORDS: Record<'accel' | 'rit' | 'rall' | 'allargando', [string, string]> = {
+  accel: ['getting faster', 'accelerando'],
+  rit: ['getting slower', 'ritardando'],
+  rall: ['getting slower', 'rallentando'],
+  allargando: ['broadening', 'allargando'],
+};
+const SUDDEN_WORDS: Record<'riten' | 'piu-mosso' | 'meno-mosso', [string, string]> = {
+  riten: ['suddenly slower', 'ritenuto'],
+  'piu-mosso': ['faster', 'più mosso'],
+  'meno-mosso': ['slower', 'meno mosso'],
 };
 
 const key = (r: EventRef) => `${r.bar}:${r.event}`;
@@ -73,9 +112,13 @@ export function eventMarkText(passage: Passage, bar: number, event: number, t: T
   const at = { bar, event };
   const x = passage.expression;
   const parts: string[] = [];
-  if (ev.kind === 'note') for (const a of ev.articulations ?? []) parts.push(a);
+  if (ev.kind === 'note') {
+    const semi = isSemiStaccato(passage, bar, event);
+    for (const a of ev.articulations ?? []) parts.push(a === 'staccato' && semi ? 'semi-staccato' : ARTICULATION_WORDS[a]);
+  }
   if (ev.fermata) parts.push('pause');
   for (const d of x?.dynamics ?? []) if (key(d.at) === key(at)) parts.push(italian(DYNAMIC_WORDS[d.level]));
+  for (const d of x?.dynamicAccents ?? []) if (key(d.at) === key(at)) parts.push(italian(ACCENT_WORDS[d.kind]));
   for (const w of x?.words ?? []) if (key(w.at) === key(at)) parts.push(`marked ${inLang(w.lang ?? 'it', w.text)}`);
   for (const h of x?.hairpins ?? []) {
     if (key(h.from) === key(at)) parts.push(`getting ${h.kind === 'cresc' ? 'louder' : 'quieter'} from ${placeText(passage, h.from, at, t)} to ${placeText(passage, h.to, at, t)}`);
@@ -86,20 +129,40 @@ export function eventMarkText(passage: Passage, bar: number, event: number, t: T
   for (const c of x?.tempoChanges ?? []) {
     if (c.kind === 'a-tempo') {
       if (key(c.at) === key(at)) parts.push(`back to the original speed (${italian('a tempo')})`);
-    } else if ((c.kind === 'accel' || c.kind === 'rit' || c.kind === 'rall') && key(c.from) === key(at)) {
-      // allargando, riten., più mosso and meno mosso (Grades 2-3) are described by task B3.
-      const what = c.kind === 'accel' ? ['getting faster', 'accelerando'] : c.kind === 'rit' ? ['getting slower', 'ritardando'] : ['getting slower', 'rallentando'];
-      parts.push(`${what[0]} (${italian(what[1])}) from ${placeText(passage, c.from, at, t)} to ${placeText(passage, c.to, at, t)}`);
+    } else if ('from' in c) {
+      if (key(c.from) === key(at)) parts.push(`${GRADUAL_WORDS[c.kind][0]} (${italian(GRADUAL_WORDS[c.kind][1])}) from ${placeText(passage, c.from, at, t)} to ${placeText(passage, c.to, at, t)}`);
+    } else if (key(c.at) === key(at)) {
+      parts.push(`${SUDDEN_WORDS[c.kind][0]} (${italian(SUDDEN_WORDS[c.kind][1])})`);
     }
+  }
+  for (const o of x?.ottava ?? []) {
+    if (key(o.from) === key(at)) parts.push(`play an octave higher (${italian('8va')}) from ${placeText(passage, o.from, at, t)} to ${placeText(passage, o.to, at, t)}`);
   }
   return parts.map((p) => `, ${p}`).join('');
 }
 
+const ORDINAL_UK = ['', 'first', 'second', 'third', 'fourth', 'fifth'];
+
+/** "first-time bar, bars 3 to 4" (US: "first ending, measures 3 to 4"); "first- and second-time bar" for several endings. */
+export function voltaText(v: { fromBar: number; toBar: number; endings: number[] }, t: Terminology): string {
+  const ord = v.endings.map((n) => ORDINAL_UK[n] ?? `${n}th`);
+  const s = strings(t);
+  const places = v.fromBar === v.toBar ? `${s.bar.toLowerCase()} ${v.fromBar + 1}` : `${s.barPlural.toLowerCase()} ${v.fromBar + 1} to ${v.toBar + 1}`;
+  let what: string;
+  if (t === 'us') {
+    what = ord.length === 1 ? `${ord[0]} ending` : `${ord.slice(0, -1).join(', ')} and ${ord[ord.length - 1]} ending`;
+  } else {
+    what = ord.length === 1 ? `${ord[0]}-time bar` : `${ord.slice(0, -1).map((o) => `${o}-`).join(', ')} and ${ord[ord.length - 1]}-time bar`;
+  }
+  return `${what}, ${places}`;
+}
+
 /** Entries before and after a bar's events: repeat signs, segno, D.C. and so on. */
-export function barSigns(passage: Passage, bar: number): { before: string[]; after: string[] } {
+export function barSigns(passage: Passage, bar: number, t: Terminology = 'uk'): { before: string[]; after: string[] } {
   const b = passage.bars[bar];
   const before: string[] = [];
   const after: string[] = [];
+  for (const v of passage.expression?.voltas ?? []) if (v.fromBar === bar) before.push(voltaText(v, t));
   if (b.repeatStart) before.push('start repeat');
   if (b.marker === 'segno') before.push(`${italian('segno')} sign`);
   if (b.endBarline === 'repeat-end') {

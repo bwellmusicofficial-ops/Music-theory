@@ -95,7 +95,26 @@ export const ARTIC_ABOVE_LIFT = 4;
 /** Height of the ink of an articulation sign and of a pause sign, for clearing them. */
 export const ARTIC_INK = 8;
 export const FERMATA_INK = 12;
+/** The strong accent (marcato) is taller than the other signs. */
+export const MARCATO_INK = 11;
+/** An 8va bracket: how far its text baseline sits above the nearest thing below it, and the space it takes (units). */
+export const OTTAVA_CLEAR = 6;
+export const OTTAVA_LINE_HEIGHT = 12;
+/** First- and second-time brackets: least height of the bracket's line above the top stave line, and clearance over notes. */
+export const VOLTA_LIFT = 24;
+export const VOLTA_NOTE_CLEAR = 18;
+/** Room kept above the top stave line for a multi-bar rest's number. */
+export const MULTIREST_ROOM = 34;
+/** Multi-bar rest: width wanted for the notes area of its bar, and extra per bar beyond two (units, capped). */
+export const MULTIREST_MIN_WIDTH = 84;
+export const MULTIREST_PER_BAR = 5;
+export const MULTIREST_MAX_WIDTH = 124;
 export const SLUR_MIN_HEIGHT = 12;
 export const SLUR_MAX_HEIGHT = 26;
 /** Room kept at the right of a line for a dynamic under its last note. */
 export const DYN_RIGHT_ROOM = 8;
+
+/** Space a tuplet bracket and its number need beyond the notes it spans (units). */
+export const TUPLET_ROOM = 26;
+/** Words that must sit over the tempo mark: baseline height above the top stave line. */
+export const TEMPO_WORD_LANE = 52;

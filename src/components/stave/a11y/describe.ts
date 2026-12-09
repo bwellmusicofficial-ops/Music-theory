@@ -3,6 +3,7 @@ import type { Accidental, NoteEvent, Passage, Pitch, ScoreEvent, Terminology } f
 import { signsForBar } from '../edit/accidentals';
 import type { RejectReason } from '../edit/actions';
 import type { Engines, StaveMark } from '../types';
+import { multiRestRanges } from '../notation/multi-rests';
 import { barSigns, eventMarkText, plain, tempoText, toSegments, type TextSegment } from './expression-text';
 import { MESSAGES, SIGN_WORDS, strings } from './strings';
 
@@ -12,6 +13,11 @@ export interface DescribeOptions {
   marks?: Record<string, StaveMark>;
   /** Bars the learner may edit; only mentioned when this is a strict subset. */
   editableBars?: number[];
+  /**
+   * Replaces the whole inline text of an event (its marks included) when it returns a string; used by place-notes,
+   * where a blank is described as "blank 1, crotchet, empty".
+   */
+  eventText?: (bar: number, event: number) => string | undefined;
 }
 
 const ACC_WORDS: Record<number, string> = { [-2]: ' double flat', [-1]: ' flat', 0: '', 1: ' sharp', 2: ' double sharp' };
@@ -46,7 +52,7 @@ export function pitchText(e: Engines, p: Pitch, clef: Passage['clef'], o: Pick<D
   return spokenPitch(p);
 }
 
-function capital(s: string): string {
+export function capital(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
@@ -61,7 +67,7 @@ function tupletWord(ev: ScoreEvent): string {
 }
 
 /** Pitch part of an event: "F sharp 4", "chord D4, F sharp 4, A4", or "" for a rest. */
-function pitchPart(e: Engines, passage: Passage, bar: number, ev: NoteEvent, event: number, o: DescribeOptions): string {
+export function pitchPart(e: Engines, passage: Passage, bar: number, ev: NoteEvent, event: number, o: DescribeOptions): string {
   const signs = signsForBar(e, passage.bars[bar], passage.key, tieInFor(passage, bar))[event] ?? [];
   const names = ev.pitches.map((p, i) => pitchText(e, p, passage.clef, o, signs[i]));
   return names.length > 1 ? `chord ${names.join(', ')}` : names[0];
@@ -72,7 +78,7 @@ function tieInFor(passage: Passage, bar: number): NoteEvent | undefined {
   return last && last.kind === 'note' && last.tieToNext ? last : undefined;
 }
 
-function markSuffix(o: DescribeOptions, key: string): string {
+export function markSuffix(o: DescribeOptions, key: string): string {
   const m = o.marks?.[key];
   if (!m) return '';
   if (m === 'highlight') return ', highlighted';
@@ -96,11 +102,22 @@ export function describeEvent(e: Engines, passage: Passage, bar: number, event: 
 
 /** Event text inside the passage description: "F sharp 4 crotchet", "crotchet rest". */
 function inline(e: Engines, passage: Passage, bar: number, event: number, o: DescribeOptions): string {
+  const own = o.eventText?.(bar, event);
+  if (own !== undefined) return own;
   const ev = passage.bars[bar].events[event];
   const name = durationName(e, ev, o.terminology);
   let t = ev.kind === 'rest' ? name : `${pitchPart(e, passage, bar, ev, event, o)} ${name}`;
   if (ev.kind === 'note' && ev.tieToNext) t += `, ${MESSAGES.tiedWord}`;
   return t + tupletWord(ev) + eventMarkText(passage, bar, event, o.terminology) + markSuffix(o, `${bar}:${event}`);
+}
+
+/** "4 4", or "common time (4 4)" and "alla breve (2 2)" (US "cut time (2 2)") when the symbol is drawn. */
+export function timeText(passage: Passage, t: Terminology): string {
+  const { beats, beatUnit, symbol } = passage.time;
+  const numbers = `${beats} ${beatUnit}`;
+  if (symbol === 'common' && beats === 4 && beatUnit === 4) return `common time (${numbers})`;
+  if (symbol === 'cut' && beats === 2 && beatUnit === 2) return `${t === 'us' ? 'cut time' : 'alla breve'} (${numbers})`;
+  return numbers;
 }
 
 function keySigText(e: Engines, passage: Passage): string {
@@ -135,11 +152,24 @@ function describeMarked(e: Engines, passage: Passage, o: DescribeOptions, show: 
   const parts: string[] = [];
   if (show.clef !== false) parts.push(`${s.clef[passage.clef]}.`);
   if (show.keySignature !== false) parts.push(`Key signature: ${keySigText(e, passage)}.`);
-  if (show.timeSignature !== false) parts.push(`Time signature: ${passage.time.beats} ${passage.time.beatUnit}.`);
+  if (show.timeSignature !== false) parts.push(`Time signature: ${timeText(passage, o.terminology)}.`);
   const tempo = tempoText(e, passage, o.terminology);
   if (tempo) parts.push(tempo);
+  const rests = multiRestRanges(passage);
+  let skipUntil = -1;
   passage.bars.forEach((b, bi) => {
-    const signs = barSigns(passage, bi);
+    // The bars inside a multi-bar rest are spoken once, with the first.
+    if (bi <= skipUntil) return;
+    const count = rests.get(bi);
+    if (count) {
+      skipUntil = bi + count - 1;
+      const noun = s.bar.toLowerCase();
+      const signs = barSigns(passage, bi, o.terminology);
+      const body = [...signs.before, `rest for ${count} ${noun}s, ${noun}s ${bi + 1} to ${bi + count}`, ...barSigns(passage, bi + count - 1, o.terminology).after].join('; ');
+      parts.push(`${s.bar} ${bi + 1}: ${body}${markSuffix(o, String(bi))}.`);
+      return;
+    }
+    const signs = barSigns(passage, bi, o.terminology);
     const events = b.events.length === 0 && signs.before.length + signs.after.length === 0 ? [MESSAGES.empty] : b.events.map((_, i) => inline(e, passage, bi, i, o));
     const body = [...signs.before, ...events, ...signs.after].join('; ');
     parts.push(`${s.bar} ${bi + 1}: ${body}${markSuffix(o, String(bi))}.`);

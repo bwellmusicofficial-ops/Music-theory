@@ -1,5 +1,5 @@
 /** Pure translation of engine types to VexFlow strings (docs/stave-interaction.md 0 and 1.4). */
-import type { Accidental, Bar, Clef, Duration, Key, NoteValue, Pitch, TimeSignature } from '@/engine/types';
+import type { Accidental, Articulation, Bar, Clef, Duration, Key, NoteValue, Pitch, TimeSignature } from '@/engine/types';
 import type { Engines } from '../types';
 
 export function vexKey(p: Pitch): string {
@@ -32,7 +32,10 @@ export function keySpec(e: Engines, key: Key): string {
   return tonic.letter + (tonic.accidental === 1 ? '#' : tonic.accidental === -1 ? 'b' : '');
 }
 
+/** VexFlow's time spec: 'C' (common time, 4/4 only) and 'C|' (alla breve, 2/2 only) when the passage asks for the symbol. */
 export function timeSpec(t: TimeSignature): string {
+  if (t.symbol === 'common' && t.beats === 4 && t.beatUnit === 4) return 'C';
+  if (t.symbol === 'cut' && t.beats === 2 && t.beatUnit === 2) return 'C|';
   return `${t.beats}/${t.beatUnit}`;
 }
 
@@ -64,7 +67,14 @@ export function beamIndexGroups(e: Engines, bar: Bar, time: TimeSignature): numb
 
 // --- expression (docs/expression.md section 4) --------------------------------
 
-export const ARTICULATION_CODES = { staccato: 'a.', accent: 'a>', tenuto: 'a-' } as const;
+/** VexFlow 5 codes: 'av' is the staccatissimo wedge, 'a^' the strong accent (marcato). */
+export const ARTICULATION_CODES = {
+  staccato: 'a.',
+  accent: 'a>',
+  tenuto: 'a-',
+  staccatissimo: 'av',
+  marcato: 'a^',
+} as const satisfies Record<Articulation, string>;
 
 const TEMPO_CODES: Record<NoteValue, string> = {
   breve: '1/2',

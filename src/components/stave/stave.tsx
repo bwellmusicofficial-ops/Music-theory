@@ -27,6 +27,7 @@ import './stave.css';
 import { StaveEventButtons } from './stave-event-buttons';
 import { gapKey, gapPlaces, StaveGapButtons } from './stave-gap-buttons';
 import { StaveKeySignature } from './stave-key-signature';
+import { StavePlaceNotesView } from './stave-place-notes';
 import { StaveLoupe } from './stave-loupe';
 import { StaveOverlay, type OverlayHandle } from './stave-overlay';
 import { StavePalette } from './stave-palette';
@@ -46,7 +47,7 @@ type Callbacks = {
   onEventTap?: StaveProps['onEventTap'];
   onGapToggle?: NonNullable<StaveProps['gaps']>['onToggle'];
 };
-type InnerProps = Omit<StaveProps, 'onChange' | 'onEventTap' | 'gaps' | 'keySignatureSigns' | 'onKeySignatureTap' | 'keySignatureArmed'> & {
+type InnerProps = Omit<StaveProps, 'onChange' | 'onEventTap' | 'gaps' | 'keySignatureSigns' | 'onKeySignatureTap' | 'keySignatureArmed' | 'placeNotes'> & {
   callbacks: RefObject<Callbacks>;
   hasTap: boolean;
   /** Read mode gaps with their spoken labels resolved (the label function is not a dependency of the draw). */
@@ -104,11 +105,14 @@ function areEqual(a: InnerProps, b: InnerProps): boolean {
 export function Stave(props: StaveProps) {
   // Key-signature edit is its own, self-contained stave (no notes, no reducer).
   if (props.edit?.kind === 'key-signature') return <StaveKeySignature {...props} />;
+  // Place-notes edit is self-contained too: locked music with blanks, no reducer.
+  if (props.mode === 'edit' && props.edit?.kind === 'place-notes' && props.placeNotes) return <StavePlaceNotesView {...props} />;
   return <NotationStave {...props} />;
 }
 
 function NotationStave(props: StaveProps) {
-  const { onChange, onEventTap, gaps, keySignatureSigns, onKeySignatureTap, keySignatureArmed, ...rest } = props;
+  const { onChange, onEventTap, gaps, keySignatureSigns, onKeySignatureTap, keySignatureArmed, placeNotes, ...rest } = props;
+  void placeNotes;
   void keySignatureSigns;
   void onKeySignatureTap;
   void keySignatureArmed;

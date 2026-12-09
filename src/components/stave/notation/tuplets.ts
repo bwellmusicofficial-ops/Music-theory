@@ -1,4 +1,5 @@
 import type { Bar } from '@/engine/types';
+import type { Engines } from '../types';
 
 export interface TupletChunk {
   start: number;
@@ -30,4 +31,17 @@ export function tupletChunks(bar: Bar): TupletChunk[] {
     i = j;
   }
   return chunks;
+}
+
+/**
+ * Where tuplet brackets go: the groups `rhythm.tupletGroups` finds by length, so a crotchet-and-quaver
+ * triplet is one bracket over its two notes. An incomplete group (never in a valid passage) draws a bracket
+ * over what is there. If the rhythm engine refuses the bar, the older chunking is used so something still draws.
+ */
+export function tupletBrackets(e: Engines, bar: Bar): TupletChunk[] {
+  try {
+    return e.rhythm.tupletGroups(bar).map((g) => ({ start: g.from, count: g.to - g.from + 1, actual: g.actual, normal: g.normal }));
+  } catch {
+    return tupletChunks(bar);
+  }
 }
