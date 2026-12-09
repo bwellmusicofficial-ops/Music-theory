@@ -94,7 +94,7 @@ describe('learn page (course map)', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Grade 1' })).toBeInTheDocument();
     for (const g of [2, 3, 4, 5, 6, 7, 8]) expect(screen.getByRole('heading', { level: 2, name: `Grade ${g}` })).toBeInTheDocument();
     expect(screen.getByText('Compound time, keys to four sharps and flats, intervals by type.')).toBeInTheDocument();
-    expect(screen.getAllByText('Coming soon')).toHaveLength(7);
+    expect(screen.getAllByText('Coming soon')).toHaveLength(['2', '3', '4', '5', '6', '7', '8'].filter((g) => !lessons.some((l) => l.grade === g)).length);
     // Unit headers open unit pages; drafts (and only drafts) are badged.
     expect(screen.getByRole('link', { name: /Note values and time/ })).toHaveAttribute('href', '/learn/1/rhythm-1');
     // (The draft note at the top also says <strong>Draft</strong>; count only the badges.)
@@ -145,7 +145,7 @@ describe('unit page', () => {
   it('is generated for every unit in content', () => {
     const expected = course.flatMap((g) => g.units.map((u) => ({ grade: g.grade, unit: u.id })));
     expect(generateStaticParams()).toEqual(expected);
-    expect(expected.length).toBe(10);
+    expect(expected.length).toBe(new Set(lessons.map((l) => `${l.grade}/${l.unit}`)).size);
   });
 
   it('answers an unknown unit with notFound()', async () => {
