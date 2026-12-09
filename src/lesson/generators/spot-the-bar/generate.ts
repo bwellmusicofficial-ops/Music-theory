@@ -2,7 +2,7 @@ import { TheoryError } from '@/engine/api';
 import { rhythm } from '@/engine/rhythm';
 import type { Bar, Duration, Rng, Terminology, TimeSignature } from '@/engine/types';
 import type { GeneratedQuestion, QuestionGenerator } from '@/lesson/contracts';
-import { T44, buildBars, dur, lengthOf, noteEvent, rhythmPassage } from '../shared/bars';
+import { T44, barIsClean, buildBars, dur, isCompound, lengthOf, noteEvent, rhythmPassage } from '../shared/bars';
 import { beatsNumber, beatsText } from '../shared/beats-text';
 import { noteLink, term } from '../shared/terms';
 import { paramsSchema, type SpotTheBarParams } from './params';
@@ -19,7 +19,11 @@ export function generate(params: SpotTheBarParams, rng: Rng, t: Terminology): Ge
   const faultParam = params.fault ?? 'either';
 
   let bars: Bar[] | null = null;
-  for (let attempt = 0; attempt < 50 && !bars; attempt += 1) bars = buildBars(rng, time, values, barCount);
+  for (let attempt = 0; attempt < 50 && !bars; attempt += 1) {
+    bars = buildBars(rng, time, values, barCount);
+    // Every correct bar is also well grouped (a minim across the middle of 6/8 is not a bar to learn from).
+    if (bars && !bars.every((bar) => barIsClean(bar, time))) bars = null;
+  }
   if (!bars) throw new TheoryError('spot-the-bar could not build bars from these params');
 
   const mistake = rng.int(0, barCount - 1);
@@ -44,7 +48,8 @@ export function generate(params: SpotTheBarParams, rng: Rng, t: Terminology): Ge
   }
   const listed = runs
     .map(({ d, n }) => {
-      const each = beatsNumber(beatsText(lengthOf(d), time, t));
+      // x/4 keeps its short form "(1 each)"; the other times say what is counted: "(3 quavers each)", "(1 minim beat)".
+      const each = time.beatUnit === 4 && !isCompound(time) ? beatsNumber(beatsText(lengthOf(d), time, t)) : beatsText(lengthOf(d), time, t);
       return n === 1 ? `${noteLink(d, t)} (${each})` : `${n} ${noteLink(d, t, { plural: true })} (${each} each)`;
     })
     .join(', ');
@@ -54,7 +59,8 @@ export function generate(params: SpotTheBarParams, rng: Rng, t: Terminology): Ge
 
   return {
     type: 'spot-mistake',
-    prompt: `One ${term('bar', t)} has the wrong number of beats. Tap it.`,
+    // Compound time is counted in quavers, so the question says so (docs/generators-grades-2-3.md quick reference).
+    prompt: `One ${term('bar', t)} has the wrong number of ${isCompound(time) ? noteLink(dur('quaver'), t, { plural: true }) : 'beats'}. Tap it.`,
     payload: {
       passage: rhythmPassage(time, bars.map((b, i) => (i === mistake ? bad : b))),
       select: 'bar',

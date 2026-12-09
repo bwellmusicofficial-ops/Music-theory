@@ -48,6 +48,9 @@ const PARAM_SETS: { name: string; params: TapNoteValuesParams }[] = [
 const durations = (payload: TapRhythmPayload) =>
   payload.bars.map((bar) => bar.events.map((e) => (e.kind === 'note' ? `${e.duration.value}${'.'.repeat(e.duration.dots)}` : 'rest')).join(' '));
 
+/** The note values on offer at one pick (the picks are candidates: a kind and a duration). */
+const picked = (items: unknown): string[] => (items as { duration: Duration }[]).map((x) => x.duration.value);
+
 /** An Rng that records every pick and returns the item at `choose(items)`. */
 function scripted(choose: (items: readonly unknown[], call: number) => number) {
   const picks: unknown[][] = [];
@@ -98,7 +101,6 @@ describe('tapNoteValues: identity and params', () => {
     ['bpm 49', { bpm: 49 }],
     ['bpm 121', { bpm: 121 }],
     ['fractional bpm', { bpm: 80.5 }],
-    ['compound time', { time: { beats: 6, beatUnit: 8 } }],
     ['irregular time', { time: { beats: 5, beatUnit: 4 } }],
     ['neither notation nor listening', { showNotation: false, listenFirst: false }],
     ['unknown key', { extra: 1 }],
@@ -210,7 +212,7 @@ describe('tapNoteValues: placement rules and rng calls', () => {
     const q = tapNoteValues.generate({ ...exemplar, require: [] }, rng, 'uk');
     expect(durations(q.payload as TapRhythmPayload)).toEqual(['crotchet crotchet crotchet crotchet', 'crotchet crotchet crotchet crotchet']);
     // Offsets 0, 1, 2, 3 beats in a bar. Minim is allowed at 0 and 2 only (rule 3 stops it at 1; it does not fit at 3).
-    const names = (items: unknown[]) => (items as Duration[]).map((x) => x.value);
+    const names = (items: unknown[]) => (items as { duration: Duration }[]).map((x) => x.duration.value);
     expect(picks.slice(0, 4).map(names)).toEqual([['crotchet', 'minim'], ['crotchet'], ['crotchet', 'minim'], ['crotchet']]);
     expect(picks).toHaveLength(8);
   });
@@ -218,7 +220,7 @@ describe('tapNoteValues: placement rules and rng calls', () => {
   it('keeps the values in the order given', () => {
     const { rng, picks } = scripted(() => 0);
     tapNoteValues.generate({ ...exemplar, values: [d('minim'), d('crotchet')], require: [], bars: 1 }, rng, 'uk');
-    expect((picks[0] as Duration[]).map((x) => x.value)).toEqual(['minim', 'crotchet']);
+    expect(picked(picks[0])).toEqual(['minim', 'crotchet']);
   });
 
   it('takes the last allowed value when told to', () => {
@@ -232,26 +234,26 @@ describe('tapNoteValues: placement rules and rng calls', () => {
     const { rng, picks } = scripted(() => 0);
     tapNoteValues.generate({ time: { beats: 3, beatUnit: 4 }, values: [d('minim'), d('crotchet')], bars: 1, bpm: 80 }, rng, 'uk');
     // 3/4: at 0 both fit; the minim is taken, so at offset 2 only a crotchet fits.
-    expect((picks[0] as Duration[]).map((x) => x.value)).toEqual(['minim', 'crotchet']);
-    expect((picks[1] as Duration[]).map((x) => x.value)).toEqual(['crotchet']);
+    expect(picked(picks[0])).toEqual(['minim', 'crotchet']);
+    expect(picked(picks[1])).toEqual(['crotchet']);
   });
 
   it('rule 2: off the beat, a note must end by the next beat', () => {
     const { rng, picks } = scripted((items) => Math.min(1, items.length - 1));
     tapNoteValues.generate({ time: { beats: 2, beatUnit: 4 }, values: [d('crotchet'), d('quaver')], bars: 1, bpm: 80 }, rng, 'uk');
     // First pick index 1 = quaver (offset 0 -> half a beat). At half a beat only a quaver fits before the beat.
-    expect((picks[1] as Duration[]).map((x) => x.value)).toEqual(['quaver']);
+    expect(picked(picks[1])).toEqual(['quaver']);
   });
 
-  it('rule 3 applies in 4/4 only', () => {
+  it('rule 3 applies in 4/4 and not in 3/4', () => {
     const in34 = scripted(() => 0);
     tapNoteValues.generate({ time: { beats: 3, beatUnit: 4 }, values: [d('crotchet'), d('minim')], bars: 1, bpm: 80 }, in34.rng, 'uk');
     // In 3/4 after a crotchet a minim is allowed (no half-bar rule).
-    expect((in34.picks[1] as Duration[]).map((x) => x.value)).toEqual(['crotchet', 'minim']);
+    expect(picked(in34.picks[1])).toEqual(['crotchet', 'minim']);
     const in44 = scripted(() => 0);
     tapNoteValues.generate({ time: T44, values: [d('crotchet'), d('minim')], bars: 1, bpm: 80 }, in44.rng, 'uk');
     // In 4/4 after a crotchet only a crotchet is allowed.
-    expect((in44.picks[1] as Duration[]).map((x) => x.value)).toEqual(['crotchet']);
+    expect(picked(in44.picks[1])).toEqual(['crotchet']);
   });
 
   it('retries up to 50 attempts and then throws TheoryError', () => {
