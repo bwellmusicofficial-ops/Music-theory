@@ -74,7 +74,7 @@ describe('complete-bar mark', () => {
     const p = payload(threeEight, { palette: [g('note', 'quaver'), g('note', 'crotchet')] }, { beats: 3, beatUnit: 8 });
     expect(mark(p, { added: [g('note', 'crotchet')] }).correct).toBe(true);
     expect(mark(p, { added: [g('note', 'quaver')] }).reason).toBe(
-      'That [[bar|bar]] now holds 2 beats, but it needs 3 beats. It is still 1 beat short.',
+      'That [[bar|bar]] now holds 2 [[quaver|quaver]] beats, but it needs 3 [[quaver|quaver]] beats. It is still 1 [[quaver|quaver]] beat short.',
     );
   });
 
@@ -149,5 +149,28 @@ describe('complete-bar mark', () => {
     expect(() => mark(p, { added: Array.from({ length: 13 }, () => g('note', 'demisemiquaver')) })).toThrow(TheoryError);
     expect(() => mark({ ...p, barIndex: 3 }, { added: [] })).toThrow(TheoryError);
     void rest;
+  });
+
+  describe('counts the way the time signature is counted (owner ruling 7)', () => {
+    const fillable = [g('note', 'quaver'), g('note', 'crotchet'), g('note', 'minim'), g('note', 'semibreve')];
+    it.each([
+      ['6/8, short', { beats: 6, beatUnit: 8 as const }, [note('crotchet', 1)], [g('note', 'crotchet')],
+        'That [[bar|bar]] now holds 5 [[quaver|quavers]], but it needs 6 [[quaver|quavers]]. It is still 1 [[quaver|quaver]] short.'],
+      ['6/8, long', { beats: 6, beatUnit: 8 as const }, [note('crotchet', 1)], [g('note', 'minim')],
+        'That [[bar|bar]] now holds 7 [[quaver|quavers]], but there is only room for 6 [[quaver|quavers]]. Take 1 [[quaver|quaver]] away.'],
+      ['12/8, short', { beats: 12, beatUnit: 8 as const }, [note('minim', 1)], [g('note', 'crotchet')],
+        'That [[bar|bar]] now holds 8 [[quaver|quavers]], but it needs 12 [[quaver|quavers]]. It is still 4 [[quaver|quavers]] short.'],
+      ['2/2, short', { beats: 2, beatUnit: 2 as const }, [note('minim')], [g('note', 'crotchet')],
+        'That [[bar|bar]] now holds 1½ [[minim|minim]] beats, but it needs 2 [[minim|minim]] beats. It is still ½ [[minim|minim]] beat short.'],
+      ['3/2, long', { beats: 3, beatUnit: 2 as const }, [note('minim'), note('minim')], [g('note', 'semibreve')],
+        'That [[bar|bar]] now holds 4 [[minim|minim]] beats, but there is only room for 3 [[minim|minim]] beats. Take 1 [[minim|minim]] beat away.'],
+      ['4/2, short', { beats: 4, beatUnit: 2 as const }, [note('semibreve')], [],
+        'That [[bar|bar]] now holds 2 [[minim|minim]] beats, but it needs 4 [[minim|minim]] beats. It is still 2 [[minim|minim]] beats short.'],
+      ['3/8, short', { beats: 3, beatUnit: 8 as const }, [note('quaver')], [g('note', 'quaver')],
+        'That [[bar|bar]] now holds 2 [[quaver|quaver]] beats, but it needs 3 [[quaver|quaver]] beats. It is still 1 [[quaver|quaver]] beat short.'],
+    ] as const)('%s', (_label, time, events, added, reason) => {
+      const p = payload({ events: [...events] }, { palette: fillable }, time);
+      expect(mark(p, { added: [...added] }).reason).toBe(reason);
+    });
   });
 });

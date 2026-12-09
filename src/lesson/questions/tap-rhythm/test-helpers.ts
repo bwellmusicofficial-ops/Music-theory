@@ -23,3 +23,9 @@ export const payloadOf = (bars: Bar[], over: Partial<TapRhythmPayload> = {}): Ta
   toleranceMs: 150,
   ...over,
 });
+
+/** A triplet note or rest: `value` in the time of two, three to the group. */
+export const triplet = (value: NoteValue, kind: 'note' | 'rest' = 'note'): ScoreEvent => ({
+  ...(kind === 'note' ? { kind, pitches: [{ ...B4 }] } : { kind }),
+  duration: { value, dots: 0, tuplet: { actual: 3, normal: 2 } },
+}) as ScoreEvent;

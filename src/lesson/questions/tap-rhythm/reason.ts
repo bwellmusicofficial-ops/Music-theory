@@ -1,5 +1,5 @@
 import { rhythm } from '@/engine/rhythm';
-import type { Bar, Duration, Fraction, TimeSignature } from '@/engine/types';
+import type { Bar, Duration, Fraction } from '@/engine/types';
 
 /** `nv(d)`: "dotted " or "double-dotted " by `d.dots`, then `[[value|value]]` (docs/question-payloads.md 1.4). */
 export function nv(d: Duration): string {
@@ -17,27 +17,11 @@ export function nvs(d: Duration): string {
 export const BAR = '[[bar|bar]]';
 export const BAR_CAPITAL = '[[bar|Bar]]';
 
-const QUARTERS = ['', '¼', '½', '¾'];
-
 /**
- * `beats(len, time)`: a length as a count of beats, where one beat is
- * `1 / time.beatUnit` of a semibreve. Whole numbers as digits, quarters as
- * ¼ ½ ¾ after the whole part, anything else to two decimal places. " beat"
- * when the count is 1 or less, otherwise " beats".
+ * `beats(len, time)`: a length in words, counted as the time signature is counted (owner ruling 7).
+ * One implementation, shared with the other question helpers (`notation/reason-helpers.ts`).
  */
-export function beats(len: Fraction, time: TimeSignature): string {
-  const b = (len.n * time.beatUnit) / len.d;
-  const quarters = Math.round(b * 4);
-  let text: string;
-  if (Math.abs(b * 4 - quarters) < 1e-9) {
-    const whole = Math.floor(quarters / 4);
-    const part = QUARTERS[quarters % 4] as string;
-    text = whole === 0 ? part || '0' : `${whole}${part}`;
-  } else {
-    text = b.toFixed(2);
-  }
-  return `${text}${b <= 1 + 1e-9 ? ' beat' : ' beats'}`;
-}
+export { beats, beatName } from '@/lesson/questions/notation/reason-helpers';
 
 /** One sounded note, with any notes tied to it folded in. */
 export interface Onset {

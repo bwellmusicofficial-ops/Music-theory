@@ -96,4 +96,16 @@ describe('spot-mistake mark: answers the component cannot produce', () => {
     expect(() => mark(eventQuestion, { bar: 1, event: 3 })).toThrow(TheoryError);
     expect(() => mark(eventQuestion, { bar: 1, event: -1 })).toThrow(TheoryError);
   });
+
+  it('marks bars in compound time and under the alla breve sign the same way', () => {
+    const times = [
+      { beats: 6, beatUnit: 8 as const },
+      { beats: 2, beatUnit: 2 as const, symbol: 'cut' as const },
+    ];
+    for (const time of times) {
+      const q: SpotMistakePayload = { ...barQuestion, passage: { ...barQuestion.passage, time } };
+      expect(mark(q, { bar: 1 })).toEqual({ correct: true, score: 1 });
+      expect(mark(q, { bar: 0 })).toEqual({ correct: false, score: 0, reason: `[[bar|Bar]] 1 is fine. ${EXPLANATION}` });
+    }
+  });
 });

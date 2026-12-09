@@ -44,12 +44,12 @@ export function generate(params: SpotTheBarParams, rng: Rng, t: Terminology): Ge
   }
   const listed = runs
     .map(({ d, n }) => {
-      const each = beatsNumber(beatsText(lengthOf(d), time));
+      const each = beatsNumber(beatsText(lengthOf(d), time, t));
       return n === 1 ? `${noteLink(d, t)} (${each})` : `${n} ${noteLink(d, t, { plural: true })} (${each} each)`;
     })
     .join(', ');
-  const total = beatsText(rhythm.eventsLength(bad.events), time);
-  const diff = beatsText(check.difference, time);
+  const total = beatsText(rhythm.eventsLength(bad.events), time, t);
+  const diff = beatsText(check.difference, time, t);
   const explanation = `${term('bar', t, { cap: true })} ${mistake + 1} has ${total}: ${listed}. That is ${diff} too ${check.status === 'long' ? 'many' : 'few'}.`;
 
   return {

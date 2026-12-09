@@ -9,7 +9,7 @@ const B4 = pitch.parsePitch('B4');
 const note = (value: NoteValue, dots: 0 | 1 = 0): ScoreEvent => ({ kind: 'note', pitches: [B4], duration: { value, dots } });
 const rest = (value: NoteValue): ScoreEvent => ({ kind: 'rest', duration: { value, dots: 0 } });
 const bar = (...events: ScoreEvent[]): Bar => ({ events });
-const passage = (time: { beats: number; beatUnit: 4 | 8 }, ...bars: Bar[]) => ({
+const passage = (time: { beats: number; beatUnit: 2 | 4 | 8; symbol?: 'common' | 'cut' }, ...bars: Bar[]) => ({
   clef: 'treble' as const,
   key: { tonic: { letter: 'C' as const, accidental: 0 as const }, mode: 'major' as const },
   time,
@@ -77,7 +77,7 @@ describe('place-bar-lines mark', () => {
     };
     expect(mark(compound, { after: [1] }).correct).toBe(true);
     expect(mark(compound, { after: [0] }).reason).toBe(
-      '[[bar|Bar]] 1 holds only 3 beats, but each [[bar|bar]] holds 6 beats. Its bar line comes 3 beats too soon.',
+      '[[bar|Bar]] 1 holds only 3 [[quaver|quavers]], but each [[bar|bar]] holds 6 [[quaver|quavers]]. Its bar line comes 3 [[quaver|quavers]] too soon.',
     );
     const triple: PlaceBarLinesPayload = {
       passage: passage({ beats: 3, beatUnit: 4 }, bar(note('minim'), note('crotchet')), bar(note('crotchet'), rest('minim'))),
@@ -109,5 +109,32 @@ describe('place-bar-lines mark', () => {
       expect(reason.replace(/\[\[[^|\]]+\|([^\]]*)\]\]/g, '$1').split(/\s+/).length).toBeLessThanOrEqual(40);
       expect(reason).not.toMatch(/!|you /i);
     }
+  });
+
+  it('counts in minim beats in 2/2 and 3/2, and in quavers in 9/8 (owner ruling 7)', () => {
+    const cut: PlaceBarLinesPayload = {
+      passage: passage(
+        { beats: 2, beatUnit: 2, symbol: 'cut' },
+        bar(note('minim'), note('minim')),
+        bar(note('semibreve')),
+      ),
+    };
+    expect(mark(cut, { after: [1] }).correct).toBe(true);
+    expect(mark(cut, { after: [0] }).reason).toBe(
+      '[[bar|Bar]] 1 holds only 1 [[minim|minim]] beat, but each [[bar|bar]] holds 2 [[minim|minim]] beats. Its bar line comes 1 [[minim|minim]] beat too soon.',
+    );
+    const threeTwo: PlaceBarLinesPayload = {
+      passage: passage({ beats: 3, beatUnit: 2 }, bar(note('minim'), note('minim'), note('minim')), bar(note('semibreve', 1))),
+    };
+    expect(mark(threeTwo, { after: [2] }).correct).toBe(true);
+    expect(mark(threeTwo, { after: [1] }).reason).toBe(
+      '[[bar|Bar]] 1 holds only 2 [[minim|minim]] beats, but each [[bar|bar]] holds 3 [[minim|minim]] beats. Its bar line comes 1 [[minim|minim]] beat too soon.',
+    );
+    const nine: PlaceBarLinesPayload = {
+      passage: passage({ beats: 9, beatUnit: 8 }, bar(note('crotchet', 1), note('crotchet', 1), note('crotchet', 1)), bar(note('crotchet', 1), note('crotchet', 1), note('crotchet', 1))),
+    };
+    expect(mark(nine, { after: [1] }).reason).toBe(
+      '[[bar|Bar]] 1 holds only 6 [[quaver|quavers]], but each [[bar|bar]] holds 9 [[quaver|quavers]]. Its bar line comes 3 [[quaver|quavers]] too soon.',
+    );
   });
 });

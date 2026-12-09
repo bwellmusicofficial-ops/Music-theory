@@ -33,7 +33,7 @@ function timingReason(payload: TapRhythmPayload, errors: (number | null)[], tole
   }
   const prev = onsets[first - 1];
   if (!prev) throw new TheoryError('tap-rhythm: the answer does not match the rhythm');
-  const what = prev.notes >= 2 ? 'tied note' : nv(prev.duration);
+  const what = prev.notes >= 2 ? 'tied note' : prev.duration.tuplet ? `triplet ${nv({ ...prev.duration, tuplet: undefined })}` : nv(prev.duration);
   const len = beats(prev.length, payload.time);
   return early
     ? `Tap ${tap} came too early. The ${what} before it lasts ${len}, so count all of it before you tap again.`

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { TheoryError } from '@/engine/api';
 import { mark } from './mark';
-import { bar, note, payloadOf, rest } from './test-helpers';
+import { bar, note, payloadOf, rest, triplet } from './test-helpers';
 
 const cc_m = payloadOf([bar(note('crotchet'), note('crotchet'), note('minim'))]); // 3 onsets
 const eight = payloadOf([
@@ -189,7 +189,7 @@ describe('tap-rhythm mark: timing reasons', () => {
   it('uses the first mistimed tap and counts beats by the bottom number of the time', () => {
     const t68 = payloadOf([bar(note('crotchet'), note('crotchet'), note('crotchet'))], { time: { beats: 6, beatUnit: 8 } });
     expect(mark(t68, ans([0, 400, 400])).reason).toBe(
-      'Tap 2 came late. The [[crotchet|crotchet]] before it lasts only 2 beats, so the next note follows sooner.',
+      'Tap 2 came late. The [[crotchet|crotchet]] before it lasts only 2 [[quaver|quavers]], so the next note follows sooner.',
     );
     expect(mark(cc_m, ans([0, 300, -300])).reason).toMatch(/^Tap 2 came late/);
   });
@@ -217,5 +217,29 @@ describe('tap-rhythm mark: bad answers', () => {
     expect(() => mark(cc_m, { errorsMs: [], extraTaps: '1', accuracy: 0 })).toThrow(TheoryError);
     expect(() => mark(cc_m, { errorsMs: [], extraTaps: -1, accuracy: 0 })).toThrow(TheoryError);
     expect(() => mark(cc_m, { errorsMs: [Number.NaN], extraTaps: 0, accuracy: 0 })).toThrow(TheoryError);
+  });
+});
+
+describe('tap-rhythm mark: Grade 2 and 3 times (owner ruling 7)', () => {
+  it('counts a rest in 9/8 in quavers', () => {
+    const p = payloadOf([bar(note('crotchet', 1), rest('crotchet'), note('crotchet'), note('quaver'))], { time: { beats: 9, beatUnit: 8 }, bpm: 60 });
+    expect(mark(p, ans([0, -300, 0])).reason).toBe(
+      'Tap 2 came too early. There is a rest before it: stay silent for 2 [[quaver|quavers]] first.',
+    );
+  });
+
+  it('counts in minim beats in 2/2 and under the cut-time sign', () => {
+    const p = payloadOf([bar(note('minim'), note('minim'))], { time: { beats: 2, beatUnit: 2, symbol: 'cut' }, bpm: 60 });
+    expect(mark(p, ans([0, 300])).reason).toBe(
+      'Tap 2 came late. The [[minim|minim]] before it lasts only 1 [[minim|minim]] beat, so the next note follows sooner.',
+    );
+  });
+
+  it('counts a triplet by name', () => {
+    const p = payloadOf([bar(triplet('quaver'), triplet('quaver'), triplet('quaver'), note('crotchet'))], { time: { beats: 2, beatUnit: 4 }, bpm: 72 });
+    expect(mark(p, ans([0, 250, 0, 0])).reason).toBe(
+      'Tap 2 came late. The triplet [[quaver|quaver]] before it lasts only ⅓ beat, so the next note follows sooner.',
+    );
+    expect(mark(p, ans([0, 5, -3, 1])).correct).toBe(true);
   });
 });
