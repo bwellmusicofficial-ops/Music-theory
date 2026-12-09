@@ -38,7 +38,7 @@ export function generate(params: ChooseNoteValueParams, rng: Rng, t: Terminology
     const candidates = rng.shuffle(wholeBarDistractors(time));
     const wrong = takeDistinct(candidates, options - 1, key, [key(semibreve)]);
     const barText = term('bar', t);
-    const full = beatsText(rhythm.barLength(time), time);
+    const full = beatsText(rhythm.barLength(time), time, t);
     const placed = placeOptions<Face>(
       rng,
       face('rest', semibreve),
@@ -46,8 +46,8 @@ export function generate(params: ChooseNoteValueParams, rng: Rng, t: Terminology
         face: face('rest', d),
         reason:
           rhythm.compareFractions(lengthOf(d), rhythm.barLength(time)) === 0
-            ? `A ${restLink(d, t)} does last ${beatsText(lengthOf(d), time)}, the length of this ${barText}, but a whole ${barText} of silence is always the ${restLink(semibreve, t)}, in every time signature.`
-            : `A ${restLink(d, t)} lasts only ${beatsText(lengthOf(d), time)}, but this ${barText} has ${full}. Silence for a whole ${barText} is the ${restLink(semibreve, t)}.`,
+            ? `A ${restLink(d, t)} does last ${beatsText(lengthOf(d), time, t)}, the length of this ${barText}, but a whole ${barText} of silence is always the ${restLink(semibreve, t)}, in every time signature.`
+            : `A ${restLink(d, t)} lasts only ${beatsText(lengthOf(d), time, t)}, but this ${barText} has ${full}. Silence for a whole ${barText} is the ${restLink(semibreve, t)}.`,
       })),
     );
     return {

@@ -1,3 +1,4 @@
+import type { Terminology } from '@/engine/types';
 /**
  * Helpers for building `reason` text (docs/question-payloads.md 1.4).
  *
@@ -70,8 +71,9 @@ const QUARTER_TEXT = ['', '¼', '½', '¾'];
 const THIRD_TEXT = ['', '⅓', '⅔'];
 
 /** `[[crotchet|crotchet]]` or, plural, `[[crotchet|crotchets]]`: the glossary id is the note value. */
-function valueLink(value: Duration['value'], plural: boolean): string {
-  return `[[${value}|${value}${plural ? 's' : ''}]]`;
+function valueLink(value: Duration['value'], plural: boolean, terminology: Terminology = 'uk'): string {
+  // The glossary id is always the UK name; the shown word follows the terminology switch.
+  return `[[${value}|${rhythm.noteValueName({ value, dots: 0 }, terminology)}${plural ? 's' : ''}]]`;
 }
 
 /** The plain note value whose length is exactly `len`, if there is one. */
@@ -113,7 +115,7 @@ function countText(count: Fraction): { text: string; plural: boolean } | null {
  * divides it ("1 demisemiquaver", "3 demisemiquavers"). The singular is used
  * for a count of 1 or less.
  */
-export function beats(len: Fraction, time: TimeSignature): string {
+export function beats(len: Fraction, time: TimeSignature, terminology: Terminology = 'uk'): string {
   const kind = rhythm.metreKind(time);
   // Irregular metres have no felt beat: count the written beat unit.
   const unit: Duration = kind === 'irregular' ? { value: plainValueOf({ n: 1, d: time.beatUnit }) ?? 'crotchet', dots: 0 } : rhythm.beatInfo(time).countUnit;
@@ -122,9 +124,9 @@ export function beats(len: Fraction, time: TimeSignature): string {
   const counted = countText(count);
   if (counted) {
     const { text, plural } = counted;
-    if (kind === 'compound') return `${text} ${valueLink(unit.value, plural)}`;
+    if (kind === 'compound') return `${text} ${valueLink(unit.value, plural, terminology)}`;
     if (unit.value === 'crotchet') return `${text} ${plural ? 'beats' : 'beat'}`;
-    return `${text} ${valueLink(unit.value, false)} ${plural ? 'beats' : 'beat'}`;
+    return `${text} ${valueLink(unit.value, false, terminology)} ${plural ? 'beats' : 'beat'}`;
   }
   // Not a count the reader can say in beats: the smallest note value that divides the length.
   const least = [...rhythm.noteValues()]
@@ -133,7 +135,7 @@ export function beats(len: Fraction, time: TimeSignature): string {
     .find(({ length }) => Number.isInteger((len.n * length.d) / (len.d * length.n)));
   if (least) {
     const n = (len.n * least.length.d) / (len.d * least.length.n);
-    return `${n} ${valueLink(least.value, n > 1)}`;
+    return `${n} ${valueLink(least.value, n > 1, terminology)}`;
   }
   throw new TheoryError(`beats: no way to put ${len.n}/${len.d} of a semibreve into words`);
 }
@@ -143,11 +145,11 @@ export function beats(len: Fraction, time: TimeSignature): string {
  * "[[minim|minim]] beat" in x/2, "[[quaver|quaver]] beat" in x/8 simple time,
  * "dotted [[crotchet|crotchet]] beat" in compound time.
  */
-export function beatName(time: TimeSignature): string {
+export function beatName(time: TimeSignature, terminology: Terminology = 'uk'): string {
   if (rhythm.metreKind(time) === 'irregular') return 'beat';
   const { beat } = rhythm.beatInfo(time);
   const dotted = beat.dots === 1 ? 'dotted ' : '';
-  return beat.value === 'crotchet' && dotted === '' ? 'beat' : `${dotted}${valueLink(beat.value, false)} beat`;
+  return beat.value === 'crotchet' && dotted === '' ? 'beat' : `${dotted}${valueLink(beat.value, false, terminology)} beat`;
 }
 
 /** 1st, 2nd, 3rd, 4th ... */
