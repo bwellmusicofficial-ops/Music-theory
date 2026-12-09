@@ -479,7 +479,8 @@ export function Keyboard({
             className="pointer-events-none absolute inset-x-0 bottom-2 text-center text-xs font-bold"
           >
             {key.pitch.letter}
-            {key.pitch.letter === 'C' ? key.pitch.octave : ''}
+            {/* A real space keeps the visible text ("C 5") inside the key's name, as axe requires. */}
+            {key.pitch.letter === 'C' ? <>{' '}<span className="text-[0.7em]">{key.pitch.octave}</span></> : null}
           </span>
         )}
         {state && <Marker state={state} black={key.black} />}

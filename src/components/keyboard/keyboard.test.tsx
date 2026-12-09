@@ -64,9 +64,11 @@ describe('accessible names and labels', () => {
 
   it('shows labels on white keys only when asked, with the octave on C', () => {
     const { rerender } = render(<Keyboard low={p('C4')} high={p('E4')} />);
-    expect(screen.queryByText('C4')).not.toBeInTheDocument();
+    const cLabel = (_: string, el: Element | null) => el?.getAttribute('aria-hidden') === 'true' && el.textContent === 'C 4';
+    expect(screen.queryByText(cLabel)).not.toBeInTheDocument();
     rerender(<Keyboard low={p('C4')} high={p('E4')} showLabels />);
-    expect(screen.getByText('C4')).toBeInTheDocument();
+    // "C 4" with a real space, so the visible text sits inside the key's name "C 4".
+    expect(screen.getByText(cLabel)).toBeInTheDocument();
     expect(screen.getByText('D')).toBeInTheDocument();
     expect(screen.queryByText('C#')).not.toBeInTheDocument();
   });
