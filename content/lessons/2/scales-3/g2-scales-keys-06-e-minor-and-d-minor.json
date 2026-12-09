@@ -1,0 +1,1462 @@
+{
+  "schemaVersion": 1,
+  "id": "g2-scales-keys-06-e-minor-and-d-minor",
+  "title": "E minor and D minor",
+  "summary": "Build E and D harmonic minor and write their key signatures.",
+  "grade": "2",
+  "unit": "scales-3",
+  "order": 3,
+  "strand": "scales-keys",
+  "skills": [
+    "scales-keys.minor.harmonic",
+    "scales-keys.signature.read-minor",
+    "scales-keys.signature.write"
+  ],
+  "prerequisites": [
+    "g2-scales-keys-05-the-harmonic-minor-scale"
+  ],
+  "estimatedMinutes": 7,
+  "newTerms": [],
+  "status": "draft",
+  "steps": {
+    "hook": {
+      "text": "Two more minor keys. Press play: this is E minor, with its raised 7th. The [[key-signature|key signature]] has just one sharp, F♯. So where does the D♯ near the top come from?",
+      "exhibit": {
+        "kind": "passage",
+        "tempo": 84,
+        "passage": {
+          "clef": "treble",
+          "key": {
+            "tonic": {
+              "letter": "E",
+              "accidental": 0
+            },
+            "mode": "minor"
+          },
+          "time": {
+            "beats": 4,
+            "beatUnit": 4
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "F",
+                      "accidental": 1,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "A",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "D",
+                      "accidental": 1,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "explore": {
+      "text": "E minor uses the notes of G major, starting on E, with F♯. Play E up to E, raising the 7th, D, to D♯. Then try D minor, which has B♭: play D up to D, raising the 7th, C, to C♯.",
+      "instrument": "keyboard",
+      "exhibit": {
+        "kind": "keyboard",
+        "highlight": [
+          "E4",
+          "D4"
+        ],
+        "low": "D4",
+        "high": "E5"
+      },
+      "goal": "Play E up to E and D up to D, each with its 7th raised."
+    },
+    "name": {
+      "cards": [
+        {
+          "text": "E minor is the [[relative-minor|relative minor]] of G major, so its [[key-signature|key signature]] is one sharp, F♯. Raise the 7th note, D, to D♯: E, F♯, G, A, B, C, D♯, E. The D♯ is an [[accidental|accidental]].",
+          "exhibit": {
+            "kind": "passage",
+            "tempo": 84,
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "E",
+                  "accidental": 0
+                },
+                "mode": "minor"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "F",
+                          "accidental": 1,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "A",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "D",
+                          "accidental": 1,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "D",
+                          "accidental": 1,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "A",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "F",
+                          "accidental": 1,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "text": "D minor is the relative minor of F major, so its signature is one flat, B♭. Raise the 7th note, C, to C♯: D, E, F, G, A, B♭, C♯, D. From B♭ up to C♯ is [[three-semitones|three semitones]].",
+          "exhibit": {
+            "kind": "passage",
+            "tempo": 84,
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "D",
+                  "accidental": 0
+                },
+                "mode": "minor"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "D",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "F",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "A",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": -1,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 1,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "D",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 1,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": -1,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "A",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "F",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "D",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "text": "A signature fits two keys. One sharp: G major or E minor. One flat: F major or D minor. No signs: C major or A minor. A raised 7th beside the notes is a clue that the key is minor."
+        }
+      ],
+      "alternative": {
+        "text": "Finding the raised 7th without counting: it is always one [[semitone|semitone]] below the key note. For E minor, go down from E to D♯. For D minor, go down from D to C♯. On the keyboard, it is the key just to the left.",
+        "exhibit": {
+          "kind": "keyboard",
+          "highlight": [
+            "D#4",
+            "E4",
+            "C#4",
+            "D4"
+          ],
+          "low": "C4",
+          "high": "E5"
+        }
+      }
+    },
+    "practice": {
+      "questions": [
+        {
+          "id": "p1-play-e-minor",
+          "type": "play-keyboard",
+          "skill": "scales-keys.minor.harmonic",
+          "prompt": "Play the scale of E harmonic minor, going up.",
+          "hint": "Start on E with F♯ from the [[key-signature|key signature]]. Raise the 7th note, D, by a [[semitone|semitone]].",
+          "source": "generated",
+          "generator": {
+            "id": "play-scale-or-triad",
+            "params": {
+              "ask": "scale",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "forms": [
+                "harmonic"
+              ],
+              "showLabels": true
+            }
+          }
+        },
+        {
+          "id": "p2-play-d-minor",
+          "type": "play-keyboard",
+          "skill": "scales-keys.minor.harmonic",
+          "prompt": "Play the scale of D harmonic minor, going up.",
+          "hint": "Start on D with B♭ from the [[key-signature|key signature]]. Raise the 7th note, C, by a [[semitone|semitone]].",
+          "source": "generated",
+          "generator": {
+            "id": "play-scale-or-triad",
+            "params": {
+              "ask": "scale",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "forms": [
+                "harmonic"
+              ],
+              "showLabels": true
+            }
+          }
+        },
+        {
+          "id": "p3-name-the-minor-key",
+          "type": "multiple-choice",
+          "skill": "scales-keys.signature.read-minor",
+          "prompt": "Which minor key has this [[key-signature|key signature]]?",
+          "hint": "Count the signs. Which major key has them? Then find its relative minor.",
+          "source": "generated",
+          "generator": {
+            "id": "key-facts",
+            "params": {
+              "ask": "name-key",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "options": 3
+            }
+          }
+        },
+        {
+          "id": "p4-write-d-minor",
+          "type": "write-key-signature",
+          "skill": "scales-keys.signature.write",
+          "prompt": "Write the [[key-signature|key signature]] of D minor.",
+          "hint": "D minor shares its signature with F major. How many flats does F major have, and which is it?",
+          "source": "authored",
+          "payload": {
+            "clef": "treble",
+            "key": {
+              "tonic": {
+                "letter": "D",
+                "accidental": 0
+              },
+              "mode": "minor"
+            }
+          }
+        },
+        {
+          "id": "p5-spot-the-wrong-note",
+          "type": "spot-mistake",
+          "skill": "scales-keys.minor.harmonic",
+          "prompt": "This should be a harmonic minor scale, going up. Tap the one wrong note.",
+          "hint": "Check the 7th note for its raised sign. Read every other note against the [[key-signature|key signature]].",
+          "source": "generated",
+          "generator": {
+            "id": "spot-scale-note",
+            "params": {
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "forms": [
+                "harmonic"
+              ],
+              "faults": [
+                "missing-sign",
+                "wrong-letter"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "challenge": {
+      "seconds": 90,
+      "count": 8,
+      "passMark": 0.8,
+      "questions": [
+        {
+          "id": "c1-play-up",
+          "type": "play-keyboard",
+          "skill": "scales-keys.minor.harmonic",
+          "prompt": "Play the harmonic minor scale named, going up.",
+          "hint": "Use the notes of the [[key-signature|key signature]], then raise the 7th note.",
+          "source": "generated",
+          "generator": {
+            "id": "play-scale-or-triad",
+            "params": {
+              "ask": "scale",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "forms": [
+                "harmonic"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c2-play-down",
+          "type": "play-keyboard",
+          "skill": "scales-keys.minor.harmonic",
+          "prompt": "Play the harmonic minor scale named, going down.",
+          "hint": "Start on the high key note. The raised 7th comes first on the way down.",
+          "source": "generated",
+          "generator": {
+            "id": "play-scale-or-triad",
+            "params": {
+              "ask": "scale",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "forms": [
+                "harmonic"
+              ],
+              "direction": "down"
+            }
+          }
+        },
+        {
+          "id": "c3-spot-in-the-treble-clef",
+          "type": "spot-mistake",
+          "skill": "scales-keys.minor.harmonic",
+          "prompt": "This should be a harmonic minor scale, going up. Tap the one wrong note.",
+          "hint": "Check the 7th note first, then the rest against the [[key-signature|key signature]].",
+          "source": "generated",
+          "generator": {
+            "id": "spot-scale-note",
+            "params": {
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "forms": [
+                "harmonic"
+              ],
+              "faults": [
+                "missing-sign",
+                "wrong-letter"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c4-spot-in-the-bass-clef",
+          "type": "spot-mistake",
+          "skill": "scales-keys.minor.harmonic",
+          "prompt": "This scale is in the bass clef. Tap the one wrong note.",
+          "hint": "The signs sit in different places in the bass clef, but they mean the same thing.",
+          "source": "generated",
+          "generator": {
+            "id": "spot-scale-note",
+            "params": {
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "forms": [
+                "harmonic"
+              ],
+              "clef": "bass",
+              "faults": [
+                "missing-sign",
+                "wrong-letter"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c5-write-in-the-treble-clef",
+          "type": "write-key-signature",
+          "skill": "scales-keys.signature.write",
+          "prompt": "Write the [[key-signature|key signature]] of the key named.",
+          "hint": "Which major key shares this signature? Count its sharps or flats.",
+          "source": "generated",
+          "generator": {
+            "id": "write-key-signature",
+            "params": {
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "clefs": [
+                "treble"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c6-write-in-the-bass-clef",
+          "type": "write-key-signature",
+          "skill": "scales-keys.signature.write",
+          "prompt": "This one is in the bass clef. Write the [[key-signature|key signature]] of the key named.",
+          "hint": "Which major key shares this signature? In the bass clef the lines are Good Birds Don't Fly Away.",
+          "source": "generated",
+          "generator": {
+            "id": "write-key-signature",
+            "params": {
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "clefs": [
+                "bass"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c7-name-the-minor-key",
+          "type": "multiple-choice",
+          "skill": "scales-keys.signature.read-minor",
+          "prompt": "Which minor key has this [[key-signature|key signature]]?",
+          "hint": "Count the signs, then find the minor key that shares them.",
+          "source": "generated",
+          "generator": {
+            "id": "key-facts",
+            "params": {
+              "ask": "name-key",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "options": 3
+            }
+          }
+        },
+        {
+          "id": "c8-which-sharps-or-flats",
+          "type": "multiple-choice",
+          "skill": "scales-keys.signature.read-minor",
+          "prompt": "Which sharps or flats are in the key signature of this minor key?",
+          "hint": "Find the relative major, then think of its signature.",
+          "source": "generated",
+          "generator": {
+            "id": "key-facts",
+            "params": {
+              "ask": "accidentals",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "options": 3
+            }
+          }
+        },
+        {
+          "id": "c9-the-step",
+          "type": "multiple-choice",
+          "skill": "scales-keys.minor.harmonic",
+          "prompt": "What is the step between these two notes?",
+          "hint": "Count the keys between the two notes, black ones too.",
+          "source": "generated",
+          "generator": {
+            "id": "tone-or-semitone",
+            "params": {
+              "source": "minor-scale",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "forms": [
+                "harmonic"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c10-which-note",
+          "type": "multiple-choice",
+          "skill": "scales-keys.minor.harmonic",
+          "prompt": "Which note is this degree of the harmonic minor scale?",
+          "hint": "Write out the scale from the key note, raising the 7th.",
+          "source": "generated",
+          "generator": {
+            "id": "key-facts",
+            "params": {
+              "ask": "degree-note",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "forms": [
+                "harmonic"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "recap": {
+      "points": [
+        "E minor has one sharp, F♯, and its raised 7th is D♯. It is the [[relative-minor|relative minor]] of G major.",
+        "D minor has one flat, B♭, and its raised 7th is C♯. It is the relative minor of F major.",
+        "The raised 7th is always one [[semitone|semitone]] below the key note. It is written as an [[accidental|accidental]], not in the [[key-signature|key signature]]."
+      ],
+      "exhibit": {
+        "kind": "passage",
+        "tempo": 84,
+        "passage": {
+          "clef": "treble",
+          "key": {
+            "tonic": {
+              "letter": "D",
+              "accidental": 0
+            },
+            "mode": "minor"
+          },
+          "time": {
+            "beats": 4,
+            "beatUnit": 4
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "D",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "F",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "A",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": -1,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 1,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "D",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 1,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": -1,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "A",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "F",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "D",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

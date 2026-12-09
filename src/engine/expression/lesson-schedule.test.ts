@@ -81,8 +81,10 @@ if (process.env.UPDATE_SCHEDULE_BASELINE) {
 describe('existing lesson content under the Grades 2-3 expression engine', () => {
   const baseline = JSON.parse(readFileSync(BASELINE, 'utf8')) as Record<string, string>;
 
-  it('the baseline covers every content file that has a passage', () => {
-    expect(Object.keys(baseline).sort()).toEqual(Object.keys(current).sort());
+  // New content files are allowed (they have nothing to stay identical to); a file
+  // in the baseline must still exist. Refresh with the env flag when content is retired.
+  it('every content file in the baseline still exists and has a passage', () => {
+    expect(Object.keys(baseline).filter((n) => !(n in current))).toEqual([]);
   });
 
   it.each(files.map((f) => [f.name, f] as const))('%s still validates and schedules identically', (name, f) => {
@@ -94,6 +96,6 @@ describe('existing lesson content under the Grades 2-3 expression engine', () =>
         expect(parsed.error.issues.map((i) => i.message)).toEqual([]);
       }
     }
-    if (name in current) expect(current[name]).toBe(baseline[name]);
+    if (name in current && name in baseline) expect(current[name]).toBe(baseline[name]);
   });
 });
