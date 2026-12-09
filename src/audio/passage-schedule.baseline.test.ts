@@ -172,7 +172,7 @@ function lessonPassages(): { name: string; passage: Passage }[] {
     }
   };
   // Frozen before the Grades 2-3 work: Start here and Grade 1 only, so new grades can add lessons freely.
-  for (const grade of ['start', '1']) walk(join(root, grade));
+  for (const grade of ['1', 'start']) walk(join(root, grade));
   const out: { name: string; passage: Passage }[] = [];
   for (const file of files) {
     const found: Passage[] = [];
