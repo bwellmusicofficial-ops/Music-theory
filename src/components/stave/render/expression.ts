@@ -80,7 +80,10 @@ export function addNoteMarks(vf: VF, note: Note, ev: ScoreEvent, dir: 1 | -1, at
     for (const a of ev.articulations ?? []) {
       const code = ARTICULATION_CODES[a];
       const art = new vf.Articulation(code);
-      art.setPosition(dir === 1 ? vf.Modifier.Position.BELOW : vf.Modifier.Position.ABOVE);
+      // The strong accent (marcato) is always written above the note and never turned
+      // upside down; every other sign goes on the notehead side.
+      const above = a === 'marcato' || dir !== 1;
+      art.setPosition(above ? vf.Modifier.Position.ABOVE : vf.Modifier.Position.BELOW);
       // Above a stem-down note VexFlow sets the sign close to the head: lift it a little.
       const dy = dir === 1 ? 0 : -ARTIC_ABOVE_LIFT;
       classed(art as unknown as Drawable, 'mtn-artic', { ...where, 'data-kind': a }, dy);
