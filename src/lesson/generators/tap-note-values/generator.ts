@@ -1,6 +1,5 @@
 import { z } from 'zod';
 import { TheoryError } from '@/engine/api';
-import { rhythm } from '@/engine/rhythm';
 import type { Bar, Duration, Rng, TimeSignature } from '@/engine/types';
 import { plainDurationSchema } from '@/lesson/questions/face-view/face-schema';
 import type { GeneratedQuestion, QuestionGenerator } from '@/lesson/contracts';

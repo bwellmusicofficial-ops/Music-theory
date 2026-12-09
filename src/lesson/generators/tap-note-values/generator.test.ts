@@ -38,6 +38,20 @@ const PARAM_SETS: { name: string; params: TapNoteValuesParams }[] = [
     name: '2/2 with crotchets',
     params: { time: { beats: 2, beatUnit: 2 }, values: [d('semibreve'), d('minim'), d('crotchet')], bars: 2, bpm: 70 },
   },
+  { name: '2/2 minim pulse', params: { time: { beats: 2, beatUnit: 2 }, values: [d('minim'), d('crotchet'), d('semibreve')], bars: 2, bpm: 60 } },
+  { name: '3/2 with quavers', params: { time: { beats: 3, beatUnit: 2 }, values: [d('semibreve'), d('minim'), d('crotchet'), d('quaver')], bars: 3, bpm: 56 } },
+  { name: '4/2', params: { time: { beats: 4, beatUnit: 2 }, values: [d('semibreve'), d('minim'), d('crotchet')], bars: 4, bpm: 60 } },
+  { name: '3/8 quaver pulse', params: { time: { beats: 3, beatUnit: 8 }, values: [d('crotchet', 1), d('crotchet'), d('quaver'), d('semiquaver')], bars: 3, bpm: 80 } },
+  { name: '6/8', params: { time: { beats: 6, beatUnit: 8 }, values: [d('crotchet', 1), d('crotchet'), d('quaver')], bars: 2, bpm: 56 } },
+  { name: '9/8', params: { time: { beats: 9, beatUnit: 8 }, values: [d('crotchet', 1), d('crotchet'), d('quaver')], require: [d('quaver')], bars: 2, bpm: 50 } },
+  { name: '12/8', params: { time: { beats: 12, beatUnit: 8 }, values: [d('crotchet', 1), d('crotchet'), d('quaver')], bars: 2, bpm: 66 } },
+  {
+    name: '6/8 dotted quaver, semiquaver, quaver',
+    params: { time: { beats: 6, beatUnit: 8 }, values: [d('crotchet', 1), d('quaver', 1), d('semiquaver'), d('quaver')], require: [d('quaver', 1), d('semiquaver')], bars: 2, bpm: 52 },
+  },
+  { name: '2/4 triplets', params: { time: { beats: 2, beatUnit: 4 }, values: [d('crotchet'), d('quaver')], triplets: true, bars: 2, bpm: 66 } },
+  { name: '3/4 triplets', params: { time: { beats: 3, beatUnit: 4 }, values: [d('minim'), d('crotchet'), d('quaver')], triplets: true, bars: 3, bpm: 72 } },
+  { name: '4/4 triplets, optional', params: { time: T44, values: [d('minim'), d('crotchet'), d('quaver')], triplets: true, requireTriplet: false, bars: 2, bpm: 60 } },
   { name: 'one value', params: { time: T44, values: [d('crotchet')], bars: 1, bpm: 120 } },
   {
     name: '4/4 with dotted crotchets and quavers',
@@ -312,4 +326,116 @@ describe('tapNoteValues: 500 seeds', () => {
       }
     });
   }
+});
+
+describe('tapNoteValues: Grade 2 and 3 times, triplets and compound time', () => {
+  const six = { time: { beats: 6, beatUnit: 8 }, values: [d('crotchet', 1), d('crotchet'), d('quaver')], bars: 2, bpm: 56 };
+  const trip = { time: { beats: 3, beatUnit: 4 }, values: [d('crotchet'), d('quaver')], triplets: true, bars: 2, bpm: 66 };
+  const ok = (p: object) => paramsSchema.safeParse(p).success;
+
+  it('accepts the quick-reference examples', () => {
+    expect(ok({ time: { beats: 2, beatUnit: 2 }, values: [d('minim'), d('crotchet'), d('semibreve')], bars: 2, bpm: 60 })).toBe(true);
+    expect(ok({ time: { beats: 2, beatUnit: 4 }, values: [d('crotchet'), d('quaver')], triplets: true, bars: 2, bpm: 66 })).toBe(true);
+    expect(ok({ time: { beats: 6, beatUnit: 8 }, values: [d('crotchet', 1), d('crotchet'), d('quaver')], bars: 2, bpm: 56 })).toBe(true);
+  });
+
+  it('refuses 4/8 (owner ruling 14), irregular time, the breve and the demisemiquaver (rulings 2 and 16)', () => {
+    expect(ok({ ...six, time: { beats: 4, beatUnit: 8 } })).toBe(false);
+    expect(ok({ ...six, time: { beats: 5, beatUnit: 4 }, values: [d('crotchet')], bpm: 80 })).toBe(false);
+    expect(ok({ time: { beats: 4, beatUnit: 2 }, values: [d('breve'), d('minim')], bars: 1, bpm: 60 })).toBe(false);
+    expect(ok({ time: T44, values: [d('crotchet'), d('demisemiquaver'), d('semiquaver'), d('quaver')], bars: 1, bpm: 60 })).toBe(false);
+  });
+
+  it('keeps the tapping speeds of owner ruling 16: compound 50 to 66, triplets 72 or slower', () => {
+    expect([49, 50, 66, 67].map((bpm) => ok({ ...six, bpm }))).toEqual([false, true, true, false]);
+    expect([60, 72, 73].map((bpm) => ok({ ...trip, bpm }))).toEqual([true, true, false]);
+  });
+
+  it('triplets: only in 2/4, 3/4 and 4/4, and `requireTriplet` needs `triplets`', () => {
+    expect(ok({ ...trip, time: { beats: 2, beatUnit: 2 } })).toBe(false);
+    expect(ok({ ...trip, time: { beats: 6, beatUnit: 8 }, bpm: 56 })).toBe(false);
+    expect(ok({ ...trip, time: { beats: 3, beatUnit: 8 }, bpm: 66 })).toBe(false);
+    expect(ok({ time: T44, values: [d('crotchet')], bars: 1, bpm: 60, requireTriplet: false })).toBe(false);
+  });
+
+  it('refuses values that cannot fill a clean bar', () => {
+    expect(ok({ ...six, values: [d('crotchet'), d('minim')] })).toBe(false);
+    expect(ok({ time: { beats: 3, beatUnit: 8 }, values: [d('minim')], bars: 1, bpm: 80 })).toBe(false);
+  });
+
+  it('every triplet is one complete group of three quavers on a crotchet beat, and at least one appears', () => {
+    for (const time of [{ beats: 2, beatUnit: 4 }, { beats: 3, beatUnit: 4 }, T44] as const) {
+      const params = paramsSchema.parse({ ...trip, time, values: [d('minim'), d('crotchet'), d('quaver')] });
+      let groups = 0;
+      for (let seed = 0; seed < 300; seed += 1) {
+        const payload = tapNoteValues.generate(params, createRng(seed), 'uk').payload as TapRhythmPayload;
+        let here = 0;
+        for (const bar of payload.bars) {
+          for (const g of rhythm.tupletGroups(bar)) {
+            expect(g).toMatchObject({ complete: true, actual: 3, normal: 2, unit: 'quaver' });
+            const before = rhythm.eventsLength(bar.events.slice(0, g.from));
+            expect((before.n * 4) % before.d, `${time.beats}/${time.beatUnit} seed ${seed}`).toBe(0);
+            here += 1;
+          }
+        }
+        expect(here, `${time.beats}/${time.beatUnit} seed ${seed}`).toBeGreaterThan(0);
+        groups += here;
+      }
+      expect(groups).toBeGreaterThan(300);
+    }
+  });
+
+  it('a triplet group is one pick, after the plain values, and nothing else is drawn', () => {
+    // Always take the last allowed candidate: a triplet wherever one is allowed.
+    const { rng, picks } = scripted((items) => items.length - 1);
+    const q = tapNoteValues.generate(paramsSchema.parse({ ...trip, time: { beats: 2, beatUnit: 4 } }), rng, 'uk');
+    expect(durations(q.payload as TapRhythmPayload)).toHaveLength(2);
+    const first = picks[0] as { kind: string }[];
+    expect(first.map((c) => c.kind)).toEqual(['note', 'note', 'triplet']);
+    // Offset 0, then offset 1 beat: one pick each; the second bar the same: 4 picks for 12 events.
+    expect(picks).toHaveLength(4);
+    // Half a beat in (after a quaver), a triplet is not offered.
+    const { rng: rng2, picks: picks2 } = scripted((items) => Math.min(1, items.length - 1));
+    tapNoteValues.generate(paramsSchema.parse({ ...trip, time: { beats: 2, beatUnit: 4 }, requireTriplet: false }), rng2, 'uk');
+    expect(picks2[1]).toBeDefined();
+    expect((picks2[1] as { kind: string }[]).map((c) => c.kind)).toEqual(['note']);
+  });
+
+  it('without `triplets` no triplet is offered, so old picks do not move', () => {
+    const { rng, picks } = scripted(() => 0);
+    tapNoteValues.generate({ ...exemplar, require: [] }, rng, 'uk');
+    expect(picks.every((p) => (p as { kind: string }[]).every((c) => c.kind === 'note'))).toBe(true);
+  });
+
+  it('the half-bar rule holds in 4/2 and 12/8 as in 4/4 (owner ruling: a symbol after beat 1 does not cross the middle)', () => {
+    const in42 = scripted(() => 0);
+    tapNoteValues.generate({ time: { beats: 4, beatUnit: 2 }, values: [d('minim'), d('semibreve')], bars: 1, bpm: 60 }, in42.rng, 'uk');
+    // After a minim (beat 2 of 4) a semibreve would cross the middle: only the minim is offered.
+    expect(picked(in42.picks[1])).toEqual(['minim']);
+    const in128 = scripted(() => 0);
+    tapNoteValues.generate({ time: { beats: 12, beatUnit: 8 }, values: [d('crotchet', 1), d('crotchet'), d('quaver')], bars: 1, bpm: 56 }, in128.rng, 'uk');
+    // In 12/8 after a dotted crotchet (beat 2 of 4) the dotted crotchet and the crotchet are fine (they end by beat 3).
+    expect(picked(in128.picks[1])).toEqual(['crotchet', 'crotchet', 'quaver']);
+    const in128b = scripted((_items, call) => (call === 0 ? 1 : 0));
+    tapNoteValues.generate({ time: { beats: 12, beatUnit: 8 }, values: [d('minim', 1), d('crotchet', 1)], bars: 1, bpm: 56 }, in128b.rng, 'uk');
+    // A dotted minim at beat 1 is fine; after a dotted crotchet at beat 1 the dotted minim (beats 2-3) would cross the middle.
+    expect(picked(in128b.picks[0])).toEqual(['minim', 'crotchet']);
+    expect(picked(in128b.picks[1])).toEqual(['crotchet']);
+  });
+
+  it('in compound time a note starts a beat or ends by the next beat: no dotted crotchet on the second quaver', () => {
+    const params = paramsSchema.parse({ ...six, values: [d('crotchet', 1), d('crotchet'), d('quaver')] });
+    for (let seed = 0; seed < 200; seed += 1) {
+      const payload = tapNoteValues.generate(params, createRng(seed), 'uk').payload as TapRhythmPayload;
+      for (const bar of payload.bars) {
+        let at = 0;
+        for (const e of bar.events) {
+          const len = rhythm.durationLength(e.duration);
+          const eighths = (len.n * 8) / len.d;
+          if (at % 3 !== 0) expect((at % 3) + eighths, `seed ${seed}`).toBeLessThanOrEqual(3);
+          at += eighths;
+        }
+      }
+    }
+  });
 });
