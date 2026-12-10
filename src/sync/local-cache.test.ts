@@ -47,6 +47,8 @@ describe('what is sent', () => {
     expect(attemptToWire(attemptEvent(1, { seed: 12 }))?.seed).toBe(12);
     // Every question type is storable since migration 0003.
     expect(attemptToWire(attemptEvent(1, { type: 'find-in-passage' }))?.type).toBe('find-in-passage');
+    // place-notes waits for migration 0006 (PENDING_DB_QUESTION_TYPES): it stays on the device.
+    expect(attemptToWire(attemptEvent(1, { type: 'place-notes' }))).toBeNull();
     expect(attemptToWire(attemptEvent(1, { questionId: 'Has Spaces' }))).toBeNull();
     expect(attemptToWire(attemptEvent(1, { at: '2001-01-01T00:00:00Z' }))).toBeNull();
   });
@@ -61,6 +63,13 @@ describe('what is sent', () => {
     expect(p.attempts).toHaveLength(1);
     expect(p.games).toEqual([{ gameId: 'note-rush', score: 9 }]);
     expect(p.mocks).toEqual([]);
+  });
+
+  it('leaves attempts at a type the database does not hold yet out of the guest payload, and keeps them on the device', () => {
+    const s = new MemoryStorage();
+    put(s, ATTEMPTS_KEY, [attemptEvent(1), attemptEvent(2, { type: 'place-notes' })]);
+    expect(guestPayload(s).attempts.map((a) => a.questionId)).toEqual(['q-1']);
+    expect(JSON.parse(s.getItem(ATTEMPTS_KEY)!)).toHaveLength(2);
   });
 
   it('sends mock results as a grade, a score and per-skill fractions; a test it cannot name is not sent', () => {

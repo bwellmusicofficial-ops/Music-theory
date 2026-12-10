@@ -217,6 +217,18 @@ describe('saving while signed in', () => {
     expect((await remote(server, d)).attempts.map((a) => a.questionId).sort()).toEqual(['q-1', 'q-2', 'q-3', 'q-4']);
   });
 
+  it('keeps an attempt at place-notes on the device (migration 0006 is not applied yet) and still saves the rest', async () => {
+    const server = createServer();
+    const d = createDevice(server);
+    d.engine.signedIn(await d.signUp());
+    d.engine.enqueueAttempt(attemptEvent(1, { type: 'place-notes' }));
+    await flush();
+    expect(d.engine._outbox.size()).toBe(0);
+    d.engine.enqueueAttempt(attemptEvent(2));
+    await flush();
+    expect((await remote(server, d)).attempts.map((a) => a.questionId)).toEqual(['q-2']);
+  });
+
   it('syncs game bests and mock results, and a second device gets them under the keys the games read', async () => {
     const server = createServer();
     const a = createDevice(server);

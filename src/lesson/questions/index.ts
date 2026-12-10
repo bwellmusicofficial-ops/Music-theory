@@ -8,6 +8,7 @@ import { multipleChoice } from './multiple-choice';
 import { noteOnStave } from './note-on-stave';
 import { ordering } from './ordering';
 import { placeBarLines } from './place-bar-lines';
+import { placeNotes } from './place-notes';
 import { playKeyboard } from './play-keyboard';
 import { spotMistake } from './spot-mistake';
 import { tapRhythm } from './tap-rhythm';
@@ -28,4 +29,5 @@ export const questionTypes: QuestionTypeRegistry = {
   'fix-beaming': fixBeaming,
   'write-key-signature': writeKeySignature,
   'find-in-passage': findInPassage,
+  'place-notes': placeNotes,
 };

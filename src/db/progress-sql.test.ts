@@ -7,7 +7,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { userClient } from '@/accounts/test-support/fake-user-client';
 import { QUESTION_TYPES } from '@/lesson/schema';
-import { DB_QUESTION_TYPES } from '@/sync/wire';
+import { DB_QUESTION_TYPES, PENDING_DB_QUESTION_TYPES } from '@/sync/wire';
 import { createHarness, type Harness } from './test-harness';
 
 let h: Harness;
@@ -31,13 +31,14 @@ const KEY = 'user_id,lesson_id,step,question_id,occurred_at';
 const countAs = (uid: string, table: string) => h.asUser(uid, async (s) => Number(await s.scalar(`select count(*) from public.${table}`)));
 
 describe('the database enums and the app agree', () => {
-  it('question_type holds exactly DB_QUESTION_TYPES', async () => {
+  it('question_type holds DB_QUESTION_TYPES, then the types whose migration is pending (0006 is in this test database)', async () => {
     const rows = await h.asOwner((s) => s.q<{ v: string }>(`select unnest(enum_range(null::public.question_type))::text as v`));
-    expect(rows.map((r) => r.v)).toEqual([...DB_QUESTION_TYPES]);
+    expect(rows.map((r) => r.v)).toEqual([...DB_QUESTION_TYPES, ...PENDING_DB_QUESTION_TYPES]);
   });
 
-  it('the app syncs every question type, and the database (0001 plus 0003) holds exactly those', async () => {
-    expect([...DB_QUESTION_TYPES].sort()).toEqual([...QUESTION_TYPES].sort());
+  it('the app and the database (0001, 0003 and 0006) list the same question types; those still pending are not synced', async () => {
+    expect([...DB_QUESTION_TYPES, ...PENDING_DB_QUESTION_TYPES].sort()).toEqual([...QUESTION_TYPES].sort());
+    for (const t of PENDING_DB_QUESTION_TYPES) expect(DB_QUESTION_TYPES as readonly string[]).not.toContain(t);
     const r = await h.asOwner((s) => s.q<{ v: string }>('select unnest(enum_range(null::public.question_type))::text as v'));
     expect(r.map((x) => x.v).sort()).toEqual([...QUESTION_TYPES].sort());
   });

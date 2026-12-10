@@ -17,6 +17,7 @@ const ROOT = join(__dirname, '..', '..');
 export const MIGRATION_PATH = join(ROOT, 'supabase', 'migrations', '0001_init.sql');
 export const THROTTLE_MIGRATION_PATH = join(ROOT, 'supabase', 'migrations', '0002_auth_throttle.sql');
 export const QUESTION_TYPES_MIGRATION_PATH = join(ROOT, 'supabase', 'migrations', '0003_question_types.sql');
+export const PLACE_NOTES_MIGRATION_PATH = join(ROOT, 'supabase', 'migrations', '0006_place_notes.sql');
 export const PROFILE_METADATA_MIGRATION_PATH = join(ROOT, 'supabase', 'migrations', '0004_profile_from_metadata.sql');
 export const SECURITY_HARDENING_MIGRATION_PATH = join(ROOT, 'supabase', 'migrations', '0005_security_hardening.sql');
 export const SEED_PATH = join(ROOT, 'supabase', 'seed', 'blocked_names.sql');
@@ -140,7 +141,7 @@ function makeSession(db: PGlite): Session {
 }
 
 /** Boot PGlite, build the Supabase-shaped environment, apply the migration file as written. */
-export async function createHarness(options: { migrationSql?: string; seed?: boolean; throttle?: boolean; profileMetadata?: boolean } = {}): Promise<Harness> {
+export async function createHarness(options: { migrationSql?: string; seed?: boolean; throttle?: boolean; profileMetadata?: boolean; placeNotes?: boolean } = {}): Promise<Harness> {
   const db = new PGlite();
   await db.waitReady;
   await db.exec(SUPABASE_SHAPE);
@@ -148,6 +149,9 @@ export async function createHarness(options: { migrationSql?: string; seed?: boo
   // 0003 (question types) is applied to the real project, so the harness always mirrors it.
   if (options.migrationSql === undefined) {
     await db.exec(readFileSync(QUESTION_TYPES_MIGRATION_PATH, 'utf8'));
+    // 0006 (place-notes) is about to be applied by the owner; the harness mirrors it so the app's list can be checked against it.
+    // `placeNotes: false` keeps the enum as it was before 0006, for the test of 0006 itself.
+    if (options.placeNotes !== false) await db.exec(readFileSync(PLACE_NOTES_MIGRATION_PATH, 'utf8'));
     if (options.profileMetadata !== false) await db.exec(readFileSync(PROFILE_METADATA_MIGRATION_PATH, 'utf8'));
   }
   if (options.migrationSql === undefined) {

@@ -5,7 +5,7 @@ code and this document disagree, this document wins until the orchestrator
 changes it.
 
 `src/lesson/schema.ts` leaves each question's `payload` as `unknown`. This
-document fixes, for each of the thirteen question types:
+document fixes, for each of the fourteen question types:
 
 - the `Payload` type (what a lesson file or a generator supplies),
 - the `Answer` type (what the component passes to `onAnswer`),
@@ -175,7 +175,7 @@ renderer as lesson text. Every reason follows these rules.
 In the templates, `{...}` is a value to insert. Bar and note numbers shown to
 the learner are 1-based; all indexes in payloads and answers are 0-based.
 
-## 2. The thirteen types
+## 2. The fourteen types
 
 ### 2.1 `multiple-choice`
 
@@ -1325,10 +1325,14 @@ as it did for the 0003 types). B6 adds 0006 to `src/db/test-harness.ts` and
 the "app and database list the same types" test. The mastery tables of
 `docs/mastery-and-retention.md` 8.4 are migration **0007**, not 0006.
 
-Contract and registry changes the orchestrator makes when B6 merges:
-`'place-notes'` in `QUESTION_TYPES` (`src/lesson/schema.ts`), the module in
-`src/lesson/questions/index.ts`, and this row in section 4's quick
-reference: `| place-notes | writes pitches into blanks | { notes } | fraction of blanks | template, plus author's why |`.
+Built by B6: `'place-notes'` is in `QUESTION_TYPES` (`src/lesson/schema.ts`), the
+module is in `src/lesson/questions/index.ts`, and migration 0006 is in
+`src/db/test-harness.ts` (the harness mirrors it). **Syncing is held back until
+the owner applies 0006**: `src/sync/wire.ts` lists the type in
+`PENDING_DB_QUESTION_TYPES`, not in `DB_QUESTION_TYPES`, so attempts at it stay
+on the device and everything else syncs. After 0006 is applied, move the id to
+`DB_QUESTION_TYPES` (and empty the pending list); `src/db/progress-sql.test.ts`
+checks the two lists together against `QUESTION_TYPES` and the database enum.
 
 #### The five tasks
 
@@ -1839,3 +1843,4 @@ minim, crotchet is never produced.
 | `fix-beaming` | joins and splits beams | `{ beams }` | 0 or 1 | template |
 | `write-key-signature` | places sharps or flats | `{ signs }` | 0 or 1 | template |
 | `find-in-passage` | taps every note or bar of a kind | `{ chosen }` | fraction of choices | template |
+| `place-notes` | writes pitches into blanks | `{ notes }` | fraction of blanks | template, plus author's why |
