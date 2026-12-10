@@ -37,7 +37,7 @@ export const paramsSchema: z.ZodType<PlayWrittenNoteParams> = z
     const lo = pitch.stavePosition(p.low, p.clef);
     const hi = pitch.stavePosition(p.high, p.clef);
     for (const [name, pos] of [['low', lo], ['high', hi]] as const) {
-      if (pos < -4 || pos > 12) ctx.addIssue({ code: 'custom', path: [name], message: `\`${name}\` must be within two ledger lines of the stave` });
+      if (pos < -6 || pos > 14) ctx.addIssue({ code: 'custom', path: [name], message: `\`${name}\` must be within three ledger lines of the stave` });
     }
     if (candidatePositions(lo, hi, p.positions).length < 3) {
       ctx.addIssue({ code: 'custom', path: ['positions'], message: 'At least three notes must remain after the `positions` filter' });

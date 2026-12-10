@@ -1,5 +1,6 @@
 import type { GeneratorRegistry } from '@/lesson/contracts';
 import { accidentalLasts } from './accidental-lasts';
+import { chooseClef } from './choose-clef';
 import { chooseNoteValue } from './choose-note-value';
 import { completeTheBar } from './complete-the-bar';
 import { contrastByEar } from './contrast-by-ear';
@@ -13,6 +14,7 @@ import { majorOrMinorByEar } from './major-or-minor-by-ear';
 import { matchNoteValues } from './match-note-values';
 import { nameNoteOnStave } from './name-note-on-stave';
 import { needsAccidental } from './needs-accidental';
+import { octaveTranspose } from './octave-transpose';
 import { orderNoteValues } from './order-note-values';
 import { placeBarLines } from './place-bar-lines';
 import { playScaleOrTriad } from './play-scale-or-triad';
@@ -28,6 +30,7 @@ import { writeKeySignature } from './write-key-signature';
 /** Every question generator, keyed by the id used in lesson files. */
 export const generators: GeneratorRegistry = {
   [accidentalLasts.id]: accidentalLasts,
+  [chooseClef.id]: chooseClef,
   [chooseNoteValue.id]: chooseNoteValue,
   [completeTheBar.id]: completeTheBar,
   [contrastByEar.id]: contrastByEar,
@@ -41,6 +44,7 @@ export const generators: GeneratorRegistry = {
   [matchNoteValues.id]: matchNoteValues,
   [nameNoteOnStave.id]: nameNoteOnStave,
   [needsAccidental.id]: needsAccidental,
+  [octaveTranspose.id]: octaveTranspose,
   [orderNoteValues.id]: orderNoteValues,
   [placeBarLines.id]: placeBarLines,
   [playScaleOrTriad.id]: playScaleOrTriad,

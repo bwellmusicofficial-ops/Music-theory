@@ -51,8 +51,8 @@ export const paramsSchema: z.ZodType<NameNoteOnStaveParams> = z
     const lo = pitch.stavePosition(params.low, params.clef);
     const hi = pitch.stavePosition(params.high, params.clef);
     for (const [name, pos] of [['low', lo], ['high', hi]] as const) {
-      if (pos < -4 || pos > 12) {
-        ctx.addIssue({ code: 'custom', path: [name], message: `\`${name}\` must be within two ledger lines of the stave (position ${pos})` });
+      if (pos < -6 || pos > 14) {
+        ctx.addIssue({ code: 'custom', path: [name], message: `\`${name}\` must be within three ledger lines of the stave (position ${pos})` });
       }
     }
     if (candidatePositions(lo, hi, params.positions).length < 3) {
