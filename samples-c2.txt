@@ -1,0 +1,1244 @@
+
+=== name-note-on-stave treble, F3 to E6 (three ledger lines)
+    {"mode":"identify","clef":"treble","low":{"letter":"F","accidental":0,"octave":3},"high":{"letter":"E","accidental":0,"octave":6}}
+
+-- seed 1: note-on-stave
+   clef treble, E5, stave position 7
+-- seed 2: note-on-stave
+   clef treble, G5, stave position 9
+-- seed 3: note-on-stave
+   clef treble, G5, stave position 9
+-- seed 4: note-on-stave
+   clef treble, D6, stave position 13
+-- seed 5: note-on-stave
+   clef treble, F5, stave position 8
+-- seed 6: note-on-stave
+   clef treble, C5, stave position 5
+-- seed 7: note-on-stave
+   clef treble, F3, stave position -6
+-- seed 8: note-on-stave
+   clef treble, B3, stave position -3
+-- seed 9: note-on-stave
+   clef treble, C4, stave position -2
+-- seed 10: note-on-stave
+   clef treble, B4, stave position 4
+-- seed 11: note-on-stave
+   clef treble, B4, stave position 4
+-- seed 12: note-on-stave
+   clef treble, E4, stave position 0
+-- seed 13: note-on-stave
+   clef treble, C5, stave position 5
+-- seed 14: note-on-stave
+   clef treble, A4, stave position 3
+-- seed 15: note-on-stave
+   clef treble, C4, stave position -2
+-- seed 16: note-on-stave
+   clef treble, E5, stave position 7
+-- seed 17: note-on-stave
+   clef treble, F5, stave position 8
+-- seed 18: note-on-stave
+   clef treble, G4, stave position 2
+-- seed 19: note-on-stave
+   clef treble, G3, stave position -5
+-- seed 20: note-on-stave
+   clef treble, G5, stave position 9
+
+=== name-note-on-stave bass, A1 to G4
+    {"mode":"identify","clef":"bass","low":{"letter":"A","accidental":0,"octave":1},"high":{"letter":"G","accidental":0,"octave":4}}
+
+-- seed 1: note-on-stave
+   clef bass, G3, stave position 7
+-- seed 2: note-on-stave
+   clef bass, B3, stave position 9
+-- seed 3: note-on-stave
+   clef bass, B3, stave position 9
+-- seed 4: note-on-stave
+   clef bass, F4, stave position 13
+-- seed 5: note-on-stave
+   clef bass, A3, stave position 8
+-- seed 6: note-on-stave
+   clef bass, E3, stave position 5
+-- seed 7: note-on-stave
+   clef bass, A1, stave position -6
+-- seed 8: note-on-stave
+   clef bass, D2, stave position -3
+-- seed 9: note-on-stave
+   clef bass, E2, stave position -2
+-- seed 10: note-on-stave
+   clef bass, D3, stave position 4
+-- seed 11: note-on-stave
+   clef bass, D3, stave position 4
+-- seed 12: note-on-stave
+   clef bass, G2, stave position 0
+-- seed 13: note-on-stave
+   clef bass, E3, stave position 5
+-- seed 14: note-on-stave
+   clef bass, C3, stave position 3
+-- seed 15: note-on-stave
+   clef bass, E2, stave position -2
+-- seed 16: note-on-stave
+   clef bass, G3, stave position 7
+-- seed 17: note-on-stave
+   clef bass, A3, stave position 8
+-- seed 18: note-on-stave
+   clef bass, B2, stave position 2
+-- seed 19: note-on-stave
+   clef bass, B1, stave position -5
+-- seed 20: note-on-stave
+   clef bass, B3, stave position 9
+
+=== play-written-note bass, A1 to G4, 2 octaves
+    {"clef":"bass","low":{"letter":"A","accidental":0,"octave":1},"high":{"letter":"G","accidental":0,"octave":4},"octaves":2}
+
+-- seed 1: play-keyboard  "Play this note on the keyboard."
+   clef bass, G3, stave position 7, keyboard C3-C5
+-- seed 2: play-keyboard  "Play this note on the keyboard."
+   clef bass, B3, stave position 9, keyboard C3-C5
+-- seed 3: play-keyboard  "Play this note on the keyboard."
+   clef bass, B3, stave position 9, keyboard C3-C5
+-- seed 4: play-keyboard  "Play this note on the keyboard."
+   clef bass, F4, stave position 13, keyboard C4-C6
+-- seed 5: play-keyboard  "Play this note on the keyboard."
+   clef bass, A3, stave position 8, keyboard C2-C4
+-- seed 6: play-keyboard  "Play this note on the keyboard."
+   clef bass, E3, stave position 5, keyboard C3-C5
+-- seed 7: play-keyboard  "Play this note on the keyboard."
+   clef bass, A1, stave position -6, keyboard C1-C3
+-- seed 8: play-keyboard  "Play this note on the keyboard."
+   clef bass, D2, stave position -3, keyboard C1-C3
+-- seed 9: play-keyboard  "Play this note on the keyboard."
+   clef bass, E2, stave position -2, keyboard C1-C3
+-- seed 10: play-keyboard  "Play this note on the keyboard."
+   clef bass, D3, stave position 4, keyboard C2-C4
+-- seed 11: play-keyboard  "Play this note on the keyboard."
+   clef bass, D3, stave position 4, keyboard C2-C4
+-- seed 12: play-keyboard  "Play this note on the keyboard."
+   clef bass, G2, stave position 0, keyboard C2-C4
+-- seed 13: play-keyboard  "Play this note on the keyboard."
+   clef bass, E3, stave position 5, keyboard C3-C5
+-- seed 14: play-keyboard  "Play this note on the keyboard."
+   clef bass, C3, stave position 3, keyboard C3-C5
+-- seed 15: play-keyboard  "Play this note on the keyboard."
+   clef bass, E2, stave position -2, keyboard C2-C4
+-- seed 16: play-keyboard  "Play this note on the keyboard."
+   clef bass, G3, stave position 7, keyboard C3-C5
+-- seed 17: play-keyboard  "Play this note on the keyboard."
+   clef bass, A3, stave position 8, keyboard C3-C5
+-- seed 18: play-keyboard  "Play this note on the keyboard."
+   clef bass, B2, stave position 2, keyboard C1-C3
+-- seed 19: play-keyboard  "Play this note on the keyboard."
+   clef bass, B1, stave position -5, keyboard C1-C3
+-- seed 20: play-keyboard  "Play this note on the keyboard."
+   clef bass, B3, stave position 9, keyboard C3-C5
+
+=== same-note-other-clef range three-ledger
+    {"range":"three-ledger"}
+
+-- seed 1: multiple-choice  "This note is in bass clef. Which [[stave|stave]] shows the same note in treble clef?"
+   given  bass (C major): F3(6)s
+   a* treble: F3(-6)s
+   b  treble: F4(1)s
+        why not: That is a F, but in a different octave. The shown note is on the fourth line of the bass [[stave|stave]]; the same sound in treble clef is on the third ledger line below the [[stave|stave]].
+   c  treble: D5(6)s
+        why not: That note is on the fourth line of the treble [[stave|stave]], the same place as the shown note, but the clef changes its name. It is D, not F.
+   answer a
+-- seed 2: multiple-choice  "This note is in bass clef. Which [[stave|stave]] shows the same note in treble clef?"
+   given  bass (C major): A3(8)s
+   a  treble: A4(3)s
+        why not: That is a A, but in a different octave. The shown note is on the top line of the bass [[stave|stave]]; the same sound in treble clef is on the second ledger line below the [[stave|stave]].
+   b  treble: F5(8)s
+        why not: That note is on the top line of the treble [[stave|stave]], the same place as the shown note, but the clef changes its name. It is F, not A.
+   c* treble: A3(-4)s
+   answer c
+-- seed 3: multiple-choice  "This note is in bass clef. Which [[stave|stave]] shows the same note in treble clef?"
+   given  bass (C major): F3(6)s
+   a  treble: F4(1)s
+        why not: That is a F, but in a different octave. The shown note is on the fourth line of the bass [[stave|stave]]; the same sound in treble clef is on the third ledger line below the [[stave|stave]].
+   b* treble: F3(-6)s
+   c  treble: D5(6)s
+        why not: That note is on the fourth line of the treble [[stave|stave]], the same place as the shown note, but the clef changes its name. It is D, not F.
+   answer b
+-- seed 4: multiple-choice  "This note is in bass clef. Which [[stave|stave]] shows the same note in treble clef?"
+   given  bass (C major): A3(8)s
+   a  treble: F5(8)s
+        why not: That note is on the top line of the treble [[stave|stave]], the same place as the shown note, but the clef changes its name. It is F, not A.
+   b  treble: A4(3)s
+        why not: That is a A, but in a different octave. The shown note is on the top line of the bass [[stave|stave]]; the same sound in treble clef is on the second ledger line below the [[stave|stave]].
+   c* treble: A3(-4)s
+   answer c
+-- seed 5: multiple-choice  "This note is in bass clef. Which [[stave|stave]] shows the same note in treble clef?"
+   given  bass (C major): E4(12)s
+   a  treble: E5(7)s
+        why not: That is a E, but in a different octave. The shown note is on the second ledger line above the [[stave|stave]] of the bass [[stave|stave]]; the same sound in treble clef is on the bottom line.
+   b  treble: C6(12)s
+        why not: That note is on the second ledger line above the [[stave|stave]] of the treble [[stave|stave]], the same place as the shown note, but the clef changes its name. It is C, not E.
+   c* treble: E4(0)s
+   answer c
+-- seed 6: multiple-choice  "This note is in bass clef. Which [[stave|stave]] shows the same note in treble clef?"
+   given  bass (C major): F3(6)s
+   a  treble: F4(1)s
+        why not: That is a F, but in a different octave. The shown note is on the fourth line of the bass [[stave|stave]]; the same sound in treble clef is on the third ledger line below the [[stave|stave]].
+   b* treble: F3(-6)s
+   c  treble: D5(6)s
+        why not: That note is on the fourth line of the treble [[stave|stave]], the same place as the shown note, but the clef changes its name. It is D, not F.
+   answer b
+-- seed 7: multiple-choice  "This note is in treble clef. Which [[stave|stave]] shows the same note in bass clef?"
+   given  treble (C major): F3(-6)s
+   a* bass: F3(6)s
+   b  bass: A1(-6)s
+        why not: That note is on the third ledger line below the [[stave|stave]] of the bass [[stave|stave]], the same place as the shown note, but the clef changes its name. It is A, not F.
+   c  bass: F4(13)s
+        why not: That is a F, but in a different octave. The shown note is on the third ledger line below the [[stave|stave]] of the treble [[stave|stave]]; the same sound in bass clef is on the fourth line.
+   answer a
+-- seed 8: multiple-choice  "This note is in treble clef. Which [[stave|stave]] shows the same note in bass clef?"
+   given  treble (C major): D4(-1)s
+   a  bass: D3(4)s
+        why not: That is a D, but in a different octave. The shown note is just below the bottom line of the treble [[stave|stave]]; the same sound in bass clef is just above the first ledger line above the [[stave|stave]].
+   b  bass: F2(-1)s
+        why not: That note is just below the bottom line of the bass [[stave|stave]], the same place as the shown note, but the clef changes its name. It is F, not D.
+   c* bass: D4(11)s
+   answer c
+-- seed 9: multiple-choice  "This note is in treble clef. Which [[stave|stave]] shows the same note in bass clef?"
+   given  treble (C major): F4(1)s
+   a  bass: F3(6)s
+        why not: That is a F, but in a different octave. The shown note is in the bottom space of the treble [[stave|stave]]; the same sound in bass clef is just above the second ledger line above the [[stave|stave]].
+   b  bass: A2(1)s
+        why not: That note is in the bottom space of the bass [[stave|stave]], the same place as the shown note, but the clef changes its name. It is A, not F.
+   c* bass: F4(13)s
+   answer c
+-- seed 10: multiple-choice  "This note is in bass clef. Which [[stave|stave]] shows the same note in treble clef?"
+   given  bass (C major): G4(14)s
+   a* treble: G4(2)s
+   b  treble: E6(14)s
+        why not: That note is on the third ledger line above the [[stave|stave]] of the treble [[stave|stave]], the same place as the shown note, but the clef changes its name. It is E, not G.
+   c  treble: G5(9)s
+        why not: That is a G, but in a different octave. The shown note is on the third ledger line above the [[stave|stave]] of the bass [[stave|stave]]; the same sound in treble clef is on the second line.
+   answer a
+-- seed 11: multiple-choice  "This note is in bass clef. Which [[stave|stave]] shows the same note in treble clef?"
+   given  bass (C major): C4(10)s
+   a* treble: C4(-2)s
+   b  treble: C5(5)s
+        why not: That is a C, but in a different octave. The shown note is on the first ledger line above the [[stave|stave]] of the bass [[stave|stave]]; the same sound in treble clef is on the first ledger line below the [[stave|stave]].
+   c  treble: A5(10)s
+        why not: That note is on the first ledger line above the [[stave|stave]] of the treble [[stave|stave]], the same place as the shown note, but the clef changes its name. It is A, not C.
+   answer a
+-- seed 12: multiple-choice  "This note is in treble clef. Which [[stave|stave]] shows the same note in bass clef?"
+   given  treble (C major): F3(-6)s
+   a* bass: F3(6)s
+   b  bass: F4(13)s
+        why not: That is a F, but in a different octave. The shown note is on the third ledger line below the [[stave|stave]] of the treble [[stave|stave]]; the same sound in bass clef is on the fourth line.
+   c  bass: A1(-6)s
+        why not: That note is on the third ledger line below the [[stave|stave]] of the bass [[stave|stave]], the same place as the shown note, but the clef changes its name. It is A, not F.
+   answer a
+-- seed 13: multiple-choice  "This note is in bass clef. Which [[stave|stave]] shows the same note in treble clef?"
+   given  bass (C major): B3(9)s
+   a  treble: G5(9)s
+        why not: That note is just above the top line of the treble [[stave|stave]], the same place as the shown note, but the clef changes its name. It is G, not B.
+   b  treble: B4(4)s
+        why not: That is a B, but in a different octave. The shown note is just above the top line of the bass [[stave|stave]]; the same sound in treble clef is just below the first ledger line below the [[stave|stave]].
+   c* treble: B3(-3)s
+   answer c
+-- seed 14: multiple-choice  "This note is in treble clef. Which [[stave|stave]] shows the same note in bass clef?"
+   given  treble (C major): B3(-3)s
+   a  bass: B2(2)s
+        why not: That is a B, but in a different octave. The shown note is just below the first ledger line below the [[stave|stave]] of the treble [[stave|stave]]; the same sound in bass clef is just above the top line.
+   b* bass: B3(9)s
+   c  bass: D2(-3)s
+        why not: That note is just below the first ledger line below the [[stave|stave]] of the bass [[stave|stave]], the same place as the shown note, but the clef changes its name. It is D, not B.
+   answer b
+-- seed 15: multiple-choice  "This note is in treble clef. Which [[stave|stave]] shows the same note in bass clef?"
+   given  treble (C major): B3(-3)s
+   a  bass: B2(2)s
+        why not: That is a B, but in a different octave. The shown note is just below the first ledger line below the [[stave|stave]] of the treble [[stave|stave]]; the same sound in bass clef is just above the top line.
+   b* bass: B3(9)s
+   c  bass: D2(-3)s
+        why not: That note is just below the first ledger line below the [[stave|stave]] of the bass [[stave|stave]], the same place as the shown note, but the clef changes its name. It is D, not B.
+   answer b
+-- seed 16: multiple-choice  "This note is in bass clef. Which [[stave|stave]] shows the same note in treble clef?"
+   given  bass (C major): G3(7)s
+   a  treble: E5(7)s
+        why not: That note is in the top space of the treble [[stave|stave]], the same place as the shown note, but the clef changes its name. It is E, not G.
+   b* treble: G3(-5)s
+   c  treble: G4(2)s
+        why not: That is a G, but in a different octave. The shown note is in the top space of the bass [[stave|stave]]; the same sound in treble clef is just below the second ledger line below the [[stave|stave]].
+   answer b
+-- seed 17: multiple-choice  "This note is in bass clef. Which [[stave|stave]] shows the same note in treble clef?"
+   given  bass (C major): G3(7)s
+   a  treble: G4(2)s
+        why not: That is a G, but in a different octave. The shown note is in the top space of the bass [[stave|stave]]; the same sound in treble clef is just below the second ledger line below the [[stave|stave]].
+   b* treble: G3(-5)s
+   c  treble: E5(7)s
+        why not: That note is in the top space of the treble [[stave|stave]], the same place as the shown note, but the clef changes its name. It is E, not G.
+   answer b
+-- seed 18: multiple-choice  "This note is in treble clef. Which [[stave|stave]] shows the same note in bass clef?"
+   given  treble (C major): D4(-1)s
+   a  bass: D3(4)s
+        why not: That is a D, but in a different octave. The shown note is just below the bottom line of the treble [[stave|stave]]; the same sound in bass clef is just above the first ledger line above the [[stave|stave]].
+   b* bass: D4(11)s
+   c  bass: F2(-1)s
+        why not: That note is just below the bottom line of the bass [[stave|stave]], the same place as the shown note, but the clef changes its name. It is F, not D.
+   answer b
+-- seed 19: multiple-choice  "This note is in treble clef. Which [[stave|stave]] shows the same note in bass clef?"
+   given  treble (C major): A3(-4)s
+   a* bass: A3(8)s
+   b  bass: A2(1)s
+        why not: That is a A, but in a different octave. The shown note is on the second ledger line below the [[stave|stave]] of the treble [[stave|stave]]; the same sound in bass clef is on the top line.
+   c  bass: C2(-4)s
+        why not: That note is on the second ledger line below the [[stave|stave]] of the bass [[stave|stave]], the same place as the shown note, but the clef changes its name. It is C, not A.
+   answer a
+-- seed 20: multiple-choice  "This note is in bass clef. Which [[stave|stave]] shows the same note in treble clef?"
+   given  bass (C major): B3(9)s
+   a  treble: B4(4)s
+        why not: That is a B, but in a different octave. The shown note is just above the top line of the bass [[stave|stave]]; the same sound in treble clef is just below the first ledger line below the [[stave|stave]].
+   b* treble: B3(-3)s
+   c  treble: G5(9)s
+        why not: That note is just above the top line of the treble [[stave|stave]], the same place as the shown note, but the clef changes its name. It is G, not B.
+   answer b
+
+=== same-note-other-clef ask higher
+    {"ask":"higher"}
+
+-- seed 1: multiple-choice  "Which of these notes sounds higher?"
+   a* treble: D5(6)s
+   b  bass: C2(-4)s
+        why not: That note is C, on the second ledger line below the [[stave|stave]] of the bass [[stave|stave]]. The other is D, which is higher.
+   answer a
+-- seed 2: multiple-choice  "Which of these notes sounds higher?"
+   a  bass: A2(1)s
+        why not: That note is A, in the bottom space of the bass [[stave|stave]]. The other is F, which is higher.
+   b* treble: F5(8)s
+   answer b
+-- seed 3: multiple-choice  "Which of these notes sounds higher?"
+   a  bass: C2(-4)s
+        why not: That note is C, on the second ledger line below the [[stave|stave]] of the bass [[stave|stave]]. The other is F, which is higher.
+   b* treble: F5(8)s
+   answer b
+-- seed 4: multiple-choice  "Which of these notes sounds higher?"
+   a  bass: A2(1)s
+        why not: That note is A, in the bottom space of the bass [[stave|stave]]. The other is B, which is higher.
+   b* treble: B5(11)s
+   answer b
+-- seed 5: multiple-choice  "Which of these notes sounds higher?"
+   a  bass: B3(9)s
+        why not: That note is B, just above the top line of the bass [[stave|stave]]. The other is E, which is higher.
+   b* treble: E5(7)s
+   answer b
+-- seed 6: multiple-choice  "Which of these notes sounds higher?"
+   a* treble: B4(4)s
+   b  bass: C2(-4)s
+        why not: That note is C, on the second ledger line below the [[stave|stave]] of the bass [[stave|stave]]. The other is B, which is higher.
+   answer a
+-- seed 7: multiple-choice  "Which of these notes sounds higher?"
+   a* treble: A3(-4)s
+   b  bass: C2(-4)s
+        why not: That note is C, on the second ledger line below the [[stave|stave]] of the bass [[stave|stave]]. The other is A, which is higher.
+   answer a
+-- seed 8: multiple-choice  "Which of these notes sounds higher?"
+   a  bass: F3(6)s
+        why not: That note is F, on the fourth line of the bass [[stave|stave]]. The other is C, which is higher.
+   b* treble: C4(-2)s
+   answer b
+-- seed 9: multiple-choice  "Which of these notes sounds higher?"
+   a  bass: B3(9)s
+        why not: That note is B, just above the top line of the bass [[stave|stave]]. The other is D, which is higher.
+   b* treble: D4(-1)s
+   answer b
+-- seed 10: multiple-choice  "Which of these notes sounds higher?"
+   a* treble: B4(4)s
+   b  bass: D4(11)s
+        why not: That note is D, just above the first ledger line above the [[stave|stave]] of the bass [[stave|stave]]. The other is B, which is higher.
+   answer a
+-- seed 11: multiple-choice  "Which of these notes sounds higher?"
+   a* treble: B4(4)s
+   b  bass: E3(5)s
+        why not: That note is E, in the third space of the bass [[stave|stave]]. The other is B, which is higher.
+   answer a
+-- seed 12: multiple-choice  "Which of these notes sounds higher?"
+   a* treble: E4(0)s
+   b  bass: D2(-3)s
+        why not: That note is D, just below the first ledger line below the [[stave|stave]] of the bass [[stave|stave]]. The other is E, which is higher.
+   answer a
+-- seed 13: multiple-choice  "Which of these notes sounds higher?"
+   a  bass: B2(2)s
+        why not: That note is B, on the second line of the bass [[stave|stave]]. The other is C, which is higher.
+   b* treble: C5(5)s
+   answer b
+-- seed 14: multiple-choice  "Which of these notes sounds higher?"
+   a* treble: A4(3)s
+   b  bass: C3(3)s
+        why not: That note is C, in the second space of the bass [[stave|stave]]. The other is A, which is higher.
+   answer a
+-- seed 15: multiple-choice  "Which of these notes sounds higher?"
+   a  bass: B2(2)s
+        why not: That note is B, on the second line of the bass [[stave|stave]]. The other is E, which is higher.
+   b* treble: E4(0)s
+   answer b
+-- seed 16: multiple-choice  "Which of these notes sounds higher?"
+   a* treble: D5(6)s
+   b  bass: E2(-2)s
+        why not: That note is E, on the first ledger line below the [[stave|stave]] of the bass [[stave|stave]]. The other is D, which is higher.
+   answer a
+-- seed 17: multiple-choice  "Which of these notes sounds higher?"
+   a* treble: E5(7)s
+   b  bass: F2(-1)s
+        why not: That note is F, just below the bottom line of the bass [[stave|stave]]. The other is E, which is higher.
+   answer a
+-- seed 18: multiple-choice  "Which of these notes sounds higher?"
+   a* treble: G4(2)s
+   b  bass: F3(6)s
+        why not: That note is F, on the fourth line of the bass [[stave|stave]]. The other is G, which is higher.
+   answer a
+-- seed 19: multiple-choice  "Which of these notes sounds higher?"
+   a  bass: A2(1)s
+        why not: That note is A2, in the bottom space of the bass [[stave|stave]]. The other is A3, which is higher.
+   b* treble: A3(-4)s
+   answer b
+-- seed 20: multiple-choice  "Which of these notes sounds higher?"
+   a* treble: F5(8)s
+   b  bass: B2(2)s
+        why not: That note is B, on the second line of the bass [[stave|stave]]. The other is F, which is higher.
+   answer a
+
+=== same-note-other-clef ask higher, three-ledger
+    {"ask":"higher","range":"three-ledger"}
+
+-- seed 1: multiple-choice  "Which of these notes sounds higher?"
+   a* treble: E5(7)s
+   b  bass: A1(-6)s
+        why not: That note is A, on the third ledger line below the [[stave|stave]] of the bass [[stave|stave]]. The other is E, which is higher.
+   answer a
+-- seed 2: multiple-choice  "Which of these notes sounds higher?"
+   a  bass: G2(0)s
+        why not: That note is G2, on the bottom line of the bass [[stave|stave]]. The other is G5, which is higher.
+   b* treble: G5(9)s
+   answer b
+-- seed 3: multiple-choice  "Which of these notes sounds higher?"
+   a  bass: A1(-6)s
+        why not: That note is A, on the third ledger line below the [[stave|stave]] of the bass [[stave|stave]]. The other is G, which is higher.
+   b* treble: G5(9)s
+   answer b
+-- seed 4: multiple-choice  "Which of these notes sounds higher?"
+   a  bass: G2(0)s
+        why not: That note is G, on the bottom line of the bass [[stave|stave]]. The other is D, which is higher.
+   b* treble: D6(13)s
+   answer b
+-- seed 5: multiple-choice  "Which of these notes sounds higher?"
+   a  bass: C4(10)s
+        why not: That note is C, on the first ledger line above the [[stave|stave]] of the bass [[stave|stave]]. The other is F, which is higher.
+   b* treble: F5(8)s
+   answer b
+-- seed 6: multiple-choice  "Which of these notes sounds higher?"
+   a* treble: C5(5)s
+   b  bass: A1(-6)s
+        why not: That note is A, on the third ledger line below the [[stave|stave]] of the bass [[stave|stave]]. The other is C, which is higher.
+   answer a
+-- seed 7: multiple-choice  "Which of these notes sounds higher?"
+   a* treble: F3(-6)s
+   b  bass: B1(-5)s
+        why not: That note is B, just below the second ledger line below the [[stave|stave]] of the bass [[stave|stave]]. The other is F, which is higher.
+   answer a
+-- seed 8: multiple-choice  "Which of these notes sounds higher?"
+   a  bass: F3(6)s
+        why not: That note is F, on the fourth line of the bass [[stave|stave]]. The other is B, which is higher.
+   b* treble: B3(-3)s
+   answer b
+-- seed 9: multiple-choice  "Which of these notes sounds higher?"
+   a  treble: C4(-2)s
+        why not: That note is C, on the first ledger line below the [[stave|stave]] of the treble [[stave|stave]]. The other is E, which is higher.
+   b* bass: E4(12)s
+   answer b
+-- seed 10: multiple-choice  "Which of these notes sounds higher?"
+   a* treble: B4(4)s
+   b  bass: F4(13)s
+        why not: That note is F, just above the second ledger line above the [[stave|stave]] of the bass [[stave|stave]]. The other is B, which is higher.
+   answer a
+-- seed 11: multiple-choice  "Which of these notes sounds higher?"
+   a* treble: B4(4)s
+   b  bass: E3(5)s
+        why not: That note is E, in the third space of the bass [[stave|stave]]. The other is B, which is higher.
+   answer a
+-- seed 12: multiple-choice  "Which of these notes sounds higher?"
+   a* treble: E4(0)s
+   b  bass: B1(-5)s
+        why not: That note is B, just below the second ledger line below the [[stave|stave]] of the bass [[stave|stave]]. The other is E, which is higher.
+   answer a
+-- seed 13: multiple-choice  "Which of these notes sounds higher?"
+   a  bass: A2(1)s
+        why not: That note is A, in the bottom space of the bass [[stave|stave]]. The other is C, which is higher.
+   b* treble: C5(5)s
+   answer b
+-- seed 14: multiple-choice  "Which of these notes sounds higher?"
+   a* treble: A4(3)s
+   b  bass: B2(2)s
+        why not: That note is B, on the second line of the bass [[stave|stave]]. The other is A, which is higher.
+   answer a
+-- seed 15: multiple-choice  "Which of these notes sounds higher?"
+   a  bass: B2(2)s
+        why not: That note is B, on the second line of the bass [[stave|stave]]. The other is C, which is higher.
+   b* treble: C4(-2)s
+   answer b
+-- seed 16: multiple-choice  "Which of these notes sounds higher?"
+   a* treble: E5(7)s
+   b  bass: D2(-3)s
+        why not: That note is D, just below the first ledger line below the [[stave|stave]] of the bass [[stave|stave]]. The other is E, which is higher.
+   answer a
+-- seed 17: multiple-choice  "Which of these notes sounds higher?"
+   a* treble: F5(8)s
+   b  bass: E2(-2)s
+        why not: That note is E, on the first ledger line below the [[stave|stave]] of the bass [[stave|stave]]. The other is F, which is higher.
+   answer a
+-- seed 18: multiple-choice  "Which of these notes sounds higher?"
+   a* treble: G4(2)s
+   b  bass: F3(6)s
+        why not: That note is F, on the fourth line of the bass [[stave|stave]]. The other is G, which is higher.
+   answer a
+-- seed 19: multiple-choice  "Which of these notes sounds higher?"
+   a  bass: G2(0)s
+        why not: That note is G2, on the bottom line of the bass [[stave|stave]]. The other is G3, which is higher.
+   b* treble: G3(-5)s
+   answer b
+-- seed 20: multiple-choice  "Which of these notes sounds higher?"
+   a* treble: G5(9)s
+   b  bass: B2(2)s
+        why not: That note is B, on the second line of the bass [[stave|stave]]. The other is G, which is higher.
+   answer a
+
+=== choose-clef
+    {}
+
+-- seed 1: multiple-choice  "Which [[stave|stave]] shows the note C?"
+   a  treble: A3(-4)s
+        why not: With a treble clef, the note on the second ledger line below the [[stave|stave]] is A, not C. The bass clef makes it C.
+   b* bass: C2(-4)s
+   answer b
+-- seed 2: multiple-choice  "Which [[stave|stave]] shows the note A?"
+   a  treble: F4(1)s
+        why not: With a treble clef, the note in the bottom space is F, not A. The bass clef makes it A.
+   b* bass: A2(1)s
+   answer b
+-- seed 3: multiple-choice  "Which [[stave|stave]] shows the note C?"
+   a  treble: A3(-4)s
+        why not: With a treble clef, the note on the second ledger line below the [[stave|stave]] is A, not C. The bass clef makes it C.
+   b* bass: C2(-4)s
+   answer b
+-- seed 4: multiple-choice  "Which [[stave|stave]] shows the note A?"
+   a  treble: F4(1)s
+        why not: With a treble clef, the note in the bottom space is F, not A. The bass clef makes it A.
+   b* bass: A2(1)s
+   answer b
+-- seed 5: multiple-choice  "Which [[stave|stave]] shows the note B?"
+   a  treble: G5(9)s
+        why not: With a treble clef, the note just above the top line is G, not B. The bass clef makes it B.
+   b* bass: B3(9)s
+   answer b
+-- seed 6: multiple-choice  "Which [[stave|stave]] shows the note C?"
+   a  treble: A3(-4)s
+        why not: With a treble clef, the note on the second ledger line below the [[stave|stave]] is A, not C. The bass clef makes it C.
+   b* bass: C2(-4)s
+   answer b
+-- seed 7: multiple-choice  "Which [[stave|stave]] shows the note B?"
+   a* treble: B3(-3)s
+   b  bass: D2(-3)s
+        why not: With a bass clef, the note just below the first ledger line below the [[stave|stave]] is D, not B. The treble clef makes it B.
+   answer a
+-- seed 8: multiple-choice  "Which [[stave|stave]] shows the note D?"
+   a* treble: D5(6)s
+   b  bass: F3(6)s
+        why not: With a bass clef, the note on the fourth line is F, not D. The treble clef makes it D.
+   answer a
+-- seed 9: multiple-choice  "Which [[stave|stave]] shows the note A?"
+   a* treble: A5(10)s
+   b  bass: C4(10)s
+        why not: With a bass clef, the note on the first ledger line above the [[stave|stave]] is C, not A. The treble clef makes it A.
+   answer a
+-- seed 10: multiple-choice  "Which [[stave|stave]] shows the note D?"
+   a  treble: B5(11)s
+        why not: With a treble clef, the note just above the first ledger line above the [[stave|stave]] is B, not D. The bass clef makes it D.
+   b* bass: D4(11)s
+   answer b
+-- seed 11: multiple-choice  "Which [[stave|stave]] shows the note E?"
+   a  treble: C5(5)s
+        why not: With a treble clef, the note in the third space is C, not E. The bass clef makes it E.
+   b* bass: E3(5)s
+   answer b
+-- seed 12: multiple-choice  "Which [[stave|stave]] shows the note B?"
+   a* treble: B3(-3)s
+   b  bass: D2(-3)s
+        why not: With a bass clef, the note just below the first ledger line below the [[stave|stave]] is D, not B. The treble clef makes it B.
+   answer a
+-- seed 13: multiple-choice  "Which [[stave|stave]] shows the note B?"
+   a  treble: G4(2)s
+        why not: With a treble clef, the note on the second line is G, not B. The bass clef makes it B.
+   b* bass: B2(2)s
+   answer b
+-- seed 14: multiple-choice  "Which [[stave|stave]] shows the note A?"
+   a* treble: A4(3)s
+   b  bass: C3(3)s
+        why not: With a bass clef, the note in the second space is C, not A. The treble clef makes it A.
+   answer a
+-- seed 15: multiple-choice  "Which [[stave|stave]] shows the note G?"
+   a* treble: G4(2)s
+   b  bass: B2(2)s
+        why not: With a bass clef, the note on the second line is B, not G. The treble clef makes it G.
+   answer a
+-- seed 16: multiple-choice  "Which [[stave|stave]] shows the note E?"
+   a  treble: C4(-2)s
+        why not: With a treble clef, the note on the first ledger line below the [[stave|stave]] is C, not E. The bass clef makes it E.
+   b* bass: E2(-2)s
+   answer b
+-- seed 17: multiple-choice  "Which [[stave|stave]] shows the note F?"
+   a  treble: D4(-1)s
+        why not: With a treble clef, the note just below the bottom line is D, not F. The bass clef makes it F.
+   b* bass: F2(-1)s
+   answer b
+-- seed 18: multiple-choice  "Which [[stave|stave]] shows the note D?"
+   a* treble: D5(6)s
+   b  bass: F3(6)s
+        why not: With a bass clef, the note on the fourth line is F, not D. The treble clef makes it D.
+   answer a
+-- seed 19: multiple-choice  "Which [[stave|stave]] shows the note F?"
+   a* treble: F4(1)s
+   b  bass: A2(1)s
+        why not: With a bass clef, the note in the bottom space is A, not F. The treble clef makes it F.
+   answer a
+-- seed 20: multiple-choice  "Which [[stave|stave]] shows the note B?"
+   a  treble: G4(2)s
+        why not: With a treble clef, the note on the second line is G, not B. The bass clef makes it B.
+   b* bass: B2(2)s
+   answer b
+
+=== choose-clef three-ledger
+    {"range":"three-ledger"}
+
+-- seed 1: multiple-choice  "Which [[stave|stave]] shows the note A?"
+   a  treble: F3(-6)s
+        why not: With a treble clef, the note on the third ledger line below the [[stave|stave]] is F, not A. The bass clef makes it A.
+   b* bass: A1(-6)s
+   answer b
+-- seed 2: multiple-choice  "Which [[stave|stave]] shows the note G?"
+   a  treble: E4(0)s
+        why not: With a treble clef, the note on the bottom line is E, not G. The bass clef makes it G.
+   b* bass: G2(0)s
+   answer b
+-- seed 3: multiple-choice  "Which [[stave|stave]] shows the note A?"
+   a  treble: F3(-6)s
+        why not: With a treble clef, the note on the third ledger line below the [[stave|stave]] is F, not A. The bass clef makes it A.
+   b* bass: A1(-6)s
+   answer b
+-- seed 4: multiple-choice  "Which [[stave|stave]] shows the note G?"
+   a  treble: E4(0)s
+        why not: With a treble clef, the note on the bottom line is E, not G. The bass clef makes it G.
+   b* bass: G2(0)s
+   answer b
+-- seed 5: multiple-choice  "Which [[stave|stave]] shows the note C?"
+   a  treble: A5(10)s
+        why not: With a treble clef, the note on the first ledger line above the [[stave|stave]] is A, not C. The bass clef makes it C.
+   b* bass: C4(10)s
+   answer b
+-- seed 6: multiple-choice  "Which [[stave|stave]] shows the note A?"
+   a  treble: F3(-6)s
+        why not: With a treble clef, the note on the third ledger line below the [[stave|stave]] is F, not A. The bass clef makes it A.
+   b* bass: A1(-6)s
+   answer b
+-- seed 7: multiple-choice  "Which [[stave|stave]] shows the note G?"
+   a* treble: G3(-5)s
+   b  bass: B1(-5)s
+        why not: With a bass clef, the note just below the second ledger line below the [[stave|stave]] is B, not G. The treble clef makes it G.
+   answer a
+-- seed 8: multiple-choice  "Which [[stave|stave]] shows the note E?"
+   a* treble: E5(7)s
+   b  bass: G3(7)s
+        why not: With a bass clef, the note in the top space is G, not E. The treble clef makes it E.
+   answer a
+-- seed 9: multiple-choice  "Which [[stave|stave]] shows the note B?"
+   a* treble: B5(11)s
+   b  bass: D4(11)s
+        why not: With a bass clef, the note just above the first ledger line above the [[stave|stave]] is D, not B. The treble clef makes it B.
+   answer a
+-- seed 10: multiple-choice  "Which [[stave|stave]] shows the note F?"
+   a  treble: D6(13)s
+        why not: With a treble clef, the note just above the second ledger line above the [[stave|stave]] is D, not F. The bass clef makes it F.
+   b* bass: F4(13)s
+   answer b
+-- seed 11: multiple-choice  "Which [[stave|stave]] shows the note E?"
+   a  treble: C5(5)s
+        why not: With a treble clef, the note in the third space is C, not E. The bass clef makes it E.
+   b* bass: E3(5)s
+   answer b
+-- seed 12: multiple-choice  "Which [[stave|stave]] shows the note G?"
+   a* treble: G3(-5)s
+   b  bass: B1(-5)s
+        why not: With a bass clef, the note just below the second ledger line below the [[stave|stave]] is B, not G. The treble clef makes it G.
+   answer a
+-- seed 13: multiple-choice  "Which [[stave|stave]] shows the note A?"
+   a  treble: F4(1)s
+        why not: With a treble clef, the note in the bottom space is F, not A. The bass clef makes it A.
+   b* bass: A2(1)s
+   answer b
+-- seed 14: multiple-choice  "Which [[stave|stave]] shows the note G?"
+   a* treble: G4(2)s
+   b  bass: B2(2)s
+        why not: With a bass clef, the note on the second line is B, not G. The treble clef makes it G.
+   answer a
+-- seed 15: multiple-choice  "Which [[stave|stave]] shows the note G?"
+   a* treble: G4(2)s
+   b  bass: B2(2)s
+        why not: With a bass clef, the note on the second line is B, not G. The treble clef makes it G.
+   answer a
+-- seed 16: multiple-choice  "Which [[stave|stave]] shows the note D?"
+   a  treble: B3(-3)s
+        why not: With a treble clef, the note just below the first ledger line below the [[stave|stave]] is B, not D. The bass clef makes it D.
+   b* bass: D2(-3)s
+   answer b
+-- seed 17: multiple-choice  "Which [[stave|stave]] shows the note E?"
+   a  treble: C4(-2)s
+        why not: With a treble clef, the note on the first ledger line below the [[stave|stave]] is C, not E. The bass clef makes it E.
+   b* bass: E2(-2)s
+   answer b
+-- seed 18: multiple-choice  "Which [[stave|stave]] shows the note D?"
+   a* treble: D5(6)s
+   b  bass: F3(6)s
+        why not: With a bass clef, the note on the fourth line is F, not D. The treble clef makes it D.
+   answer a
+-- seed 19: multiple-choice  "Which [[stave|stave]] shows the note E?"
+   a* treble: E4(0)s
+   b  bass: G2(0)s
+        why not: With a bass clef, the note on the bottom line is G, not E. The treble clef makes it E.
+   answer a
+-- seed 20: multiple-choice  "Which [[stave|stave]] shows the note B?"
+   a  treble: G4(2)s
+        why not: With a treble clef, the note on the second line is G, not B. The bass clef makes it B.
+   b* bass: B2(2)s
+   answer b
+
+=== octave-transpose treble to bass, C major
+    {}
+
+-- seed 1: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the bass clef?"
+   given  treble (C major): G4(2)c F4(1)c G4(2)m | F4(1)m E4(0)c D4(-1)c
+   a  bass: G4(14)c F4(13)c G4(14)m | F4(13)m E4(12)c D4(11)c
+        why not: That is the same pitch in the bass clef, not an octave lower.
+   b  bass: B2(2)c A2(1)c B2(2)m | A2(1)m G2(0)c F2(-1)c
+        why not: Those notes sit where the given notes sit, but the bass clef gives them new names: the first note is B, not G.
+   c* bass: G3(7)c F3(6)c G3(7)m | F3(6)m E3(5)c D3(4)c
+   answer c
+-- seed 2: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the bass clef?"
+   given  treble (C major): E4(0)c D4(-1)c E4(0)m | D4(-1)m E4(0)m
+   a* bass: E3(5)c D3(4)c E3(5)m | D3(4)m E3(5)m
+   b  bass: E4(12)c D4(11)c E4(12)m | D4(11)m E4(12)m
+        why not: That is the same pitch in the bass clef, not an octave lower.
+   c  bass: G2(0)c F2(-1)c G2(0)m | F2(-1)m G2(0)m
+        why not: Those notes sit where the given notes sit, but the bass clef gives them new names: the first note is G, not E.
+   answer a
+-- seed 3: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the bass clef?"
+   given  treble (C major): E4(0)c D4(-1)c C4(-2)c D4(-1)c | C4(-2)c D4(-1)c E4(0)c D4(-1)c
+   a* bass: E3(5)c D3(4)c C3(3)c D3(4)c | C3(3)c D3(4)c E3(5)c D3(4)c
+   b  bass: E4(12)c D4(11)c C4(10)c D4(11)c | C4(10)c D4(11)c E4(12)c D4(11)c
+        why not: That is the same pitch in the bass clef, not an octave lower.
+   c  bass: G2(0)c F2(-1)c E2(-2)c F2(-1)c | E2(-2)c F2(-1)c G2(0)c F2(-1)c
+        why not: Those notes sit where the given notes sit, but the bass clef gives them new names: the first note is G, not E.
+   answer a
+-- seed 4: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the bass clef?"
+   given  treble (C major): E4(0)c F4(1)c G4(2)c F4(1)c | G4(2)m A4(3)c B4(4)c
+   a* bass: E3(5)c F3(6)c G3(7)c F3(6)c | G3(7)m A3(8)c B3(9)c
+   b  bass: E3(5)c F3(6)c G3(7)c F3(6)c | G3(7)m G3(7)c B3(9)c
+        why not: Note 6 is G, not A: every note must move by exactly an octave.
+   c  bass: G2(0)c A2(1)c B2(2)c A2(1)c | B2(2)m C3(3)c D3(4)c
+        why not: Those notes sit where the given notes sit, but the bass clef gives them new names: the first note is G, not E.
+   answer a
+-- seed 5: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the bass clef?"
+   given  treble (C major): E4(0)m F4(1)c E4(0)c | F4(1)c G4(2)c A4(3)m
+   a  bass: D3(4)m F3(6)c E3(5)c | F3(6)c G3(7)c A3(8)m
+        why not: Note 1 is D, not E: every note must move by exactly an octave.
+   b  bass: G2(0)m A2(1)c G2(0)c | A2(1)c B2(2)c C3(3)m
+        why not: Those notes sit where the given notes sit, but the bass clef gives them new names: the first note is G, not E.
+   c* bass: E3(5)m F3(6)c E3(5)c | F3(6)c G3(7)c A3(8)m
+   answer c
+-- seed 6: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the bass clef?"
+   given  treble (C major): G4(2)c F4(1)c G4(2)c F4(1)c | E4(0)c D4(-1)c C4(-2)m
+   a  bass: B2(2)c A2(1)c B2(2)c A2(1)c | G2(0)c F2(-1)c E2(-2)m
+        why not: Those notes sit where the given notes sit, but the bass clef gives them new names: the first note is B, not G.
+   b* bass: G3(7)c F3(6)c G3(7)c F3(6)c | E3(5)c D3(4)c C3(3)m
+   c  bass: G4(14)c F4(13)c G4(14)c F4(13)c | E4(12)c D4(11)c C4(10)m
+        why not: That is the same pitch in the bass clef, not an octave lower.
+   answer b
+-- seed 7: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the bass clef?"
+   given  treble (C major): C4(-2)c D4(-1)c E4(0)m | D4(-1)m C4(-2)c D4(-1)c
+   a  bass: E2(-2)c F2(-1)c G2(0)m | F2(-1)m E2(-2)c F2(-1)c
+        why not: Those notes sit where the given notes sit, but the bass clef gives them new names: the first note is E, not C.
+   b* bass: C3(3)c D3(4)c E3(5)m | D3(4)m C3(3)c D3(4)c
+   c  bass: C4(10)c D4(11)c E4(12)m | D4(11)m C4(10)c D4(11)c
+        why not: That is the same pitch in the bass clef, not an octave lower.
+   answer b
+-- seed 8: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the bass clef?"
+   given  treble (C major): C4(-2)m D4(-1)c C4(-2)c | D4(-1)m C4(-2)c D4(-1)c
+   a* bass: C3(3)m D3(4)c C3(3)c | D3(4)m C3(3)c D3(4)c
+   b  bass: C4(10)m D4(11)c C4(10)c | D4(11)m C4(10)c D4(11)c
+        why not: That is the same pitch in the bass clef, not an octave lower.
+   c  bass: E2(-2)m F2(-1)c E2(-2)c | F2(-1)m E2(-2)c F2(-1)c
+        why not: Those notes sit where the given notes sit, but the bass clef gives them new names: the first note is E, not C.
+   answer a
+-- seed 9: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the bass clef?"
+   given  treble (C major): C4(-2)m D4(-1)c C4(-2)c | D4(-1)m E4(0)m
+   a  bass: C4(10)m D4(11)c C4(10)c | D4(11)m E4(12)m
+        why not: That is the same pitch in the bass clef, not an octave lower.
+   b* bass: C3(3)m D3(4)c C3(3)c | D3(4)m E3(5)m
+   c  bass: E2(-2)m F2(-1)c E2(-2)c | F2(-1)m G2(0)m
+        why not: Those notes sit where the given notes sit, but the bass clef gives them new names: the first note is E, not C.
+   answer b
+-- seed 10: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the bass clef?"
+   given  treble (C major): C4(-2)m B3(-3)m | A3(-4)m B3(-3)c C4(-2)c
+   a  bass: E2(-2)m D2(-3)m | C2(-4)m D2(-3)c E2(-2)c
+        why not: Those notes sit where the given notes sit, but the bass clef gives them new names: the first note is E, not C.
+   b* bass: C3(3)m B2(2)m | A2(1)m B2(2)c C3(3)c
+   c  bass: C4(10)m B3(9)m | A3(8)m B3(9)c C4(10)c
+        why not: That is the same pitch in the bass clef, not an octave lower.
+   answer b
+-- seed 11: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the bass clef?"
+   given  treble (C major): E4(0)m D4(-1)m | E4(0)m F4(1)m
+   a  bass: E4(12)m D4(11)m | E4(12)m F4(13)m
+        why not: That is the same pitch in the bass clef, not an octave lower.
+   b* bass: E3(5)m D3(4)m | E3(5)m F3(6)m
+   c  bass: G2(0)m F2(-1)m | G2(0)m A2(1)m
+        why not: Those notes sit where the given notes sit, but the bass clef gives them new names: the first note is G, not E.
+   answer b
+-- seed 12: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the bass clef?"
+   given  treble (C major): E4(0)c F4(1)c G4(2)m | F4(1)c G4(2)c F4(1)m
+   a* bass: E3(5)c F3(6)c G3(7)m | F3(6)c G3(7)c F3(6)m
+   b  bass: G2(0)c A2(1)c B2(2)m | A2(1)c B2(2)c A2(1)m
+        why not: Those notes sit where the given notes sit, but the bass clef gives them new names: the first note is G, not E.
+   c  bass: E4(12)c F4(13)c G4(14)m | F4(13)c G4(14)c F4(13)m
+        why not: That is the same pitch in the bass clef, not an octave lower.
+   answer a
+-- seed 13: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the bass clef?"
+   given  treble (C major): G4(2)c A4(3)c B4(4)c A4(3)c | G4(2)c A4(3)c G4(2)c A4(3)c
+   a  bass: G3(7)c A3(8)c B3(9)c A3(8)c | F3(6)c A3(8)c G3(7)c A3(8)c
+        why not: Note 5 is F, not G: every note must move by exactly an octave.
+   b* bass: G3(7)c A3(8)c B3(9)c A3(8)c | G3(7)c A3(8)c G3(7)c A3(8)c
+   c  bass: B2(2)c C3(3)c D3(4)c C3(3)c | B2(2)c C3(3)c B2(2)c C3(3)c
+        why not: Those notes sit where the given notes sit, but the bass clef gives them new names: the first note is B, not G.
+   answer b
+-- seed 14: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the bass clef?"
+   given  treble (C major): G4(2)c F4(1)c E4(0)c F4(1)c | E4(0)c D4(-1)c C4(-2)c B3(-3)c
+   a  bass: B2(2)c A2(1)c G2(0)c A2(1)c | G2(0)c F2(-1)c E2(-2)c D2(-3)c
+        why not: Those notes sit where the given notes sit, but the bass clef gives them new names: the first note is B, not G.
+   b* bass: G3(7)c F3(6)c E3(5)c F3(6)c | E3(5)c D3(4)c C3(3)c B2(2)c
+   c  bass: G4(14)c F4(13)c E4(12)c F4(13)c | E4(12)c D4(11)c C4(10)c B3(9)c
+        why not: That is the same pitch in the bass clef, not an octave lower.
+   answer b
+-- seed 15: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the bass clef?"
+   given  treble (C major): C4(-2)c B3(-3)c A3(-4)c B3(-3)c | A3(-4)m B3(-3)m
+   a  bass: C4(10)c B3(9)c A3(8)c B3(9)c | A3(8)m B3(9)m
+        why not: That is the same pitch in the bass clef, not an octave lower.
+   b  bass: E2(-2)c D2(-3)c C2(-4)c D2(-3)c | C2(-4)m D2(-3)m
+        why not: Those notes sit where the given notes sit, but the bass clef gives them new names: the first note is E, not C.
+   c* bass: C3(3)c B2(2)c A2(1)c B2(2)c | A2(1)m B2(2)m
+   answer c
+-- seed 16: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the bass clef?"
+   given  treble (C major): C4(-2)c D4(-1)c C4(-2)c B3(-3)c | A3(-4)c B3(-3)c C4(-2)m
+   a* bass: C3(3)c D3(4)c C3(3)c B2(2)c | A2(1)c B2(2)c C3(3)m
+   b  bass: E2(-2)c F2(-1)c E2(-2)c D2(-3)c | C2(-4)c D2(-3)c E2(-2)m
+        why not: Those notes sit where the given notes sit, but the bass clef gives them new names: the first note is E, not C.
+   c  bass: C4(10)c D4(11)c C4(10)c B3(9)c | A3(8)c B3(9)c C4(10)m
+        why not: That is the same pitch in the bass clef, not an octave lower.
+   answer a
+-- seed 17: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the bass clef?"
+   given  treble (C major): C4(-2)c D4(-1)c E4(0)c D4(-1)c | C4(-2)m B3(-3)c C4(-2)c
+   a* bass: C3(3)c D3(4)c E3(5)c D3(4)c | C3(3)m B2(2)c C3(3)c
+   b  bass: E2(-2)c F2(-1)c G2(0)c F2(-1)c | E2(-2)m D2(-3)c E2(-2)c
+        why not: Those notes sit where the given notes sit, but the bass clef gives them new names: the first note is E, not C.
+   c  bass: C4(10)c D4(11)c E4(12)c D4(11)c | C4(10)m B3(9)c C4(10)c
+        why not: That is the same pitch in the bass clef, not an octave lower.
+   answer a
+-- seed 18: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the bass clef?"
+   given  treble (C major): G4(2)m F4(1)m | E4(0)c F4(1)c E4(0)m
+   a* bass: G3(7)m F3(6)m | E3(5)c F3(6)c E3(5)m
+   b  bass: B2(2)m A2(1)m | G2(0)c A2(1)c G2(0)m
+        why not: Those notes sit where the given notes sit, but the bass clef gives them new names: the first note is B, not G.
+   c  bass: G4(14)m F4(13)m | E4(12)c F4(13)c E4(12)m
+        why not: That is the same pitch in the bass clef, not an octave lower.
+   answer a
+-- seed 19: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the bass clef?"
+   given  treble (C major): E4(0)c F4(1)c G4(2)m | F4(1)m E4(0)c F4(1)c
+   a  bass: E4(12)c F4(13)c G4(14)m | F4(13)m E4(12)c F4(13)c
+        why not: That is the same pitch in the bass clef, not an octave lower.
+   b  bass: G2(0)c A2(1)c B2(2)m | A2(1)m G2(0)c A2(1)c
+        why not: Those notes sit where the given notes sit, but the bass clef gives them new names: the first note is G, not E.
+   c* bass: E3(5)c F3(6)c G3(7)m | F3(6)m E3(5)c F3(6)c
+   answer c
+-- seed 20: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the bass clef?"
+   given  treble (C major): E4(0)c F4(1)c E4(0)c D4(-1)c | C4(-2)c D4(-1)c C4(-2)m
+   a  bass: E4(12)c F4(13)c E4(12)c D4(11)c | C4(10)c D4(11)c C4(10)m
+        why not: That is the same pitch in the bass clef, not an octave lower.
+   b  bass: G2(0)c A2(1)c G2(0)c F2(-1)c | E2(-2)c F2(-1)c E2(-2)m
+        why not: Those notes sit where the given notes sit, but the bass clef gives them new names: the first note is G, not E.
+   c* bass: E3(5)c F3(6)c E3(5)c D3(4)c | C3(3)c D3(4)c C3(3)m
+   answer c
+
+=== octave-transpose either, Grade 3 keys
+    {"from":"either","options":4,"keys":["G","F",{"tonic":{"letter":"A","accidental":0},"mode":"minor"},{"tonic":{"letter":"E","accidental":-1},"mode":"major"},{"tonic":{"letter":"D","accidental":0},"mode":"minor"}]}
+
+-- seed 1: multiple-choice  "Which [[stave|stave]] shows this melody an octave higher in the treble clef?"
+   given  bass (G major): D4(11)m C4(10)m | D4(11)m C4(10)c B3(9)c
+   a  treble: D4(-1)m C4(-2)m | D4(-1)m C4(-2)c B3(-3)c
+        why not: That is the same pitch in the treble clef, not an octave higher.
+   b  treble: B5(11)m A5(10)m | B5(11)m A5(10)c G5(9)c
+        why not: Those notes sit where the given notes sit, but the treble clef gives them new names: the first note is B, not D.
+   c  treble: C5(5)m C5(5)m | D5(6)m C5(5)c B4(4)c
+        why not: Note 1 is C, not D: every note must move by exactly an octave.
+   d* treble: D5(6)m C5(5)m | D5(6)m C5(5)c B4(4)c
+   answer d
+-- seed 2: multiple-choice  "Which [[stave|stave]] shows this melody an octave higher in the treble clef?"
+   given  bass (F major): C4(10)c Bb3(9)c C4(10)m | Bb3(9)m A3(8)c Bb3(9)c
+   a* treble: C5(5)c Bb4(4)c C5(5)m | Bb4(4)m A4(3)c Bb4(4)c
+   b  treble: C5(5)c Bb4(4)c C5(5)m | A4(3)m A4(3)c Bb4(4)c
+        why not: Note 4 is A, not B♭: every note must move by exactly an octave.
+   c  treble: C4(-2)c Bb3(-3)c C4(-2)m | Bb3(-3)m A3(-4)c Bb3(-3)c
+        why not: That is the same pitch in the treble clef, not an octave higher.
+   d  treble: A5(10)c G5(9)c A5(10)m | G5(9)m F5(8)c G5(9)c
+        why not: Those notes sit where the given notes sit, but the treble clef gives them new names: the first note is A, not C.
+   answer a
+-- seed 3: multiple-choice  "Which [[stave|stave]] shows this melody an octave higher in the treble clef?"
+   given  bass (G major): B3(9)c A3(8)c G3(7)m | A3(8)c G3(7)c A3(8)c B3(9)c
+   a* treble: B4(4)c A4(3)c G4(2)m | A4(3)c G4(2)c A4(3)c B4(4)c
+   b  treble: B4(4)c A4(3)c A4(3)m | A4(3)c G4(2)c A4(3)c B4(4)c
+        why not: Note 3 is A, not G: every note must move by exactly an octave.
+   c  treble: G5(9)c F#5(8)c E5(7)m | F#5(8)c E5(7)c F#5(8)c G5(9)c
+        why not: Those notes sit where the given notes sit, but the treble clef gives them new names: the first note is G, not B.
+   d  treble: B3(-3)c A3(-4)c G3(-5)m | A3(-4)c G3(-5)c A3(-4)c B3(-3)c
+        why not: That is the same pitch in the treble clef, not an octave higher.
+   answer a
+-- seed 4: multiple-choice  "Which [[stave|stave]] shows this melody an octave higher in the treble clef?"
+   given  bass (F major): C4(10)c D4(11)c C4(10)c D4(11)c | E4(12)c D4(11)c E4(12)m
+   a* treble: C5(5)c D5(6)c C5(5)c D5(6)c | E5(7)c D5(6)c E5(7)m
+   b  treble: C4(-2)c D4(-1)c C4(-2)c D4(-1)c | E4(0)c D4(-1)c E4(0)m
+        why not: That is the same pitch in the treble clef, not an octave higher.
+   c  treble: C5(5)c D5(6)c Bb4(4)c D5(6)c | E5(7)c D5(6)c E5(7)m
+        why not: Note 3 is B♭, not C: every note must move by exactly an octave.
+   d  treble: A5(10)c Bb5(11)c A5(10)c Bb5(11)c | C6(12)c Bb5(11)c C6(12)m
+        why not: Those notes sit where the given notes sit, but the treble clef gives them new names: the first note is A, not C.
+   answer a
+-- seed 5: multiple-choice  "Which [[stave|stave]] shows this melody an octave higher in the treble clef?"
+   given  bass (E♭ major): Eb3(5)c F3(6)c G3(7)c Ab3(8)c | G3(7)m F3(6)c Eb3(5)c
+   a  treble: C5(5)c D5(6)c Eb5(7)c F5(8)c | Eb5(7)m D5(6)c C5(5)c
+        why not: Those notes sit where the given notes sit, but the treble clef gives them new names: the first note is C, not E♭.
+   b* treble: Eb4(0)c F4(1)c G4(2)c Ab4(3)c | G4(2)m F4(1)c Eb4(0)c
+   c  treble: Eb4(0)c F4(1)c G4(2)c Ab4(3)c | G4(2)m F4(1)c D4(-1)c
+        why not: Note 7 is D, not E♭: every note must move by exactly an octave.
+   d  treble: Eb5(7)c F5(8)c G5(9)c Ab5(10)c | G5(9)m F5(8)c Eb5(7)c
+        why not: Those notes are two octaves higher. Move each note by one octave.
+   answer b
+-- seed 6: multiple-choice  "Which [[stave|stave]] shows this melody an octave higher in the treble clef?"
+   given  bass (G major): D4(11)m C4(10)c D4(11)c | C4(10)c B3(9)c A3(8)m
+   a  treble: D5(6)m C5(5)c E5(7)c | C5(5)c B4(4)c A4(3)m
+        why not: Note 3 is E, not D: every note must move by exactly an octave.
+   b* treble: D5(6)m C5(5)c D5(6)c | C5(5)c B4(4)c A4(3)m
+   c  treble: D4(-1)m C4(-2)c D4(-1)c | C4(-2)c B3(-3)c A3(-4)m
+        why not: That is the same pitch in the treble clef, not an octave higher.
+   d  treble: B5(11)m A5(10)c B5(11)c | A5(10)c G5(9)c F#5(8)m
+        why not: Those notes sit where the given notes sit, but the treble clef gives them new names: the first note is B, not D.
+   answer b
+-- seed 7: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the bass clef?"
+   given  treble (G major): G4(2)m A4(3)m | B4(4)m A4(3)c G4(2)c
+   a  bass: G3(7)m A3(8)m | B3(9)m B3(9)c G3(7)c
+        why not: Note 4 is B, not A: every note must move by exactly an octave.
+   b  bass: G2(0)m A2(1)m | B2(2)m A2(1)c G2(0)c
+        why not: Those notes are two octaves lower. Move each note by one octave.
+   c  bass: B2(2)m C3(3)m | D3(4)m C3(3)c B2(2)c
+        why not: Those notes sit where the given notes sit, but the bass clef gives them new names: the first note is B, not G.
+   d* bass: G3(7)m A3(8)m | B3(9)m A3(8)c G3(7)c
+   answer d
+-- seed 8: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the bass clef?"
+   given  treble (E♭ major): Eb4(0)c F4(1)c Eb4(0)m | F4(1)c Eb4(0)c D4(-1)c Eb4(0)c
+   a  bass: G2(0)c Ab2(1)c G2(0)m | Ab2(1)c G2(0)c F2(-1)c G2(0)c
+        why not: Those notes sit where the given notes sit, but the bass clef gives them new names: the first note is G, not E♭.
+   b  bass: Eb4(12)c F4(13)c Eb4(12)m | F4(13)c Eb4(12)c D4(11)c Eb4(12)c
+        why not: That is the same pitch in the bass clef, not an octave lower.
+   c  bass: Eb3(5)c F3(6)c Eb3(5)m | F3(6)c D3(4)c D3(4)c Eb3(5)c
+        why not: Note 5 is D, not E♭: every note must move by exactly an octave.
+   d* bass: Eb3(5)c F3(6)c Eb3(5)m | F3(6)c Eb3(5)c D3(4)c Eb3(5)c
+   answer d
+-- seed 9: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the bass clef?"
+   given  treble (D minor): D4(-1)c E4(0)c F4(1)m | G4(2)m F4(1)c G4(2)c
+   a* bass: D3(4)c E3(5)c F3(6)m | G3(7)m F3(6)c G3(7)c
+   b  bass: D3(4)c F3(6)c F3(6)m | G3(7)m F3(6)c G3(7)c
+        why not: Note 2 is F, not E: every note must move by exactly an octave.
+   c  bass: D4(11)c E4(12)c F4(13)m | G4(14)m F4(13)c G4(14)c
+        why not: That is the same pitch in the bass clef, not an octave lower.
+   d  bass: F2(-1)c G2(0)c A2(1)m | Bb2(2)m A2(1)c Bb2(2)c
+        why not: Those notes sit where the given notes sit, but the bass clef gives them new names: the first note is F, not D.
+   answer a
+-- seed 10: multiple-choice  "Which [[stave|stave]] shows this melody an octave higher in the treble clef?"
+   given  bass (D minor): D3(4)m E3(5)m | F3(6)c E3(5)c D3(4)c C#3(3)c
+   a* treble: D4(-1)m E4(0)m | F4(1)c E4(0)c D4(-1)c C#4(-2)c
+   b  treble: D5(6)m E5(7)m | F5(8)c E5(7)c D5(6)c C#5(5)c
+        why not: Those notes are two octaves higher. Move each note by one octave.
+   c  treble: D4(-1)m E4(0)m | G4(2)c E4(0)c D4(-1)c C#4(-2)c
+        why not: Note 3 is G, not F: every note must move by exactly an octave.
+   d  treble: Bb4(4)m C#5(5)m | D5(6)c C#5(5)c Bb4(4)c A4(3)c
+        why not: Those notes sit where the given notes sit, but the treble clef gives them new names: the first note is B♭, not D.
+   answer a
+-- seed 11: multiple-choice  "Which [[stave|stave]] shows this melody an octave higher in the treble clef?"
+   given  bass (A minor): A3(8)m B3(9)m | C4(10)m B3(9)m
+   a* treble: A4(3)m B4(4)m | C5(5)m B4(4)m
+   b  treble: A4(3)m C5(5)m | C5(5)m B4(4)m
+        why not: Note 2 is C, not B: every note must move by exactly an octave.
+   c  treble: F5(8)m G#5(9)m | A5(10)m G#5(9)m
+        why not: Those notes sit where the given notes sit, but the treble clef gives them new names: the first note is F, not A.
+   d  treble: A3(-4)m B3(-3)m | C4(-2)m B3(-3)m
+        why not: That is the same pitch in the treble clef, not an octave higher.
+   answer a
+-- seed 12: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the bass clef?"
+   given  treble (G major): B4(4)m C5(5)m | D5(6)c C5(5)c D5(6)m
+   a* bass: B3(9)m C4(10)m | D4(11)c C4(10)c D4(11)m
+   b  bass: B2(2)m C3(3)m | D3(4)c C3(3)c D3(4)m
+        why not: Those notes are two octaves lower. Move each note by one octave.
+   c  bass: D3(4)m E3(5)m | F#3(6)c E3(5)c F#3(6)m
+        why not: Those notes sit where the given notes sit, but the bass clef gives them new names: the first note is D, not B.
+   d  bass: B3(9)m D4(11)m | D4(11)c C4(10)c D4(11)m
+        why not: Note 2 is D, not C: every note must move by exactly an octave.
+   answer a
+-- seed 13: multiple-choice  "Which [[stave|stave]] shows this melody an octave higher in the treble clef?"
+   given  bass (F major): C4(10)c D4(11)c E4(12)c D4(11)c | C4(10)c D4(11)c C4(10)m
+   a  treble: A5(10)c Bb5(11)c C6(12)c Bb5(11)c | A5(10)c Bb5(11)c A5(10)m
+        why not: Those notes sit where the given notes sit, but the treble clef gives them new names: the first note is A, not C.
+   b  treble: C5(5)c D5(6)c E5(7)c D5(6)c | D5(6)c D5(6)c C5(5)m
+        why not: Note 5 is D, not C: every note must move by exactly an octave.
+   c  treble: C4(-2)c D4(-1)c E4(0)c D4(-1)c | C4(-2)c D4(-1)c C4(-2)m
+        why not: That is the same pitch in the treble clef, not an octave higher.
+   d* treble: C5(5)c D5(6)c E5(7)c D5(6)c | C5(5)c D5(6)c C5(5)m
+   answer d
+-- seed 14: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the bass clef?"
+   given  treble (A minor): E5(7)m D5(6)c C5(5)c | D5(6)c C5(5)c B4(4)c A4(3)c
+   a  bass: E4(12)m D4(11)c D4(11)c | D4(11)c C4(10)c B3(9)c A3(8)c
+        why not: Note 3 is D, not C: every note must move by exactly an octave.
+   b  bass: E3(5)m D3(4)c C3(3)c | D3(4)c C3(3)c B2(2)c A2(1)c
+        why not: Those notes are two octaves lower. Move each note by one octave.
+   c  bass: G#3(7)m F3(6)c E3(5)c | F3(6)c E3(5)c D3(4)c C3(3)c
+        why not: Those notes sit where the given notes sit, but the bass clef gives them new names: the first note is G♯, not E.
+   d* bass: E4(12)m D4(11)c C4(10)c | D4(11)c C4(10)c B3(9)c A3(8)c
+   answer d
+-- seed 15: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the bass clef?"
+   given  treble (A minor): C5(5)c B4(4)c A4(3)c G#4(2)c | A4(3)m G#4(2)c F4(1)c
+   a  bass: E3(5)c D3(4)c C3(3)c B2(2)c | C3(3)m B2(2)c A2(1)c
+        why not: Those notes sit where the given notes sit, but the bass clef gives them new names: the first note is E, not C.
+   b* bass: C4(10)c B3(9)c A3(8)c G#3(7)c | A3(8)m G#3(7)c F3(6)c
+   c  bass: D4(11)c B3(9)c A3(8)c G#3(7)c | A3(8)m G#3(7)c F3(6)c
+        why not: Note 1 is D, not C: every note must move by exactly an octave.
+   d  bass: C3(3)c B2(2)c A2(1)c G#2(0)c | A2(1)m G#2(0)c F2(-1)c
+        why not: Those notes are two octaves lower. Move each note by one octave.
+   answer b
+-- seed 16: multiple-choice  "Which [[stave|stave]] shows this melody an octave higher in the treble clef?"
+   given  bass (G major): G3(7)m A3(8)c G3(7)c | F#3(6)c E3(5)c D3(4)m
+   a* treble: G4(2)m A4(3)c G4(2)c | F#4(1)c E4(0)c D4(-1)m
+   b  treble: G4(2)m A4(3)c G4(2)c | G4(2)c E4(0)c D4(-1)m
+        why not: Note 4 is G, not F♯: every note must move by exactly an octave.
+   c  treble: G5(9)m A5(10)c G5(9)c | F#5(8)c E5(7)c D5(6)m
+        why not: Those notes are two octaves higher. Move each note by one octave.
+   d  treble: E5(7)m F#5(8)c E5(7)c | D5(6)c C5(5)c B4(4)m
+        why not: Those notes sit where the given notes sit, but the treble clef gives them new names: the first note is E, not G.
+   answer a
+-- seed 17: multiple-choice  "Which [[stave|stave]] shows this melody an octave higher in the treble clef?"
+   given  bass (G major): G3(7)m A3(8)c B3(9)c | A3(8)m G3(7)c F#3(6)c
+   a* treble: G4(2)m A4(3)c B4(4)c | A4(3)m G4(2)c F#4(1)c
+   b  treble: E5(7)m F#5(8)c G5(9)c | F#5(8)m E5(7)c D5(6)c
+        why not: Those notes sit where the given notes sit, but the treble clef gives them new names: the first note is E, not G.
+   c  treble: G4(2)m A4(3)c B4(4)c | B4(4)m G4(2)c F#4(1)c
+        why not: Note 4 is B, not A: every note must move by exactly an octave.
+   d  treble: G3(-5)m A3(-4)c B3(-3)c | A3(-4)m G3(-5)c F#3(-6)c
+        why not: That is the same pitch in the treble clef, not an octave higher.
+   answer a
+-- seed 18: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the bass clef?"
+   given  treble (E♭ major): Eb4(0)m D4(-1)c Eb4(0)c | D4(-1)m Eb4(0)m
+   a  bass: Eb3(5)m C3(3)c Eb3(5)c | D3(4)m Eb3(5)m
+        why not: Note 2 is C, not D: every note must move by exactly an octave.
+   b  bass: Eb4(12)m D4(11)c Eb4(12)c | D4(11)m Eb4(12)m
+        why not: That is the same pitch in the bass clef, not an octave lower.
+   c* bass: Eb3(5)m D3(4)c Eb3(5)c | D3(4)m Eb3(5)m
+   d  bass: G2(0)m F2(-1)c G2(0)c | F2(-1)m G2(0)m
+        why not: Those notes sit where the given notes sit, but the bass clef gives them new names: the first note is G, not E♭.
+   answer c
+-- seed 19: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the bass clef?"
+   given  treble (F major): A4(3)c Bb4(4)c A4(3)m | G4(2)c A4(3)c G4(2)m
+   a  bass: A2(1)c Bb2(2)c A2(1)m | G2(0)c A2(1)c G2(0)m
+        why not: Those notes are two octaves lower. Move each note by one octave.
+   b  bass: A3(8)c Bb3(9)c A3(8)m | F3(6)c A3(8)c G3(7)m
+        why not: Note 4 is F, not G: every note must move by exactly an octave.
+   c  bass: C3(3)c D3(4)c C3(3)m | Bb2(2)c C3(3)c Bb2(2)m
+        why not: Those notes sit where the given notes sit, but the bass clef gives them new names: the first note is C, not A.
+   d* bass: A3(8)c Bb3(9)c A3(8)m | G3(7)c A3(8)c G3(7)m
+   answer d
+-- seed 20: multiple-choice  "Which [[stave|stave]] shows this melody an octave higher in the treble clef?"
+   given  bass (F major): A3(8)m Bb3(9)c A3(8)c | G3(7)c F3(6)c G3(7)m
+   a  treble: A3(-4)m Bb3(-3)c A3(-4)c | G3(-5)c F3(-6)c G3(-5)m
+        why not: That is the same pitch in the treble clef, not an octave higher.
+   b  treble: F5(8)m G5(9)c F5(8)c | E5(7)c D5(6)c E5(7)m
+        why not: Those notes sit where the given notes sit, but the treble clef gives them new names: the first note is F, not A.
+   c* treble: A4(3)m Bb4(4)c A4(3)c | G4(2)c F4(1)c G4(2)m
+   d  treble: A4(3)m A4(3)c A4(3)c | G4(2)c F4(1)c G4(2)m
+        why not: Note 2 is A, not B♭: every note must move by exactly an octave.
+   answer c
+
+=== octave-transpose same clef (practice)
+    {"sameClef":true,"from":"either"}
+
+-- seed 1: multiple-choice  "Which [[stave|stave]] shows this melody an octave higher in the bass clef?"
+   given  bass (C major): E3(5)m D3(4)m | E3(5)m D3(4)c C3(3)c
+   a  bass: E3(5)m D3(4)m | E3(5)m D3(4)c C3(3)c
+        why not: That is the melody as it was, not an octave higher.
+   b  bass: D4(11)m D4(11)m | E4(12)m D4(11)c C4(10)c
+        why not: Note 1 is D, not E: every note must move by exactly an octave.
+   c* bass: E4(12)m D4(11)m | E4(12)m D4(11)c C4(10)c
+   answer c
+-- seed 2: multiple-choice  "Which [[stave|stave]] shows this melody an octave higher in the bass clef?"
+   given  bass (C major): E3(5)c D3(4)c E3(5)m | D3(4)m C3(3)c D3(4)c
+   a  bass: E3(5)c D3(4)c E3(5)m | D3(4)m C3(3)c D3(4)c
+        why not: That is the melody as it was, not an octave higher.
+   b* bass: E4(12)c D4(11)c E4(12)m | D4(11)m C4(10)c D4(11)c
+   c  bass: E4(12)c D4(11)c E4(12)m | C4(10)m C4(10)c D4(11)c
+        why not: Note 4 is C, not D: every note must move by exactly an octave.
+   answer b
+-- seed 3: multiple-choice  "Which [[stave|stave]] shows this melody an octave higher in the bass clef?"
+   given  bass (C major): E3(5)c D3(4)c C3(3)m | D3(4)c C3(3)c D3(4)c E3(5)c
+   a  bass: E4(12)c D4(11)c D4(11)m | D4(11)c C4(10)c D4(11)c E4(12)c
+        why not: Note 3 is D, not C: every note must move by exactly an octave.
+   b  bass: E3(5)c D3(4)c C3(3)m | D3(4)c C3(3)c D3(4)c E3(5)c
+        why not: That is the melody as it was, not an octave higher.
+   c* bass: E4(12)c D4(11)c C4(10)m | D4(11)c C4(10)c D4(11)c E4(12)c
+   answer c
+-- seed 4: multiple-choice  "Which [[stave|stave]] shows this melody an octave higher in the bass clef?"
+   given  bass (C major): E3(5)c D3(4)c C3(3)c D3(4)c | E3(5)c D3(4)c E3(5)m
+   a* bass: E4(12)c D4(11)c C4(10)c D4(11)c | E4(12)c D4(11)c E4(12)m
+   b  bass: E3(5)c D3(4)c C3(3)c D3(4)c | E3(5)c D3(4)c E3(5)m
+        why not: That is the melody as it was, not an octave higher.
+   c  bass: E4(12)c D4(11)c B3(9)c D4(11)c | E4(12)c D4(11)c E4(12)m
+        why not: Note 3 is B, not C: every note must move by exactly an octave.
+   answer a
+-- seed 5: multiple-choice  "Which [[stave|stave]] shows this melody an octave higher in the bass clef?"
+   given  bass (C major): C3(3)c D3(4)c E3(5)c D3(4)c | C3(3)m B2(2)c A2(1)c
+   a* bass: C4(10)c D4(11)c E4(12)c D4(11)c | C4(10)m B3(9)c A3(8)c
+   b  bass: C3(3)c D3(4)c E3(5)c D3(4)c | C3(3)m B2(2)c A2(1)c
+        why not: That is the melody as it was, not an octave higher.
+   c  bass: C4(10)c D4(11)c E4(12)c D4(11)c | C4(10)m B3(9)c G3(7)c
+        why not: Note 7 is G, not A: every note must move by exactly an octave.
+   answer a
+-- seed 6: multiple-choice  "Which [[stave|stave]] shows this melody an octave higher in the bass clef?"
+   given  bass (C major): E3(5)m D3(4)c E3(5)c | D3(4)c C3(3)c B2(2)m
+   a  bass: E4(12)m D4(11)c F4(13)c | D4(11)c C4(10)c B3(9)m
+        why not: Note 3 is F, not E: every note must move by exactly an octave.
+   b* bass: E4(12)m D4(11)c E4(12)c | D4(11)c C4(10)c B3(9)m
+   c  bass: E3(5)m D3(4)c E3(5)c | D3(4)c C3(3)c B2(2)m
+        why not: That is the melody as it was, not an octave higher.
+   answer b
+-- seed 7: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the treble clef?"
+   given  treble (C major): C5(5)m D5(6)m | E5(7)m D5(6)c C5(5)c
+   a  treble: C5(5)m D5(6)m | E5(7)m D5(6)c C5(5)c
+        why not: That is the melody as it was, not an octave lower.
+   b  treble: C4(-2)m D4(-1)m | E4(0)m E4(0)c C4(-2)c
+        why not: Note 4 is E, not D: every note must move by exactly an octave.
+   c* treble: C4(-2)m D4(-1)m | E4(0)m D4(-1)c C4(-2)c
+   answer c
+-- seed 8: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the treble clef?"
+   given  treble (C major): C5(5)c D5(6)c C5(5)m | D5(6)c C5(5)c B4(4)c C5(5)c
+   a  treble: C5(5)c D5(6)c C5(5)m | D5(6)c C5(5)c B4(4)c C5(5)c
+        why not: That is the melody as it was, not an octave lower.
+   b  treble: C4(-2)c D4(-1)c C4(-2)m | D4(-1)c B3(-3)c B3(-3)c C4(-2)c
+        why not: Note 5 is B, not C: every note must move by exactly an octave.
+   c* treble: C4(-2)c D4(-1)c C4(-2)m | D4(-1)c C4(-2)c B3(-3)c C4(-2)c
+   answer c
+-- seed 9: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the treble clef?"
+   given  treble (C major): C5(5)c D5(6)c E5(7)m | F5(8)m E5(7)c F5(8)c
+   a  treble: C4(-2)c E4(0)c E4(0)m | F4(1)m E4(0)c F4(1)c
+        why not: Note 2 is E, not D: every note must move by exactly an octave.
+   b* treble: C4(-2)c D4(-1)c E4(0)m | F4(1)m E4(0)c F4(1)c
+   c  treble: C5(5)c D5(6)c E5(7)m | F5(8)m E5(7)c F5(8)c
+        why not: That is the melody as it was, not an octave lower.
+   answer b
+-- seed 10: multiple-choice  "Which [[stave|stave]] shows this melody an octave higher in the bass clef?"
+   given  bass (C major): C3(3)m D3(4)m | E3(5)c D3(4)c C3(3)c B2(2)c
+   a  bass: C4(10)m D4(11)m | F4(13)c D4(11)c C4(10)c B3(9)c
+        why not: Note 3 is F, not E: every note must move by exactly an octave.
+   b  bass: C3(3)m D3(4)m | E3(5)c D3(4)c C3(3)c B2(2)c
+        why not: That is the melody as it was, not an octave higher.
+   c* bass: C4(10)m D4(11)m | E4(12)c D4(11)c C4(10)c B3(9)c
+   answer c
+-- seed 11: multiple-choice  "Which [[stave|stave]] shows this melody an octave higher in the bass clef?"
+   given  bass (C major): C3(3)m D3(4)m | E3(5)m D3(4)m
+   a* bass: C4(10)m D4(11)m | E4(12)m D4(11)m
+   b  bass: C4(10)m E4(12)m | E4(12)m D4(11)m
+        why not: Note 2 is E, not D: every note must move by exactly an octave.
+   c  bass: C3(3)m D3(4)m | E3(5)m D3(4)m
+        why not: That is the melody as it was, not an octave higher.
+   answer a
+-- seed 12: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the treble clef?"
+   given  treble (C major): E5(7)m F5(8)m | G5(9)c F5(8)c G5(9)m
+   a* treble: E4(0)m F4(1)m | G4(2)c F4(1)c G4(2)m
+   b  treble: E5(7)m F5(8)m | G5(9)c F5(8)c G5(9)m
+        why not: That is the melody as it was, not an octave lower.
+   c  treble: E4(0)m G4(2)m | G4(2)c F4(1)c G4(2)m
+        why not: Note 2 is G, not F: every note must move by exactly an octave.
+   answer a
+-- seed 13: multiple-choice  "Which [[stave|stave]] shows this melody an octave higher in the bass clef?"
+   given  bass (C major): E3(5)c D3(4)c E3(5)c D3(4)c | C3(3)c D3(4)c C3(3)m
+   a  bass: E4(12)c D4(11)c E4(12)c D4(11)c | D4(11)c D4(11)c C4(10)m
+        why not: Note 5 is D, not C: every note must move by exactly an octave.
+   b  bass: E3(5)c D3(4)c E3(5)c D3(4)c | C3(3)c D3(4)c C3(3)m
+        why not: That is the melody as it was, not an octave higher.
+   c* bass: E4(12)c D4(11)c E4(12)c D4(11)c | C4(10)c D4(11)c C4(10)m
+   answer c
+-- seed 14: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the treble clef?"
+   given  treble (C major): G5(9)m F5(8)c E5(7)c | F5(8)c E5(7)c D5(6)c C5(5)c
+   a  treble: G4(2)m F4(1)c F4(1)c | F4(1)c E4(0)c D4(-1)c C4(-2)c
+        why not: Note 3 is F, not E: every note must move by exactly an octave.
+   b  treble: G5(9)m F5(8)c E5(7)c | F5(8)c E5(7)c D5(6)c C5(5)c
+        why not: That is the melody as it was, not an octave lower.
+   c* treble: G4(2)m F4(1)c E4(0)c | F4(1)c E4(0)c D4(-1)c C4(-2)c
+   answer c
+-- seed 15: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the treble clef?"
+   given  treble (C major): E5(7)c D5(6)c C5(5)c B4(4)c | C5(5)m B4(4)c A4(3)c
+   a* treble: E4(0)c D4(-1)c C4(-2)c B3(-3)c | C4(-2)m B3(-3)c A3(-4)c
+   b  treble: E5(7)c D5(6)c C5(5)c B4(4)c | C5(5)m B4(4)c A4(3)c
+        why not: That is the melody as it was, not an octave lower.
+   c  treble: F4(1)c D4(-1)c C4(-2)c B3(-3)c | C4(-2)m B3(-3)c A3(-4)c
+        why not: Note 1 is F, not E: every note must move by exactly an octave.
+   answer a
+-- seed 16: multiple-choice  "Which [[stave|stave]] shows this melody an octave higher in the bass clef?"
+   given  bass (C major): C3(3)m D3(4)c C3(3)c | B2(2)c A2(1)c G2(0)m
+   a  bass: C4(10)m D4(11)c C4(10)c | C4(10)c A3(8)c G3(7)m
+        why not: Note 4 is C, not B: every note must move by exactly an octave.
+   b* bass: C4(10)m D4(11)c C4(10)c | B3(9)c A3(8)c G3(7)m
+   c  bass: C3(3)m D3(4)c C3(3)c | B2(2)c A2(1)c G2(0)m
+        why not: That is the melody as it was, not an octave higher.
+   answer b
+-- seed 17: multiple-choice  "Which [[stave|stave]] shows this melody an octave higher in the bass clef?"
+   given  bass (C major): C3(3)m D3(4)c E3(5)c | D3(4)m C3(3)c B2(2)c
+   a  bass: C3(3)m D3(4)c E3(5)c | D3(4)m C3(3)c B2(2)c
+        why not: That is the melody as it was, not an octave higher.
+   b  bass: C4(10)m D4(11)c E4(12)c | E4(12)m C4(10)c B3(9)c
+        why not: Note 4 is E, not D: every note must move by exactly an octave.
+   c* bass: C4(10)m D4(11)c E4(12)c | D4(11)m C4(10)c B3(9)c
+   answer c
+-- seed 18: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the treble clef?"
+   given  treble (C major): C5(5)m B4(4)c C5(5)c | B4(4)m C5(5)m
+   a  treble: C4(-2)m A3(-4)c C4(-2)c | B3(-3)m C4(-2)m
+        why not: Note 2 is A, not B: every note must move by exactly an octave.
+   b* treble: C4(-2)m B3(-3)c C4(-2)c | B3(-3)m C4(-2)m
+   c  treble: C5(5)m B4(4)c C5(5)c | B4(4)m C5(5)m
+        why not: That is the melody as it was, not an octave lower.
+   answer b
+-- seed 19: multiple-choice  "Which [[stave|stave]] shows this melody an octave lower in the treble clef?"
+   given  treble (C major): E5(7)c F5(8)c E5(7)m | D5(6)c E5(7)c D5(6)m
+   a  treble: E4(0)c F4(1)c E4(0)m | C4(-2)c E4(0)c D4(-1)m
+        why not: Note 4 is C, not D: every note must move by exactly an octave.
+   b  treble: E5(7)c F5(8)c E5(7)m | D5(6)c E5(7)c D5(6)m
+        why not: That is the melody as it was, not an octave lower.
+   c* treble: E4(0)c F4(1)c E4(0)m | D4(-1)c E4(0)c D4(-1)m
+   answer c
+-- seed 20: multiple-choice  "Which [[stave|stave]] shows this melody an octave higher in the bass clef?"
+   given  bass (C major): E3(5)m D3(4)c C3(3)c | B2(2)c A2(1)c B2(2)m
+   a  bass: E3(5)m D3(4)c C3(3)c | B2(2)c A2(1)c B2(2)m
+        why not: That is the melody as it was, not an octave higher.
+   b* bass: E4(12)m D4(11)c C4(10)c | B3(9)c A3(8)c B3(9)m
+   c  bass: E4(12)m C4(10)c C4(10)c | B3(9)c A3(8)c B3(9)m
+        why not: Note 2 is C, not D: every note must move by exactly an octave.
+   answer b

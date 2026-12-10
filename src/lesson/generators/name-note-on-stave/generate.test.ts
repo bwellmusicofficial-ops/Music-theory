@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createRng } from '@/engine/rng';
 import { pitch } from '@/engine/pitch';
-import type { Rng } from '@/engine/types';
+import type { Pitch, Rng } from '@/engine/types';
 import { payloadSchema as noteOnStaveSchema } from '@/lesson/questions/note-on-stave/schema';
 import { nameNoteOnStave } from './index';
 import { paramsSchema } from './params';
@@ -63,10 +63,24 @@ describe('name-note-on-stave paramsSchema', () => {
     expect(paramsSchema.safeParse({ ...treble, low: P('E4'), high: P('E4') }).success).toBe(false);
   });
 
-  it('keeps low and high within stave positions -4 to 12', () => {
+  it('keeps low and high within stave positions -6 to 14 (three ledger lines)', () => {
     expect(paramsSchema.safeParse({ ...treble, low: P('A3'), high: P('C6') }).success).toBe(true);
-    expect(paramsSchema.safeParse({ ...treble, low: P('G3') }).success).toBe(false);
-    expect(paramsSchema.safeParse({ ...treble, high: P('D6') }).success).toBe(false);
+    expect(paramsSchema.safeParse({ ...treble, low: P('F3'), high: P('E6') }).success).toBe(true);
+    expect(paramsSchema.safeParse({ ...treble, low: P('E3') }).success).toBe(false);
+    expect(paramsSchema.safeParse({ ...treble, high: P('F6') }).success).toBe(false);
+    expect(paramsSchema.safeParse({ mode: 'identify', clef: 'bass', low: P('A1'), high: P('G4') }).success).toBe(true);
+    expect(paramsSchema.safeParse({ mode: 'identify', clef: 'bass', low: P('G1'), high: P('G4') }).success).toBe(false);
+    expect(paramsSchema.safeParse({ mode: 'identify', clef: 'bass', low: P('A1'), high: P('A4') }).success).toBe(false);
+  });
+
+  it('draws the third ledger line when the range allows it', () => {
+    const positions = new Set<number>();
+    for (let seed = 0; seed < 300; seed++) {
+      const q = run({ mode: 'identify', clef: 'treble', low: P('F3'), high: P('E6') }, seed);
+      positions.add(pitch.stavePosition((q.payload as { pitch: Pitch }).pitch, 'treble'));
+    }
+    expect(Math.min(...positions)).toBe(-6);
+    expect(Math.max(...positions)).toBe(14);
   });
 
   it('needs at least three candidates after the positions filter', () => {

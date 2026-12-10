@@ -14,7 +14,7 @@ const EXISTING = new Set(['name-note-on-stave', 'tap-note-values']);
  * Generators that exist only from Grade 2. Their quick-reference rows are in docs/generators-grades-2-3.md,
  * which this test does not read yet (task C5 extends it to read both docs and removes this list).
  */
-const GRADES_2_3_ONLY = new Set(['needs-accidental', 'major-or-minor-by-ear']);
+const GRADES_2_3_ONLY = new Set(['needs-accidental', 'major-or-minor-by-ear', 'choose-clef', 'octave-transpose']);
 
 describe("docs/generators-grade-1.md author's quick reference", () => {
   it('has an example for every registered generator', () => {

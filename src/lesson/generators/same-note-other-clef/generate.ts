@@ -8,16 +8,25 @@ import { LETTERS, nat, semibreveBar } from '../shared/pitch-utils';
 import { term } from '../shared/terms';
 import { paramsSchema, type SameNoteOtherClefParams } from './params';
 
-const inRange = (p: Pitch, clef: Clef): boolean => {
+type Range = 'two-ledger' | 'three-ledger';
+
+/** Stave positions a range allows: two ledger lines, -4 to 12; three (Grade 3, ruling 19), -6 to 14. */
+const LIMIT: Record<Range, number> = { 'two-ledger': 4, 'three-ledger': 6 };
+
+const inRange = (p: Pitch, clef: Clef, range: Range = 'two-ledger'): boolean => {
   const pos = pitch.stavePosition(p, clef);
-  return pos >= -4 && pos <= 12;
+  return pos >= -LIMIT[range] && pos <= 8 + LIMIT[range];
 };
 
-/** Natural notes that sit within two ledger lines of both clefs (A3 to E4). */
-export const SHARED_NOTES: Pitch[] = [2, 3, 4, 5]
+const NATURALS: Pitch[] = [1, 2, 3, 4, 5, 6]
   .flatMap((octave) => LETTERS.map((l) => nat(l, octave)))
-  .filter((p) => inRange(p, 'treble') && inRange(p, 'bass'))
   .sort((a, b) => pitch.toMidi(a) - pitch.toMidi(b));
+
+/** Natural notes both clefs can show within a range. Two ledger lines: A3 to E4. Three: F3 to G4. */
+const sharedNotes = (range: Range): Pitch[] => NATURALS.filter((p) => inRange(p, 'treble', range) && inRange(p, 'bass', range));
+
+/** Natural notes that sit within two ledger lines of both clefs (A3 to E4). */
+export const SHARED_NOTES: Pitch[] = sharedNotes('two-ledger');
 
 const name = (p: Pitch): string => pitch.displayPitchClass(p);
 
@@ -26,10 +35,12 @@ const name = (p: Pitch): string => pitch.displayPitchClass(p);
  * (2) pick the note; (3) the final shuffle.
  */
 export function generate(params: SameNoteOtherClefParams, rng: Rng, t: Terminology): GeneratedQuestion {
+  if (params.ask === 'higher') return generateHigher(params, rng, t);
+  const range: Range = params.range ?? 'two-ledger';
   const options = params.options ?? 3;
   const from: Clef = params.from === 'treble' || params.from === 'bass' ? params.from : rng.pick(['treble', 'bass'] as const);
   const to: Clef = from === 'treble' ? 'bass' : 'treble';
-  const shown = rng.pick(SHARED_NOTES);
+  const shown = rng.pick(range === 'two-ledger' ? SHARED_NOTES : sharedNotes(range));
   const posFrom = pitch.stavePosition(shown, from);
   const posTo = pitch.stavePosition(shown, to);
   const stave = term('stave', t);
@@ -37,7 +48,7 @@ export function generate(params: SameNoteOtherClefParams, rng: Rng, t: Terminolo
   const whereText = (pos: number): string => where(pos).replaceAll('[[stave|stave]]', stave);
 
   const samePlace = pitch.pitchAtStavePosition(posFrom, to);
-  const octaveAway = [1, -1].map((d) => ({ ...shown, octave: shown.octave + d })).find((p) => inRange(p, to));
+  const octaveAway = [1, -1].map((d) => ({ ...shown, octave: shown.octave + d })).find((p) => inRange(p, to, range));
   const above = pitch.pitchAtStavePosition(posTo + 1, to);
   const below = pitch.pitchAtStavePosition(posTo - 1, to);
   const candidates: { p: Pitch; reason: string }[] = [
@@ -61,7 +72,7 @@ export function generate(params: SameNoteOtherClefParams, rng: Rng, t: Terminolo
       p: below,
       reason: `That is ${name(below)}, a step lower than the shown note, ${name(shown)}. The same sound in ${to} clef is ${whereText(posTo)}.`,
     },
-  ].filter((c) => inRange(c.p, to));
+  ].filter((c) => inRange(c.p, to, range));
   const wrong = takeDistinct(candidates, options - 1, (c) => pitch.formatPitch(c.p), [pitch.formatPitch(shown)]);
 
   const face = (p: Pitch): Face => ({ kind: 'passage', passage: semibreveBar([{ ...p }], to) });
@@ -71,6 +82,67 @@ export function generate(params: SameNoteOtherClefParams, rng: Rng, t: Terminolo
     prompt: `This note is in ${from} clef. Which ${stave} shows the same note in ${to} clef?`,
     payload: { exhibit: { kind: 'passage', passage: semibreveBar([{ ...shown }], from) }, ...placed },
   };
+}
+
+const MIDDLE_C = nat('C', 4);
+const middleC = '[[middle-c|middle C]]';
+
+/** Where a stave position is, in words, naming the clef once: "below the bass stave", "in the second space of the bass stave". */
+function locate(pos: number, clef: Clef, stave: string): string {
+  const text = where(pos);
+  return text.includes('[[stave|stave]]') ? text.replaceAll('[[stave|stave]]', `${clef} ${stave}`) : `${text} of the ${clef} ${stave}`;
+}
+
+/**
+ * Why `low` (shown on `clef`) is the lower of two notes. Across middle C, say which side each is on;
+ * on one side, compare the octave numbers (or the letters, within one octave).
+ */
+function higherReason(low: Pitch, clef: Clef, high: Pitch, stave: string): string {
+  const side = (p: Pitch): 'below' | 'above' | 'middle' => {
+    const d = pitch.toMidi(p) - pitch.toMidi(MIDDLE_C);
+    return d < 0 ? 'below' : d > 0 ? 'above' : 'middle';
+  };
+  const here = locate(pitch.stavePosition(low, clef), clef, stave);
+  const [sl, sh] = [side(low), side(high)];
+  if (sl === 'middle') return `That note is ${middleC}, ${here}. The other note, ${name(high)}, is above middle C, so it sounds higher.`;
+  if (sh === 'middle') return `That note is ${name(low)}, ${here}, below ${middleC}. The other note is middle C, so it sounds higher.`;
+  if (sl !== sh) {
+    return `That note is ${name(low)}, ${here}, below ${middleC}. The other note, ${name(high)}, is above middle C, so it sounds higher.`;
+  }
+  const [a, b] = [pitch.formatPitch(low), pitch.formatPitch(high)];
+  const why =
+    low.octave === high.octave
+      ? `Both are in octave ${low.octave}, and ${name(high)} is higher than ${name(low)} there`
+      : `it is in octave ${high.octave}, a higher octave than ${low.octave}`;
+  return `That note is ${a}, ${here}, ${sl} ${middleC}. The other note is ${b}; ${why}, so it sounds higher.`;
+}
+
+/**
+ * `ask: 'higher'` (docs/generators-grades-2-3.md 5.3). Rng calls: (1) pick the treble note;
+ * (2) pick the bass note, never the same pitch; (3) the final shuffle. Options: the two notes as
+ * one-note staves. (The spec's third option, the text "They are the same note", is not built:
+ * multiple-choice forbids mixing text and passage faces.)
+ */
+function generateHigher(params: SameNoteOtherClefParams, rng: Rng, t: Terminology): GeneratedQuestion {
+  const range: Range = params.range ?? 'two-ledger';
+  const stave = term('stave', t);
+  const inClef = (clef: Clef): Pitch[] => NATURALS.filter((p) => inRange(p, clef, range));
+
+  const trebleNote = rng.pick(inClef('treble'));
+  const bassNote = rng.pick(inClef('bass').filter((p) => pitch.toMidi(p) !== pitch.toMidi(trebleNote)));
+
+  const entries = [
+    { p: trebleNote, clef: 'treble' as Clef, other: bassNote },
+    { p: bassNote, clef: 'bass' as Clef, other: trebleNote },
+  ];
+  const higher = pitch.toMidi(trebleNote) > pitch.toMidi(bassNote) ? entries[0]! : entries[1]!;
+  const lower = higher === entries[0] ? entries[1]! : entries[0]!;
+  const face = (e: (typeof entries)[number]): Face => ({ kind: 'passage', passage: semibreveBar([{ ...e.p }], e.clef) });
+  const wrongs: { face: Face; reason: string }[] = [
+    { face: face(lower), reason: higherReason(lower.p, lower.clef, higher.p, stave) },
+  ];
+  const placed = placeOptions<Face>(rng, face(higher), wrongs);
+  return { type: 'multiple-choice', prompt: 'Which of these notes sounds higher?', payload: placed };
 }
 
 export const sameNoteOtherClef: QuestionGenerator<SameNoteOtherClefParams> = {

@@ -78,6 +78,9 @@ export const GENERATOR_SKILLS: Readonly<Record<string, readonly string[]>> = {
   'same-note-other-clef': [
     'pitch.clefs.same-note',
   ],
+  // Skills for the two Grade 2 and 3 pitch generators below are declared by task C5 (coverage map).
+  'choose-clef': [],
+  'octave-transpose': [],
   'play-written-note': [
     'pitch.treble.lines',
     'pitch.treble.spaces',

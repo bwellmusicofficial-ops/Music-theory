@@ -26,7 +26,10 @@ describe('play-written-note spec', () => {
   it('rejects bad params', () => {
     expect(paramsSchema.safeParse({ ...treble, clef: 'alto' }).success).toBe(false);
     expect(paramsSchema.safeParse({ ...treble, low: P('F#4') }).success).toBe(false);
-    expect(paramsSchema.safeParse({ ...treble, high: P('D6') }).success).toBe(false);
+    expect(paramsSchema.safeParse({ ...treble, high: P('F6') }).success).toBe(false);
+    expect(paramsSchema.safeParse({ ...treble, high: P('E6') }).success).toBe(true);
+    expect(paramsSchema.safeParse({ clef: 'bass', low: P('G1'), high: P('C4') }).success).toBe(false);
+    expect(paramsSchema.safeParse({ clef: 'bass', low: P('A1'), high: P('G4') }).success).toBe(true);
   });
 
   it('draws position, then accidental, then keyboard shift only for two octaves', () => {
