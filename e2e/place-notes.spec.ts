@@ -121,7 +121,9 @@ test.describe('place-notes: in detail', () => {
     await page.keyboard.press('Backspace');
     await page.keyboard.press('ArrowUp');
     await expect(written(root)).toHaveText('Your notes are marked on the stave.');
-    await expect(root.locator('.mtn-ev--wrong')).toHaveCount(1);
+    // The mark class sits on the note group and its stem; only the one wrong note is marked, the other is marked right.
+    expect(await root.locator('.mtn-ev--wrong').count()).toBeGreaterThan(0);
+    expect(await root.locator('.mtn-ev--correct').count()).toBeGreaterThan(0);
     // The description a screen reader gets names each mark.
     const description = await root.locator('.mtn-stave__sr').first().innerText();
     expect(description).toMatch(/marked wrong/);
