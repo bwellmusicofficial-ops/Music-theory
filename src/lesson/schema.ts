@@ -46,6 +46,7 @@ export const QUESTION_TYPES = [
   'fix-beaming',
   'write-key-signature',
   'find-in-passage',
+  'place-notes',
 ] as const;
 export const questionTypeSchema = z.enum(QUESTION_TYPES);
 export type QuestionTypeId = z.infer<typeof questionTypeSchema>;

@@ -30,6 +30,16 @@ export const DB_QUESTION_TYPES = [
   'find-in-passage',
 ] as const;
 
+/**
+ * Question types the app has but the live database `question_type` enum does not hold yet, because the owner has
+ * not applied the migration that adds them. An attempt at one of these is not queued, not sent in a guest merge and
+ * not accepted by the routes (`attemptWireSchema` only takes DB_QUESTION_TYPES), so it stays on the device with the
+ * rest of the learner's local progress and nothing is lost or errors. To release one: apply its migration (0006 for
+ * 'place-notes'), then move the id from this list to DB_QUESTION_TYPES. `src/db/progress-sql.test.ts` fails unless
+ * the two lists together are exactly the app's QUESTION_TYPES and the test database (which applies 0006) holds them.
+ */
+export const PENDING_DB_QUESTION_TYPES = ['place-notes'] as const;
+
 /** Per-request bounds. The sync route takes small batches; guest merge takes what the database function allows. */
 export const LIMITS = {
   syncLessons: 100,
