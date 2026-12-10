@@ -1,0 +1,34 @@
+# Keeps the free-plan Supabase project from being paused for inactivity.
+# Twice a week it makes one read-only database request with the public
+# (publishable) key. Row-level security means it reads no learner data:
+# the answer is an empty list or a permission refusal, and either counts as
+# activity. The URL and publishable key are public by design; no secrets here.
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: '17 6 * * 1,4' # Mondays and Thursdays, 06:17 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Touch the database
+        env:
+          SUPABASE_URL: https://rnefqcvlxbvhacyjmknz.supabase.co
+          SUPABASE_PUBLISHABLE_KEY: sb_publishable_CviqSlSdQVKOzn13uTzyPA_hKmthc9Q
+        run: |
+          status=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 \
+            -H "apikey: $SUPABASE_PUBLISHABLE_KEY" \
+            "$SUPABASE_URL/rest/v1/blocked_names?select=id&limit=1")
+          echo "Supabase answered HTTP $status"
+          # 2xx, 401 or 403 all mean the database was reached. Anything else
+          # (including a paused project) fails the run so it shows up in GitHub.
+          case "$status" in
+            2??|401|403) exit 0 ;;
+            *) exit 1 ;;
+          esac
