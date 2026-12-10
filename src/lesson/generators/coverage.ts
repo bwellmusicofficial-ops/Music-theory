@@ -147,6 +147,8 @@ export const GENERATOR_SKILLS: Readonly<Record<string, readonly string[]>> = {
   // intervals.quality.hear, intervals.quality.perfect, harmony.tonic-triad.minor and scales-keys.key.identify.
   'needs-accidental': [],
   'major-or-minor-by-ear': [],
+  // rewrite-values serves rhythm.time.rewrite-values (task C1b), moved from PROPOSED_SKILLS by task C5.
+  'rewrite-values': [],
 };
 
 export const START_HERE_SKILLS: readonly string[] = [

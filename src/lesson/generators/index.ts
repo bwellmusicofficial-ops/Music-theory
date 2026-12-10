@@ -19,6 +19,7 @@ import { orderNoteValues } from './order-note-values';
 import { placeBarLines } from './place-bar-lines';
 import { playScaleOrTriad } from './play-scale-or-triad';
 import { playWrittenNote } from './play-written-note';
+import { rewriteValues } from './rewrite-values';
 import { sameNoteOtherClef } from './same-note-other-clef';
 import { spotScaleNote } from './spot-scale-note';
 import { spotTheBar } from './spot-the-bar';
@@ -49,6 +50,7 @@ export const generators: GeneratorRegistry = {
   [placeBarLines.id]: placeBarLines,
   [playScaleOrTriad.id]: playScaleOrTriad,
   [playWrittenNote.id]: playWrittenNote,
+  [rewriteValues.id]: rewriteValues,
   [sameNoteOtherClef.id]: sameNoteOtherClef,
   [spotScaleNote.id]: spotScaleNote,
   [spotTheBar.id]: spotTheBar,
