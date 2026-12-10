@@ -22,10 +22,10 @@ jobs:
           SUPABASE_URL: https://rnefqcvlxbvhacyjmknz.supabase.co
           SUPABASE_PUBLISHABLE_KEY: sb_publishable_CviqSlSdQVKOzn13uTzyPA_hKmthc9Q
         run: |
-          status=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 \
+          status=$(curl -s -o body.txt -w '%{http_code}' --max-time 30 \
             -H "apikey: $SUPABASE_PUBLISHABLE_KEY" \
             "$SUPABASE_URL/rest/v1/blocked_names?select=id&limit=1")
-          echo "Supabase answered HTTP $status"
+          echo "Supabase answered HTTP $status: $(head -c 300 body.txt)"
           # 2xx, 401 or 403 all mean the database was reached. Anything else
           # (including a paused project) fails the run so it shows up in GitHub.
           case "$status" in
