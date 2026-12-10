@@ -6,7 +6,7 @@ import { checkPool, durationListSchema } from '../shared/params';
 export const FAULTS = ['together', 'split', 'middle', 'beat'] as const;
 export type BeamFault = (typeof FAULTS)[number];
 
-/** docs/generators-grade-1.md 3.22 */
+/** docs/generators-grade-1.md 3.22 and docs/generators-grades-2-3.md 4.2 */
 export interface FixBeamingParams {
   time?: TimeSignature;
   values?: Duration[];
@@ -14,12 +14,12 @@ export interface FixBeamingParams {
   melody?: 'rhythm' | 'tune';
 }
 
-const ALLOWED_TIMES = ['2/4', '3/4', '4/4', '6/8'];
+const ALLOWED_TIMES = ['2/4', '3/4', '4/4', '6/8', '2/2', '3/2', '4/2', '3/8', '9/8', '12/8'];
 
 export const paramsSchema: z.ZodType<FixBeamingParams> = z
   .strictObject({
     time: timeSchema
-      .refine((t) => ALLOWED_TIMES.includes(`${t.beats}/${t.beatUnit}`), { message: 'Use 2/4, 3/4, 4/4 or 6/8' })
+      .refine((t) => ALLOWED_TIMES.includes(`${t.beats}/${t.beatUnit}`), { message: 'Use 2/4, 3/4, 4/4, 2/2, 3/2, 4/2, 3/8, 6/8, 9/8 or 12/8' })
       .default({ beats: 4, beatUnit: 4 }),
     values: durationListSchema(2, 6).optional(),
     faults: z.array(z.enum(FAULTS)).min(1).max(4).optional(),

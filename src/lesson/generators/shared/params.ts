@@ -5,6 +5,7 @@ import type { Duration, Key, Letter } from '@/engine/types';
 import { keySchema, letterSchema, plainDurationSchema, timeSchema } from '@/lesson/questions/face-view/face-schema';
 import { crotchetBeats, distinctLengths, isQuarterBeat } from './bars';
 import { toKey } from './pitch-utils';
+import { isEighthBeat } from './value-text';
 
 export const durationListSchema = (min: number, max: number) => z.array(plainDurationSchema).min(min).max(max);
 
@@ -69,14 +70,18 @@ export function checkNoRepeats(items: readonly unknown[], ctx: z.RefinementCtx, 
 
 export const clefChoiceSchema = z.enum(['treble', 'bass']);
 
-/** Issues for a pool of durations: different lengths, quarter-beat lengths, rests undotted. */
-export function checkPool(values: Duration[], ctx: z.RefinementCtx, path: string, opts: { rest?: boolean } = {}): void {
+/**
+ * Issues for a pool of durations: different lengths, quarter-beat lengths, rests undotted. With `eighths` a length may
+ * also be a whole number of eighth beats (demisemiquaver, dotted semiquaver); only the three note-value generators
+ * pass it (docs/generators-grades-2-3.md section 4).
+ */
+export function checkPool(values: Duration[], ctx: z.RefinementCtx, path: string, opts: { rest?: boolean; eighths?: boolean } = {}): void {
   if (!distinctLengths(values)) {
     ctx.addIssue({ code: 'custom', path: [path], message: 'The note values must all have different lengths' });
   }
   values.forEach((v, i) => {
-    if (!isQuarterBeat(v)) {
-      ctx.addIssue({ code: 'custom', path: [path, i], message: 'Lengths must be a whole number of quarter beats' });
+    if (!(opts.eighths ? isEighthBeat(v) : isQuarterBeat(v))) {
+      ctx.addIssue({ code: 'custom', path: [path, i], message: `Lengths must be a whole number of ${opts.eighths ? 'eighth' : 'quarter'} beats` });
     }
     if (opts.rest && v.dots !== 0) {
       ctx.addIssue({ code: 'custom', path: [path, i], message: 'Rests are not dotted at this grade' });

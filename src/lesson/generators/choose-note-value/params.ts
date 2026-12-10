@@ -1,8 +1,10 @@
 import { z } from 'zod';
 import type { Duration, TimeSignature } from '@/engine/types';
-import { D, checkPool, durationListSchema, simpleTimeSchema } from '../shared/params';
+import { gradeTimeSchema, isQuarterBeat } from '../shared/bars';
+import { D, checkPool, durationListSchema } from '../shared/params';
+import { isCountable } from '../shared/value-text';
 
-/** docs/generators-grade-1.md 3.1 */
+/** docs/generators-grade-1.md 3.1 and docs/generators-grades-2-3.md 4.3 */
 export interface ChooseNoteValueParams {
   kind?: 'note' | 'rest';
   values?: Duration[];
@@ -17,10 +19,18 @@ export const paramsSchema: z.ZodType<ChooseNoteValueParams> = z
     values: durationListSchema(2, 6).default([D('crotchet'), D('minim')]),
     question: z.enum(['name', 'beats', 'longer', 'shorter', 'whole-bar']).default('name'),
     options: z.number().int().min(2).max(4).optional(),
-    time: simpleTimeSchema.default({ beats: 4, beatUnit: 4 }),
+    time: gradeTimeSchema.default({ beats: 4, beatUnit: 4 }),
   })
   .superRefine((p, ctx) => {
-    checkPool(p.values, ctx, 'values', { rest: p.kind === 'rest' });
+    checkPool(p.values, ctx, 'values', { rest: p.kind === 'rest', eighths: true });
+    if (p.question === 'beats') {
+      // The answer would read "lasts 1 demisemiquaver" (or "1 semiquaver" in 2/2): circular.
+      p.values.forEach((v, i) => {
+        if (!isQuarterBeat(v) || !isCountable(v, p.time)) {
+          ctx.addIssue({ code: 'custom', path: ['values', i], message: '`beats` cannot ask about a length that is an eighth of a beat or less: use `name`, `longer` or `shorter`' });
+        }
+      });
+    }
     if (p.question === 'whole-bar') {
       if (p.kind !== 'rest') ctx.addIssue({ code: 'custom', path: ['kind'], message: '`whole-bar` is a question about rests' });
     } else if (p.options !== undefined && p.options > p.values.length) {

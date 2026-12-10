@@ -10,9 +10,17 @@ import { FAULTS, paramsSchema, type BeamFault, type FixBeamingParams } from './p
 
 const ATTEMPTS = 300;
 const QUAVER: Duration = dur('quaver');
+const SEMIQUAVER: Duration = dur('semiquaver');
+
+/** The times of Grade 1, which keep the rule "at least four quavers" (spec 4.2). The newer times need four beamable notes. */
+const OLD_TIMES = ['2/4', '3/4', '4/4', '6/8'];
 
 const defaultValues = (time: TimeSignature): Duration[] =>
-  rhythm.metreKind(time) === 'compound' ? [dur('crotchet', 1), dur('quaver'), dur('crotchet')] : [dur('crotchet'), dur('quaver'), dur('minim')];
+  rhythm.metreKind(time) === 'compound'
+    ? [dur('crotchet', 1), dur('quaver'), dur('crotchet')]
+    : time.beats === 3 && time.beatUnit === 8
+      ? [dur('quaver'), dur('semiquaver'), dur('crotchet')]
+      : [dur('crotchet'), dur('quaver'), dur('minim')];
 
 /** Which gaps (event i to i + 1) are joined when the bar is beamed wrongly in the way `fault` names. Null: it does not apply. */
 function applyFault(fault: BeamFault, bar: Bar, time: TimeSignature, rng: Rng): boolean[] | null {
@@ -37,8 +45,8 @@ function applyFault(fault: BeamFault, bar: Bar, time: TimeSignature, rng: Rng): 
 }
 
 /**
- * docs/generators-grade-1.md 3.22. Rng calls, per attempt: the bar (one pick per note). Then, when the bar has at
- * least four quavers, `pick` of the faults that apply (in the order of `FAULTS`), then the fault's own draw:
+ * docs/generators-grade-1.md 3.22 and docs/generators-grades-2-3.md 4.2. Rng calls, per attempt: the bar (one pick per
+ * note). Then, when the bar has at least four quavers (four beamable notes in the newer times), `pick` of the faults that apply (in the order of `FAULTS`), then the fault's own draw:
  * `split` one `pick` (a group) and one `int` (where to cut); `middle` and `beat` one `pick` (the gap). After a good
  * attempt, for `melody: 'tune'`: the stepwise tune.
  */
@@ -51,7 +59,10 @@ export function generate(params: FixBeamingParams, rng: Rng, t: Terminology): Ge
     const made = buildBars(rng, time, values, 1);
     if (!made) continue;
     const bar = made[0]!;
-    if (bar.events.filter((e) => isBeamable(e) && e.duration.value === 'quaver').length < 4) continue;
+    const beamable = OLD_TIMES.includes(`${time.beats}/${time.beatUnit}`)
+      ? bar.events.filter((e) => isBeamable(e) && e.duration.value === 'quaver')
+      : bar.events.filter((e) => isBeamable(e));
+    if (beamable.length < 4) continue;
     if (!barIsClean(bar, time)) continue;
     const fits = allowed.filter((f) => applyFault(f, bar, time, { ...rng, pick: (xs) => xs[0]!, int: (min) => min } as Rng) !== null);
     if (fits.length === 0) continue;
@@ -60,9 +71,11 @@ export function generate(params: FixBeamingParams, rng: Rng, t: Terminology): Ge
     if (!joins) continue;
     const [written] = params.melody === 'tune' ? withPitches([bar], stepwiseTune(rng, noteCount([bar]))) : [bar];
     const wrong: Bar = { ...written!, beams: groupsOf(joins) };
+    // A bar with no quavers (3/8 with semiquavers) names the semiquavers; every other bar keeps today's words.
+    const shortest = bar.events.some((e) => isBeamable(e) && e.duration.value === 'quaver') ? QUAVER : SEMIQUAVER;
     return {
       type: 'fix-beaming',
-      prompt: `Beam the ${noteLink(QUAVER, t, { plural: true })} correctly: tap between notes to join or split.`,
+      prompt: `Beam the ${noteLink(shortest, t, { plural: true })} correctly: tap between notes to join or split.`,
       payload: {
         passage: { clef: 'treble', key: { tonic: { letter: 'C', accidental: 0 }, mode: 'major' }, time, bars: [wrong] },
         barIndex: 0,
