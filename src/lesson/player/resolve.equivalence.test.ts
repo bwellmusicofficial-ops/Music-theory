@@ -46,8 +46,16 @@ function viaMachine(lesson: Lesson, seed: number, terminology: Terminology): Rec
 
 const keyOf = (lesson: Lesson, seed: number, t: Terminology) => `${lesson.id}|${seed}|${t}`;
 
+/**
+ * The snapshot froze the lessons that existed when resolution moved into resolve.ts.
+ * Lessons written since have nothing to stay identical to, so only recorded lessons
+ * are compared (a recorded lesson that disappears still fails "covers every").
+ */
+const recordedIds = (): Set<string> =>
+  new Set(Object.keys(JSON.parse(gunzipSync(readFileSync(SNAPSHOT)).toString('utf8')) as object).map((k) => k.split('|')[0]));
+
 describe('resolution snapshot: the machine path', () => {
-  const lessons = loadContentLessons();
+  let lessons = loadContentLessons();
 
   if (process.env.RECORD_RESOLVE_SNAPSHOT === '1') {
     it('records the snapshot', () => {
@@ -59,6 +67,8 @@ describe('resolution snapshot: the machine path', () => {
     });
     return;
   }
+  const ids = recordedIds();
+  lessons = lessons.filter((l) => ids.has(l.id));
 
   const recorded = JSON.parse(gunzipSync(readFileSync(SNAPSHOT)).toString('utf8')) as Record<string, Recorded>;
 
@@ -80,7 +90,8 @@ describe('resolution snapshot: the machine path', () => {
 
 describe('resolution snapshot: resolve.ts called directly', () => {
   if (process.env.RECORD_RESOLVE_SNAPSHOT === '1') return;
-  const lessons = loadContentLessons();
+  const ids = recordedIds();
+  const lessons = loadContentLessons().filter((l) => ids.has(l.id));
   const recorded = JSON.parse(gunzipSync(readFileSync(SNAPSHOT)).toString('utf8')) as Record<string, Recorded>;
 
   for (const lesson of lessons) {
