@@ -1,0 +1,1176 @@
+{
+  "schemaVersion": 1,
+  "id": "g3-pitch-01-beyond-two-ledger-lines",
+  "title": "More ledger lines",
+  "summary": "Read and write notes up to three ledger lines above and below both staves.",
+  "usSummary": "Read and write notes up to three ledger lines above and below both staffs.",
+  "grade": "3",
+  "unit": "pitch-3",
+  "order": 1,
+  "strand": "pitch",
+  "skills": [
+    "pitch.treble.many-ledger",
+    "pitch.bass.many-ledger"
+  ],
+  "prerequisites": [
+    "g2-pitch-01-two-ledger-lines"
+  ],
+  "estimatedMinutes": 7,
+  "newTerms": [
+    "ottava"
+  ],
+  "status": "draft",
+  "steps": {
+    "hook": {
+      "text": "You know two [[ledger-line|ledger lines]]. This tune climbs one step further: its highest note hangs on a third ledger line above the [[stave|stave]]. Press play and watch it climb out of the top. How would you know which note that is?",
+      "exhibit": {
+        "kind": "passage",
+        "passage": {
+          "clef": "treble",
+          "key": {
+            "tonic": {
+              "letter": "C",
+              "accidental": 0
+            },
+            "mode": "major"
+          },
+          "time": {
+            "beats": 4,
+            "beatUnit": 4
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 6
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 6
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "D",
+                      "accidental": 0,
+                      "octave": 6
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 6
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "tempo": 80
+      }
+    },
+    "explore": {
+      "text": "The seven glowing keys climb from the top line of the treble [[stave|stave]] to the note on the third [[ledger-line|ledger line]] above it. Play them from the lowest to the highest. Each one is a step on from the last.",
+      "instrument": "keyboard",
+      "exhibit": {
+        "kind": "keyboard",
+        "highlight": [
+          "F5",
+          "G5",
+          "A5",
+          "B5",
+          "C6",
+          "D6",
+          "E6"
+        ],
+        "low": "C5",
+        "high": "C7"
+      },
+      "goal": "Play the seven glowing keys, lowest first."
+    },
+    "name": {
+      "cards": [
+        {
+          "text": "[[ledger-line|Ledger lines]] keep the pattern going: line, space, line, space. Above the treble [[stave|stave]], count on from the top line F (*Every Green Bus Drives Fast*): G, A, B, C, D, E. A, C and E sit on [[ledger-line|ledger lines]].",
+          "exhibit": {
+            "kind": "passage",
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "F",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "A",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 6
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "D",
+                          "accidental": 0,
+                          "octave": 6
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 6
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "tempo": 72
+          }
+        },
+        {
+          "text": "Below the treble [[stave|stave]] the letters run backwards from the bottom line E: D, C, B, A, G, F. C, A and F sit on [[ledger-line|ledger lines]]. The first one, C, is middle C.",
+          "exhibit": {
+            "kind": "passage",
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "D",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 3
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "A",
+                          "accidental": 0,
+                          "octave": 3
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 3
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "F",
+                          "accidental": 0,
+                          "octave": 3
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "tempo": 72
+          }
+        },
+        {
+          "text": "Bass clef works the same way. Above the top line A (*Good Birds Don't Fly Away*): B, C, D, E, F, G, with C, E and G on [[ledger-line|ledger lines]]. Very high tunes can be written an octave lower under an [[ottava|8va]] sign. It means: play an octave higher than written.",
+          "exhibit": {
+            "kind": "passage",
+            "passage": {
+              "clef": "bass",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "A",
+                          "accidental": 0,
+                          "octave": 3
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 3
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "D",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "F",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "tempo": 72
+          }
+        }
+      ],
+      "alternative": {
+        "text": "Think of the [[stave|stave]] as a ladder. The [[ledger-line|ledger lines]] are extra rungs, and the ladder never runs out. Find the nearest rung you know, then climb or step down one rung or gap at a time, saying a letter for each. Press play to go down the bass ladder from G.",
+        "exhibit": {
+          "kind": "passage",
+          "passage": {
+            "clef": "bass",
+            "key": {
+              "tonic": {
+                "letter": "C",
+                "accidental": 0
+              },
+              "mode": "major"
+            },
+            "time": {
+              "beats": 4,
+              "beatUnit": 4
+            },
+            "bars": [
+              {
+                "events": [
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "G",
+                        "accidental": 0,
+                        "octave": 2
+                      }
+                    ],
+                    "duration": {
+                      "value": "crotchet",
+                      "dots": 0
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "F",
+                        "accidental": 0,
+                        "octave": 2
+                      }
+                    ],
+                    "duration": {
+                      "value": "crotchet",
+                      "dots": 0
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "E",
+                        "accidental": 0,
+                        "octave": 2
+                      }
+                    ],
+                    "duration": {
+                      "value": "crotchet",
+                      "dots": 0
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "D",
+                        "accidental": 0,
+                        "octave": 2
+                      }
+                    ],
+                    "duration": {
+                      "value": "crotchet",
+                      "dots": 0
+                    }
+                  }
+                ]
+              },
+              {
+                "events": [
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "C",
+                        "accidental": 0,
+                        "octave": 2
+                      }
+                    ],
+                    "duration": {
+                      "value": "crotchet",
+                      "dots": 0
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "B",
+                        "accidental": 0,
+                        "octave": 1
+                      }
+                    ],
+                    "duration": {
+                      "value": "crotchet",
+                      "dots": 0
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "A",
+                        "accidental": 0,
+                        "octave": 1
+                      }
+                    ],
+                    "duration": {
+                      "value": "minim",
+                      "dots": 0
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "tempo": 72
+        }
+      }
+    },
+    "practice": {
+      "questions": [
+        {
+          "id": "p1-treble-high",
+          "type": "note-on-stave",
+          "skill": "pitch.treble.many-ledger",
+          "prompt": "Which note is this?",
+          "hint": "Count out from the top line F: G, A, B, C, D, E. Each step is a line or a space.",
+          "source": "generated",
+          "generator": {
+            "id": "name-note-on-stave",
+            "params": {
+              "mode": "identify",
+              "clef": "treble",
+              "low": {
+                "letter": "B",
+                "accidental": 0,
+                "octave": 5
+              },
+              "high": {
+                "letter": "E",
+                "accidental": 0,
+                "octave": 6
+              }
+            }
+          }
+        },
+        {
+          "id": "p2-bass-low",
+          "type": "note-on-stave",
+          "skill": "pitch.bass.many-ledger",
+          "prompt": "Which note is this?",
+          "hint": "Count down from the bottom line G: F, E, D, C, B, A. Each step is a line or a space.",
+          "source": "generated",
+          "generator": {
+            "id": "name-note-on-stave",
+            "params": {
+              "mode": "identify",
+              "clef": "bass",
+              "low": {
+                "letter": "A",
+                "accidental": 0,
+                "octave": 1
+              },
+              "high": {
+                "letter": "D",
+                "accidental": 0,
+                "octave": 2
+              }
+            }
+          }
+        },
+        {
+          "id": "p3-play-treble",
+          "type": "play-keyboard",
+          "skill": "pitch.treble.many-ledger",
+          "prompt": "Play this note on the keyboard.",
+          "hint": "Say the name of the note first. Then find that letter on the keyboard. Higher on the page means further right.",
+          "source": "generated",
+          "generator": {
+            "id": "play-written-note",
+            "params": {
+              "clef": "treble",
+              "low": {
+                "letter": "F",
+                "accidental": 0,
+                "octave": 3
+              },
+              "high": {
+                "letter": "E",
+                "accidental": 0,
+                "octave": 6
+              },
+              "octaves": 2
+            }
+          }
+        },
+        {
+          "id": "p4-choose-the-clef",
+          "type": "multiple-choice",
+          "skill": "pitch.bass.many-ledger",
+          "prompt": "Which [[stave|stave]] shows the note asked for?",
+          "hint": "Name the note under each clef. Only one of them gives the letter you are asked for.",
+          "source": "generated",
+          "generator": {
+            "id": "choose-clef",
+            "params": {
+              "range": "three-ledger"
+            }
+          }
+        },
+        {
+          "id": "p5-put-e-above",
+          "type": "note-on-stave",
+          "skill": "pitch.treble.many-ledger",
+          "prompt": "Put the note **E** on the third [[ledger-line|ledger line]] above the treble [[stave|stave]].",
+          "hint": "The top line is F. Count up one step at a time: G, A, B, C, D, E. Which step is a third ledger line?",
+          "source": "authored",
+          "payload": {
+            "mode": "place",
+            "clef": "treble",
+            "key": {
+              "tonic": {
+                "letter": "C",
+                "accidental": 0
+              },
+              "mode": "major"
+            },
+            "target": {
+              "letter": "E",
+              "accidental": 0
+            },
+            "octave": 6,
+            "accidentals": false
+          }
+        }
+      ]
+    },
+    "challenge": {
+      "seconds": 90,
+      "count": 8,
+      "passMark": 0.8,
+      "questions": [
+        {
+          "id": "c1-name-treble",
+          "type": "note-on-stave",
+          "skill": "pitch.treble.many-ledger",
+          "prompt": "Name this note.",
+          "hint": "Count out from the nearest line of the [[stave|stave]], saying a letter for each step.",
+          "source": "generated",
+          "generator": {
+            "id": "name-note-on-stave",
+            "params": {
+              "mode": "identify",
+              "clef": "treble",
+              "low": {
+                "letter": "F",
+                "accidental": 0,
+                "octave": 3
+              },
+              "high": {
+                "letter": "E",
+                "accidental": 0,
+                "octave": 6
+              }
+            }
+          }
+        },
+        {
+          "id": "c2-name-bass",
+          "type": "note-on-stave",
+          "skill": "pitch.bass.many-ledger",
+          "prompt": "Name this note.",
+          "hint": "Count out from the nearest line of the bass [[stave|stave]]: the top line is A and the bottom line is G.",
+          "source": "generated",
+          "generator": {
+            "id": "name-note-on-stave",
+            "params": {
+              "mode": "identify",
+              "clef": "bass",
+              "low": {
+                "letter": "A",
+                "accidental": 0,
+                "octave": 1
+              },
+              "high": {
+                "letter": "G",
+                "accidental": 0,
+                "octave": 4
+              }
+            }
+          }
+        },
+        {
+          "id": "c3-name-treble-below",
+          "type": "note-on-stave",
+          "skill": "pitch.treble.many-ledger",
+          "prompt": "Name this note.",
+          "hint": "It hangs below the treble [[stave|stave]]. Count down from the bottom line E: D, C, B, A, G, F.",
+          "source": "generated",
+          "generator": {
+            "id": "name-note-on-stave",
+            "params": {
+              "mode": "identify",
+              "clef": "treble",
+              "low": {
+                "letter": "F",
+                "accidental": 0,
+                "octave": 3
+              },
+              "high": {
+                "letter": "B",
+                "accidental": 0,
+                "octave": 3
+              }
+            }
+          }
+        },
+        {
+          "id": "c4-name-bass-above",
+          "type": "note-on-stave",
+          "skill": "pitch.bass.many-ledger",
+          "prompt": "Name this note.",
+          "hint": "It sits above the bass [[stave|stave]]. Count up from the top line A: B, C, D, E, F, G.",
+          "source": "generated",
+          "generator": {
+            "id": "name-note-on-stave",
+            "params": {
+              "mode": "identify",
+              "clef": "bass",
+              "low": {
+                "letter": "C",
+                "accidental": 0,
+                "octave": 4
+              },
+              "high": {
+                "letter": "G",
+                "accidental": 0,
+                "octave": 4
+              }
+            }
+          }
+        },
+        {
+          "id": "c5-play-treble",
+          "type": "play-keyboard",
+          "skill": "pitch.treble.many-ledger",
+          "prompt": "Play this note on the keyboard.",
+          "hint": "Name the note first. Then find that letter on the keyboard.",
+          "source": "generated",
+          "generator": {
+            "id": "play-written-note",
+            "params": {
+              "clef": "treble",
+              "low": {
+                "letter": "F",
+                "accidental": 0,
+                "octave": 3
+              },
+              "high": {
+                "letter": "E",
+                "accidental": 0,
+                "octave": 6
+              },
+              "octaves": 2
+            }
+          }
+        },
+        {
+          "id": "c6-play-bass",
+          "type": "play-keyboard",
+          "skill": "pitch.bass.many-ledger",
+          "prompt": "Play this note on the keyboard.",
+          "hint": "Name the note first. Lower on the page means further left on the keyboard.",
+          "source": "generated",
+          "generator": {
+            "id": "play-written-note",
+            "params": {
+              "clef": "bass",
+              "low": {
+                "letter": "A",
+                "accidental": 0,
+                "octave": 1
+              },
+              "high": {
+                "letter": "G",
+                "accidental": 0,
+                "octave": 4
+              },
+              "octaves": 2
+            }
+          }
+        },
+        {
+          "id": "c7-choose-the-clef",
+          "type": "multiple-choice",
+          "skill": "pitch.bass.many-ledger",
+          "prompt": "Which [[stave|stave]] shows the note asked for?",
+          "hint": "Treble: bottom line E, top line F. Bass: bottom line G, top line A. Count from the nearest line.",
+          "source": "generated",
+          "generator": {
+            "id": "choose-clef",
+            "params": {
+              "range": "three-ledger"
+            }
+          }
+        },
+        {
+          "id": "c8-third-ledger-below-bass",
+          "type": "multiple-choice",
+          "skill": "pitch.bass.many-ledger",
+          "prompt": "Which note is on the third [[ledger-line|ledger line]] below the bass [[stave|stave]]?",
+          "hint": "The bottom line is G. Count down: F, E, D, C, B, A. Which of those are on ledger lines?",
+          "source": "authored",
+          "payload": {
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "text",
+                  "text": "C"
+                },
+                "reason": "C is on the second [[ledger-line|ledger line]] below the bass [[stave|stave]]. Two more steps down, B then A, reach the third."
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "text",
+                  "text": "A"
+                }
+              },
+              {
+                "id": "c",
+                "face": {
+                  "kind": "text",
+                  "text": "B"
+                },
+                "reason": "B is in the space just below the second [[ledger-line|ledger line]]. The third ledger line is one step further down, and that is A."
+              }
+            ],
+            "correct": "b"
+          }
+        },
+        {
+          "id": "c9-put-g-above-bass",
+          "type": "note-on-stave",
+          "skill": "pitch.bass.many-ledger",
+          "prompt": "Put the note **G** on the third [[ledger-line|ledger line]] above the bass [[stave|stave]].",
+          "hint": "The top line is A. Count up one step at a time: B, C, D, E, F, G.",
+          "source": "authored",
+          "payload": {
+            "mode": "place",
+            "clef": "bass",
+            "key": {
+              "tonic": {
+                "letter": "C",
+                "accidental": 0
+              },
+              "mode": "major"
+            },
+            "target": {
+              "letter": "G",
+              "accidental": 0
+            },
+            "octave": 4,
+            "accidentals": false
+          }
+        }
+      ]
+    },
+    "recap": {
+      "points": [
+        "[[ledger-line|Ledger lines]] keep the pattern going: line, space, line, space. Count on from the nearest line of the [[stave|stave]], saying a letter for each step.",
+        "Treble clef: above the top line F come G, A, B, C, D, E. Below the bottom line E come D, C, B, A, G, F. Three [[ledger-line|ledger lines]] reach E above and F below.",
+        "Bass clef: above the top line A come B, C, D, E, F, G. Below the bottom line G come F, E, D, C, B, A. Three [[ledger-line|ledger lines]] reach G above and A below."
+      ],
+      "exhibit": {
+        "kind": "passage",
+        "passage": {
+          "clef": "bass",
+          "key": {
+            "tonic": {
+              "letter": "C",
+              "accidental": 0
+            },
+            "mode": "major"
+          },
+          "time": {
+            "beats": 4,
+            "beatUnit": 4
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "A",
+                      "accidental": 0,
+                      "octave": 3
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 3
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "D",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "F",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "tempo": 72
+      }
+    }
+  }
+}
