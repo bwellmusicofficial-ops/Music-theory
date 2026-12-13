@@ -33,7 +33,8 @@ const lessons = listLessons();
 // Counts come from the content so adding a lesson does not break these tests.
 const TOTAL = lessons.length;
 const GRADE_1 = lessons.filter((l) => l.grade === '1').length;
-const TERMS = lessons.filter((l) => l.strand === 'terms').length;
+// The strand filter is applied on top of the Grade 1 filter above.
+const TERMS = lessons.filter((l) => l.grade === '1' && l.strand === 'terms').length;
 const glossary = loadGlossary('8');
 
 describe('library tabs', () => {
