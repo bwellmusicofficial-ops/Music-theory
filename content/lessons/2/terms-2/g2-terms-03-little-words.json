@@ -2020,7 +2020,7 @@
                       "bar": 1,
                       "event": 0
                     },
-                    "text": "poco a poco cresc.",
+                    "text": "cresc.",
                     "place": "above",
                     "lang": "it"
                   },
@@ -2843,7 +2843,7 @@
                       "bar": 2,
                       "event": 0
                     },
-                    "text": "poco a poco cresc.",
+                    "text": "poco a poco",
                     "place": "above",
                     "lang": "it"
                   },
