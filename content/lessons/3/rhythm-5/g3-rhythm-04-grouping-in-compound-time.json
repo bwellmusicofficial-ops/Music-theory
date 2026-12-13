@@ -1012,7 +1012,7 @@
                     }
                   }
                 },
-                "reason": "A [[minim|minim]] rest lasts 4 [[quaver|quavers]], which is longer than one beat of 3. It would spill into the next beat."
+                "reason": "A [[minim-rest|minim rest]] lasts 4 [[quaver|quavers]], which is longer than one beat of 3. It would spill into the next beat."
               },
               {
                 "id": "b",
@@ -1851,7 +1851,7 @@
                 "id": "b",
                 "face": {
                   "kind": "text",
-                  "text": "One dotted [[minim|minim]] rest"
+                  "text": "One dotted [[minim-rest|minim rest]]"
                 },
                 "reason": "That rest lasts the right 6 [[quaver|quavers]], but it joins beats 2 and 3 into one symbol and hides where beat 3 starts."
               },
