@@ -4,8 +4,30 @@ import { describe, expect, it } from 'vitest';
 import { createRng } from '@/engine/rng';
 import { questionTypes } from '@/lesson/questions';
 import { generators } from './index';
-import { quickReferenceRows } from './shared/quick-reference';
 import { collectTexts, wrongAnswers } from './shared/test-kit';
+
+/**
+ * Built example rows of both author quick references (planned rows are skipped). Same reading as
+ * doc-examples.test.ts: the Grade 2-3 table's fifth cell ("The learner sees") is ignored.
+ */
+function builtRows(doc: string): { id: string; example: { id: string; params: unknown } }[] {
+  const text = readFileSync(join(process.cwd(), doc), 'utf8');
+  const section = text.split("## Author's quick reference")[1]!.split('## 0. Conventions')[0]!;
+  const rows: { id: string; example: { id: string; params: unknown } }[] = [];
+  let current = '';
+  for (const line of section.split('\n')) {
+    if (!line.startsWith('| ') || line.startsWith('| Generator') || line.startsWith('| ---')) continue;
+    const cells = line.split(/ \| /).map((c) => c.replace(/^\| /, '').replace(/ \|$/, '').trim());
+    const [id, , , example, seen = ''] = cells;
+    if (id) current = id.replace(/`/g, '');
+    const json = /^`(.*)`$/.exec(example ?? '')?.[1];
+    if (!json) throw new Error(`Bad quick reference row in ${doc}: ${line}`);
+    if (!seen.startsWith('(planned')) rows.push({ id: current, example: JSON.parse(json) });
+  }
+  return rows;
+}
+
+const quickRows = [...builtRows('docs/generators-grade-1.md'), ...builtRows('docs/generators-grades-2-3.md')];
 
 /**
  * A UK term with a US equivalent must be a glossary link (`[[stave|stave]]`) so the
@@ -28,7 +50,7 @@ describe('unlinked UK terms: generated text', () => {
     expect(unlinkedUkWords('A [[tone|tone]] is a step, a semitone is half')).toBe('semitone');
   });
 
-  for (const row of quickReferenceRows()) {
+  for (const row of quickRows) {
     it(`${row.example.id} ${JSON.stringify(row.example.params).slice(0, 50)}: prompts, texts and marking reasons`, () => {
       const generator = generators[row.example.id]!;
       const params = generator.paramsSchema.parse(row.example.params);
