@@ -147,6 +147,32 @@ export const GALLERY: GalleryItem[] = [
     expect: { 'mtn-artic': 6, 'mtn-slur': 1 },
   },
   {
+    id: 'slur-room-down',
+    title: 'Slur with staccato dots over stems-down notes (B4 to E5), in the first system',
+    passage: make([bar(row(['B4', 'C5', 'D5', 'E5'], { articulations: ['staccato'] }))], { slurs: [span(0, 0, 0, 3)] }),
+    expect: { 'mtn-artic': 4, 'mtn-slur': 1 },
+  },
+  {
+    id: 'slur-room-up-low',
+    title: 'Slur with staccato dots under stems-up low notes (C4 to F4), in the last system',
+    passage: make([bar(row(['C4', 'D4', 'E4', 'F4'], { articulations: ['staccato'] }))], { slurs: [span(0, 0, 0, 3)] }),
+    expect: { 'mtn-artic': 4, 'mtn-slur': 1 },
+  },
+  {
+    id: 'slur-room-long',
+    title: 'Long slur over two bars, rising then falling (was clipped at the top)',
+    passage: make([bar(row(['G4', 'B4', 'D5', 'B4'])), bar(row(['G4', 'B4', 'D5', 'B4']))], { slurs: [span(0, 0, 1, 3)] }),
+    expect: { 'mtn-slur': 1 },
+  },
+  {
+    id: 'tie-room-down',
+    title: 'Ties over stems-down notes (B4, C5) and under stems-up low notes (C4, D4)',
+    passage: make([
+      bar([n('B4', 'minim', { tieToNext: true }), n('B4', 'minim'), ]),
+      bar([n('C4', 'minim', { tieToNext: true }), n('C4', 'minim')]),
+    ]),
+  },
+  {
     id: 'dynamic-accents',
     title: 'fp, sf and sfz under notes',
     passage: make(

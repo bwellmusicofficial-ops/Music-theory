@@ -24,6 +24,7 @@ import { notesWidth, planSystems, reservedFor, systemBox, type BarMeasure } from
 import { stemDirections } from '../notation/stems';
 import { accidentalType, beamIndexGroups, durationCode, keySpec, restKey, timeSpec, vexKey } from '../notation/to-vexflow';
 import { hiddenRestBars, multiRestRanges } from '../notation/multi-rests';
+import { CURVE_INK_SLACK, curveInk } from './curve-ink';
 import { tupletBrackets } from '../notation/tuplets';
 import type { BarLayout, Engines, EventLayout, LayoutModel, SystemLayout } from '../types';
 import type { VexFlowModule } from '../vexflow-loader';
@@ -577,18 +578,31 @@ function drawPass(
   for (const pair of tiePairs(passage.bars)) {
     const src = staveNotes.get(eventKey(pair.from.bar, pair.from.event)) as never;
     if (!src) continue;
-    const tie = (n: object) => new vf.StaveTie(n).setContext(ctx).draw();
+    // Each tie's real ink counts towards the room of the system its notes are in.
+    const tie = (n: object, bar: number) => {
+      const before = host.querySelectorAll('.vf-stavetie').length;
+      new vf.StaveTie(n).setContext(ctx).draw();
+      const si = barSystem.get(bar);
+      const group = [...host.querySelectorAll('.vf-stavetie')][before];
+      const ink = curveInk(group);
+      if (si === undefined || !ink) return;
+      const o = overflows[si];
+      const top = systems[si].top;
+      const bottom = top + systems[si].height;
+      if (ink.top - CURVE_INK_SLACK < top) o.up = Math.max(o.up, Math.ceil((top - ink.top + CURVE_INK_SLACK) / POSITION_UNITS));
+      if (ink.bottom + CURVE_INK_SLACK > bottom) o.down = Math.max(o.down, Math.ceil((ink.bottom + CURVE_INK_SLACK - bottom) / POSITION_UNITS));
+    };
     if (!pair.to) {
-      tie({ firstNote: src, lastNote: null, firstIndexes: pair.fromIndexes, lastIndexes: pair.fromIndexes });
+      tie({ firstNote: src, lastNote: null, firstIndexes: pair.fromIndexes, lastIndexes: pair.fromIndexes }, pair.from.bar);
       continue;
     }
     const dst = staveNotes.get(eventKey(pair.to.bar, pair.to.event)) as never;
     if (!dst) continue;
     if (barSystem.get(pair.from.bar) === barSystem.get(pair.to.bar)) {
-      tie({ firstNote: src, lastNote: dst, firstIndexes: pair.fromIndexes, lastIndexes: pair.toIndexes });
+      tie({ firstNote: src, lastNote: dst, firstIndexes: pair.fromIndexes, lastIndexes: pair.toIndexes }, pair.from.bar);
     } else {
-      tie({ firstNote: src, lastNote: null, firstIndexes: pair.fromIndexes, lastIndexes: pair.fromIndexes });
-      tie({ firstNote: null, lastNote: dst, firstIndexes: pair.toIndexes, lastIndexes: pair.toIndexes });
+      tie({ firstNote: src, lastNote: null, firstIndexes: pair.fromIndexes, lastIndexes: pair.fromIndexes }, pair.from.bar);
+      tie({ firstNote: null, lastNote: dst, firstIndexes: pair.toIndexes, lastIndexes: pair.toIndexes }, pair.to.bar);
     }
   }
 
