@@ -116,5 +116,7 @@ export const DYN_RIGHT_ROOM = 8;
 
 /** Space a tuplet bracket and its number need beyond the notes it spans (units). */
 export const TUPLET_ROOM = 26;
+/** How far a tuplet number and its bracket hooks reach beyond the bracket line VexFlow draws (units). */
+export const TUPLET_INK = 14;
 /** Words that must sit over the tempo mark: baseline height above the top stave line. */
 export const TEMPO_WORD_LANE = 52;
