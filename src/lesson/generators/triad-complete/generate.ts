@@ -26,10 +26,10 @@ export function generate(params: TriadCompleteParams, rng: Rng): GeneratedQuesti
   const heads = which === 'both' ? [1, 2] : which === 'third' ? [1] : [2];
   const blanks: PlaceNotesBlank[] = heads.map((head) => {
     if (head === 1) {
-      const why = `The 3rd is note 3 counting up from ${tonicName}, in ${key.mode === 'major' ? 'a [[major-triad|major triad]]' : 'a [[minor-triad|minor triad]]'}: ${pitch.displayPitchClass(third)}.`;
+      const why = `Note 3 up from ${tonicName} in ${key.mode === 'major' ? 'a [[major-triad|major triad]]' : 'a [[minor-triad|minor triad]]'}: ${pitch.displayPitchClass(third)}.`;
       return { bar: 0, event: 0, head, role: 'the 3rd of the triad', why };
     }
-    return { bar: 0, event: 0, head, role: 'the 5th of the triad', why: `The 5th is note 5 counting up from ${tonicName}: ${pitch.displayPitchClass(fifth)}.` };
+    return { bar: 0, event: 0, head, role: 'the 5th of the triad', why: `Note 5 up from ${tonicName}: ${pitch.displayPitchClass(fifth)}.` };
   });
 
   const payload: PlaceNotesPayload = {

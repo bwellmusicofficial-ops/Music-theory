@@ -80,8 +80,8 @@ describe('triad-complete spec', () => {
   it('whys: the 3rd by key quality, the 5th counted as note 5', () => {
     const q = triadComplete.generate(parse({ keys: [minor('B')], missing: ['both'] }), createRng(1), 'uk');
     expect(payloadOf(q).blanks.map((b) => b.why)).toEqual([
-      'The 3rd is note 3 counting up from B, in a [[minor-triad|minor triad]]: D.',
-      'The 5th is note 5 counting up from B: F♯.',
+      'Note 3 up from B in a [[minor-triad|minor triad]]: D.',
+      'Note 5 up from B: F♯.',
     ]);
   });
 
@@ -98,7 +98,7 @@ describe('triad-complete spec', () => {
     const q = triadComplete.generate(parse({ keys: [minor('D')], missing: ['third'] }), createRng(1), 'uk');
     const wrong = placeNotes.mark(payloadOf(q), { notes: [{ pitch: pitch.parsePitch('F#4'), sign: 1 }] });
     expect(wrong.correct).toBe(false);
-    expect(wrong.reason).toContain('The 3rd is note 3 counting up from D, in a [[minor-triad|minor triad]]: F');
+    expect(wrong.reason).toContain('Note 3 up from D in a [[minor-triad|minor triad]]: F');
     expect(placeNotes.mark(payloadOf(q), { notes: [{ pitch: pitch.parsePitch('F4'), sign: null }] }).correct).toBe(true);
   });
 
