@@ -1,0 +1,997 @@
+{
+  "schemaVersion": 1,
+  "id": "g2-harmony-01-major-and-minor-tonic-triads",
+  "title": "Major and minor tonic triads",
+  "summary": "Build and name tonic triads in the Grade 2 keys, and hear a major triad from a minor one.",
+  "grade": "2",
+  "unit": "harmony-2",
+  "order": 2,
+  "strand": "harmony",
+  "skills": [
+    "harmony.tonic-triad.build",
+    "harmony.tonic-triad.identify",
+    "harmony.tonic-triad.minor"
+  ],
+  "prerequisites": [
+    "g2-intervals-01-intervals-and-degrees-in-new-keys"
+  ],
+  "estimatedMinutes": 7,
+  "newTerms": [
+    "major-triad",
+    "minor-triad"
+  ],
+  "status": "draft",
+  "steps": {
+    "hook": {
+      "text": "Press play. First C, E and G one at a time, then all three together. Then C, E♭ and G. The bottom and top notes stay put and only the middle note moves. Which chord sounds brighter, and which sounds sadder?",
+      "exhibit": {
+        "kind": "passage",
+        "tempo": 72,
+        "passage": {
+          "clef": "treble",
+          "key": {
+            "tonic": {
+              "letter": "C",
+              "accidental": 0
+            },
+            "mode": "major"
+          },
+          "time": {
+            "beats": 4,
+            "beatUnit": 4
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 4
+                    },
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 4
+                    },
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": -1,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 4
+                    },
+                    {
+                      "letter": "E",
+                      "accidental": -1,
+                      "octave": 4
+                    },
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "explore": {
+      "text": "Play C, E and G together. Now play them again, but swap the middle key for the black key just below it. Listen for the change in mood.",
+      "instrument": "keyboard",
+      "exhibit": {
+        "kind": "keyboard",
+        "highlight": [
+          "C4",
+          "E4",
+          "Eb4",
+          "G4"
+        ],
+        "low": "C4",
+        "high": "C5"
+      },
+      "goal": "Play C, E and G together, then C, E♭ and G together."
+    },
+    "name": {
+      "cards": [
+        {
+          "text": "You know that three notes stacked in 3rds make a [[triad|triad]]. C, E, G sounds bright: a [[major-triad|major triad]]. Lower the middle note by a [[semitone|semitone]], to C, E♭, G, and it sounds darker: a [[minor-triad|minor triad]].",
+          "exhibit": {
+            "kind": "passage",
+            "tempo": 60,
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 4
+                        },
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 4
+                        },
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "semibreve",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 4
+                        },
+                        {
+                          "letter": "E",
+                          "accidental": -1,
+                          "octave": 4
+                        },
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "semibreve",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "text": "The [[tonic-triad|tonic triad]] of a major key is a major triad. The tonic triad of a [[minor-key|minor key]] is a minor triad. In A minor it is A, C, E: notes 1, 3 and 5. Those notes are the same in the natural and harmonic minor, so the raised 7th never changes it.",
+          "exhibit": {
+            "kind": "passage",
+            "tempo": 60,
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "A",
+                  "accidental": 0
+                },
+                "mode": "minor"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "A",
+                          "accidental": 0,
+                          "octave": 4
+                        },
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 5
+                        },
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "semibreve",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "text": "The [[key-signature|key signature]] gives the signs, as in a scale. In E♭ major the tonic triad is E♭, G, B♭, and the flats come from the signature. In A major it is A, C♯, E. Same bottom note as A minor, but a different middle note.",
+          "exhibit": {
+            "kind": "passage",
+            "tempo": 60,
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "E",
+                  "accidental": -1
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": -1,
+                          "octave": 4
+                        },
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        },
+                        {
+                          "letter": "B",
+                          "accidental": -1,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "semibreve",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "alternative": {
+        "text": "You can also count [[semitone|semitones]], black keys and white keys alike. In a major triad the middle note is 4 semitones above the bottom note, and the top note is 3 above that. A minor triad swaps them: 3 first, then 4. Count them on the keys below.",
+        "exhibit": {
+          "kind": "keyboard",
+          "highlight": [
+            "C4",
+            "E4",
+            "G4"
+          ],
+          "low": "C4",
+          "high": "G4"
+        }
+      }
+    },
+    "practice": {
+      "questions": [
+        {
+          "id": "p1-major-or-minor",
+          "type": "by-ear",
+          "skill": "harmony.tonic-triad.minor",
+          "prompt": "Is this chord major or minor?",
+          "hint": "Listen to the middle note. A low middle note gives the darker minor sound. A high one gives the brighter major sound.",
+          "source": "generated",
+          "generator": {
+            "id": "major-or-minor-by-ear",
+            "params": {
+              "ask": "triad"
+            }
+          }
+        },
+        {
+          "id": "p2-name-the-key",
+          "type": "multiple-choice",
+          "skill": "harmony.tonic-triad.identify",
+          "prompt": "This is the tonic triad of a key. Which key?",
+          "hint": "The bottom note names the key. Then check the middle note: does it fit a major key or a minor key?",
+          "source": "generated",
+          "generator": {
+            "id": "key-facts",
+            "params": {
+              "ask": "from-triad",
+              "keys": [
+                "C",
+                "G",
+                "F",
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "p3-is-it-the-tonic-triad",
+          "type": "multiple-choice",
+          "skill": "harmony.tonic-triad.identify",
+          "prompt": "Is this the tonic triad of the key?",
+          "hint": "Say the scale of the key and pick out notes 1, 3 and 5. Do they match the notes shown?",
+          "source": "generated",
+          "generator": {
+            "id": "key-facts",
+            "params": {
+              "ask": "is-tonic-triad",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                "F",
+                "G"
+              ]
+            }
+          }
+        },
+        {
+          "id": "p4-play-the-minor-triad",
+          "type": "play-keyboard",
+          "skill": "harmony.tonic-triad.minor",
+          "prompt": "Play the tonic triad of the key.",
+          "hint": "Play notes 1, 3 and 5 of the minor scale together. Check the key signature for black keys.",
+          "source": "generated",
+          "generator": {
+            "id": "play-scale-or-triad",
+            "params": {
+              "ask": "triad",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "showLabels": true
+            }
+          }
+        },
+        {
+          "id": "p5-complete-the-triad",
+          "type": "place-notes",
+          "skill": "harmony.tonic-triad.build",
+          "prompt": "Add the missing note.",
+          "hint": "Call the bottom note 1 and count letters up: the 3rd is the third letter, the 5th the fifth. Is the key major or minor?",
+          "source": "generated",
+          "generator": {
+            "id": "triad-complete",
+            "params": {
+              "keys": [
+                "A",
+                {
+                  "tonic": {
+                    "letter": "B",
+                    "accidental": -1
+                  },
+                  "mode": "major"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": -1
+                  },
+                  "mode": "major"
+                },
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "challenge": {
+      "seconds": 90,
+      "count": 8,
+      "passMark": 0.8,
+      "questions": [
+        {
+          "id": "c1-major-or-minor",
+          "type": "by-ear",
+          "skill": "harmony.tonic-triad.minor",
+          "prompt": "Is this chord major or minor?",
+          "hint": "The middle note decides it: low is minor, high is major.",
+          "source": "generated",
+          "generator": {
+            "id": "major-or-minor-by-ear",
+            "params": {
+              "ask": "triad"
+            }
+          }
+        },
+        {
+          "id": "c2-play-black-key-triad",
+          "type": "play-keyboard",
+          "skill": "harmony.tonic-triad.build",
+          "prompt": "Play the tonic triad of the key.",
+          "hint": "Notes 1, 3 and 5 of the scale, together.",
+          "source": "generated",
+          "generator": {
+            "id": "play-scale-or-triad",
+            "params": {
+              "ask": "triad",
+              "keys": [
+                "A",
+                {
+                  "tonic": {
+                    "letter": "B",
+                    "accidental": -1
+                  },
+                  "mode": "major"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": -1
+                  },
+                  "mode": "major"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "c3-play-minor-triad",
+          "type": "play-keyboard",
+          "skill": "harmony.tonic-triad.minor",
+          "prompt": "Play the tonic triad of the key.",
+          "hint": "Start on the key note and lower the middle note of the major triad by a [[semitone|semitone]].",
+          "source": "generated",
+          "generator": {
+            "id": "play-scale-or-triad",
+            "params": {
+              "ask": "triad",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "c4-name-the-key",
+          "type": "multiple-choice",
+          "skill": "harmony.tonic-triad.identify",
+          "prompt": "This is the tonic triad of a key. Which key?",
+          "hint": "The bottom note names the key. Then work out whether it is major or minor.",
+          "source": "generated",
+          "generator": {
+            "id": "key-facts",
+            "params": {
+              "ask": "from-triad",
+              "keys": [
+                "C",
+                "G",
+                "F",
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "options": 3
+            }
+          }
+        },
+        {
+          "id": "c5-name-the-key-in-bass",
+          "type": "multiple-choice",
+          "skill": "harmony.tonic-triad.identify",
+          "prompt": "This is the tonic triad of a key. Which key?",
+          "hint": "Check the clef, then find the bottom note.",
+          "source": "generated",
+          "generator": {
+            "id": "key-facts",
+            "params": {
+              "ask": "from-triad",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                "D",
+                "F"
+              ],
+              "clef": "bass"
+            }
+          }
+        },
+        {
+          "id": "c6-is-it-the-tonic-triad",
+          "type": "multiple-choice",
+          "skill": "harmony.tonic-triad.identify",
+          "prompt": "Is this the tonic triad of the key?",
+          "hint": "Find notes 1, 3 and 5 of the key and compare.",
+          "source": "generated",
+          "generator": {
+            "id": "key-facts",
+            "params": {
+              "ask": "is-tonic-triad",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                "C",
+                "F"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c7-complete-with-signature",
+          "type": "place-notes",
+          "skill": "harmony.tonic-triad.build",
+          "prompt": "Add the missing note.",
+          "hint": "Work out the 3rd and 5th above the bottom note. The key signature adds any signs.",
+          "source": "generated",
+          "generator": {
+            "id": "triad-complete",
+            "params": {
+              "keys": [
+                "A",
+                {
+                  "tonic": {
+                    "letter": "B",
+                    "accidental": -1
+                  },
+                  "mode": "major"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": -1
+                  },
+                  "mode": "major"
+                },
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "signature": "key"
+            }
+          }
+        },
+        {
+          "id": "c8-complete-in-bass",
+          "type": "place-notes",
+          "skill": "harmony.tonic-triad.minor",
+          "prompt": "Add the missing notes.",
+          "hint": "Check the clef. Call the bottom note 1 and count letters up to the 3rd and the 5th.",
+          "source": "generated",
+          "generator": {
+            "id": "triad-complete",
+            "params": {
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "clef": "bass",
+              "missing": [
+                "both"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c9-d-minor-triad",
+          "type": "multiple-choice",
+          "skill": "harmony.tonic-triad.minor",
+          "prompt": "Which notes make the tonic triad of D minor?",
+          "hint": "Say the scale of D minor in order, then take notes 1, 3 and 5.",
+          "source": "authored",
+          "payload": {
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "text",
+                  "text": "D, F♯, A"
+                },
+                "reason": "D, F♯, A is the tonic triad of D major. D minor has F, not F♯, as its 3rd note, so its triad is D, F, A."
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "text",
+                  "text": "D, F, A"
+                }
+              },
+              {
+                "id": "c",
+                "face": {
+                  "kind": "text",
+                  "text": "D, F, B♭"
+                },
+                "reason": "D, F, B♭ are notes 1, 3 and 6 of D minor. The tonic triad uses notes 1, 3 and 5: D, F, A."
+              }
+            ],
+            "correct": "b"
+          }
+        },
+        {
+          "id": "c10-which-note-changes",
+          "type": "multiple-choice",
+          "skill": "harmony.tonic-triad.minor",
+          "prompt": "Which note changes between the tonic triads of A major and A minor?",
+          "hint": "Write out both triads: A, C♯, E and A, C, E. Compare them note by note.",
+          "source": "authored",
+          "payload": {
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "text",
+                  "text": "The middle note: C♯ becomes C"
+                }
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "text",
+                  "text": "The bottom note"
+                },
+                "reason": "Both triads start on A, the key note. Only the middle note changes: C♯ in A major, C in A minor."
+              },
+              {
+                "id": "c",
+                "face": {
+                  "kind": "text",
+                  "text": "The top note"
+                },
+                "reason": "Both triads end on E, note 5 of the scale. Only the middle note changes: C♯ in A major, C in A minor."
+              }
+            ],
+            "correct": "a"
+          }
+        }
+      ]
+    },
+    "recap": {
+      "points": [
+        "A [[major-triad|major triad]] sounds bright: its middle note is 4 [[semitone|semitones]] above the bottom note, and the top is 3 above that. C, E, G is one.",
+        "A [[minor-triad|minor triad]] sounds darker: its middle note is 3 [[semitone|semitones]] above the bottom note, then 4 more. C, E♭, G is one.",
+        "The [[tonic-triad|tonic triad]] of a major key is a major triad, and of a minor key a minor triad. Both are notes 1, 3 and 5 of the scale: D minor gives D, F, A.",
+        "The [[key-signature|key signature]] supplies any sharps or flats in the triad, so E♭ major gives E♭, G, B♭."
+      ],
+      "exhibit": {
+        "kind": "passage",
+        "tempo": 60,
+        "passage": {
+          "clef": "treble",
+          "key": {
+            "tonic": {
+              "letter": "D",
+              "accidental": 0
+            },
+            "mode": "minor"
+          },
+          "time": {
+            "beats": 4,
+            "beatUnit": 4
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "D",
+                      "accidental": 0,
+                      "octave": 4
+                    },
+                    {
+                      "letter": "F",
+                      "accidental": 0,
+                      "octave": 4
+                    },
+                    {
+                      "letter": "A",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "semibreve",
+                    "dots": 0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}
