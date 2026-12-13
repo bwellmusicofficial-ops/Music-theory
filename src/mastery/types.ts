@@ -7,8 +7,10 @@
  * saved on the device and synced as it is.
  */
 
-import type { AttemptEvent } from '../lesson/contracts';
-import type { QuestionTypeId, StepId } from '../lesson/schema';
+import type { Terminology } from '../engine/types';
+import type { AttemptEvent, GeneratorRegistry } from '../lesson/contracts';
+import type { ResolvedQuestion } from '../lesson/player/resolve';
+import type { Lesson, QuestionTypeId, StepId } from '../lesson/schema';
 
 export type { AttemptEvent };
 
@@ -118,4 +120,76 @@ export interface Side {
   checkpoint: Checkpoint;
   attempts: readonly AttemptEvent[];
   mocks: readonly MockEvidenceInput[];
+}
+
+// --- mistake bank (5) and Daily Mix (3, 4) -------------------------------------------------
+
+/** One open mistake: a question (lesson, question id, seed) whose latest first answer was wrong. */
+export interface Mistake {
+  lessonId: string;
+  questionId: string;
+  step: StepId;
+  skill: string;
+  type: QuestionTypeId;
+  seed?: number;
+  /** Epoch ms of the latest wrong first answer. */
+  at: number;
+  /** Epoch ms of the earliest wrong first answer on this question still on record. */
+  firstAt: number;
+  /** True when the exact question was missed on two or more different days: it returns as a fresh question (5, rule 3). */
+  missedAgain: boolean;
+}
+
+export type MixMode = 'daily' | 'another-round' | 'quick-warmup';
+export type MixItemKind = 'fixup' | 'due' | 'weak' | 'warmup';
+
+/** One question of a mix, ready to play. Plain JSON, so a half-done mix can be saved on the device. */
+export interface MixItem {
+  kind: MixItemKind;
+  skill: string;
+  /** Source lesson id, recorded in the AttemptEvent. */
+  lessonId: string;
+  pool: 'practice' | 'challenge';
+  questionId: string;
+  generated: boolean;
+  /** Answers are recorded with step 'practice' (the mix has a hint and a second try). */
+  step: 'practice';
+  /** Estimated seconds including feedback (4.2). */
+  seconds: number;
+  /** Set on fix-ups: when it was missed, and whether it is a fresh question on the skill rather than the same one. */
+  fixup?: { missedAt: number; fresh: boolean };
+  question: ResolvedQuestion;
+}
+
+export type MixStatus = 'ready' | 'new-learner' | 'all-caught-up' | 'nothing-available';
+
+export interface MixPlan {
+  status: MixStatus;
+  mode: MixMode;
+  items: MixItem[];
+  budgetSeconds: number;
+  plannedSeconds: number;
+  /** More skills were due than fit: the home page puts the mix above the next lesson (4.4). Never shown as a count. */
+  backlog: boolean;
+  /** Open fix-ups waiting from yesterday or earlier (before the cap of 2), for the home card's "2 fix-ups". */
+  fixupsOpen: number;
+}
+
+export interface MixInput {
+  /** Epoch ms. */
+  now: number;
+  /** Mixes the day's question seeds; use the same value on reload, a new one for "Another round". */
+  seed: number;
+  mode?: MixMode;
+  clock: DayClock;
+  opts: ModelOptions;
+  model: LearnerModel;
+  /** Every raw answer still held (mistake bank and question rotation). */
+  attempts: readonly AttemptEvent[];
+  /** Every lesson, in curriculum order (later means more advanced). Drafts and unmet lessons are filtered here. */
+  lessons: readonly Lesson[];
+  /** Ids of lessons the learner has completed or been placed into. */
+  completedLessonIds: ReadonlySet<string>;
+  generators: GeneratorRegistry;
+  terminology: Terminology;
 }

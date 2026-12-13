@@ -83,6 +83,16 @@ export const WEAK_BELOW_ACCURACY = 0.6;
 export const AUTHORED_REPEAT_GAP_DAYS = 3;
 export const MISTAKE_LIFETIME_DAYS = 30;
 export const MISTAKES_MAX_OPEN = 30;
+/** Quick warm-up (4.5): "Quick warm-up (2 minutes)". Not in Appendix A; the doc gives the length in words only. */
+export const MIX_WARMUP_BUDGET_SECONDS = 120;
+/** Warm-up skills are added only when the other candidates fill less than this share of the budget (4.3 step 1). */
+export const MIX_WARMUP_BELOW_BUDGET_SHARE = 0.5;
+/** Fewer started skills than this: no mix card, the Continue card leads (4.4). */
+export const MIX_MIN_STARTED_SKILLS = 3;
+/** Seconds for a question type missing from the table below. */
+export const MIX_DEFAULT_SECONDS = 20;
+/** A mistake is cleared by this many later successful sessions on its skill, on different days (5). */
+export const MISTAKE_CLEAR_SUCCESS_SESSIONS = 2;
 /** Seconds per question type including feedback (4.2). */
 export const MIX_SECONDS_BY_TYPE: Readonly<Record<string, number>> = {
   'multiple-choice': 20,
