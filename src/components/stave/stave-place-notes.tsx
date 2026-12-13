@@ -374,7 +374,11 @@ export function StavePlaceNotesView(props: StaveProps) {
     if (!l.blanks[i]) return;
     const cur = l.values[i];
     // An empty blank is written where it would start; moving it comes with the next press.
-    writePosition(i, cur ? cur.position + delta : startFor(i), delta > 0 ? 'high' : 'low');
+    let target = cur ? cur.position + delta : startFor(i);
+    // Step over any pitch another head of the chord already holds, so the next free step is reached.
+    const taken = otherHeadPositions(engines, l.passage, l.blanks, l.values, i);
+    while (taken.includes(target) && target >= l.range.min && target <= l.range.max) target += delta < 0 ? -1 : 1;
+    writePosition(i, target, delta > 0 ? 'high' : 'low');
   };
 
   const setSign = (sign: Accidental) => {

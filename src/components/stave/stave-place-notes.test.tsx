@@ -147,6 +147,28 @@ describe('place-notes stave', () => {
     expect(seen.values[0]).toBeNull();
   });
 
+  it('Up and Down step over a pitch another blank of the chord already holds', async () => {
+    // C4 given; the 3rd and 5th are blank. Blank 2 is written first at E4, then blank 1 must climb past it.
+    const triad = passage([bar(note(['C4', 'E4', 'G4'], 'semibreve'))]);
+    const blanks = [{ bar: 0, event: 0, head: 1 }, { bar: 0, event: 0, head: 2 }];
+    const seen = { values: [] as Values, active: 0 };
+    render(<Harness p={triad} blanks={blanks} onState={(v, a) => { seen.values = v; seen.active = a; }} />);
+    await ready();
+    const pitchOf = (i: number) => readPlacedPitches(triad, blanks, seen.values, engines)[i];
+    key('ArrowRight'); // blank 2
+    key('E'); // nearest E to the middle line: E5 or E4; use the position directly below
+    const held = seen.values[1]!.position;
+    key('ArrowLeft'); // blank 1
+    key('ArrowUp'); // writes at the start position
+    const start = seen.values[0]!.position;
+    // Walk blank 1 towards blank 2's position and past it: it never stops with "already in the chord".
+    const dir = held > start ? 1 : -1;
+    for (let n = 0; n < Math.abs(held - start); n++) key(dir > 0 ? 'ArrowUp' : 'ArrowDown');
+    expect(live()).not.toBe('That note is already in the chord.');
+    expect(seen.values[0]!.position).toBe(held + dir);
+    expect(pitchOf(0)).toBeTruthy();
+  });
+
   it('a tap in a blank column writes a note at the tapped height', async () => {
     const seen = { values: [] as Values, active: 0 };
     render(<Harness blanks={twoBlanks} onState={(v, a) => { seen.values = v; seen.active = a; }} />);
