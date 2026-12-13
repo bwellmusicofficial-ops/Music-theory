@@ -1,0 +1,3299 @@
+{
+  "schemaVersion": 1,
+  "id": "g2-rhythm-07-more-triplets",
+  "title": "Triplet groups and rests",
+  "summary": "Read triplets of other values, triplets with a rest in them, and a crotchet-and-quaver triplet.",
+  "usSummary": "Read triplets of other values, triplets with a rest in them, and a quarter-and-eighth note triplet.",
+  "grade": "2",
+  "unit": "rhythm-4",
+  "order": 2,
+  "strand": "rhythm",
+  "skills": [
+    "rhythm.note-values.triplet",
+    "rhythm.perform.triplet"
+  ],
+  "prerequisites": [
+    "g2-rhythm-06-triplets"
+  ],
+  "estimatedMinutes": 7,
+  "newTerms": [],
+  "status": "draft",
+  "steps": {
+    "hook": {
+      "text": "Last time, 3 notes shared 1 [[beat|beat]]. Press play and count 1, 2, 3, 4 steadily. This time 3 even notes share beats 1 and 2. Can you feel them spread out?",
+      "exhibit": {
+        "kind": "passage",
+        "tempo": 66,
+        "passage": {
+          "clef": "treble",
+          "key": {
+            "tonic": {
+              "letter": "C",
+              "accidental": 0
+            },
+            "mode": "major"
+          },
+          "time": {
+            "beats": 4,
+            "beatUnit": 4
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0,
+                    "tuplet": {
+                      "actual": 3,
+                      "normal": 2
+                    }
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0,
+                    "tuplet": {
+                      "actual": 3,
+                      "normal": 2
+                    }
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0,
+                    "tuplet": {
+                      "actual": 3,
+                      "normal": 2
+                    }
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "D",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0,
+                    "tuplet": {
+                      "actual": 3,
+                      "normal": 2
+                    }
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0,
+                    "tuplet": {
+                      "actual": 3,
+                      "normal": 2
+                    }
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0,
+                    "tuplet": {
+                      "actual": 3,
+                      "normal": 2
+                    }
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "explore": {
+      "text": "Keep counting \"one-and-a\" in every beat, but some of the 3 notes are missing. Tap each note you see. Where a [[rest|rest]] sits, stay silent and let that part of the [[beat|beat]] go by.",
+      "instrument": "rhythm-pad",
+      "exhibit": {
+        "kind": "passage",
+        "tempo": 60,
+        "passage": {
+          "clef": "treble",
+          "key": {
+            "tonic": {
+              "letter": "C",
+              "accidental": 0
+            },
+            "mode": "major"
+          },
+          "time": {
+            "beats": 2,
+            "beatUnit": 4
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "rest",
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0,
+                    "tuplet": {
+                      "actual": 3,
+                      "normal": 2
+                    }
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0,
+                    "tuplet": {
+                      "actual": 3,
+                      "normal": 2
+                    }
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0,
+                    "tuplet": {
+                      "actual": 3,
+                      "normal": 2
+                    }
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0,
+                    "tuplet": {
+                      "actual": 3,
+                      "normal": 2
+                    }
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0,
+                    "tuplet": {
+                      "actual": 3,
+                      "normal": 2
+                    }
+                  }
+                },
+                {
+                  "kind": "rest",
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0,
+                    "tuplet": {
+                      "actual": 3,
+                      "normal": 2
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0,
+                    "tuplet": {
+                      "actual": 3,
+                      "normal": 2
+                    }
+                  }
+                },
+                {
+                  "kind": "rest",
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0,
+                    "tuplet": {
+                      "actual": 3,
+                      "normal": 2
+                    }
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0,
+                    "tuplet": {
+                      "actual": 3,
+                      "normal": 2
+                    }
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0,
+                    "tuplet": {
+                      "actual": 3,
+                      "normal": 2
+                    }
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0,
+                    "tuplet": {
+                      "actual": 3,
+                      "normal": 2
+                    }
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0,
+                    "tuplet": {
+                      "actual": 3,
+                      "normal": 2
+                    }
+                  }
+                },
+                {
+                  "kind": "rest",
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0,
+                    "tuplet": {
+                      "actual": 3,
+                      "normal": 2
+                    }
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0,
+                    "tuplet": {
+                      "actual": 3,
+                      "normal": 2
+                    }
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0,
+                    "tuplet": {
+                      "actual": 3,
+                      "normal": 2
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "goal": "Tap all 12 notes in the 3 [[bar|bars]], and stay silent on every rest."
+    },
+    "name": {
+      "cards": [
+        {
+          "text": "Any note value can be a [[triplet|triplet]]: 3 notes in the time of 2. Three triplet [[crotchet|crotchets]] last as long as two ordinary [[crotchet|crotchets]]: 2 beats, the same as one [[minim|minim]]. You tap triplet [[quaver|quavers]] only. The others you read.",
+          "exhibit": {
+            "kind": "passage",
+            "tempo": 66,
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "text": "A [[rest|rest]] can take one of the 3 places. The group still lasts 1 [[beat|beat]] and keeps its small 3. Here the first place is one [[quaver-rest|quaver rest]]: stay silent for a third of a beat, then play 2 notes.",
+          "exhibit": {
+            "kind": "passage",
+            "tempo": 60,
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 2,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "rest",
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "text": "Two notes can fill the 3 places. A [[crotchet|crotchet]] takes 2 places and one [[quaver|quaver]] takes the third. The group lasts 1 [[beat|beat]] again, and a bracket shows the 3.",
+          "exhibit": {
+            "kind": "passage",
+            "tempo": 60,
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 2,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "alternative": {
+        "text": "Say \"tri-ple-t\" across one [[beat|beat]]. A rest is a part you keep silent: \"tri-(ple)-t\". A [[crotchet|crotchet]] and one [[quaver|quaver]] make \"trip-\" held for 2 places and \"-let\" for 1. Say the [[bar|bar]] below.",
+        "exhibit": {
+          "kind": "passage",
+          "tempo": 60,
+          "passage": {
+            "clef": "treble",
+            "key": {
+              "tonic": {
+                "letter": "C",
+                "accidental": 0
+              },
+              "mode": "major"
+            },
+            "time": {
+              "beats": 2,
+              "beatUnit": 4
+            },
+            "bars": [
+              {
+                "events": [
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "E",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0,
+                      "tuplet": {
+                        "actual": 3,
+                        "normal": 2
+                      }
+                    }
+                  },
+                  {
+                    "kind": "rest",
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0,
+                      "tuplet": {
+                        "actual": 3,
+                        "normal": 2
+                      }
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "G",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0,
+                      "tuplet": {
+                        "actual": 3,
+                        "normal": 2
+                      }
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "C",
+                        "accidental": 0,
+                        "octave": 5
+                      }
+                    ],
+                    "duration": {
+                      "value": "crotchet",
+                      "dots": 0
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "practice": {
+      "questions": [
+        {
+          "id": "p1-how-long-are-triplet-crotchets",
+          "type": "multiple-choice",
+          "skill": "rhythm.note-values.triplet",
+          "prompt": "How long do the 3 bracketed [[crotchet|crotchets]] last altogether?",
+          "hint": "A triplet squeezes 3 notes into the time of 2 notes of the same value. How long do 2 [[crotchet|crotchets]] last?",
+          "source": "authored",
+          "payload": {
+            "exhibit": {
+              "kind": "passage",
+              "tempo": 66,
+              "passage": {
+                "clef": "treble",
+                "key": {
+                  "tonic": {
+                    "letter": "C",
+                    "accidental": 0
+                  },
+                  "mode": "major"
+                },
+                "time": {
+                  "beats": 4,
+                  "beatUnit": 4
+                },
+                "bars": [
+                  {
+                    "events": [
+                      {
+                        "kind": "note",
+                        "pitches": [
+                          {
+                            "letter": "B",
+                            "accidental": 0,
+                            "octave": 4
+                          }
+                        ],
+                        "duration": {
+                          "value": "crotchet",
+                          "dots": 0,
+                          "tuplet": {
+                            "actual": 3,
+                            "normal": 2
+                          }
+                        }
+                      },
+                      {
+                        "kind": "note",
+                        "pitches": [
+                          {
+                            "letter": "B",
+                            "accidental": 0,
+                            "octave": 4
+                          }
+                        ],
+                        "duration": {
+                          "value": "crotchet",
+                          "dots": 0,
+                          "tuplet": {
+                            "actual": 3,
+                            "normal": 2
+                          }
+                        }
+                      },
+                      {
+                        "kind": "note",
+                        "pitches": [
+                          {
+                            "letter": "B",
+                            "accidental": 0,
+                            "octave": 4
+                          }
+                        ],
+                        "duration": {
+                          "value": "crotchet",
+                          "dots": 0,
+                          "tuplet": {
+                            "actual": 3,
+                            "normal": 2
+                          }
+                        }
+                      },
+                      {
+                        "kind": "note",
+                        "pitches": [
+                          {
+                            "letter": "B",
+                            "accidental": 0,
+                            "octave": 4
+                          }
+                        ],
+                        "duration": {
+                          "value": "minim",
+                          "dots": 0
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "text",
+                  "text": "1 beat"
+                },
+                "reason": "That is how long 3 triplet [[quaver|quavers]] last. These are [[crotchet|crotchets]], so the group takes the time of 2 [[crotchet|crotchets]]: 2 beats."
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "text",
+                  "text": "3 beats"
+                },
+                "reason": "Three ordinary [[crotchet|crotchets]] would last 3 beats. In a [[triplet|triplet]] they squeeze into the time of 2, which is 2 beats."
+              },
+              {
+                "id": "c",
+                "face": {
+                  "kind": "text",
+                  "text": "2 beats"
+                }
+              }
+            ],
+            "correct": "c"
+          }
+        },
+        {
+          "id": "p2-find-the-triplet",
+          "type": "find-in-passage",
+          "skill": "rhythm.note-values.triplet",
+          "prompt": "Tap the 3 notes of the [[triplet|triplet]].",
+          "hint": "Look for the small 3 above a group of notes joined by a beam.",
+          "source": "authored",
+          "payload": {
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 3,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "select": "event",
+            "targets": [
+              {
+                "bar": 1,
+                "event": 1
+              },
+              {
+                "bar": 1,
+                "event": 2
+              },
+              {
+                "bar": 1,
+                "event": 3
+              }
+            ],
+            "feature": "the notes of the triplet"
+          }
+        },
+        {
+          "id": "p3-which-bar-is-wrong",
+          "type": "spot-mistake",
+          "skill": "rhythm.note-values.triplet",
+          "prompt": "Every [[bar|bar]] here should hold 3 beats. Tap the [[bar|bar]] that does not.",
+          "hint": "Add up each [[bar|bar]]. Three triplet [[crotchet|crotchets]] last the time of 2 [[crotchet|crotchets]].",
+          "source": "authored",
+          "payload": {
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 3,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "select": "bar",
+            "mistake": {
+              "bar": 1
+            },
+            "explanation": "[[bar|Bar]] 2 has 4 beats: three triplet [[crotchet|crotchets]] (2 beats) and two more [[crotchet|crotchets]] (1 beat each). A 3/4 [[bar|bar]] holds 3."
+          }
+        },
+        {
+          "id": "p4-tap-the-triplets-and-rests",
+          "type": "tap-rhythm",
+          "skill": "rhythm.perform.triplet",
+          "prompt": "Listen, then tap. Stay silent on every rest.",
+          "hint": "Say \"one-and-a\" on each beat that has a small 3. Tap only on the notes, and let the rests go by.",
+          "source": "authored",
+          "payload": {
+            "time": {
+              "beats": 2,
+              "beatUnit": 4
+            },
+            "bars": [
+              {
+                "events": [
+                  {
+                    "kind": "rest",
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0,
+                      "tuplet": {
+                        "actual": 3,
+                        "normal": 2
+                      }
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "B",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0,
+                      "tuplet": {
+                        "actual": 3,
+                        "normal": 2
+                      }
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "B",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0,
+                      "tuplet": {
+                        "actual": 3,
+                        "normal": 2
+                      }
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "B",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "crotchet",
+                      "dots": 0
+                    }
+                  }
+                ]
+              },
+              {
+                "events": [
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "B",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0,
+                      "tuplet": {
+                        "actual": 3,
+                        "normal": 2
+                      }
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "B",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0,
+                      "tuplet": {
+                        "actual": 3,
+                        "normal": 2
+                      }
+                    }
+                  },
+                  {
+                    "kind": "rest",
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0,
+                      "tuplet": {
+                        "actual": 3,
+                        "normal": 2
+                      }
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "B",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0,
+                      "tuplet": {
+                        "actual": 3,
+                        "normal": 2
+                      }
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "B",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0,
+                      "tuplet": {
+                        "actual": 3,
+                        "normal": 2
+                      }
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "B",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0,
+                      "tuplet": {
+                        "actual": 3,
+                        "normal": 2
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "bpm": 60,
+            "countInBars": 1,
+            "showNotation": true,
+            "listenFirst": true
+          }
+        }
+      ]
+    },
+    "challenge": {
+      "seconds": 90,
+      "count": 7,
+      "passMark": 0.8,
+      "questions": [
+        {
+          "id": "c1-tap-in-two-four",
+          "type": "tap-rhythm",
+          "skill": "rhythm.perform.triplet",
+          "prompt": "Tap it.",
+          "hint": "Say \"one-and-a\" for each group of 3 and tap on every word.",
+          "source": "generated",
+          "generator": {
+            "id": "tap-note-values",
+            "params": {
+              "time": {
+                "beats": 2,
+                "beatUnit": 4
+              },
+              "values": [
+                {
+                  "value": "crotchet",
+                  "dots": 0
+                },
+                {
+                  "value": "quaver",
+                  "dots": 0
+                }
+              ],
+              "bars": 2,
+              "bpm": 60,
+              "triplets": true
+            }
+          }
+        },
+        {
+          "id": "c2-tap-in-three-four",
+          "type": "tap-rhythm",
+          "skill": "rhythm.perform.triplet",
+          "prompt": "Tap it. This one is in 3/4.",
+          "hint": "Count 1, 2, 3. A group with a small 3 fits inside one count.",
+          "source": "generated",
+          "generator": {
+            "id": "tap-note-values",
+            "params": {
+              "time": {
+                "beats": 3,
+                "beatUnit": 4
+              },
+              "values": [
+                {
+                  "value": "crotchet",
+                  "dots": 0
+                },
+                {
+                  "value": "quaver",
+                  "dots": 0
+                },
+                {
+                  "value": "minim",
+                  "dots": 0
+                }
+              ],
+              "bars": 1,
+              "bpm": 66,
+              "triplets": true
+            }
+          }
+        },
+        {
+          "id": "c3-tap-with-rests",
+          "type": "tap-rhythm",
+          "skill": "rhythm.perform.triplet",
+          "prompt": "Tap it. Stay silent on every rest.",
+          "hint": "Say \"tri-ple-t\" in each beat with a small 3. Tap the notes, and let the rests go by.",
+          "source": "authored",
+          "payload": {
+            "time": {
+              "beats": 2,
+              "beatUnit": 4
+            },
+            "bars": [
+              {
+                "events": [
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "B",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0,
+                      "tuplet": {
+                        "actual": 3,
+                        "normal": 2
+                      }
+                    }
+                  },
+                  {
+                    "kind": "rest",
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0,
+                      "tuplet": {
+                        "actual": 3,
+                        "normal": 2
+                      }
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "B",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0,
+                      "tuplet": {
+                        "actual": 3,
+                        "normal": 2
+                      }
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "B",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0,
+                      "tuplet": {
+                        "actual": 3,
+                        "normal": 2
+                      }
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "B",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0,
+                      "tuplet": {
+                        "actual": 3,
+                        "normal": 2
+                      }
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "B",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0,
+                      "tuplet": {
+                        "actual": 3,
+                        "normal": 2
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "events": [
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "B",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "crotchet",
+                      "dots": 0
+                    }
+                  },
+                  {
+                    "kind": "rest",
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0,
+                      "tuplet": {
+                        "actual": 3,
+                        "normal": 2
+                      }
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "B",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0,
+                      "tuplet": {
+                        "actual": 3,
+                        "normal": 2
+                      }
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "B",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0,
+                      "tuplet": {
+                        "actual": 3,
+                        "normal": 2
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "bpm": 60,
+            "countInBars": 1,
+            "showNotation": true,
+            "listenFirst": false
+          }
+        },
+        {
+          "id": "c4-crotchet-and-quaver-triplet",
+          "type": "multiple-choice",
+          "skill": "rhythm.note-values.triplet",
+          "prompt": "How long does this [[crotchet|crotchet]]-and-[[quaver|quaver]] [[triplet|triplet]] last?",
+          "hint": "The group fills the 3 places of one beat of \"tri-ple-t\". How many beats is that?",
+          "source": "authored",
+          "payload": {
+            "exhibit": {
+              "kind": "passage",
+              "tempo": 60,
+              "passage": {
+                "clef": "treble",
+                "key": {
+                  "tonic": {
+                    "letter": "C",
+                    "accidental": 0
+                  },
+                  "mode": "major"
+                },
+                "time": {
+                  "beats": 2,
+                  "beatUnit": 4
+                },
+                "bars": [
+                  {
+                    "events": [
+                      {
+                        "kind": "note",
+                        "pitches": [
+                          {
+                            "letter": "B",
+                            "accidental": 0,
+                            "octave": 4
+                          }
+                        ],
+                        "duration": {
+                          "value": "crotchet",
+                          "dots": 0,
+                          "tuplet": {
+                            "actual": 3,
+                            "normal": 2
+                          }
+                        }
+                      },
+                      {
+                        "kind": "note",
+                        "pitches": [
+                          {
+                            "letter": "B",
+                            "accidental": 0,
+                            "octave": 4
+                          }
+                        ],
+                        "duration": {
+                          "value": "quaver",
+                          "dots": 0,
+                          "tuplet": {
+                            "actual": 3,
+                            "normal": 2
+                          }
+                        }
+                      },
+                      {
+                        "kind": "note",
+                        "pitches": [
+                          {
+                            "letter": "B",
+                            "accidental": 0,
+                            "octave": 4
+                          }
+                        ],
+                        "duration": {
+                          "value": "crotchet",
+                          "dots": 0
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "text",
+                  "text": "1 beat"
+                }
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "text",
+                  "text": "1½ beats"
+                },
+                "reason": "Written as ordinary notes, a [[crotchet|crotchet]] and one [[quaver|quaver]] last 1½ beats. In a [[triplet|triplet]] they squeeze into 1 beat."
+              },
+              {
+                "id": "c",
+                "face": {
+                  "kind": "text",
+                  "text": "2 beats"
+                },
+                "reason": "Three triplet [[crotchet|crotchets]] last 2 beats. This group is a [[crotchet|crotchet]] and one [[quaver|quaver]], which fill 1 beat."
+              }
+            ],
+            "correct": "a"
+          }
+        },
+        {
+          "id": "c5-which-bar-is-wrong",
+          "type": "spot-mistake",
+          "skill": "rhythm.note-values.triplet",
+          "prompt": "Every [[bar|bar]] here should hold 2 beats. Tap the [[bar|bar]] that does not.",
+          "hint": "A triplet with a rest in it still lasts 1 beat. Add up each [[bar|bar]].",
+          "source": "authored",
+          "payload": {
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 2,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "rest",
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "rest",
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "select": "bar",
+            "mistake": {
+              "bar": 2
+            },
+            "explanation": "[[bar|Bar]] 3 has 3 beats: a [[triplet|triplet]] with a rest (1 beat) and a [[minim|minim]] (2 beats). A 2/4 [[bar|bar]] holds 2."
+          }
+        },
+        {
+          "id": "c6-find-the-crotchet-triplet",
+          "type": "find-in-passage",
+          "skill": "rhythm.note-values.triplet",
+          "prompt": "Tap the [[bar|bar]] that has a [[triplet|triplet]] of [[crotchet|crotchets]].",
+          "hint": "Triplet notes have a small 3 over a bracket. Which [[bar|bar]] has one over [[crotchet|crotchets]]?",
+          "source": "authored",
+          "payload": {
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "select": "bar",
+            "targets": [
+              {
+                "bar": 1
+              }
+            ],
+            "feature": "the [[bar|bar]] with a [[crotchet|crotchet]] triplet"
+          }
+        },
+        {
+          "id": "c7-fill-the-four-four-bar",
+          "type": "complete-bar",
+          "skill": "rhythm.note-values.triplet",
+          "prompt": "Add **one** note to finish this 4/4 [[bar|bar]].",
+          "hint": "Three triplet [[crotchet|crotchets]] last the time of 2 [[crotchet|crotchets]]. How many beats are still missing?",
+          "source": "authored",
+          "payload": {
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "barIndex": 1,
+            "palette": [
+              {
+                "kind": "note",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "duration": {
+                  "value": "quaver",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "duration": {
+                  "value": "minim",
+                  "dots": 0
+                }
+              }
+            ],
+            "fillPitch": {
+              "letter": "B",
+              "accidental": 0,
+              "octave": 4
+            },
+            "count": 1
+          }
+        },
+        {
+          "id": "c8-fill-the-two-four-bar",
+          "type": "complete-bar",
+          "skill": "rhythm.note-values.triplet",
+          "prompt": "This 2/4 [[bar|bar]] is one beat short. Add **one** note.",
+          "hint": "The triplet with a rest in it fills one beat, even though one place is silent.",
+          "source": "authored",
+          "payload": {
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 2,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "rest",
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "rest",
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0,
+                        "tuplet": {
+                          "actual": 3,
+                          "normal": 2
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "barIndex": 1,
+            "palette": [
+              {
+                "kind": "note",
+                "duration": {
+                  "value": "minim",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "duration": {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              },
+              {
+                "kind": "note",
+                "duration": {
+                  "value": "quaver",
+                  "dots": 0
+                }
+              }
+            ],
+            "fillPitch": {
+              "letter": "B",
+              "accidental": 0,
+              "octave": 4
+            },
+            "count": 1
+          }
+        },
+        {
+          "id": "c9-which-bar-did-you-hear",
+          "type": "by-ear",
+          "skill": "rhythm.perform.triplet",
+          "prompt": "Listen. Which [[bar|bar]] did you hear?",
+          "hint": "Count 1, 2. Listen for a silent gap right before beat 2.",
+          "source": "authored",
+          "payload": {
+            "clips": [
+              {
+                "bpm": 60,
+                "passage": {
+                  "clef": "treble",
+                  "key": {
+                    "tonic": {
+                      "letter": "C",
+                      "accidental": 0
+                    },
+                    "mode": "major"
+                  },
+                  "time": {
+                    "beats": 2,
+                    "beatUnit": 4
+                  },
+                  "bars": [
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "quaver",
+                            "dots": 0,
+                            "tuplet": {
+                              "actual": 3,
+                              "normal": 2
+                            }
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "G",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "quaver",
+                            "dots": 0,
+                            "tuplet": {
+                              "actual": 3,
+                              "normal": 2
+                            }
+                          }
+                        },
+                        {
+                          "kind": "rest",
+                          "duration": {
+                            "value": "quaver",
+                            "dots": 0,
+                            "tuplet": {
+                              "actual": 3,
+                              "normal": 2
+                            }
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "C",
+                              "accidental": 0,
+                              "octave": 5
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 2,
+                      "beatUnit": 4
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0,
+                              "tuplet": {
+                                "actual": 3,
+                                "normal": 2
+                              }
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0,
+                              "tuplet": {
+                                "actual": 3,
+                                "normal": 2
+                              }
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0,
+                              "tuplet": {
+                                "actual": 3,
+                                "normal": 2
+                              }
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "reason": "That [[bar|bar]] has 3 notes in a row, with no gap before beat 2. The clip had a silent third right before the long note."
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 2,
+                      "beatUnit": 4
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0,
+                              "tuplet": {
+                                "actual": 3,
+                                "normal": 2
+                              }
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0,
+                              "tuplet": {
+                                "actual": 3,
+                                "normal": 2
+                              }
+                            }
+                          },
+                          {
+                            "kind": "rest",
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0,
+                              "tuplet": {
+                                "actual": 3,
+                                "normal": 2
+                              }
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "id": "c",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 2,
+                      "beatUnit": 4
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "reason": "That [[bar|bar]] has 2 ordinary [[quaver|quavers]], half a beat apart. The clip had 2 notes a third of a beat apart, then a gap."
+              }
+            ],
+            "correct": "b"
+          }
+        },
+        {
+          "id": "c10-which-triplet-lasts-two-beats",
+          "type": "multiple-choice",
+          "skill": "rhythm.note-values.triplet",
+          "prompt": "Which [[triplet|triplet]] lasts 2 beats?",
+          "hint": "It squeezes 3 notes into the time of 2 notes that last 1 beat each.",
+          "source": "authored",
+          "payload": {
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "text",
+                  "text": "3 triplet [[quaver|quavers]]"
+                },
+                "reason": "Three triplet [[quaver|quavers]] last 1 beat, the time of 2 ordinary [[quaver|quavers]]. The 2-beat group is made of [[crotchet|crotchets]]."
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "text",
+                  "text": "A [[crotchet|crotchet]] and one [[quaver|quaver]]"
+                },
+                "reason": "A [[crotchet|crotchet]] and one [[quaver|quaver]] in a triplet fill 1 beat. The group that lasts 2 beats is 3 triplet [[crotchet|crotchets]]."
+              },
+              {
+                "id": "c",
+                "face": {
+                  "kind": "text",
+                  "text": "3 triplet [[crotchet|crotchets]]"
+                }
+              }
+            ],
+            "correct": "c"
+          }
+        }
+      ]
+    },
+    "recap": {
+      "points": [
+        "Any note value can be a [[triplet|triplet]]: 3 notes in the time of 2. Three triplet [[quaver|quavers]] last 1 beat. Three triplet [[crotchet|crotchets]] last 2 beats, as long as one [[minim|minim]].",
+        "A rest can take one of the 3 places. The group lasts the same time, and you stay silent for that part.",
+        "A [[crotchet|crotchet]] and one [[quaver|quaver]] can share a triplet. The [[crotchet|crotchet]] takes 2 of the 3 places, and the group lasts 1 beat."
+      ],
+      "exhibit": {
+        "kind": "passage",
+        "tempo": 60,
+        "passage": {
+          "clef": "treble",
+          "key": {
+            "tonic": {
+              "letter": "C",
+              "accidental": 0
+            },
+            "mode": "major"
+          },
+          "time": {
+            "beats": 2,
+            "beatUnit": 4
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0,
+                    "tuplet": {
+                      "actual": 3,
+                      "normal": 2
+                    }
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0,
+                    "tuplet": {
+                      "actual": 3,
+                      "normal": 2
+                    }
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0,
+                    "tuplet": {
+                      "actual": 3,
+                      "normal": 2
+                    }
+                  }
+                },
+                {
+                  "kind": "rest",
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0,
+                    "tuplet": {
+                      "actual": 3,
+                      "normal": 2
+                    }
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0,
+                    "tuplet": {
+                      "actual": 3,
+                      "normal": 2
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

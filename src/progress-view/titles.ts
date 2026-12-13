@@ -38,6 +38,7 @@ export const UNIT_TITLES: Record<string, string> = {
   '1/pitch-1': 'Reading notes',
   '1/scales-1': 'Major scales and keys',
   '2/rhythm-3': 'Minim and quaver beats',
+  '2/rhythm-4': 'Triplets',
   '2/scales-2': 'More major keys',
   '2/scales-3': 'Minor keys',
   '2/pitch-2': 'Further from the stave',
