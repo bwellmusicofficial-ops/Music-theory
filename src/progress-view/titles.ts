@@ -39,6 +39,8 @@ export const UNIT_TITLES: Record<string, string> = {
   '1/scales-1': 'Major scales and keys',
   '2/scales-2': 'More major keys',
   '2/scales-3': 'Minor keys',
+  '2/pitch-2': 'Further from the stave',
+  '2/terms-2': 'More terms and signs',
   '1/harmony-1': 'Intervals and triads',
   '1/terms-1': 'Terms and signs',
 };

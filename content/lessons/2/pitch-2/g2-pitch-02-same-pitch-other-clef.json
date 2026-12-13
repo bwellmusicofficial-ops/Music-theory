@@ -1,0 +1,1013 @@
+{
+  "schemaVersion": 1,
+  "id": "g2-pitch-02-same-pitch-other-clef",
+  "title": "Same note, other clef",
+  "summary": "Rewrite a note in the other clef, pick the clef that gives a named note, and say which of two notes is higher.",
+  "grade": "2",
+  "unit": "pitch-2",
+  "order": 2,
+  "strand": "pitch",
+  "skills": [
+    "pitch.clefs.same-note",
+    "pitch.clefs.choose",
+    "pitch.clefs.compare"
+  ],
+  "prerequisites": [
+    "g2-pitch-01-two-ledger-lines"
+  ],
+  "estimatedMinutes": 7,
+  "newTerms": [],
+  "status": "draft",
+  "steps": {
+    "hook": {
+      "text": "This note hangs two [[ledger-line|ledger lines]] above the bass [[stave|stave]], so it looks very high. Press play: it sounds lower than the top line of the treble [[stave|stave]]. How can a note that looks so high sound so low?",
+      "exhibit": {
+        "kind": "passage",
+        "passage": {
+          "clef": "bass",
+          "key": {
+            "tonic": {
+              "letter": "C",
+              "accidental": 0
+            },
+            "mode": "major"
+          },
+          "time": {
+            "beats": 4,
+            "beatUnit": 4
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "semibreve",
+                    "dots": 0
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "tempo": 72
+      }
+    },
+    "explore": {
+      "text": "The five glowing keys sit between the two [[stave|staves]]. Play them from the lowest to the highest. Each one can be written in treble clef or in bass clef.",
+      "instrument": "keyboard",
+      "exhibit": {
+        "kind": "keyboard",
+        "highlight": [
+          "A3",
+          "B3",
+          "C4",
+          "D4",
+          "E4"
+        ],
+        "low": "C3",
+        "high": "C5"
+      },
+      "goal": "Play the five glowing keys, lowest first."
+    },
+    "name": {
+      "cards": [
+        {
+          "text": "Treble clef writes these five keys below the [[stave|stave]]: A and C on [[ledger-line|ledger lines]], B and D in spaces, and E on the bottom line. Press play to hear them climb.",
+          "exhibit": {
+            "kind": "passage",
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "A",
+                          "accidental": 0,
+                          "octave": 3
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 3
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "D",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "semibreve",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "tempo": 72
+          }
+        },
+        {
+          "text": "Bass clef writes the same five keys above the [[stave|stave]]: A on the top line, B in a space, C on a [[ledger-line|ledger line]], D in a space and E on the second [[ledger-line|ledger line]]. Same sounds, different clef.",
+          "exhibit": {
+            "kind": "passage",
+            "passage": {
+              "clef": "bass",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "A",
+                          "accidental": 0,
+                          "octave": 3
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 3
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "D",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "semibreve",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "tempo": 72
+          }
+        },
+        {
+          "text": "To write a note in the other clef, name it, then find that letter in the new clef. To choose a clef, name the note under each clef and keep the one that gives the letter you want. To compare two notes, name both. The clef decides what each line is called."
+        }
+      ],
+      "alternative": {
+        "text": "Think of a piano. Your right hand mostly reads treble clef and your left hand bass clef. Both hands can reach the keys around middle C, so music has a way to write each of them in either clef. Press the glowing keys, A to E.",
+        "exhibit": {
+          "kind": "keyboard",
+          "highlight": [
+            "A3",
+            "B3",
+            "C4",
+            "D4",
+            "E4"
+          ],
+          "low": "C3",
+          "high": "C5"
+        }
+      }
+    },
+    "practice": {
+      "questions": [
+        {
+          "id": "p1-same-note",
+          "type": "multiple-choice",
+          "skill": "pitch.clefs.same-note",
+          "prompt": "Which [[stave|stave]] shows the same note?",
+          "hint": "Name the note first. Then find that name in the other clef, where the lines and spaces have different names.",
+          "source": "generated",
+          "generator": {
+            "id": "same-note-other-clef",
+            "params": {
+              "options": 3
+            }
+          }
+        },
+        {
+          "id": "p2-play-the-note",
+          "type": "play-keyboard",
+          "skill": "pitch.clefs.same-note",
+          "prompt": "Play this note on the keyboard.",
+          "hint": "Name the note in its own clef. Then find that letter on the keyboard.",
+          "source": "generated",
+          "generator": {
+            "id": "play-written-note",
+            "params": {
+              "clef": "bass",
+              "low": {
+                "letter": "A",
+                "accidental": 0,
+                "octave": 3
+              },
+              "high": {
+                "letter": "E",
+                "accidental": 0,
+                "octave": 4
+              },
+              "octaves": 1
+            }
+          }
+        },
+        {
+          "id": "p3-choose-the-clef",
+          "type": "multiple-choice",
+          "skill": "pitch.clefs.choose",
+          "prompt": "Which [[stave|stave]] shows the note asked for?",
+          "hint": "The two notes are the same place on the page. Name the note under each clef.",
+          "source": "generated",
+          "generator": {
+            "id": "choose-clef",
+            "params": {}
+          }
+        },
+        {
+          "id": "p4-low-to-high",
+          "type": "ordering",
+          "skill": "pitch.clefs.compare",
+          "prompt": "Put these notes in order, lowest sound first.",
+          "hint": "Do not trust how high a note looks. Name each note first, then find it on the keyboard.",
+          "source": "authored",
+          "payload": {
+            "items": [
+              {
+                "id": "ba3",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "bass",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 4,
+                      "beatUnit": 4
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "A",
+                                "accidental": 0,
+                                "octave": 3
+                              }
+                            ],
+                            "duration": {
+                              "value": "semibreve",
+                              "dots": 0
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "hideTime": true
+                }
+              },
+              {
+                "id": "td4",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 4,
+                      "beatUnit": 4
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "D",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "semibreve",
+                              "dots": 0
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "hideTime": true
+                }
+              },
+              {
+                "id": "tg4",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 4,
+                      "beatUnit": 4
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "semibreve",
+                              "dots": 0
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "hideTime": true
+                }
+              },
+              {
+                "id": "bg2",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "bass",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 4,
+                      "beatUnit": 4
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "G",
+                                "accidental": 0,
+                                "octave": 2
+                              }
+                            ],
+                            "duration": {
+                              "value": "semibreve",
+                              "dots": 0
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "hideTime": true
+                }
+              }
+            ],
+            "correctOrder": [
+              "bg2",
+              "ba3",
+              "td4",
+              "tg4"
+            ],
+            "ends": {
+              "first": "lowest",
+              "last": "highest"
+            },
+            "reason": "Lowest to highest: G2 (bass bottom line), A3 (bass top line), D4 (just below treble), G4 (treble second line). Name each note, then compare."
+          }
+        },
+        {
+          "id": "p5-write-in-bass",
+          "type": "place-notes",
+          "skill": "pitch.clefs.same-note",
+          "prompt": "Write these notes at the same pitch in the bass clef.",
+          "hint": "Name each note: the treble clef shows B and D. Then find B and D in bass clef: the top line is A, so count up from it.",
+          "source": "authored",
+          "payload": {
+            "passage": {
+              "clef": "bass",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 3
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "D",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "blanks": [
+              {
+                "bar": 0,
+                "event": 0,
+                "role": "note 1"
+              },
+              {
+                "bar": 0,
+                "event": 1,
+                "role": "note 2"
+              }
+            ],
+            "source": {
+              "passage": {
+                "clef": "treble",
+                "key": {
+                  "tonic": {
+                    "letter": "C",
+                    "accidental": 0
+                  },
+                  "mode": "major"
+                },
+                "time": {
+                  "beats": 4,
+                  "beatUnit": 4
+                },
+                "bars": [
+                  {
+                    "events": [
+                      {
+                        "kind": "note",
+                        "pitches": [
+                          {
+                            "letter": "B",
+                            "accidental": 0,
+                            "octave": 3
+                          }
+                        ],
+                        "duration": {
+                          "value": "minim",
+                          "dots": 0
+                        }
+                      },
+                      {
+                        "kind": "note",
+                        "pitches": [
+                          {
+                            "letter": "D",
+                            "accidental": 0,
+                            "octave": 4
+                          }
+                        ],
+                        "duration": {
+                          "value": "minim",
+                          "dots": 0
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "accidentals": false,
+            "speech": "positions"
+          }
+        }
+      ]
+    },
+    "challenge": {
+      "seconds": 90,
+      "count": 8,
+      "passMark": 0.8,
+      "questions": [
+        {
+          "id": "c1-same-note-from-treble",
+          "type": "multiple-choice",
+          "skill": "pitch.clefs.same-note",
+          "prompt": "Which [[stave|stave]] shows the same note?",
+          "hint": "Name the note, then find that name in the other clef.",
+          "source": "generated",
+          "generator": {
+            "id": "same-note-other-clef",
+            "params": {
+              "from": "treble",
+              "options": 3
+            }
+          }
+        },
+        {
+          "id": "c2-same-note-from-bass",
+          "type": "multiple-choice",
+          "skill": "pitch.clefs.same-note",
+          "prompt": "Which [[stave|stave]] shows the same note?",
+          "hint": "Name the note in bass clef, then find that name in treble clef.",
+          "source": "generated",
+          "generator": {
+            "id": "same-note-other-clef",
+            "params": {
+              "from": "bass",
+              "options": 4
+            }
+          }
+        },
+        {
+          "id": "c3-choose-clef",
+          "type": "multiple-choice",
+          "skill": "pitch.clefs.choose",
+          "prompt": "Which [[stave|stave]] shows the note asked for?",
+          "hint": "Name the note under each clef. One of them gives the letter asked for.",
+          "source": "generated",
+          "generator": {
+            "id": "choose-clef",
+            "params": {}
+          }
+        },
+        {
+          "id": "c4-choose-clef-again",
+          "type": "multiple-choice",
+          "skill": "pitch.clefs.choose",
+          "prompt": "Which [[stave|stave]] shows the note asked for?",
+          "hint": "Count from the lines of each clef. Treble: bottom line E. Bass: bottom line G.",
+          "source": "generated",
+          "generator": {
+            "id": "choose-clef",
+            "params": {}
+          }
+        },
+        {
+          "id": "c5-which-is-higher",
+          "type": "multiple-choice",
+          "skill": "pitch.clefs.compare",
+          "prompt": "Which of these notes sounds higher?",
+          "hint": "Name both notes. The one further right on the keyboard is higher.",
+          "source": "generated",
+          "generator": {
+            "id": "same-note-other-clef",
+            "params": {
+              "ask": "higher"
+            }
+          }
+        },
+        {
+          "id": "c6-which-is-higher-again",
+          "type": "multiple-choice",
+          "skill": "pitch.clefs.compare",
+          "prompt": "Which of these notes sounds higher?",
+          "hint": "A note high on one stave is not always high in sound. Name both notes first.",
+          "source": "generated",
+          "generator": {
+            "id": "same-note-other-clef",
+            "params": {
+              "ask": "higher"
+            }
+          }
+        },
+        {
+          "id": "c7-play-treble",
+          "type": "play-keyboard",
+          "skill": "pitch.clefs.same-note",
+          "prompt": "Play this note on the keyboard.",
+          "hint": "Name the note first. Then find that letter on the keyboard.",
+          "source": "generated",
+          "generator": {
+            "id": "play-written-note",
+            "params": {
+              "clef": "treble",
+              "low": {
+                "letter": "A",
+                "accidental": 0,
+                "octave": 3
+              },
+              "high": {
+                "letter": "E",
+                "accidental": 0,
+                "octave": 4
+              },
+              "octaves": 1
+            }
+          }
+        },
+        {
+          "id": "c8-write-in-treble",
+          "type": "place-notes",
+          "skill": "pitch.clefs.same-note",
+          "prompt": "Write this note at the same pitch in the treble clef.",
+          "hint": "Name the note in bass clef first. Then find that letter in treble clef.",
+          "source": "authored",
+          "payload": {
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "semibreve",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "blanks": [
+              {
+                "bar": 0,
+                "event": 0,
+                "role": "the note"
+              }
+            ],
+            "source": {
+              "passage": {
+                "clef": "bass",
+                "key": {
+                  "tonic": {
+                    "letter": "C",
+                    "accidental": 0
+                  },
+                  "mode": "major"
+                },
+                "time": {
+                  "beats": 4,
+                  "beatUnit": 4
+                },
+                "bars": [
+                  {
+                    "events": [
+                      {
+                        "kind": "note",
+                        "pitches": [
+                          {
+                            "letter": "C",
+                            "accidental": 0,
+                            "octave": 4
+                          }
+                        ],
+                        "duration": {
+                          "value": "semibreve",
+                          "dots": 0
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "accidentals": false,
+            "speech": "positions"
+          }
+        },
+        {
+          "id": "c9-top-bass-vs-bottom-treble",
+          "type": "multiple-choice",
+          "skill": "pitch.clefs.same-note",
+          "prompt": "A note on the second [[ledger-line|ledger line]] above the bass [[stave|stave]], and a note on the bottom line of the treble [[stave|stave]]. How do they compare?",
+          "hint": "Name each one. Bass: A is the top line, then B, C, D, E. Treble: the bottom line is E.",
+          "source": "authored",
+          "payload": {
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "text",
+                  "text": "The bass note is higher"
+                },
+                "reason": "It looks higher on the page, but the bass clef names that spot E. The treble note is E too, so they are the same key."
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "text",
+                  "text": "The treble note is higher"
+                },
+                "reason": "The treble bottom line is E. The bass note on its second [[ledger-line|ledger line]] is E too, so neither is higher."
+              },
+              {
+                "id": "c",
+                "face": {
+                  "kind": "text",
+                  "text": "They are the same note"
+                }
+              }
+            ],
+            "correct": "c"
+          }
+        }
+      ]
+    },
+    "recap": {
+      "points": [
+        "A clef decides what each line and space is called, not how the note sounds. The five keys A to E around middle C can be written in either clef.",
+        "To write a note in the other clef, name it first, then find that letter in the new clef.",
+        "To choose a clef, name the note under each clef and keep the one that gives the letter you want. To compare two notes, name both: a note high on the bass stave can sound lower than one low on the treble stave."
+      ],
+      "exhibit": {
+        "kind": "passage",
+        "passage": {
+          "clef": "treble",
+          "key": {
+            "tonic": {
+              "letter": "C",
+              "accidental": 0
+            },
+            "mode": "major"
+          },
+          "time": {
+            "beats": 4,
+            "beatUnit": 4
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "A",
+                      "accidental": 0,
+                      "octave": 3
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 3
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "D",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "semibreve",
+                    "dots": 0
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "tempo": 72
+      }
+    }
+  }
+}
