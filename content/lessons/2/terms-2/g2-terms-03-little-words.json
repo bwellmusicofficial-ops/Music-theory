@@ -11,7 +11,7 @@
     "terms.words.modifiers"
   ],
   "prerequisites": [
-    "g2-terms-01-very-slow-to-very-fast"
+    "g2-terms-02-holding-back-and-moving-on"
   ],
   "estimatedMinutes": 6,
   "newTerms": [

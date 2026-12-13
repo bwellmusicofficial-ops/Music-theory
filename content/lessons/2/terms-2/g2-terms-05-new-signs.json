@@ -1,0 +1,4719 @@
+{
+  "schemaVersion": 1,
+  "id": "g2-terms-05-new-signs",
+  "title": "More articulation signs",
+  "summary": "Hear and read tenuto, staccatissimo, semi-staccato and the strong accent.",
+  "grade": "2",
+  "unit": "terms-2",
+  "order": 5,
+  "strand": "terms",
+  "skills": [
+    "terms.articulation.signs"
+  ],
+  "prerequisites": [
+    "g1-terms-03-smooth-short-and-held"
+  ],
+  "estimatedMinutes": 6,
+  "newTerms": [
+    "tenuto",
+    "staccatissimo",
+    "semi-staccato",
+    "strong-accent"
+  ],
+  "status": "draft",
+  "steps": {
+    "hook": {
+      "text": "Press play. Four notes, all the same pitch, but each one is played a different way. Listen to how each starts and how long it lasts. Then look at the tiny marks. What do you think each mark asks for?",
+      "exhibit": {
+        "kind": "passage",
+        "passage": {
+          "clef": "treble",
+          "key": {
+            "tonic": {
+              "letter": "C",
+              "accidental": 0
+            },
+            "mode": "major"
+          },
+          "time": {
+            "beats": 4,
+            "beatUnit": 4
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  },
+                  "articulations": [
+                    "staccatissimo"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  },
+                  "articulations": [
+                    "tenuto"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  },
+                  "articulations": [
+                    "marcato"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  },
+                  "articulations": [
+                    "staccato",
+                    "tenuto"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "tempo": 72
+      }
+    },
+    "explore": {
+      "text": "Press play, then play one key four ways. As short as you can. Held for its full length. Struck firmly. Then a middle way: let go a little before the next beat. Notice how one key can sound four different ways.",
+      "instrument": "keyboard",
+      "exhibit": {
+        "kind": "passage",
+        "passage": {
+          "clef": "treble",
+          "key": {
+            "tonic": {
+              "letter": "C",
+              "accidental": 0
+            },
+            "mode": "major"
+          },
+          "time": {
+            "beats": 4,
+            "beatUnit": 4
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  },
+                  "articulations": [
+                    "staccatissimo"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  },
+                  "articulations": [
+                    "tenuto"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  },
+                  "articulations": [
+                    "marcato"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  },
+                  "articulations": [
+                    "staccato",
+                    "tenuto"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "tempo": 72
+      },
+      "goal": "Play one key very short, then held, then struck firmly."
+    },
+    "name": {
+      "cards": [
+        {
+          "text": "[[tenuto|Tenuto]] is a short line over or under a note. Hold the note for its full length and lean on it a little. [[staccatissimo|Staccatissimo]] is a small wedge: very short and detached, shorter than [[staccato|staccato]]. Hear two of each.",
+          "exhibit": {
+            "kind": "passage",
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      },
+                      "articulations": [
+                        "tenuto"
+                      ]
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      },
+                      "articulations": [
+                        "tenuto"
+                      ]
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      },
+                      "articulations": [
+                        "staccatissimo"
+                      ]
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      },
+                      "articulations": [
+                        "staccatissimo"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "tempo": 72
+          }
+        },
+        {
+          "text": "[[semi-staccato|Semi-staccato]] sits between tenuto and staccato: nearly full length, with a small gap. It is written two ways: staccato dots under a slur, or a dot with a short line. The first [[bar|bar]] shows the first way.",
+          "exhibit": {
+            "kind": "passage",
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      },
+                      "articulations": [
+                        "staccato"
+                      ]
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "F",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      },
+                      "articulations": [
+                        "staccato"
+                      ]
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      },
+                      "articulations": [
+                        "staccato"
+                      ]
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "F",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      },
+                      "articulations": [
+                        "staccato"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      },
+                      "articulations": [
+                        "staccato",
+                        "tenuto"
+                      ]
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "F",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      },
+                      "articulations": [
+                        "staccato",
+                        "tenuto"
+                      ]
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      },
+                      "articulations": [
+                        "staccato",
+                        "tenuto"
+                      ]
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "F",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      },
+                      "articulations": [
+                        "staccato",
+                        "tenuto"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "expression": {
+                "slurs": [
+                  {
+                    "from": {
+                      "bar": 0,
+                      "event": 0
+                    },
+                    "to": {
+                      "bar": 0,
+                      "event": 3
+                    }
+                  }
+                ]
+              }
+            },
+            "tempo": 72
+          }
+        },
+        {
+          "text": "The [[strong-accent|strong accent]] is a pointed roof above the note. It asks for a firm, strong attack: stronger than the [[accent|accent]] you know. Listen for the roofs, then the plain accents.",
+          "exhibit": {
+            "kind": "passage",
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      },
+                      "articulations": [
+                        "marcato"
+                      ]
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      },
+                      "articulations": [
+                        "accent"
+                      ]
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      },
+                      "articulations": [
+                        "marcato"
+                      ]
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      },
+                      "articulations": [
+                        "accent"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "tempo": 72
+          }
+        }
+      ],
+      "alternative": {
+        "text": "Say the word \"no\" four ways. A tiny clipped \"no\" is staccatissimo. A long, leaning \"no\" is tenuto. A \"no\" that is crisp but not clipped is semi-staccato. A firm, loud \"no\" is the strong accent.",
+        "exhibit": {
+          "kind": "passage",
+          "passage": {
+            "clef": "treble",
+            "key": {
+              "tonic": {
+                "letter": "C",
+                "accidental": 0
+              },
+              "mode": "major"
+            },
+            "time": {
+              "beats": 4,
+              "beatUnit": 4
+            },
+            "bars": [
+              {
+                "events": [
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "E",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "crotchet",
+                      "dots": 0
+                    },
+                    "articulations": [
+                      "staccatissimo"
+                    ]
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "E",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "crotchet",
+                      "dots": 0
+                    },
+                    "articulations": [
+                      "tenuto"
+                    ]
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "E",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "crotchet",
+                      "dots": 0
+                    },
+                    "articulations": [
+                      "marcato"
+                    ]
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "E",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "crotchet",
+                      "dots": 0
+                    },
+                    "articulations": [
+                      "staccato",
+                      "tenuto"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "tempo": 72
+        }
+      }
+    },
+    "practice": {
+      "questions": [
+        {
+          "id": "p1-hear-staccatissimo",
+          "type": "by-ear",
+          "skill": "terms.articulation.signs",
+          "prompt": "Which clip has **staccatissimo** notes?",
+          "hint": "Staccatissimo is very short. Which clip has notes that stop almost as soon as they start?",
+          "source": "authored",
+          "payload": {
+            "clips": [
+              {
+                "passage": {
+                  "clef": "treble",
+                  "key": {
+                    "tonic": {
+                      "letter": "C",
+                      "accidental": 0
+                    },
+                    "mode": "major"
+                  },
+                  "time": {
+                    "beats": 4,
+                    "beatUnit": 4
+                  },
+                  "bars": [
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "C",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "D",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "F",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "G",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "F",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "C",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "bpm": 76
+              },
+              {
+                "passage": {
+                  "clef": "treble",
+                  "key": {
+                    "tonic": {
+                      "letter": "C",
+                      "accidental": 0
+                    },
+                    "mode": "major"
+                  },
+                  "time": {
+                    "beats": 4,
+                    "beatUnit": 4
+                  },
+                  "bars": [
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "C",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccatissimo"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "D",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccatissimo"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccatissimo"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "F",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccatissimo"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "G",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccatissimo"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "F",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccatissimo"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccatissimo"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "C",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccatissimo"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "bpm": 76
+              }
+            ],
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "text",
+                  "text": "Clip A"
+                },
+                "reason": "Clip A holds each note for its full length and leans on it. That is [[tenuto|tenuto]]. [[staccatissimo|Staccatissimo]] is the very short playing of clip B."
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "text",
+                  "text": "Clip B"
+                }
+              }
+            ],
+            "correct": "b"
+          }
+        },
+        {
+          "id": "p2-signs-to-names",
+          "type": "match-up",
+          "skill": "terms.articulation.signs",
+          "prompt": "Match each sign to its name.",
+          "hint": "A roof points up, a wedge is small and sharp, and a line is flat. The dot with a line is the one in between.",
+          "source": "authored",
+          "payload": {
+            "left": [
+              {
+                "id": "l1",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 4,
+                      "beatUnit": 4
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "semibreve",
+                              "dots": 0
+                            },
+                            "articulations": [
+                              "tenuto"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "hideClef": true,
+                  "hideTime": true
+                },
+                "match": "r1",
+                "reason": "A short line is [[tenuto|tenuto]]: hold the note for its full length. The small wedge is staccatissimo."
+              },
+              {
+                "id": "l2",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 4,
+                      "beatUnit": 4
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "semibreve",
+                              "dots": 0
+                            },
+                            "articulations": [
+                              "staccatissimo"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "hideClef": true,
+                  "hideTime": true
+                },
+                "match": "r2",
+                "reason": "A small wedge is [[staccatissimo|staccatissimo]]: very short and detached."
+              },
+              {
+                "id": "l3",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 4,
+                      "beatUnit": 4
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "semibreve",
+                              "dots": 0
+                            },
+                            "articulations": [
+                              "marcato"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "hideClef": true,
+                  "hideTime": true
+                },
+                "match": "r3",
+                "reason": "A pointed roof above the note is the [[strong-accent|strong accent]]: a firm, strong attack."
+              },
+              {
+                "id": "l4",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 4,
+                      "beatUnit": 4
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "semibreve",
+                              "dots": 0
+                            },
+                            "articulations": [
+                              "staccato",
+                              "tenuto"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "hideClef": true,
+                  "hideTime": true
+                },
+                "match": "r4",
+                "reason": "A dot with a short line is [[semi-staccato|semi-staccato]]: nearly full length, with a small gap."
+              }
+            ],
+            "right": [
+              {
+                "id": "r3",
+                "face": {
+                  "kind": "text",
+                  "text": "strong accent"
+                }
+              },
+              {
+                "id": "r1",
+                "face": {
+                  "kind": "text",
+                  "text": "tenuto"
+                }
+              },
+              {
+                "id": "r4",
+                "face": {
+                  "kind": "text",
+                  "text": "semi-staccato"
+                }
+              },
+              {
+                "id": "r2",
+                "face": {
+                  "kind": "text",
+                  "text": "staccatissimo"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "p3-hear-strong-accents",
+          "type": "by-ear",
+          "skill": "terms.articulation.signs",
+          "prompt": "Which clip has **strong accents**?",
+          "hint": "A strong accent is a firm, strong attack. Which clip has notes that stand out?",
+          "source": "authored",
+          "payload": {
+            "clips": [
+              {
+                "passage": {
+                  "clef": "treble",
+                  "key": {
+                    "tonic": {
+                      "letter": "C",
+                      "accidental": 0
+                    },
+                    "mode": "major"
+                  },
+                  "time": {
+                    "beats": 4,
+                    "beatUnit": 4
+                  },
+                  "bars": [
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "C",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "marcato"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "D",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "marcato"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "D",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "marcato"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "F",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "G",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "marcato"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "bpm": 80
+              },
+              {
+                "passage": {
+                  "clef": "treble",
+                  "key": {
+                    "tonic": {
+                      "letter": "C",
+                      "accidental": 0
+                    },
+                    "mode": "major"
+                  },
+                  "time": {
+                    "beats": 4,
+                    "beatUnit": 4
+                  },
+                  "bars": [
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "C",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "D",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "D",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "F",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "G",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "bpm": 80
+              }
+            ],
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "text",
+                  "text": "Clip A"
+                }
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "text",
+                  "text": "Clip B"
+                },
+                "reason": "Clip B plays every note at the same strength. The [[strong-accent|strong accent]] is a firm, strong attack on a note, as in clip A."
+              }
+            ],
+            "correct": "a"
+          }
+        },
+        {
+          "id": "p4-which-bar-is-semi",
+          "type": "multiple-choice",
+          "skill": "terms.articulation.signs",
+          "prompt": "Which bar is marked **semi-staccato**?",
+          "hint": "Semi-staccato is between staccato and tenuto. One bar has dots under a slur.",
+          "source": "authored",
+          "payload": {
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 4,
+                      "beatUnit": 4
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "E",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            },
+                            "articulations": [
+                              "staccatissimo"
+                            ]
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "F",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            },
+                            "articulations": [
+                              "staccatissimo"
+                            ]
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            },
+                            "articulations": [
+                              "staccatissimo"
+                            ]
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "F",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            },
+                            "articulations": [
+                              "staccatissimo"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "hideClef": true,
+                  "hideTime": true
+                },
+                "reason": "These wedges are [[staccatissimo|staccatissimo]]: very short. Semi-staccato is nearly full length, so look for dots under a slur."
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 4,
+                      "beatUnit": 4
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "E",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            },
+                            "articulations": [
+                              "staccato"
+                            ]
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "F",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            },
+                            "articulations": [
+                              "staccato"
+                            ]
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            },
+                            "articulations": [
+                              "staccato"
+                            ]
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "F",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            },
+                            "articulations": [
+                              "staccato"
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "expression": {
+                      "slurs": [
+                        {
+                          "from": {
+                            "bar": 0,
+                            "event": 0
+                          },
+                          "to": {
+                            "bar": 0,
+                            "event": 3
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "hideClef": true,
+                  "hideTime": true
+                }
+              },
+              {
+                "id": "c",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 4,
+                      "beatUnit": 4
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "E",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            },
+                            "articulations": [
+                              "tenuto"
+                            ]
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "F",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            },
+                            "articulations": [
+                              "tenuto"
+                            ]
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            },
+                            "articulations": [
+                              "tenuto"
+                            ]
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "F",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            },
+                            "articulations": [
+                              "tenuto"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "hideClef": true,
+                  "hideTime": true
+                },
+                "reason": "These short lines are [[tenuto|tenuto]]: held for the full length. Semi-staccato has dots under a slur."
+              }
+            ],
+            "correct": "b"
+          }
+        },
+        {
+          "id": "p5-sign-that-does-not-fit",
+          "type": "spot-mistake",
+          "skill": "terms.articulation.signs",
+          "prompt": "Play the clip. One sign on the page does not fit what you hear. Tap that note.",
+          "hint": "Listen for one note that is longer than the rest. Which sign is on that note in the music?",
+          "source": "authored",
+          "payload": {
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      },
+                      "articulations": [
+                        "staccatissimo"
+                      ]
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "D",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      },
+                      "articulations": [
+                        "staccatissimo"
+                      ]
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      },
+                      "articulations": [
+                        "staccatissimo"
+                      ]
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "F",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      },
+                      "articulations": [
+                        "staccatissimo"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      },
+                      "articulations": [
+                        "staccatissimo"
+                      ]
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "F",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      },
+                      "articulations": [
+                        "staccatissimo"
+                      ]
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      },
+                      "articulations": [
+                        "staccatissimo"
+                      ]
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      },
+                      "articulations": [
+                        "staccatissimo"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "select": "event",
+            "mistake": {
+              "bar": 1,
+              "event": 3
+            },
+            "explanation": "The last note is held for its full length in the clip, but it has a small wedge. A wedge means very short. A short line, [[tenuto|tenuto]], fits.",
+            "reference": {
+              "passage": {
+                "clef": "treble",
+                "key": {
+                  "tonic": {
+                    "letter": "C",
+                    "accidental": 0
+                  },
+                  "mode": "major"
+                },
+                "time": {
+                  "beats": 4,
+                  "beatUnit": 4
+                },
+                "bars": [
+                  {
+                    "events": [
+                      {
+                        "kind": "note",
+                        "pitches": [
+                          {
+                            "letter": "C",
+                            "accidental": 0,
+                            "octave": 4
+                          }
+                        ],
+                        "duration": {
+                          "value": "crotchet",
+                          "dots": 0
+                        },
+                        "articulations": [
+                          "staccatissimo"
+                        ]
+                      },
+                      {
+                        "kind": "note",
+                        "pitches": [
+                          {
+                            "letter": "D",
+                            "accidental": 0,
+                            "octave": 4
+                          }
+                        ],
+                        "duration": {
+                          "value": "crotchet",
+                          "dots": 0
+                        },
+                        "articulations": [
+                          "staccatissimo"
+                        ]
+                      },
+                      {
+                        "kind": "note",
+                        "pitches": [
+                          {
+                            "letter": "E",
+                            "accidental": 0,
+                            "octave": 4
+                          }
+                        ],
+                        "duration": {
+                          "value": "crotchet",
+                          "dots": 0
+                        },
+                        "articulations": [
+                          "staccatissimo"
+                        ]
+                      },
+                      {
+                        "kind": "note",
+                        "pitches": [
+                          {
+                            "letter": "F",
+                            "accidental": 0,
+                            "octave": 4
+                          }
+                        ],
+                        "duration": {
+                          "value": "crotchet",
+                          "dots": 0
+                        },
+                        "articulations": [
+                          "staccatissimo"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "events": [
+                      {
+                        "kind": "note",
+                        "pitches": [
+                          {
+                            "letter": "G",
+                            "accidental": 0,
+                            "octave": 4
+                          }
+                        ],
+                        "duration": {
+                          "value": "crotchet",
+                          "dots": 0
+                        },
+                        "articulations": [
+                          "staccatissimo"
+                        ]
+                      },
+                      {
+                        "kind": "note",
+                        "pitches": [
+                          {
+                            "letter": "F",
+                            "accidental": 0,
+                            "octave": 4
+                          }
+                        ],
+                        "duration": {
+                          "value": "crotchet",
+                          "dots": 0
+                        },
+                        "articulations": [
+                          "staccatissimo"
+                        ]
+                      },
+                      {
+                        "kind": "note",
+                        "pitches": [
+                          {
+                            "letter": "E",
+                            "accidental": 0,
+                            "octave": 4
+                          }
+                        ],
+                        "duration": {
+                          "value": "crotchet",
+                          "dots": 0
+                        },
+                        "articulations": [
+                          "staccatissimo"
+                        ]
+                      },
+                      {
+                        "kind": "note",
+                        "pitches": [
+                          {
+                            "letter": "C",
+                            "accidental": 0,
+                            "octave": 4
+                          }
+                        ],
+                        "duration": {
+                          "value": "crotchet",
+                          "dots": 0
+                        },
+                        "articulations": [
+                          "tenuto"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "bpm": 76
+            }
+          }
+        }
+      ]
+    },
+    "challenge": {
+      "seconds": 90,
+      "count": 8,
+      "passMark": 0.8,
+      "questions": [
+        {
+          "id": "c1-hear-semi-staccato",
+          "type": "by-ear",
+          "skill": "terms.articulation.signs",
+          "prompt": "Which clip is **semi-staccato**?",
+          "hint": "Semi-staccato is in the middle: not joined, and not very short.",
+          "source": "authored",
+          "payload": {
+            "clips": [
+              {
+                "passage": {
+                  "clef": "treble",
+                  "key": {
+                    "tonic": {
+                      "letter": "C",
+                      "accidental": 0
+                    },
+                    "mode": "major"
+                  },
+                  "time": {
+                    "beats": 4,
+                    "beatUnit": 4
+                  },
+                  "bars": [
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccatissimo"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "F",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccatissimo"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "G",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccatissimo"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "A",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccatissimo"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "G",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccatissimo"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccatissimo"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "D",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccatissimo"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "C",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccatissimo"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "bpm": 72
+              },
+              {
+                "passage": {
+                  "clef": "treble",
+                  "key": {
+                    "tonic": {
+                      "letter": "C",
+                      "accidental": 0
+                    },
+                    "mode": "major"
+                  },
+                  "time": {
+                    "beats": 4,
+                    "beatUnit": 4
+                  },
+                  "bars": [
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "F",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "G",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "A",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "G",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "D",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "C",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "bpm": 72
+              },
+              {
+                "passage": {
+                  "clef": "treble",
+                  "key": {
+                    "tonic": {
+                      "letter": "C",
+                      "accidental": 0
+                    },
+                    "mode": "major"
+                  },
+                  "time": {
+                    "beats": 4,
+                    "beatUnit": 4
+                  },
+                  "bars": [
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccato",
+                            "tenuto"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "F",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccato",
+                            "tenuto"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "G",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccato",
+                            "tenuto"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "A",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccato",
+                            "tenuto"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "G",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccato",
+                            "tenuto"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccato",
+                            "tenuto"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "D",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccato",
+                            "tenuto"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "C",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccato",
+                            "tenuto"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "bpm": 72
+              }
+            ],
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "text",
+                  "text": "Clip A"
+                },
+                "reason": "Clip A is very short, so those are [[staccatissimo|staccatissimo]] notes. Semi-staccato is nearly full length with a small gap, as in clip C."
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "text",
+                  "text": "Clip B"
+                },
+                "reason": "Clip B holds every note to its full length, which is [[tenuto|tenuto]]. Semi-staccato has a small gap after each note, as in clip C."
+              },
+              {
+                "id": "c",
+                "face": {
+                  "kind": "text",
+                  "text": "Clip C"
+                }
+              }
+            ],
+            "correct": "c"
+          }
+        },
+        {
+          "id": "c2-hear-tenuto",
+          "type": "by-ear",
+          "skill": "terms.articulation.signs",
+          "prompt": "Which clip is **tenuto**?",
+          "hint": "Tenuto holds each note for its full length. Which clip sounds joined and leaning?",
+          "source": "authored",
+          "payload": {
+            "clips": [
+              {
+                "passage": {
+                  "clef": "treble",
+                  "key": {
+                    "tonic": {
+                      "letter": "C",
+                      "accidental": 0
+                    },
+                    "mode": "major"
+                  },
+                  "time": {
+                    "beats": 4,
+                    "beatUnit": 4
+                  },
+                  "bars": [
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "F",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "G",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "A",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "G",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "D",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "C",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "bpm": 76
+              },
+              {
+                "passage": {
+                  "clef": "treble",
+                  "key": {
+                    "tonic": {
+                      "letter": "C",
+                      "accidental": 0
+                    },
+                    "mode": "major"
+                  },
+                  "time": {
+                    "beats": 4,
+                    "beatUnit": 4
+                  },
+                  "bars": [
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccatissimo"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "F",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccatissimo"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "G",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccatissimo"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "A",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccatissimo"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "G",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccatissimo"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccatissimo"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "D",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccatissimo"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "C",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccatissimo"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "bpm": 76
+              }
+            ],
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "text",
+                  "text": "Clip A"
+                }
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "text",
+                  "text": "Clip B"
+                },
+                "reason": "Clip B is very short and detached, which is [[staccatissimo|staccatissimo]]. [[tenuto|Tenuto]] holds each note for its full length, as in clip A."
+              }
+            ],
+            "correct": "a"
+          }
+        },
+        {
+          "id": "c3-hear-accents",
+          "type": "by-ear",
+          "skill": "terms.articulation.signs",
+          "prompt": "Which clip has **strong accents**?",
+          "hint": "Listen for notes that are struck much harder than the others.",
+          "source": "authored",
+          "payload": {
+            "clips": [
+              {
+                "passage": {
+                  "clef": "treble",
+                  "key": {
+                    "tonic": {
+                      "letter": "C",
+                      "accidental": 0
+                    },
+                    "mode": "major"
+                  },
+                  "time": {
+                    "beats": 4,
+                    "beatUnit": 4
+                  },
+                  "bars": [
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "G",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "C",
+                              "accidental": 0,
+                              "octave": 5
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "G",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "A",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "F",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "D",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "bpm": 84
+              },
+              {
+                "passage": {
+                  "clef": "treble",
+                  "key": {
+                    "tonic": {
+                      "letter": "C",
+                      "accidental": 0
+                    },
+                    "mode": "major"
+                  },
+                  "time": {
+                    "beats": 4,
+                    "beatUnit": 4
+                  },
+                  "bars": [
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "G",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "marcato"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "C",
+                              "accidental": 0,
+                              "octave": 5
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "marcato"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "G",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "A",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "marcato"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "F",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "marcato"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "D",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "bpm": 84
+              }
+            ],
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "text",
+                  "text": "Clip A"
+                },
+                "reason": "Clip A plays every note at the same strength. The [[strong-accent|strong accent]] is a firm, strong attack, as in clip B."
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "text",
+                  "text": "Clip B"
+                }
+              }
+            ],
+            "correct": "b"
+          }
+        },
+        {
+          "id": "c4-names-to-meanings",
+          "type": "match-up",
+          "skill": "terms.articulation.signs",
+          "prompt": "Match each name to its meaning.",
+          "hint": "Tenuto holds. Staccatissimo is the shortest. Semi-staccato is the middle way.",
+          "source": "authored",
+          "payload": {
+            "left": [
+              {
+                "id": "l1",
+                "face": {
+                  "kind": "text",
+                  "text": "tenuto"
+                },
+                "match": "r1",
+                "reason": "[[tenuto|Tenuto]] means held for its full length, leaning on the note a little."
+              },
+              {
+                "id": "l2",
+                "face": {
+                  "kind": "text",
+                  "text": "staccatissimo"
+                },
+                "match": "r2",
+                "reason": "[[staccatissimo|Staccatissimo]] means very short and detached."
+              },
+              {
+                "id": "l3",
+                "face": {
+                  "kind": "text",
+                  "text": "semi-staccato"
+                },
+                "match": "r3",
+                "reason": "[[semi-staccato|Semi-staccato]] is nearly full length, with a small gap after the note."
+              },
+              {
+                "id": "l4",
+                "face": {
+                  "kind": "text",
+                  "text": "strong accent"
+                },
+                "match": "r4",
+                "reason": "The [[strong-accent|strong accent]] asks for a firm, strong attack on the note."
+              }
+            ],
+            "right": [
+              {
+                "id": "r4",
+                "face": {
+                  "kind": "text",
+                  "text": "A firm, strong attack"
+                }
+              },
+              {
+                "id": "r2",
+                "face": {
+                  "kind": "text",
+                  "text": "Very short and detached"
+                }
+              },
+              {
+                "id": "r1",
+                "face": {
+                  "kind": "text",
+                  "text": "Held for its full length"
+                }
+              },
+              {
+                "id": "r3",
+                "face": {
+                  "kind": "text",
+                  "text": "Nearly full length, with a gap"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "c5-what-is-the-wedge",
+          "type": "multiple-choice",
+          "skill": "terms.articulation.signs",
+          "prompt": "What does a small wedge above a note ask for?",
+          "hint": "A wedge is sharp and small. Think of the shortest sound you can make.",
+          "source": "authored",
+          "payload": {
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "text",
+                  "text": "Hold it for its full length"
+                },
+                "reason": "That is [[tenuto|tenuto]], shown by a short line. A wedge asks for the opposite: very short."
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "text",
+                  "text": "A firm, strong attack"
+                },
+                "reason": "That is the [[strong-accent|strong accent]], a pointed roof. A wedge is about length: very short."
+              },
+              {
+                "id": "c",
+                "face": {
+                  "kind": "text",
+                  "text": "Very short and detached"
+                }
+              }
+            ],
+            "correct": "c"
+          }
+        },
+        {
+          "id": "c6-sign-that-does-not-fit",
+          "type": "spot-mistake",
+          "skill": "terms.articulation.signs",
+          "prompt": "Play the clip. One note has a sign that does not fit what you hear. Tap that note.",
+          "hint": "Count the notes that stand out in the clip. Which marked note is played at the same strength as the others?",
+          "source": "authored",
+          "payload": {
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      },
+                      "articulations": [
+                        "marcato"
+                      ]
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "D",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      },
+                      "articulations": [
+                        "marcato"
+                      ]
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      },
+                      "articulations": [
+                        "marcato"
+                      ]
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "D",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "F",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "select": "event",
+            "mistake": {
+              "bar": 0,
+              "event": 1
+            },
+            "explanation": "The second note has a strong accent, but in the clip it is played at the same strength as the unmarked notes. Only the first and third notes are struck firmly.",
+            "reference": {
+              "passage": {
+                "clef": "treble",
+                "key": {
+                  "tonic": {
+                    "letter": "C",
+                    "accidental": 0
+                  },
+                  "mode": "major"
+                },
+                "time": {
+                  "beats": 4,
+                  "beatUnit": 4
+                },
+                "bars": [
+                  {
+                    "events": [
+                      {
+                        "kind": "note",
+                        "pitches": [
+                          {
+                            "letter": "C",
+                            "accidental": 0,
+                            "octave": 4
+                          }
+                        ],
+                        "duration": {
+                          "value": "crotchet",
+                          "dots": 0
+                        },
+                        "articulations": [
+                          "marcato"
+                        ]
+                      },
+                      {
+                        "kind": "note",
+                        "pitches": [
+                          {
+                            "letter": "D",
+                            "accidental": 0,
+                            "octave": 4
+                          }
+                        ],
+                        "duration": {
+                          "value": "crotchet",
+                          "dots": 0
+                        }
+                      },
+                      {
+                        "kind": "note",
+                        "pitches": [
+                          {
+                            "letter": "E",
+                            "accidental": 0,
+                            "octave": 4
+                          }
+                        ],
+                        "duration": {
+                          "value": "crotchet",
+                          "dots": 0
+                        },
+                        "articulations": [
+                          "marcato"
+                        ]
+                      },
+                      {
+                        "kind": "note",
+                        "pitches": [
+                          {
+                            "letter": "D",
+                            "accidental": 0,
+                            "octave": 4
+                          }
+                        ],
+                        "duration": {
+                          "value": "crotchet",
+                          "dots": 0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "events": [
+                      {
+                        "kind": "note",
+                        "pitches": [
+                          {
+                            "letter": "E",
+                            "accidental": 0,
+                            "octave": 4
+                          }
+                        ],
+                        "duration": {
+                          "value": "crotchet",
+                          "dots": 0
+                        }
+                      },
+                      {
+                        "kind": "note",
+                        "pitches": [
+                          {
+                            "letter": "F",
+                            "accidental": 0,
+                            "octave": 4
+                          }
+                        ],
+                        "duration": {
+                          "value": "crotchet",
+                          "dots": 0
+                        }
+                      },
+                      {
+                        "kind": "note",
+                        "pitches": [
+                          {
+                            "letter": "G",
+                            "accidental": 0,
+                            "octave": 4
+                          }
+                        ],
+                        "duration": {
+                          "value": "crotchet",
+                          "dots": 0
+                        }
+                      },
+                      {
+                        "kind": "note",
+                        "pitches": [
+                          {
+                            "letter": "E",
+                            "accidental": 0,
+                            "octave": 4
+                          }
+                        ],
+                        "duration": {
+                          "value": "crotchet",
+                          "dots": 0
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "bpm": 84
+            }
+          }
+        },
+        {
+          "id": "c7-which-bar-is-tenuto",
+          "type": "multiple-choice",
+          "skill": "terms.articulation.signs",
+          "prompt": "Which bar is marked **tenuto**?",
+          "hint": "Tenuto is a short, flat line.",
+          "source": "authored",
+          "payload": {
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 4,
+                      "beatUnit": 4
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "E",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            },
+                            "articulations": [
+                              "tenuto"
+                            ]
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "F",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            },
+                            "articulations": [
+                              "tenuto"
+                            ]
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            },
+                            "articulations": [
+                              "tenuto"
+                            ]
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "F",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            },
+                            "articulations": [
+                              "tenuto"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "hideClef": true,
+                  "hideTime": true
+                }
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 4,
+                      "beatUnit": 4
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "E",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            },
+                            "articulations": [
+                              "staccatissimo"
+                            ]
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "F",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            },
+                            "articulations": [
+                              "staccatissimo"
+                            ]
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            },
+                            "articulations": [
+                              "staccatissimo"
+                            ]
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "F",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            },
+                            "articulations": [
+                              "staccatissimo"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "hideClef": true,
+                  "hideTime": true
+                },
+                "reason": "These small wedges are [[staccatissimo|staccatissimo]]: very short. [[tenuto|Tenuto]] is a short flat line."
+              },
+              {
+                "id": "c",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 4,
+                      "beatUnit": 4
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "E",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            },
+                            "articulations": [
+                              "staccato"
+                            ]
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "F",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            },
+                            "articulations": [
+                              "staccato"
+                            ]
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            },
+                            "articulations": [
+                              "staccato"
+                            ]
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "F",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            },
+                            "articulations": [
+                              "staccato"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "hideClef": true,
+                  "hideTime": true
+                },
+                "reason": "These dots are [[staccato|staccato]]: short and detached. [[tenuto|Tenuto]] is a short flat line."
+              }
+            ],
+            "correct": "a"
+          }
+        },
+        {
+          "id": "c8-which-is-strong-accent",
+          "type": "multiple-choice",
+          "skill": "terms.articulation.signs",
+          "prompt": "Which mark is the strong accent?",
+          "hint": "It looks like the roof of a house, above the note.",
+          "source": "authored",
+          "payload": {
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "text",
+                  "text": "A small wedge"
+                },
+                "reason": "A small wedge is [[staccatissimo|staccatissimo]]: very short. The strong accent is a pointed roof."
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "text",
+                  "text": "A short flat line"
+                },
+                "reason": "A short flat line is [[tenuto|tenuto]]: held for its full length. The strong accent is a pointed roof."
+              },
+              {
+                "id": "c",
+                "face": {
+                  "kind": "text",
+                  "text": "A pointed roof"
+                }
+              }
+            ],
+            "correct": "c"
+          }
+        },
+        {
+          "id": "c9-hear-joined-or-detached",
+          "type": "by-ear",
+          "skill": "terms.articulation.signs",
+          "prompt": "Which clip has the small gaps of **semi-staccato**?",
+          "hint": "One clip is joined and leaning. The other has a small gap after every note.",
+          "source": "authored",
+          "payload": {
+            "clips": [
+              {
+                "passage": {
+                  "clef": "treble",
+                  "key": {
+                    "tonic": {
+                      "letter": "C",
+                      "accidental": 0
+                    },
+                    "mode": "major"
+                  },
+                  "time": {
+                    "beats": 4,
+                    "beatUnit": 4
+                  },
+                  "bars": [
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "C",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "D",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "F",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "G",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "F",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "C",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "tenuto"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "bpm": 72
+              },
+              {
+                "passage": {
+                  "clef": "treble",
+                  "key": {
+                    "tonic": {
+                      "letter": "C",
+                      "accidental": 0
+                    },
+                    "mode": "major"
+                  },
+                  "time": {
+                    "beats": 4,
+                    "beatUnit": 4
+                  },
+                  "bars": [
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "C",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccato"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "D",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccato"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccato"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "F",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccato"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "G",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccato"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "F",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccato"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccato"
+                          ]
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "C",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          },
+                          "articulations": [
+                            "staccato"
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "expression": {
+                    "slurs": [
+                      {
+                        "from": {
+                          "bar": 0,
+                          "event": 0
+                        },
+                        "to": {
+                          "bar": 0,
+                          "event": 3
+                        }
+                      },
+                      {
+                        "from": {
+                          "bar": 1,
+                          "event": 0
+                        },
+                        "to": {
+                          "bar": 1,
+                          "event": 3
+                        }
+                      }
+                    ]
+                  }
+                },
+                "bpm": 72
+              }
+            ],
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "text",
+                  "text": "Clip A"
+                },
+                "reason": "Clip A holds each note to its full length with no gaps, which is [[tenuto|tenuto]]. [[semi-staccato|Semi-staccato]] leaves a small gap, as in clip B."
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "text",
+                  "text": "Clip B"
+                }
+              }
+            ],
+            "correct": "b"
+          }
+        }
+      ]
+    },
+    "recap": {
+      "points": [
+        "[[tenuto|Tenuto]], a short line, means hold the note for its full length. [[staccatissimo|Staccatissimo]], a small wedge, means very short and detached.",
+        "[[semi-staccato|Semi-staccato]] is nearly full length with a small gap. It is written as dots under a slur, or as a dot with a short line.",
+        "The [[strong-accent|strong accent]] is a pointed roof above the note. It asks for a firm, strong attack."
+      ],
+      "exhibit": {
+        "kind": "passage",
+        "passage": {
+          "clef": "treble",
+          "key": {
+            "tonic": {
+              "letter": "C",
+              "accidental": 0
+            },
+            "mode": "major"
+          },
+          "time": {
+            "beats": 4,
+            "beatUnit": 4
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  },
+                  "articulations": [
+                    "staccatissimo"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  },
+                  "articulations": [
+                    "tenuto"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  },
+                  "articulations": [
+                    "marcato"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  },
+                  "articulations": [
+                    "staccato",
+                    "tenuto"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "tempo": 72
+      }
+    }
+  }
+}
