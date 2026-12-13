@@ -45,7 +45,8 @@ describe('generator skill coverage', () => {
   });
 
   it('covered, authored-only and proposed skills together are exactly the Grade 1 skills plus the proposals', () => {
-    const coveredIds = covered.flatMap((r) => r.skills);
+    const grades23Table = read('docs/generators-grades-2-3.md').split('**Covered by generators:**')[1]!.split('**Left to authored')[0]!;
+    const coveredIds = [...covered.flatMap((r) => r.skills), ...rows(grades23Table).flatMap((r) => r.skills)];
     const guideSet = new Set(guideSkills);
     for (const id of [...coveredIds, ...authored]) expect(guideSet.has(id), id).toBe(true);
     const accounted = new Set([...coveredIds, ...authored, ...PROPOSED_SKILLS]);
@@ -80,5 +81,19 @@ describe('generator skill coverage', () => {
     const appendix = doc.split('## 5. Appendix')[1]!;
     const ids = [...appendix.matchAll(/^\| `([a-z-]+)` \| /gm)].map((m) => m[1]!);
     expect([...APPENDIX_GLOSSARY_IDS].sort()).toEqual(ids.sort());
+  });
+
+  it('the Grade 2-3 covered table: each skill is declared by every generator it names', () => {
+    const grades23 = read('docs/generators-grades-2-3.md');
+    const table = grades23.split('**Covered by generators:**')[1]!.split('**Left to authored')[0]!;
+    const found = rows(table);
+    expect(found.length).toBeGreaterThan(30);
+    for (const { skills, rest } of found) {
+      const named = [...rest.matchAll(/`([a-z-]+)`/g)].map((m) => m[1]!).filter((id) => id in generators);
+      expect(named.length, skills[0]).toBeGreaterThan(0);
+      for (const skill of skills) {
+        for (const id of named) expect(GENERATOR_SKILLS[id], `${id} should declare ${skill}`).toContain(skill);
+      }
+    }
   });
 });

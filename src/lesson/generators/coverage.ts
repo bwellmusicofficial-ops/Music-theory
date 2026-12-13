@@ -1,6 +1,8 @@
 /**
- * Which skills each generator can serve. Mirrors section 1 of
- * docs/generators-grade-1.md; coverage.test.ts keeps the two in step.
+ * Which skills each generator can serve. Grade 1 entries mirror section 1 of
+ * docs/generators-grade-1.md; Grade 2 and 3 entries mirror section 1 of
+ * docs/generators-grades-2-3.md (their full skill lists, as in that doc's quick
+ * reference). coverage.test.ts keeps the docs and this map in step.
  * The last four ids are the Start here skills of the authoring guide.
  */
 export const GENERATOR_SKILLS: Readonly<Record<string, readonly string[]>> = {
@@ -8,9 +10,13 @@ export const GENERATOR_SKILLS: Readonly<Record<string, readonly string[]>> = {
     'pitch.treble.lines',
     'pitch.treble.spaces',
     'pitch.treble.ledger',
+    'pitch.treble.two-ledger',
+    'pitch.treble.many-ledger',
     'pitch.bass.lines',
     'pitch.bass.spaces',
     'pitch.bass.ledger',
+    'pitch.bass.two-ledger',
+    'pitch.bass.many-ledger',
     'pitch.accidentals.read',
     'pitch.accidentals.write',
   ],
@@ -22,6 +28,9 @@ export const GENERATOR_SKILLS: Readonly<Record<string, readonly string[]>> = {
     'rhythm.perform.semiquaver',
     'rhythm.perform.dotted',
     'rhythm.perform.triple-time',
+    'rhythm.perform.minim-beat',
+    'rhythm.perform.triplet',
+    'rhythm.perform.compound',
   ],
   'choose-note-value': [
     'rhythm.note-values.crotchet-minim',
@@ -29,6 +38,8 @@ export const GENERATOR_SKILLS: Readonly<Record<string, readonly string[]>> = {
     'rhythm.note-values.quaver',
     'rhythm.note-values.semiquaver',
     'rhythm.note-values.compare',
+    'rhythm.note-values.breve',
+    'rhythm.note-values.demisemiquaver',
     'rhythm.rests.values',
     'rhythm.rests.whole-bar',
   ],
@@ -38,35 +49,54 @@ export const GENERATOR_SKILLS: Readonly<Record<string, readonly string[]>> = {
     'rhythm.note-values.quaver',
     'rhythm.note-values.semiquaver',
     'rhythm.note-values.dotted',
+    'rhythm.note-values.breve',
+    'rhythm.note-values.demisemiquaver',
     'rhythm.rests.values',
   ],
   'order-note-values': [
     'rhythm.note-values.semibreve',
     'rhythm.note-values.dotted',
     'rhythm.note-values.compare',
+    'rhythm.note-values.breve',
+    'rhythm.note-values.demisemiquaver',
     'rhythm.rests.values',
   ],
   'count-beats': [
     'rhythm.note-values.dotted',
     'rhythm.note-values.compare',
+    'rhythm.note-values.demisemiquaver',
     'rhythm.ties.read',
     'rhythm.time.read-signature',
     'rhythm.time.identify',
+    'rhythm.time.minim-beat',
+    'rhythm.time.quaver-beat',
+    'rhythm.time.compound',
+    'rhythm.time.classify',
   ],
   'complete-the-bar': [
     'rhythm.note-values.dotted',
     'rhythm.rests.values',
     'rhythm.time.complete-bar',
+    'rhythm.time.minim-beat',
+    'rhythm.time.quaver-beat',
+    'rhythm.time.compound',
+    'rhythm.grouping.minim-and-quaver-beats',
+    'rhythm.grouping.compound',
   ],
   'spot-the-bar': [
     'rhythm.time.read-signature',
     'rhythm.time.complete-bar',
+    'rhythm.time.minim-beat',
+    'rhythm.time.quaver-beat',
+    'rhythm.time.compound',
   ],
   'place-bar-lines': [
     'rhythm.time.add-bar-lines',
   ],
   'fix-beaming': [
     'rhythm.grouping.beams',
+    'rhythm.grouping.minim-and-quaver-beats',
+    'rhythm.grouping.compound',
   ],
   'write-key-signature': [
     'scales-keys.signature.write',
@@ -77,17 +107,25 @@ export const GENERATOR_SKILLS: Readonly<Record<string, readonly string[]>> = {
   ],
   'same-note-other-clef': [
     'pitch.clefs.same-note',
+    'pitch.clefs.compare',
   ],
-  // Skills for the two Grade 2 and 3 pitch generators below are declared by task C5 (coverage map).
-  'choose-clef': [],
-  'octave-transpose': [],
+  'choose-clef': [
+    'pitch.clefs.choose',
+  ],
+  'octave-transpose': [
+    'pitch.transpose.octave',
+  ],
   'play-written-note': [
     'pitch.treble.lines',
     'pitch.treble.spaces',
     'pitch.treble.ledger',
+    'pitch.treble.two-ledger',
+    'pitch.treble.many-ledger',
     'pitch.bass.lines',
     'pitch.bass.spaces',
     'pitch.bass.ledger',
+    'pitch.bass.two-ledger',
+    'pitch.bass.many-ledger',
     'pitch.keyboard.find-notes',
     'pitch.accidentals.read',
   ],
@@ -102,13 +140,23 @@ export const GENERATOR_SKILLS: Readonly<Record<string, readonly string[]>> = {
     'scales-keys.major.g',
     'scales-keys.major.d',
     'scales-keys.major.f',
+    'scales-keys.major.a',
+    'scales-keys.major.b-flat',
+    'scales-keys.major.e-flat',
+    'scales-keys.major.e',
+    'scales-keys.major.a-flat',
+    'scales-keys.minor.harmonic',
+    'scales-keys.minor.melodic',
     'scales-keys.degrees.number',
+    'scales-keys.degrees.minor',
     'harmony.tonic-triad.build',
+    'harmony.tonic-triad.minor',
   ],
   'tone-or-semitone': [
     'pitch.steps.semitone',
     'pitch.steps.tone',
     'scales-keys.major.pattern',
+    'scales-keys.minor.harmonic',
   ],
   'accidental-lasts': [
     'pitch.accidentals.bar-rule',
@@ -118,16 +166,45 @@ export const GENERATOR_SKILLS: Readonly<Record<string, readonly string[]>> = {
     'scales-keys.major.g',
     'scales-keys.major.d',
     'scales-keys.major.f',
+    'scales-keys.major.a',
+    'scales-keys.major.b-flat',
+    'scales-keys.major.e-flat',
+    'scales-keys.major.e',
+    'scales-keys.major.a-flat',
     'scales-keys.signature.read',
+    'scales-keys.signature.read-minor',
+    'scales-keys.minor.relative',
+    'scales-keys.key.identify',
     'scales-keys.degrees.number',
+    'scales-keys.degrees.minor',
     'harmony.tonic-triad.identify',
+    'harmony.tonic-triad.minor',
   ],
   'spot-scale-note': [
     'scales-keys.major.c',
     'scales-keys.major.g',
     'scales-keys.major.d',
     'scales-keys.major.f',
+    'scales-keys.major.a',
+    'scales-keys.major.b-flat',
+    'scales-keys.major.e-flat',
+    'scales-keys.major.e',
+    'scales-keys.major.a-flat',
     'scales-keys.signature.read',
+    'scales-keys.minor.harmonic',
+    'scales-keys.minor.melodic',
+  ],
+  'needs-accidental': [
+    'scales-keys.accidentals.needed',
+  ],
+  'major-or-minor-by-ear': [
+    'intervals.quality.hear',
+    'intervals.quality.perfect',
+    'harmony.tonic-triad.minor',
+    'scales-keys.key.identify',
+  ],
+  'rewrite-values': [
+    'rhythm.time.rewrite-values',
   ],
   'interval-by-number': [
     'intervals.number.read',
@@ -135,27 +212,33 @@ export const GENERATOR_SKILLS: Readonly<Record<string, readonly string[]>> = {
   'interval-place': [
     'intervals.number.write',
   ],
+  'interval-quality': [
+    'intervals.quality.perfect',
+    'intervals.quality.major-minor',
+  ],
+  'interval-write': [
+    'intervals.number.write',
+    'intervals.quality.write',
+  ],
+  'triad-complete': [
+    'harmony.tonic-triad.build',
+    'harmony.tonic-triad.minor',
+  ],
+  'scale-complete': [
+    'scales-keys.major.a',
+    'scales-keys.major.b-flat',
+    'scales-keys.major.e-flat',
+    'scales-keys.major.e',
+    'scales-keys.major.a-flat',
+    'scales-keys.minor.harmonic',
+    'scales-keys.minor.melodic',
+  ],
   'contrast-by-ear': [
     'intervals.number.hear',
     'pitch.high-low.hear',
     'pitch.direction.hear',
     'rhythm.long-short.hear',
   ],
-  // Grade 2 and 3 generators. Their skills (docs/generators-grades-2-3.md section 1) are still in
-  // PROPOSED_SKILLS: task C5 moves them here with the quick-reference rows and the doc's covered table.
-  // needs-accidental serves scales-keys.accidentals.needed; major-or-minor-by-ear serves
-  // intervals.quality.hear, intervals.quality.perfect, harmony.tonic-triad.minor and scales-keys.key.identify.
-  'needs-accidental': [],
-  'major-or-minor-by-ear': [],
-  // rewrite-values serves rhythm.time.rewrite-values (task C1b), moved from PROPOSED_SKILLS by task C5.
-  'rewrite-values': [],
-  // C4: interval-quality (intervals.quality.perfect, intervals.quality.major-minor), interval-write (intervals.number.write,
-  // intervals.quality.write), triad-complete (harmony.tonic-triad.build, harmony.tonic-triad.minor) and scale-complete
-  // (scales-keys.major.a to a-flat, scales-keys.minor.harmonic, scales-keys.minor.melodic) are declared by task C5.
-  'interval-quality': [],
-  'interval-write': [],
-  'triad-complete': [],
-  'scale-complete': [],
 };
 
 export const START_HERE_SKILLS: readonly string[] = [
@@ -173,48 +256,13 @@ export const START_HERE_SKILLS: readonly string[] = [
  * (plan Appendix A). They are proposed, not covered. `coverage.test.ts` checks that no
  * generator in GENERATOR_SKILLS declares one of them. When a generator is built,
  * move its id from here into that generator's GENERATOR_SKILLS entry and into the
- * doc's covered table.
+ * doc's covered table. What remains here is authored only (see section 1 of the
+ * Grade 2-3 doc) or has no skill id yet (natural minor).
  */
 export const PROPOSED_SKILLS: readonly string[] = [
-  'rhythm.time.minim-beat',
-  'rhythm.time.quaver-beat',
   'rhythm.time.symbols',
-  'rhythm.time.rewrite-values',
-  'rhythm.time.compound',
-  'rhythm.time.classify',
-  'rhythm.note-values.breve',
   'rhythm.note-values.triplet',
-  'rhythm.note-values.demisemiquaver',
-  'rhythm.grouping.minim-and-quaver-beats',
-  'rhythm.grouping.compound',
-  'rhythm.perform.minim-beat',
-  'rhythm.perform.triplet',
-  'rhythm.perform.compound',
-  'pitch.treble.two-ledger',
-  'pitch.bass.two-ledger',
-  'pitch.treble.many-ledger',
-  'pitch.bass.many-ledger',
-  'pitch.clefs.choose',
-  'pitch.clefs.compare',
-  'pitch.transpose.octave',
-  'scales-keys.major.a',
-  'scales-keys.major.b-flat',
-  'scales-keys.major.e-flat',
-  'scales-keys.major.e',
-  'scales-keys.major.a-flat',
-  'scales-keys.minor.relative',
   'scales-keys.minor.natural',
-  'scales-keys.minor.harmonic',
-  'scales-keys.minor.melodic',
-  'scales-keys.signature.read-minor',
-  'scales-keys.key.identify',
-  'scales-keys.accidentals.needed',
-  'scales-keys.degrees.minor',
-  'intervals.quality.perfect',
-  'intervals.quality.major-minor',
-  'intervals.quality.write',
-  'intervals.quality.hear',
-  'harmony.tonic-triad.minor',
   'terms.words.modifiers',
   'terms.signs.octave',
   'terms.signs.bars-and-endings',

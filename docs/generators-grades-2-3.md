@@ -252,7 +252,11 @@ new ids (or the parser must take the union of both docs), because
 | `pitch.clefs.choose` | `choose-clef` |
 | `pitch.clefs.compare` | `same-note-other-clef` (`higher`) |
 | `pitch.transpose.octave` | `octave-transpose` |
-| `scales-keys.major.a`, `.b-flat`, `.e-flat`, `.e`, `.a-flat` | `play-scale-or-triad`, `spot-scale-note`, `key-facts`, `scale-complete` |
+| `scales-keys.major.a` | `play-scale-or-triad`, `spot-scale-note`, `key-facts`, `scale-complete` |
+| `scales-keys.major.b-flat` | `play-scale-or-triad`, `spot-scale-note`, `key-facts`, `scale-complete` |
+| `scales-keys.major.e-flat` | `play-scale-or-triad`, `spot-scale-note`, `key-facts`, `scale-complete` |
+| `scales-keys.major.e` | `play-scale-or-triad`, `spot-scale-note`, `key-facts`, `scale-complete` |
+| `scales-keys.major.a-flat` | `play-scale-or-triad`, `spot-scale-note`, `key-facts`, `scale-complete` |
 | `scales-keys.minor.relative` | `key-facts` (`relative`) |
 | `scales-keys.minor.harmonic` | `play-scale-or-triad`, `spot-scale-note`, `tone-or-semitone` (`minor-scale`), `scale-complete` |
 | `scales-keys.minor.melodic` | `play-scale-or-triad`, `spot-scale-note`, `scale-complete` |
