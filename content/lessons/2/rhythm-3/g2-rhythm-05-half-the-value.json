@@ -1,0 +1,1940 @@
+{
+  "schemaVersion": 1,
+  "id": "g2-rhythm-05-half-the-value",
+  "title": "Same rhythm, half the value",
+  "summary": "Rewrite a bar in notes and rests of half the value, and choose the new time signature.",
+  "usSummary": "Rewrite a measure in notes and rests of half the value, and choose the new time signature.",
+  "grade": "2",
+  "unit": "rhythm-3",
+  "order": 5,
+  "strand": "rhythm",
+  "skills": [
+    "rhythm.time.rewrite-values",
+    "rhythm.note-values.compare"
+  ],
+  "prerequisites": [
+    "g2-rhythm-01-two-two-and-alla-breve",
+    "g2-rhythm-03-three-eight"
+  ],
+  "estimatedMinutes": 7,
+  "newTerms": [],
+  "status": "draft",
+  "steps": {
+    "hook": {
+      "text": "Press play and tap your foot twice in every [[bar|bar]]. Now picture the same tune written with notes half as long. Would it sound the same, or would it sound twice as fast?",
+      "exhibit": {
+        "kind": "passage",
+        "tempo": 60,
+        "passage": {
+          "clef": "treble",
+          "key": {
+            "tonic": {
+              "letter": "C",
+              "accidental": 0
+            },
+            "mode": "major"
+          },
+          "time": {
+            "beats": 2,
+            "beatUnit": 2
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "A",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "F",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "D",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "semibreve",
+                    "dots": 0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "explore": {
+      "text": "Here is the same tune written with notes of half the length. The click ticks at exactly the same speed as before. Tap every note and see how it feels.",
+      "instrument": "rhythm-pad",
+      "exhibit": {
+        "kind": "passage",
+        "tempo": 60,
+        "passage": {
+          "clef": "treble",
+          "key": {
+            "tonic": {
+              "letter": "C",
+              "accidental": 0
+            },
+            "mode": "major"
+          },
+          "time": {
+            "beats": 2,
+            "beatUnit": 4
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "goal": "Tap all 10 notes, along with the click."
+    },
+    "name": {
+      "cards": [
+        {
+          "text": "To halve a rhythm, swap every note and rest for one half as long. A [[semibreve|semibreve]] becomes a [[minim|minim]], a [[minim|minim]] becomes a [[crotchet|crotchet]], and a [[crotchet|crotchet]] becomes one [[quaver|quaver]]. Rests change the same way. Here is a rhythm in 2/2.",
+          "exhibit": {
+            "kind": "passage",
+            "tempo": 60,
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 2,
+                "beatUnit": 2
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "text": "The time signature changes too. The bottom number doubles, because each beat is now half as long: 2/2 becomes 2/4, 3/2 becomes 3/4, 4/2 becomes 4/4, and 3/4 becomes 3/8. The top number stays the same. At the same beat speed, both versions sound exactly alike.",
+          "exhibit": {
+            "kind": "passage",
+            "tempo": 60,
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 2,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "alternative": {
+        "text": "Count in beats and nothing changes. In 2/2 a [[minim|minim]] is 1 beat and a [[crotchet|crotchet]] is half a beat. In 2/4 one [[crotchet|crotchet]] is 1 beat and one [[quaver|quaver]] is half a beat. So \"long, short-short\" is the same in both. Say it over the 2/4 [[bar|bar]] below.",
+        "exhibit": {
+          "kind": "passage",
+          "tempo": 60,
+          "passage": {
+            "clef": "treble",
+            "key": {
+              "tonic": {
+                "letter": "C",
+                "accidental": 0
+              },
+              "mode": "major"
+            },
+            "time": {
+              "beats": 2,
+              "beatUnit": 4
+            },
+            "bars": [
+              {
+                "events": [
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "B",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "crotchet",
+                      "dots": 0
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "B",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "B",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "practice": {
+      "questions": [
+        {
+          "id": "p1-match-the-halves",
+          "type": "match-up",
+          "skill": "rhythm.note-values.compare",
+          "prompt": "Match each note with the note that is half its value.",
+          "hint": "Halving a note means finding the next shorter note. Two of the shorter notes fill the longer one.",
+          "source": "authored",
+          "payload": {
+            "left": [
+              {
+                "id": "semibreve",
+                "face": {
+                  "kind": "glyph",
+                  "glyph": {
+                    "kind": "note",
+                    "duration": {
+                      "value": "semibreve",
+                      "dots": 0
+                    }
+                  }
+                },
+                "match": "half-minim",
+                "reason": "Half of a [[semibreve|semibreve]] is a [[minim|minim]]: two [[minim|minims]] fill one [[semibreve|semibreve]]."
+              },
+              {
+                "id": "minim",
+                "face": {
+                  "kind": "glyph",
+                  "glyph": {
+                    "kind": "note",
+                    "duration": {
+                      "value": "minim",
+                      "dots": 0
+                    }
+                  }
+                },
+                "match": "half-crotchet",
+                "reason": "Half of a [[minim|minim]] is a [[crotchet|crotchet]]: two [[crotchet|crotchets]] fill one [[minim|minim]]."
+              },
+              {
+                "id": "crotchet",
+                "face": {
+                  "kind": "glyph",
+                  "glyph": {
+                    "kind": "note",
+                    "duration": {
+                      "value": "crotchet",
+                      "dots": 0
+                    }
+                  }
+                },
+                "match": "half-quaver",
+                "reason": "Half of a [[crotchet|crotchet]] is one [[quaver|quaver]]: two [[quaver|quavers]] fill one [[crotchet|crotchet]]."
+              },
+              {
+                "id": "quaver",
+                "face": {
+                  "kind": "glyph",
+                  "glyph": {
+                    "kind": "note",
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0
+                    }
+                  }
+                },
+                "match": "half-semiquaver",
+                "reason": "Half of one [[quaver|quaver]] is a [[semiquaver|semiquaver]]: two [[semiquaver|semiquavers]] fill one [[quaver|quaver]]."
+              }
+            ],
+            "right": [
+              {
+                "id": "half-quaver",
+                "face": {
+                  "kind": "glyph",
+                  "glyph": {
+                    "kind": "note",
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "half-minim",
+                "face": {
+                  "kind": "glyph",
+                  "glyph": {
+                    "kind": "note",
+                    "duration": {
+                      "value": "minim",
+                      "dots": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "half-semiquaver",
+                "face": {
+                  "kind": "glyph",
+                  "glyph": {
+                    "kind": "note",
+                    "duration": {
+                      "value": "semiquaver",
+                      "dots": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "half-crotchet",
+                "face": {
+                  "kind": "glyph",
+                  "glyph": {
+                    "kind": "note",
+                    "duration": {
+                      "value": "crotchet",
+                      "dots": 0
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "p2-which-bar-is-the-half-value",
+          "type": "multiple-choice",
+          "skill": "rhythm.time.rewrite-values",
+          "prompt": "Which [[bar|bar]] is this rhythm in notes of half the value?",
+          "hint": "Change each note, one at a time and in the same order, to the note half its length.",
+          "source": "generated",
+          "generator": {
+            "id": "rewrite-values",
+            "params": {
+              "direction": "half",
+              "ask": "rhythm",
+              "times": [
+                {
+                  "beats": 2,
+                  "beatUnit": 2
+                },
+                {
+                  "beats": 3,
+                  "beatUnit": 2
+                }
+              ],
+              "values": [
+                {
+                  "value": "semibreve",
+                  "dots": 0
+                },
+                {
+                  "value": "minim",
+                  "dots": 0
+                },
+                {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              ],
+              "options": 3
+            }
+          }
+        },
+        {
+          "id": "p3-which-time-signature",
+          "type": "multiple-choice",
+          "skill": "rhythm.time.rewrite-values",
+          "prompt": "Which time signature does the rewritten [[bar|bar]] need?",
+          "hint": "Keep the top number. Double the bottom number, because each beat is now half as long.",
+          "source": "generated",
+          "generator": {
+            "id": "rewrite-values",
+            "params": {
+              "direction": "half",
+              "ask": "time",
+              "times": [
+                {
+                  "beats": 2,
+                  "beatUnit": 2
+                },
+                {
+                  "beats": 3,
+                  "beatUnit": 2
+                },
+                {
+                  "beats": 4,
+                  "beatUnit": 2
+                }
+              ],
+              "values": [
+                {
+                  "value": "semibreve",
+                  "dots": 0
+                },
+                {
+                  "value": "minim",
+                  "dots": 0
+                },
+                {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              ],
+              "options": 3
+            }
+          }
+        },
+        {
+          "id": "p4-which-bar-did-you-hear",
+          "type": "by-ear",
+          "skill": "rhythm.time.rewrite-values",
+          "prompt": "Listen to this [[bar|bar]] of 2/2. Which 2/4 [[bar|bar]] is the same rhythm in notes of half the value?",
+          "hint": "The two [[bar|bars]] sound exactly alike at the same beat speed. Listen for the long note and the short notes, and put them in the same order.",
+          "source": "authored",
+          "payload": {
+            "clips": [
+              {
+                "bpm": 60,
+                "passage": {
+                  "clef": "treble",
+                  "key": {
+                    "tonic": {
+                      "letter": "C",
+                      "accidental": 0
+                    },
+                    "mode": "major"
+                  },
+                  "time": {
+                    "beats": 2,
+                    "beatUnit": 2
+                  },
+                  "bars": [
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "B",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "minim",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "B",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "B",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 2,
+                      "beatUnit": 4
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 2,
+                      "beatUnit": 4
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "reason": "That [[bar|bar]] starts with the two short notes. The clip started with the long note, then two short ones."
+              },
+              {
+                "id": "c",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 2,
+                      "beatUnit": 4
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "reason": "That [[bar|bar]] is two long notes of the same length. The clip had one long note, then two short ones."
+              }
+            ],
+            "correct": "a"
+          }
+        }
+      ]
+    },
+    "challenge": {
+      "seconds": 90,
+      "count": 7,
+      "passMark": 0.8,
+      "questions": [
+        {
+          "id": "c1-which-bar-is-the-half-value",
+          "type": "multiple-choice",
+          "skill": "rhythm.time.rewrite-values",
+          "prompt": "Which [[bar|bar]] is this rhythm in notes of half the value?",
+          "hint": "Change each note, one at a time and in the same order, to the note half its length.",
+          "source": "generated",
+          "generator": {
+            "id": "rewrite-values",
+            "params": {
+              "direction": "half",
+              "ask": "rhythm",
+              "times": [
+                {
+                  "beats": 2,
+                  "beatUnit": 2
+                },
+                {
+                  "beats": 3,
+                  "beatUnit": 2
+                },
+                {
+                  "beats": 4,
+                  "beatUnit": 2
+                }
+              ],
+              "values": [
+                {
+                  "value": "semibreve",
+                  "dots": 0
+                },
+                {
+                  "value": "minim",
+                  "dots": 0
+                },
+                {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              ],
+              "options": 3
+            }
+          }
+        },
+        {
+          "id": "c2-which-time-signature",
+          "type": "multiple-choice",
+          "skill": "rhythm.time.rewrite-values",
+          "prompt": "Which time signature does the rewritten [[bar|bar]] need?",
+          "hint": "Keep the top number. Double the bottom number.",
+          "source": "generated",
+          "generator": {
+            "id": "rewrite-values",
+            "params": {
+              "direction": "half",
+              "ask": "time",
+              "values": [
+                {
+                  "value": "semibreve",
+                  "dots": 0
+                },
+                {
+                  "value": "minim",
+                  "dots": 0
+                },
+                {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              ],
+              "options": 3
+            }
+          }
+        },
+        {
+          "id": "c3-three-four-to-three-eight",
+          "type": "multiple-choice",
+          "skill": "rhythm.time.rewrite-values",
+          "prompt": "Which time signature does the rewritten [[bar|bar]] need?",
+          "hint": "Keep the top number. Double the bottom number, because each beat is now half as long.",
+          "source": "generated",
+          "generator": {
+            "id": "rewrite-values",
+            "params": {
+              "direction": "half",
+              "ask": "time",
+              "times": [
+                {
+                  "beats": 3,
+                  "beatUnit": 4
+                }
+              ],
+              "values": [
+                {
+                  "value": "minim",
+                  "dots": 0
+                },
+                {
+                  "value": "crotchet",
+                  "dots": 0
+                }
+              ],
+              "options": 3
+            }
+          }
+        },
+        {
+          "id": "c4-match-the-half-rests",
+          "type": "match-up",
+          "skill": "rhythm.note-values.compare",
+          "prompt": "Match each rest with the rest that is half its value.",
+          "hint": "Rests halve just like notes. Find the next shorter rest.",
+          "source": "authored",
+          "payload": {
+            "left": [
+              {
+                "id": "semibreve-rest",
+                "face": {
+                  "kind": "glyph",
+                  "glyph": {
+                    "kind": "rest",
+                    "duration": {
+                      "value": "semibreve",
+                      "dots": 0
+                    }
+                  }
+                },
+                "match": "half-minim-rest",
+                "reason": "Half of a [[semibreve-rest|semibreve rest]] is a [[minim-rest|minim rest]], which sits on top of the line instead of hanging from it."
+              },
+              {
+                "id": "minim-rest",
+                "face": {
+                  "kind": "glyph",
+                  "glyph": {
+                    "kind": "rest",
+                    "duration": {
+                      "value": "minim",
+                      "dots": 0
+                    }
+                  }
+                },
+                "match": "half-crotchet-rest",
+                "reason": "Half of a [[minim-rest|minim rest]] is a [[crotchet-rest|crotchet rest]], the zigzag."
+              },
+              {
+                "id": "crotchet-rest",
+                "face": {
+                  "kind": "glyph",
+                  "glyph": {
+                    "kind": "rest",
+                    "duration": {
+                      "value": "crotchet",
+                      "dots": 0
+                    }
+                  }
+                },
+                "match": "half-quaver-rest",
+                "reason": "Half of a [[crotchet-rest|crotchet rest]] is one [[quaver-rest|quaver rest]], the one with a single hook."
+              }
+            ],
+            "right": [
+              {
+                "id": "half-quaver-rest",
+                "face": {
+                  "kind": "glyph",
+                  "glyph": {
+                    "kind": "rest",
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "half-minim-rest",
+                "face": {
+                  "kind": "glyph",
+                  "glyph": {
+                    "kind": "rest",
+                    "duration": {
+                      "value": "minim",
+                      "dots": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "half-crotchet-rest",
+                "face": {
+                  "kind": "glyph",
+                  "glyph": {
+                    "kind": "rest",
+                    "duration": {
+                      "value": "crotchet",
+                      "dots": 0
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "c5-longest-to-shortest",
+          "type": "ordering",
+          "skill": "rhythm.note-values.compare",
+          "prompt": "Put these notes in order, longest first.",
+          "hint": "Each note in the row is half the one before it. Start with the one that fills a whole [[bar|bar]] of 4/4.",
+          "source": "authored",
+          "payload": {
+            "items": [
+              {
+                "id": "crotchet",
+                "face": {
+                  "kind": "glyph",
+                  "glyph": {
+                    "kind": "note",
+                    "duration": {
+                      "value": "crotchet",
+                      "dots": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "semibreve",
+                "face": {
+                  "kind": "glyph",
+                  "glyph": {
+                    "kind": "note",
+                    "duration": {
+                      "value": "semibreve",
+                      "dots": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "quaver",
+                "face": {
+                  "kind": "glyph",
+                  "glyph": {
+                    "kind": "note",
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "minim",
+                "face": {
+                  "kind": "glyph",
+                  "glyph": {
+                    "kind": "note",
+                    "duration": {
+                      "value": "minim",
+                      "dots": 0
+                    }
+                  }
+                }
+              }
+            ],
+            "correctOrder": [
+              "semibreve",
+              "minim",
+              "crotchet",
+              "quaver"
+            ],
+            "ends": {
+              "first": "longest",
+              "last": "shortest"
+            },
+            "reason": "Longest to shortest: [[semibreve|semibreve]], [[minim|minim]], [[crotchet|crotchet]], [[quaver|quaver]]. Each is half the one before."
+          }
+        },
+        {
+          "id": "c6-which-bar-did-you-hear",
+          "type": "by-ear",
+          "skill": "rhythm.time.rewrite-values",
+          "prompt": "Listen to this [[bar|bar]] of 2/2. Which 2/4 [[bar|bar]] is the same rhythm in notes of half the value?",
+          "hint": "The two [[bar|bars]] sound exactly alike at the same beat speed. Does the long note come first or last?",
+          "source": "authored",
+          "payload": {
+            "clips": [
+              {
+                "bpm": 60,
+                "passage": {
+                  "clef": "treble",
+                  "key": {
+                    "tonic": {
+                      "letter": "C",
+                      "accidental": 0
+                    },
+                    "mode": "major"
+                  },
+                  "time": {
+                    "beats": 2,
+                    "beatUnit": 2
+                  },
+                  "bars": [
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "B",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "B",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "B",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "minim",
+                            "dots": 0
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 2,
+                      "beatUnit": 4
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "reason": "That [[bar|bar]] starts with the long note. The clip had two short notes first and the long note last."
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 2,
+                      "beatUnit": 4
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "id": "c",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 2,
+                      "beatUnit": 4
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "reason": "That [[bar|bar]] is two long notes of the same length. The clip had two short notes, then one long one."
+              }
+            ],
+            "correct": "b"
+          }
+        },
+        {
+          "id": "c7-the-bottom-number",
+          "type": "multiple-choice",
+          "skill": "rhythm.time.rewrite-values",
+          "prompt": "A [[bar|bar]] of 3/2 is rewritten in notes of half the value. What happens to the bottom number?",
+          "hint": "The beat is now half as long, so the note that stands for one beat must be shorter.",
+          "source": "authored",
+          "payload": {
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "text",
+                  "text": "It stays 2"
+                },
+                "reason": "A bottom 2 means each beat is a [[minim|minim]]. The notes are now half as long, so the beat is a [[crotchet|crotchet]]: 3/4."
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "text",
+                  "text": "It halves to 1"
+                },
+                "reason": "A bottom 1 would stand for the [[semibreve|semibreve]], which is longer, not shorter. Doubling the 2 gives 3/4."
+              },
+              {
+                "id": "c",
+                "face": {
+                  "kind": "text",
+                  "text": "It doubles to 4"
+                }
+              }
+            ],
+            "correct": "c"
+          }
+        },
+        {
+          "id": "c8-same-length-at-the-same-speed",
+          "type": "multiple-choice",
+          "skill": "rhythm.time.rewrite-values",
+          "prompt": "Both [[bar|bars]] tick at the same speed. A [[minim|minim]] in 2/2 sounds as long as which note in 2/4?",
+          "hint": "In 2/2 a [[minim|minim]] is 1 beat. Which note is 1 beat in 2/4?",
+          "source": "authored",
+          "payload": {
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "glyph",
+                  "glyph": {
+                    "kind": "note",
+                    "duration": {
+                      "value": "minim",
+                      "dots": 0
+                    }
+                  }
+                },
+                "reason": "In 2/4 a [[minim|minim]] lasts 2 beats, twice as long as the [[minim|minim]] in 2/2, which lasts 1 beat."
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "glyph",
+                  "glyph": {
+                    "kind": "note",
+                    "duration": {
+                      "value": "crotchet",
+                      "dots": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "c",
+                "face": {
+                  "kind": "glyph",
+                  "glyph": {
+                    "kind": "note",
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0
+                    }
+                  }
+                },
+                "reason": "In 2/4 one [[quaver|quaver]] lasts half a beat, but the [[minim|minim]] in 2/2 lasts 1 beat."
+              }
+            ],
+            "correct": "b"
+          }
+        }
+      ]
+    },
+    "recap": {
+      "points": [
+        "To halve a rhythm, swap every note and rest for one half as long: [[semibreve|semibreve]] to [[minim|minim]], [[minim|minim]] to [[crotchet|crotchet]], [[crotchet|crotchet]] to one [[quaver|quaver]].",
+        "The bottom number doubles and the top number stays: 2/2 becomes 2/4, 3/2 becomes 3/4, 4/2 becomes 4/4, and 3/4 becomes 3/8.",
+        "At the same beat speed, a rhythm and its half-value version sound exactly alike. Only the way it is written changes."
+      ],
+      "exhibit": {
+        "kind": "passage",
+        "tempo": 60,
+        "passage": {
+          "clef": "treble",
+          "key": {
+            "tonic": {
+              "letter": "C",
+              "accidental": 0
+            },
+            "mode": "major"
+          },
+          "time": {
+            "beats": 2,
+            "beatUnit": 4
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

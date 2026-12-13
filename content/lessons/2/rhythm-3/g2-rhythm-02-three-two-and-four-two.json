@@ -1,0 +1,1660 @@
+{
+  "schemaVersion": 1,
+  "id": "g2-rhythm-02-three-two-and-four-two",
+  "title": "3/2 and 4/2",
+  "summary": "Count three and four minim beats in a bar, and use the breve rest for a silent bar of 4/2.",
+  "usSummary": "Count three and four half note beats in a measure, and use the double whole rest for a silent measure of 4/2.",
+  "grade": "2",
+  "unit": "rhythm-3",
+  "order": 2,
+  "strand": "rhythm",
+  "skills": [
+    "rhythm.time.minim-beat",
+    "rhythm.note-values.breve",
+    "rhythm.time.complete-bar",
+    "rhythm.perform.minim-beat"
+  ],
+  "prerequisites": [
+    "g2-rhythm-01-two-two-and-alla-breve",
+    "g1-rhythm-06-rests"
+  ],
+  "estimatedMinutes": 7,
+  "newTerms": [
+    "breve",
+    "breve-rest"
+  ],
+  "status": "draft",
+  "steps": {
+    "hook": {
+      "text": "Grand, slow music often counts in big beats. Press play and tap your foot on every [[minim|minim]], counting 1, 2, 3 and then starting again. The numbers at the start have changed. How many big beats are in each [[bar|bar]] this time?",
+      "exhibit": {
+        "kind": "passage",
+        "tempo": 56,
+        "passage": {
+          "clef": "treble",
+          "key": {
+            "tonic": {
+              "letter": "C",
+              "accidental": 0
+            },
+            "mode": "major"
+          },
+          "time": {
+            "beats": 3,
+            "beatUnit": 2
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "A",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "F",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "F",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "A",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "D",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "semibreve",
+                    "dots": 0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "explore": {
+      "text": "Your turn. Count 1, 2, 3, 4 on the clicks and tap on every note. Start again at 1 in each new [[bar|bar]]. Some notes last through several clicks, so wait for the next note before you tap.",
+      "instrument": "rhythm-pad",
+      "exhibit": {
+        "kind": "passage",
+        "tempo": 54,
+        "passage": {
+          "clef": "treble",
+          "key": {
+            "tonic": {
+              "letter": "C",
+              "accidental": 0
+            },
+            "mode": "major"
+          },
+          "time": {
+            "beats": 4,
+            "beatUnit": 2
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "semibreve",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "semibreve",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "semibreve",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "semibreve",
+                    "dots": 0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "goal": "Tap all 12 notes in the 4 [[bar|bars]], counting 1, 2, 3, 4 in every one."
+    },
+    "name": {
+      "cards": [
+        {
+          "text": "3/2 has 3 beats in each [[bar|bar]] and 4/2 has 4. In both, the bottom 2 stands for the [[minim|minim]], so every beat is a [[minim|minim]]. 3/2 is [[triple-time|triple time]] and 4/2 is [[quadruple-time|quadruple time]]. A 3/2 [[bar|bar]] holds 3 [[minim|minims]], or a [[semibreve|semibreve]] and a [[minim|minim]].",
+          "exhibit": {
+            "kind": "passage",
+            "tempo": 56,
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 3,
+                "beatUnit": 2
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "semibreve",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "semibreve",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "text": "The longest note you will meet is the [[breve|breve]]: a hollow head with a short line down each side. It lasts as long as 2 [[semibreve|semibreves]]. In 4/2 that is 4 beats, a whole [[bar|bar]]. Compare the two [[bar|bars]] below.",
+          "exhibit": {
+            "kind": "passage",
+            "tempo": 54,
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 2
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "breve",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "semibreve",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "semibreve",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "text": "A silent [[bar|bar]] of 4/2 is written with the [[breve-rest|breve rest]]: a block that fills a whole space between two lines. In every other time signature, a whole silent [[bar|bar]] is a [[semibreve-rest|semibreve rest]].",
+          "exhibit": {
+            "kind": "passage",
+            "tempo": 54,
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 2
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "rest",
+                      "duration": {
+                        "value": "breve",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "alternative": {
+        "text": "Count four slow beats with your hand: 1, 2, 3, 4. A [[breve|breve]] is one note held through all four counts. A [[breve-rest|breve rest]] is four counts of silence while you keep counting in your head. Try the [[bar|bar]] below: count, and play nothing.",
+        "exhibit": {
+          "kind": "passage",
+          "tempo": 54,
+          "passage": {
+            "clef": "treble",
+            "key": {
+              "tonic": {
+                "letter": "C",
+                "accidental": 0
+              },
+              "mode": "major"
+            },
+            "time": {
+              "beats": 4,
+              "beatUnit": 2
+            },
+            "bars": [
+              {
+                "events": [
+                  {
+                    "kind": "rest",
+                    "duration": {
+                      "value": "breve",
+                      "dots": 0
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "practice": {
+      "questions": [
+        {
+          "id": "p1-the-longest-note",
+          "type": "multiple-choice",
+          "skill": "rhythm.note-values.breve",
+          "prompt": "Which note lasts longest?",
+          "hint": "Look for the note that lasts twice as long as the [[semibreve|semibreve]].",
+          "source": "generated",
+          "generator": {
+            "id": "choose-note-value",
+            "params": {
+              "values": [
+                {
+                  "value": "breve",
+                  "dots": 0
+                },
+                {
+                  "value": "semibreve",
+                  "dots": 0
+                },
+                {
+                  "value": "minim",
+                  "dots": 0
+                }
+              ],
+              "question": "longer",
+              "options": 3,
+              "time": {
+                "beats": 4,
+                "beatUnit": 2
+              }
+            }
+          }
+        },
+        {
+          "id": "p2-whole-bar-of-silence",
+          "type": "multiple-choice",
+          "skill": "rhythm.note-values.breve",
+          "prompt": "Which rest do you write for a whole silent [[bar|bar]] of 4/2?",
+          "hint": "A whole [[bar|bar]] of 4/2 lasts 4 beats. Which rest lasts that long?",
+          "source": "generated",
+          "generator": {
+            "id": "choose-note-value",
+            "params": {
+              "kind": "rest",
+              "question": "whole-bar",
+              "time": {
+                "beats": 4,
+                "beatUnit": 2
+              }
+            }
+          }
+        },
+        {
+          "id": "p3-fill-the-bar",
+          "type": "complete-bar",
+          "skill": "rhythm.time.complete-bar",
+          "prompt": "This [[bar|bar]] is in 4/2, so it needs 4 beats. Add the missing note.",
+          "hint": "Count the beats already there: a [[minim|minim]] is 1, a [[crotchet|crotchet]] is half a beat. How many are missing from 4?",
+          "source": "generated",
+          "generator": {
+            "id": "complete-the-bar",
+            "params": {
+              "time": {
+                "beats": 4,
+                "beatUnit": 2
+              },
+              "values": [
+                {
+                  "value": "crotchet",
+                  "dots": 0
+                },
+                {
+                  "value": "minim",
+                  "dots": 0
+                },
+                {
+                  "value": "semibreve",
+                  "dots": 0
+                }
+              ],
+              "bars": 2,
+              "paletteSize": 3
+            }
+          }
+        },
+        {
+          "id": "p4-spot-the-bar",
+          "type": "spot-mistake",
+          "skill": "rhythm.time.minim-beat",
+          "prompt": "Every [[bar|bar]] here is in 3/2, so it should hold 3 beats. One does not. Tap it.",
+          "hint": "Count each [[bar|bar]] in beats: 1 for a [[minim|minim]], 2 for a [[semibreve|semibreve]], half for a [[crotchet|crotchet]].",
+          "source": "generated",
+          "generator": {
+            "id": "spot-the-bar",
+            "params": {
+              "time": {
+                "beats": 3,
+                "beatUnit": 2
+              },
+              "values": [
+                {
+                  "value": "crotchet",
+                  "dots": 0
+                },
+                {
+                  "value": "minim",
+                  "dots": 0
+                },
+                {
+                  "value": "semibreve",
+                  "dots": 0
+                }
+              ],
+              "bars": 3,
+              "fault": "either"
+            }
+          }
+        },
+        {
+          "id": "p5-tap-in-three",
+          "type": "tap-rhythm",
+          "skill": "rhythm.perform.minim-beat",
+          "prompt": "Listen, then tap this rhythm in 3/2. Count 1, 2, 3 in every [[bar|bar]], one count for each [[minim|minim]].",
+          "hint": "Each click is one [[minim|minim]] beat. Two [[crotchet|crotchets]] share one click. A [[semibreve|semibreve]] gets one tap, then you wait through its second click.",
+          "source": "generated",
+          "generator": {
+            "id": "tap-note-values",
+            "params": {
+              "time": {
+                "beats": 3,
+                "beatUnit": 2
+              },
+              "values": [
+                {
+                  "value": "crotchet",
+                  "dots": 0
+                },
+                {
+                  "value": "minim",
+                  "dots": 0
+                },
+                {
+                  "value": "semibreve",
+                  "dots": 0
+                }
+              ],
+              "require": [
+                {
+                  "value": "crotchet",
+                  "dots": 0
+                },
+                {
+                  "value": "minim",
+                  "dots": 0
+                }
+              ],
+              "bars": 2,
+              "bpm": 54,
+              "showNotation": true,
+              "listenFirst": true
+            }
+          }
+        }
+      ]
+    },
+    "challenge": {
+      "seconds": 90,
+      "count": 8,
+      "passMark": 0.8,
+      "questions": [
+        {
+          "id": "c1-tap-in-four",
+          "type": "tap-rhythm",
+          "skill": "rhythm.perform.minim-beat",
+          "prompt": "Tap this rhythm in 4/2. One tap for each note.",
+          "hint": "Count 1, 2, 3, 4 with the clicks. A [[minim|minim]] fills one click and two [[crotchet|crotchets]] share one.",
+          "source": "generated",
+          "generator": {
+            "id": "tap-note-values",
+            "params": {
+              "time": {
+                "beats": 4,
+                "beatUnit": 2
+              },
+              "values": [
+                {
+                  "value": "crotchet",
+                  "dots": 0
+                },
+                {
+                  "value": "minim",
+                  "dots": 0
+                }
+              ],
+              "require": [
+                {
+                  "value": "crotchet",
+                  "dots": 0
+                },
+                {
+                  "value": "minim",
+                  "dots": 0
+                }
+              ],
+              "bars": 2,
+              "bpm": 56,
+              "showNotation": true,
+              "listenFirst": false
+            }
+          }
+        },
+        {
+          "id": "c2-tap-with-a-long-note",
+          "type": "tap-rhythm",
+          "skill": "rhythm.perform.minim-beat",
+          "prompt": "Tap this rhythm in 3/2. One tap for each note.",
+          "hint": "Tap the [[semibreve|semibreve]] on its first click, then let the next click go by.",
+          "source": "generated",
+          "generator": {
+            "id": "tap-note-values",
+            "params": {
+              "time": {
+                "beats": 3,
+                "beatUnit": 2
+              },
+              "values": [
+                {
+                  "value": "crotchet",
+                  "dots": 0
+                },
+                {
+                  "value": "minim",
+                  "dots": 0
+                },
+                {
+                  "value": "semibreve",
+                  "dots": 0
+                }
+              ],
+              "require": [
+                {
+                  "value": "semibreve",
+                  "dots": 0
+                }
+              ],
+              "bars": 2,
+              "bpm": 58,
+              "showNotation": true,
+              "listenFirst": false
+            }
+          }
+        },
+        {
+          "id": "c3-the-longest-note",
+          "type": "multiple-choice",
+          "skill": "rhythm.note-values.breve",
+          "prompt": "Which note is the one asked for?",
+          "hint": "The [[breve|breve]] is the longest. It lasts as long as 2 [[semibreve|semibreves]].",
+          "source": "generated",
+          "generator": {
+            "id": "choose-note-value",
+            "params": {
+              "values": [
+                {
+                  "value": "breve",
+                  "dots": 0
+                },
+                {
+                  "value": "semibreve",
+                  "dots": 0
+                },
+                {
+                  "value": "minim",
+                  "dots": 0
+                }
+              ],
+              "question": "name",
+              "options": 3,
+              "time": {
+                "beats": 4,
+                "beatUnit": 2
+              }
+            }
+          }
+        },
+        {
+          "id": "c4-whole-bar-of-silence",
+          "type": "multiple-choice",
+          "skill": "rhythm.note-values.breve",
+          "prompt": "Which rest do you write for a whole silent [[bar|bar]] of 4/2?",
+          "hint": "A whole [[bar|bar]] of 4/2 lasts 4 beats. Which rest lasts that long?",
+          "source": "generated",
+          "generator": {
+            "id": "choose-note-value",
+            "params": {
+              "kind": "rest",
+              "question": "whole-bar",
+              "time": {
+                "beats": 4,
+                "beatUnit": 2
+              }
+            }
+          }
+        },
+        {
+          "id": "c5-what-does-it-mean",
+          "type": "multiple-choice",
+          "skill": "rhythm.time.minim-beat",
+          "prompt": "What does the time signature tell you?",
+          "hint": "The top number counts the beats in each [[bar|bar]]. The bottom 2 stands for the [[minim|minim]].",
+          "source": "generated",
+          "generator": {
+            "id": "count-beats",
+            "params": {
+              "ask": "meaning",
+              "times": [
+                {
+                  "beats": 2,
+                  "beatUnit": 2
+                },
+                {
+                  "beats": 3,
+                  "beatUnit": 2
+                },
+                {
+                  "beats": 4,
+                  "beatUnit": 2
+                }
+              ],
+              "options": 3
+            }
+          }
+        },
+        {
+          "id": "c6-fill-the-bar",
+          "type": "complete-bar",
+          "skill": "rhythm.time.complete-bar",
+          "prompt": "This [[bar|bar]] is in 3/2, so it needs 3 beats. Add the missing note.",
+          "hint": "Count the beats already there, then find the note that is worth the rest.",
+          "source": "generated",
+          "generator": {
+            "id": "complete-the-bar",
+            "params": {
+              "time": {
+                "beats": 3,
+                "beatUnit": 2
+              },
+              "values": [
+                {
+                  "value": "crotchet",
+                  "dots": 0
+                },
+                {
+                  "value": "minim",
+                  "dots": 0
+                },
+                {
+                  "value": "semibreve",
+                  "dots": 0
+                }
+              ],
+              "bars": 2,
+              "paletteSize": 3
+            }
+          }
+        },
+        {
+          "id": "c7-spot-the-bar",
+          "type": "spot-mistake",
+          "skill": "rhythm.time.minim-beat",
+          "prompt": "Every [[bar|bar]] here is in 4/2, so it should hold 4 beats. One does not. Tap it.",
+          "hint": "Count each [[bar|bar]] in beats: 1 for a [[minim|minim]], 2 for a [[semibreve|semibreve]], half for a [[crotchet|crotchet]].",
+          "source": "generated",
+          "generator": {
+            "id": "spot-the-bar",
+            "params": {
+              "time": {
+                "beats": 4,
+                "beatUnit": 2
+              },
+              "values": [
+                {
+                  "value": "crotchet",
+                  "dots": 0
+                },
+                {
+                  "value": "minim",
+                  "dots": 0
+                },
+                {
+                  "value": "semibreve",
+                  "dots": 0
+                }
+              ],
+              "bars": 4,
+              "fault": "either"
+            }
+          }
+        },
+        {
+          "id": "c8-breve-in-minim-beats",
+          "type": "multiple-choice",
+          "skill": "rhythm.note-values.breve",
+          "prompt": "In 4/2, how many beats does a [[breve|breve]] last?",
+          "hint": "A [[breve|breve]] fills a whole [[bar|bar]] of 4/2. How many beats does that [[bar|bar]] hold?",
+          "source": "authored",
+          "payload": {
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "text",
+                  "text": "8 beats"
+                },
+                "reason": "A [[breve|breve]] lasts as long as 8 [[crotchet|crotchets]], but in 4/2 the beat is the [[minim|minim]]. That makes 4 beats."
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "text",
+                  "text": "2 beats"
+                },
+                "reason": "2 beats is a [[semibreve|semibreve]] in 4/2. A [[breve|breve]] is twice as long: 4 beats, a whole [[bar|bar]]."
+              },
+              {
+                "id": "c",
+                "face": {
+                  "kind": "text",
+                  "text": "4 beats"
+                }
+              }
+            ],
+            "correct": "c"
+          }
+        },
+        {
+          "id": "c9-which-bar-did-you-hear",
+          "type": "by-ear",
+          "skill": "rhythm.time.minim-beat",
+          "prompt": "Listen. Which [[bar|bar]] of 3/2 did you hear?",
+          "hint": "Count 1, 2, 3 while you listen. Which beat has the two short notes in it?",
+          "source": "authored",
+          "payload": {
+            "clips": [
+              {
+                "bpm": 56,
+                "passage": {
+                  "clef": "treble",
+                  "key": {
+                    "tonic": {
+                      "letter": "C",
+                      "accidental": 0
+                    },
+                    "mode": "major"
+                  },
+                  "time": {
+                    "beats": 3,
+                    "beatUnit": 2
+                  },
+                  "bars": [
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "B",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "minim",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "B",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "B",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "B",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "minim",
+                            "dots": 0
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 3,
+                      "beatUnit": 2
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "minim",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "minim",
+                              "dots": 0
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 3,
+                      "beatUnit": 2
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "minim",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "minim",
+                              "dots": 0
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "reason": "That [[bar|bar]] starts with the two short notes. In the clip a long [[minim|minim]] came first."
+              },
+              {
+                "id": "c",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 3,
+                      "beatUnit": 2
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "minim",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "minim",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "B",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "minim",
+                              "dots": 0
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "reason": "That [[bar|bar]] is three long [[minim|minims]]. The clip had two short notes squeezed into its second beat."
+              }
+            ],
+            "correct": "a"
+          }
+        },
+        {
+          "id": "c10-rest-for-a-silent-bar-of-three-two",
+          "type": "multiple-choice",
+          "skill": "rhythm.note-values.breve",
+          "prompt": "Which rest is a whole silent [[bar|bar]] of 3/2?",
+          "hint": "The [[breve-rest|breve rest]] belongs only to 4/2. Every other time signature uses the same rest for a silent [[bar|bar]].",
+          "source": "authored",
+          "payload": {
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "glyph",
+                  "glyph": {
+                    "kind": "rest",
+                    "duration": {
+                      "value": "breve",
+                      "dots": 0
+                    }
+                  }
+                },
+                "reason": "That is the [[breve-rest|breve rest]]. It is for a whole silent [[bar|bar]] of 4/2 only. Here the [[bar|bar]] is 3/2."
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "glyph",
+                  "glyph": {
+                    "kind": "rest",
+                    "duration": {
+                      "value": "minim",
+                      "dots": 0
+                    }
+                  }
+                },
+                "reason": "That is the [[minim-rest|minim rest]]. It is one beat of silence in 3/2, but the [[bar|bar]] has 3 beats."
+              },
+              {
+                "id": "c",
+                "face": {
+                  "kind": "glyph",
+                  "glyph": {
+                    "kind": "rest",
+                    "duration": {
+                      "value": "semibreve",
+                      "dots": 0
+                    }
+                  }
+                }
+              }
+            ],
+            "correct": "c"
+          }
+        }
+      ]
+    },
+    "recap": {
+      "points": [
+        "3/2 has 3 beats in each [[bar|bar]] and 4/2 has 4. The bottom 2 stands for the [[minim|minim]], so you count one beat for each [[minim|minim]].",
+        "The [[breve|breve]] is the longest note: a hollow head with a line down each side. It lasts as long as 2 [[semibreve|semibreves]], a whole [[bar|bar]] of 4/2.",
+        "A silent [[bar|bar]] of 4/2 is a [[breve-rest|breve rest]]. In every other time signature a whole silent [[bar|bar]] is a [[semibreve-rest|semibreve rest]]."
+      ],
+      "exhibit": {
+        "kind": "passage",
+        "tempo": 54,
+        "passage": {
+          "clef": "treble",
+          "key": {
+            "tonic": {
+              "letter": "C",
+              "accidental": 0
+            },
+            "mode": "major"
+          },
+          "time": {
+            "beats": 4,
+            "beatUnit": 2
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "breve",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "rest",
+                  "duration": {
+                    "value": "breve",
+                    "dots": 0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}
