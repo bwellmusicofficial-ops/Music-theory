@@ -77,11 +77,11 @@ describe('triad-complete spec', () => {
     expect(both.prompt).toBe('Add the missing notes to make the tonic [[major-triad|major triad]] of E♭ major.');
   });
 
-  it('whys: the 3rd by key quality, the 5th a perfect 5th', () => {
+  it('whys: the 3rd by key quality, the 5th counted as note 5', () => {
     const q = triadComplete.generate(parse({ keys: [minor('B')], missing: ['both'] }), createRng(1), 'uk');
     expect(payloadOf(q).blanks.map((b) => b.why)).toEqual([
-      'B minor has a [[minor-interval|minor]] 3rd above B, which is D.',
-      'The 5th is a [[perfect-interval|perfect]] 5th above B: F♯.',
+      'The 3rd is note 3 counting up from B, in a [[minor-triad|minor triad]]: D.',
+      'The 5th is note 5 counting up from B: F♯.',
     ]);
   });
 
@@ -98,7 +98,7 @@ describe('triad-complete spec', () => {
     const q = triadComplete.generate(parse({ keys: [minor('D')], missing: ['third'] }), createRng(1), 'uk');
     const wrong = placeNotes.mark(payloadOf(q), { notes: [{ pitch: pitch.parsePitch('F#4'), sign: 1 }] });
     expect(wrong.correct).toBe(false);
-    expect(wrong.reason).toContain('D minor has a [[minor-interval|minor]] 3rd above D');
+    expect(wrong.reason).toContain('The 3rd is note 3 counting up from D, in a [[minor-triad|minor triad]]: F');
     expect(placeNotes.mark(payloadOf(q), { notes: [{ pitch: pitch.parsePitch('F4'), sign: null }] }).correct).toBe(true);
   });
 
