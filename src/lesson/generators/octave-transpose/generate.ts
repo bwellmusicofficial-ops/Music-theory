@@ -1,15 +1,19 @@
 import { pitch } from '@/engine/pitch';
 import type { Bar, Clef, Key, Passage, Pitch, Rng, Terminology } from '@/engine/types';
 import type { GeneratedQuestion, QuestionGenerator } from '@/lesson/contracts';
+import type { PlaceNotesPayload } from '@/lesson/questions/place-notes';
 import type { Face } from '@/lesson/questions/shared';
 import { T44, buildBars, dur } from '../shared/bars';
 import { placeOptions, takeDistinct } from '../shared/options';
+import { needsAccidentals } from '../shared/place-notes';
 import { scaleStepPitch, scaleType, toKey } from '../shared/pitch-utils';
 import { term } from '../shared/terms';
 import { noteCount, withPitches } from '../shared/tune';
 import { paramsSchema, type OctaveTransposeParams } from './params';
 
 const ATTEMPTS = 50;
+/** A place-notes question holds at most 12 blanks. */
+const MAX_BLANKS = 12;
 /** The melody and its answer both stay within two ledger lines; wrong options may reach three. */
 const MELODY_LOW = -4;
 const MELODY_HIGH = 12;
@@ -63,6 +67,9 @@ const keyOf = (pitches: Pitch[]): string => pitches.map(pitch.formatPitch).join(
  * (no octave change); the same stave positions in the target clef; the answer with note (5)
  * moved one scale step; the melody two octaves away; and, last, the same note moved the other way
  * (not in the spec: it only fills the list when the others are out of range).
+ *
+ * `answer: 'write'` (place-notes) makes calls (1) to (4) only: the melody is the source, its octave-away
+ * version the model answer, every note a blank. A rhythm of more than 12 notes is drawn again (more rhythm picks).
  */
 export function generate(params: OctaveTransposeParams, rng: Rng, t: Terminology): GeneratedQuestion {
   const sameClef = params.sameClef ?? false;
@@ -73,9 +80,13 @@ export function generate(params: OctaveTransposeParams, rng: Rng, t: Terminology
   const values = params.values ?? [dur('crotchet'), dur('minim')];
   const barCount = params.bars ?? 2;
   const options = params.options ?? 3;
+  const write = params.answer === 'write';
 
   let bars: Bar[] | null = null;
-  for (let attempt = 0; attempt < ATTEMPTS && bars === null; attempt += 1) bars = buildBars(rng, T44, values, barCount);
+  for (let attempt = 0; attempt < ATTEMPTS && bars === null; attempt += 1) {
+    bars = buildBars(rng, T44, values, barCount);
+    if (write && bars && noteCount(bars) > MAX_BLANKS) bars = null;
+  }
   if (!bars) throw new Error('octave-transpose: could not build a rhythm');
 
   // The tune: scale notes whose stave position lies inside the source window.
@@ -95,6 +106,7 @@ export function generate(params: OctaveTransposeParams, rng: Rng, t: Terminology
   }
 
   const answer = melody.map((p) => octaveMove(p, direction));
+  if (write) return writeQuestion(melody, answer, bars, { key, from, to, direction });
   const i = rng.pick(Array.from({ length: count }, (_, k) => k));
   const sign = rng.pick([-1, 1]);
 
@@ -156,6 +168,31 @@ export function generate(params: OctaveTransposeParams, rng: Rng, t: Terminology
     type: 'multiple-choice',
     prompt: `Which ${stave} shows this melody an octave ${word} in the ${to} clef?`,
     payload: { exhibit: { kind: 'passage', passage: passage(melody, from) }, ...placed },
+  };
+}
+
+/** `answer: 'write'`: every note of the answer is a blank, in order, across the bars. */
+function writeQuestion(
+  melody: Pitch[],
+  answer: Pitch[],
+  bars: Bar[],
+  at: { key: Key; from: Clef; to: Clef; direction: Direction },
+): GeneratedQuestion {
+  const { key, from, to, direction } = at;
+  const blanks: PlaceNotesPayload['blanks'] = [];
+  bars.forEach((bar, b) => bar.events.forEach((event, e) => event.kind === 'note' && blanks.push({ bar: b, event: e, role: `note ${blanks.length + 1}` })));
+  const passage = (pitches: Pitch[], clef: Clef): Passage => ({ clef, key, time: { ...T44 }, bars: withPitches(bars, pitches) });
+  const payload: PlaceNotesPayload = {
+    passage: passage(answer, to),
+    blanks,
+    source: { passage: passage(melody, from) },
+    accidentals: needsAccidentals(key),
+    speech: 'positions',
+  };
+  return {
+    type: 'place-notes',
+    prompt: `[[transpose|Transpose]] this melody an octave ${direction === 'down' ? 'lower' : 'higher'}, writing it in the ${to} clef.`,
+    payload,
   };
 }
 

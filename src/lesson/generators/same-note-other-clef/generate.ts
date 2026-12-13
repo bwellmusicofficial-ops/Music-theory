@@ -1,9 +1,12 @@
 import { pitch } from '@/engine/pitch';
 import type { Clef, Pitch, Rng, Terminology } from '@/engine/types';
 import type { GeneratedQuestion, QuestionGenerator } from '@/lesson/contracts';
+import type { PlaceNotesPayload } from '@/lesson/questions/place-notes';
 import type { Face } from '@/lesson/questions/shared';
 import { where } from '@/lesson/questions/notation/reason-helpers';
 import { placeOptions, takeDistinct } from '../shared/options';
+import { C_MAJOR_KEY } from '../shared/bars';
+import { shortBar } from '../shared/place-notes';
 import { LETTERS, nat, semibreveBar } from '../shared/pitch-utils';
 import { term } from '../shared/terms';
 import { paramsSchema, type SameNoteOtherClefParams } from './params';
@@ -36,6 +39,7 @@ const name = (p: Pitch): string => pitch.displayPitchClass(p);
  */
 export function generate(params: SameNoteOtherClefParams, rng: Rng, t: Terminology): GeneratedQuestion {
   if (params.ask === 'higher') return generateHigher(params, rng, t);
+  if (params.ask === 'write') return generateWrite(params, rng);
   const range: Range = params.range ?? 'two-ledger';
   const options = params.options ?? 3;
   const from: Clef = params.from === 'treble' || params.from === 'bass' ? params.from : rng.pick(['treble', 'bass'] as const);
@@ -143,6 +147,29 @@ function generateHigher(params: SameNoteOtherClefParams, rng: Rng, t: Terminolog
   ];
   const placed = placeOptions<Face>(rng, face(higher), wrongs);
   return { type: 'multiple-choice', prompt: 'Which of these notes sounds higher?', payload: placed };
+}
+
+/**
+ * `ask: 'write'` (docs/generators-grades-2-3.md 5.3, place-notes). Rng calls: (1) only for `from: 'either'`: the clef;
+ * (2) one pick of the range's notes per note (neighbours may repeat). One bar in `from` (the source); the same notes in
+ * the other clef are the model answer, every one a blank. Naturals only, so the sign tools are off; the stave speaks
+ * positions, because reading the stave is the skill.
+ */
+function generateWrite(params: SameNoteOtherClefParams, rng: Rng): GeneratedQuestion {
+  const range: Range = params.range ?? 'two-ledger';
+  const count = params.notes ?? 1;
+  const from: Clef = params.from === 'treble' || params.from === 'bass' ? params.from : rng.pick(['treble', 'bass'] as const);
+  const to: Clef = from === 'treble' ? 'bass' : 'treble';
+  const pool = range === 'two-ledger' ? SHARED_NOTES : sharedNotes(range);
+  const notes = Array.from({ length: count }, () => ({ ...rng.pick(pool) }));
+  const payload: PlaceNotesPayload = {
+    passage: shortBar(notes, to, C_MAJOR_KEY),
+    blanks: notes.map((_, k) => ({ bar: 0, event: k, role: count === 1 ? 'the note' : `note ${k + 1}` })),
+    source: { passage: shortBar(notes, from, C_MAJOR_KEY) },
+    accidentals: false,
+    speech: 'positions',
+  };
+  return { type: 'place-notes', prompt: `Write ${count === 1 ? 'this note' : 'these notes'} at the same pitch in the ${to} clef.`, payload };
 }
 
 export const sameNoteOtherClef: QuestionGenerator<SameNoteOtherClefParams> = {

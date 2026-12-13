@@ -21,6 +21,11 @@ runBattery({
     { name: 'grade 3 major keys', params: { keys: GRADE_3_MAJOR, from: 'either', options: 4 } },
     { name: 'grade 3 minor keys', params: { keys: GRADE_3_MINOR, from: 'either', options: 4 } },
     { name: 'one bar, with a semibreve', params: { bars: 1, values: [D('crotchet'), D('minim'), D('semibreve')], options: 4 } },
+    { name: 'write, treble to bass', params: { answer: 'write' } },
+    { name: 'write, bass to treble', params: { answer: 'write', from: 'bass' } },
+    { name: 'write, either, same clef', params: { answer: 'write', from: 'either', sameClef: true } },
+    { name: 'write, grade 3 keys', params: { answer: 'write', from: 'either', keys: GRADE_3_MAJOR.concat(GRADE_3_MINOR) } },
+    { name: 'write, quavers (more than 12 notes are redrawn)', params: { answer: 'write', values: [D('quaver'), D('crotchet')] } },
   ],
 });
 
@@ -144,9 +149,91 @@ describe('octave-transpose spec', () => {
     expect(gsharp.has('G')).toBe(false);
   });
 
-  it('rejects answer: write until place-notes exists, repeats and over-large keys', () => {
-    expect(paramsSchema.safeParse({ answer: 'write' }).success).toBe(false);
+  it('rejects an unknown answer, repeats and over-large keys', () => {
+    expect(paramsSchema.safeParse({ answer: 'write' }).success).toBe(true);
+    expect(paramsSchema.safeParse({ answer: 'draw' }).success).toBe(false);
     expect(paramsSchema.safeParse({ keys: ['C', 'C'] }).success).toBe(false);
     expect(paramsSchema.safeParse({ keys: [{ tonic: { letter: 'F', accidental: 1 }, mode: 'major' }] }).success).toBe(false);
+  });
+});
+
+// --- answer: 'write' (place-notes, docs/generators-grades-2-3.md 5.5) ------------------------------------------------------
+
+interface PN {
+  passage: { clef: string; key: unknown; bars: { events: { pitches: Pitch[] }[] }[] };
+  source: { passage: { clef: string; bars: { events: { pitches: Pitch[] }[] }[] } };
+  blanks: { bar: number; event: number; role: string }[];
+  accidentals?: boolean;
+  speech?: string;
+}
+const pn = (params: object, seed: number): { q: ReturnType<typeof octaveTranspose.generate>; p: PN } => {
+  const q = octaveTranspose.generate(parse({ answer: 'write', ...params }), createRng(seed), 'uk');
+  return { q, p: q.payload as PN };
+};
+const flat = (passage: { bars: { events: { pitches: Pitch[] }[] }[] }): Pitch[] => passage.bars.flatMap((b) => b.events.map((e) => e.pitches[0]!));
+
+describe('octave-transpose: answer write', () => {
+  it('returns place-notes: the melody is the source, the octave-away version is the answer, every note a blank', () => {
+    for (let seed = 0; seed < 60; seed++) {
+      const { q, p } = pn({ from: 'either' }, seed);
+      expect(q.type).toBe('place-notes');
+      const from = p.source.passage.clef;
+      expect(p.passage.clef).toBe(from === 'treble' ? 'bass' : 'treble');
+      const given = flat(p.source.passage);
+      const answer = flat(p.passage);
+      expect(answer).toHaveLength(given.length);
+      expect(p.blanks).toHaveLength(given.length);
+      expect(p.blanks.map((b) => b.role)).toEqual(given.map((_, k) => `note ${k + 1}`));
+      given.forEach((g, k) => {
+        // one octave exactly: the same letter and sign, the octave number one away (treble down, bass up)
+        expect(answer[k]!.letter).toBe(g.letter);
+        expect(answer[k]!.accidental).toBe(g.accidental);
+        expect(answer[k]!.octave).toBe(from === 'treble' ? g.octave - 1 : g.octave + 1);
+      });
+      expect(p.speech).toBe('positions');
+    }
+  });
+
+  it('hand-checked: treble G4 becomes G3 in bass, at stave position 7 (engine-checked, section 5.5)', () => {
+    // C major, one semibreve; picks: key 0, start index 2 (G4), no more picks
+    const { rng } = recordingRng([0, 0, 2]);
+    const q = octaveTranspose.generate(parse({ answer: 'write', bars: 1, values: [D('semibreve')] }), rng, 'uk');
+    const p = q.payload as PN;
+    expect(flat(p.source.passage).map(pitch.formatPitch)).toEqual(['G4']);
+    expect(flat(p.passage).map(pitch.formatPitch)).toEqual(['G3']);
+    expect(pitch.stavePosition(flat(p.source.passage)[0]!, 'treble')).toBe(2);
+    expect(pitch.stavePosition(flat(p.passage)[0]!, 'bass')).toBe(7);
+    expect(q.prompt).toBe('[[transpose|Transpose]] this melody an octave lower, writing it in the bass clef.');
+  });
+
+  it('bass to treble says higher; same clef keeps the clef', () => {
+    expect(pn({ from: 'bass' }, 1).q.prompt).toBe('[[transpose|Transpose]] this melody an octave higher, writing it in the treble clef.');
+    const same = pn({ sameClef: true }, 1);
+    expect(same.p.passage.clef).toBe('treble');
+    expect(same.q.prompt).toBe('[[transpose|Transpose]] this melody an octave lower, writing it in the treble clef.');
+  });
+
+  it('rng calls: the same as choose up to the tune, then no pick of the wrong note and no shuffle', () => {
+    const choose = recordingRng();
+    octaveTranspose.generate(parse({}), choose.rng, 'uk');
+    const write = recordingRng();
+    octaveTranspose.generate(parse({ answer: 'write' }), write.rng, 'uk');
+    expect(choose.calls.slice(0, -3)).toEqual(write.calls);
+    expect(choose.calls.slice(-3)).toEqual(['pick', 'pick', 'shuffle']);
+  });
+
+  it('accidentals: off in C major, on in any other key; minor keys keep the raised 7th', () => {
+    expect(pn({}, 1).p.accidentals).toBe(false);
+    expect(pn({ keys: ['G'] }, 1).p.accidentals).toBe(true);
+    expect(pn({ keys: [{ tonic: { letter: 'A', accidental: 0 }, mode: 'minor' }] }, 1).p.accidentals).toBe(true);
+  });
+
+  it('never more than 12 blanks, even with quavers in two bars', () => {
+    for (let seed = 0; seed < 80; seed++) expect(pn({ values: [D('quaver'), D('crotchet')] }, seed).p.blanks.length).toBeLessThanOrEqual(12);
+  });
+
+  it('options is for choose only', () => {
+    expect(paramsSchema.safeParse({ answer: 'write', options: 3 }).success).toBe(false);
+    expect(paramsSchema.safeParse({ options: 3 }).success).toBe(true);
   });
 });

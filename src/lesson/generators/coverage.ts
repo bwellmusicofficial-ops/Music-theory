@@ -149,6 +149,13 @@ export const GENERATOR_SKILLS: Readonly<Record<string, readonly string[]>> = {
   'major-or-minor-by-ear': [],
   // rewrite-values serves rhythm.time.rewrite-values (task C1b), moved from PROPOSED_SKILLS by task C5.
   'rewrite-values': [],
+  // C4: interval-quality (intervals.quality.perfect, intervals.quality.major-minor), interval-write (intervals.number.write,
+  // intervals.quality.write), triad-complete (harmony.tonic-triad.build, harmony.tonic-triad.minor) and scale-complete
+  // (scales-keys.major.a to a-flat, scales-keys.minor.harmonic, scales-keys.minor.melodic) are declared by task C5.
+  'interval-quality': [],
+  'interval-write': [],
+  'triad-complete': [],
+  'scale-complete': [],
 };
 
 export const START_HERE_SKILLS: readonly string[] = [
