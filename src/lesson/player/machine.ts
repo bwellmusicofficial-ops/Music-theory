@@ -15,10 +15,13 @@
  *   AttemptEvent. Skipped and timed-out questions give no event.
  */
 
-import { createRng } from '@/engine/rng';
 import type { Terminology } from '@/engine/types';
 import type { AttemptEvent, GeneratorRegistry, LessonProgress, LessonState, MarkResult } from '../contracts';
-import { STEP_ORDER, type Lesson, type Question, type QuestionTypeId, type StepId } from '../schema';
+import { STEP_ORDER, type Lesson, type StepId } from '../schema';
+import { deriveSeed, drawChallengeQuestions, resolveAll, type ResolvedQuestion } from './resolve';
+
+// Question resolution lives in resolve.ts; these keep the machine's long-standing exports.
+export { deriveSeed, drawChallengeQuestions, type ResolvedQuestion };
 
 // --- types -----------------------------------------------------------------------
 
@@ -26,22 +29,6 @@ export interface MachineContext {
   lesson: Lesson;
   generators: GeneratorRegistry;
   terminology: Terminology;
-}
-
-/** A question ready to show: generated ones already drawn with a stored seed. */
-export interface ResolvedQuestion {
-  /** Position in its list (practice index, or challenge slot). */
-  slot: number;
-  questionId: string;
-  skill: string;
-  type: QuestionTypeId;
-  payload: unknown;
-  prompt: string;
-  hint?: string;
-  /** Present for generated questions. */
-  seed?: number;
-  /** Set when the question could not be built (unknown generator, bad params). */
-  error?: string;
 }
 
 export type QuestionPhase = 'answering' | 'feedback';
@@ -117,96 +104,6 @@ export type Action =
   | { type: 'START_CHALLENGE'; now: number; timed: boolean }
   | { type: 'RETRY_CHALLENGE'; now: number }
   | { type: 'TICK'; now: number };
-
-// --- seeds and resolution ------------------------------------------------------------
-
-/** FNV-1a over "lessonId:questionId:counter", as an unsigned 32-bit integer. */
-export function deriveSeed(lessonId: string, questionId: string, counter: number): number {
-  const text = `${lessonId}:${questionId}:${counter}`;
-  let h = 0x811c9dc5;
-  for (let i = 0; i < text.length; i++) {
-    h ^= text.charCodeAt(i);
-    h = Math.imul(h, 0x01000193) >>> 0;
-  }
-  return h >>> 0;
-}
-
-function resolveQuestion(
-  ctx: MachineContext,
-  q: Question,
-  slot: number,
-  counter: number,
-): ResolvedQuestion {
-  const base = { slot, questionId: q.id, skill: q.skill, hint: q.hint };
-  if (q.source === 'authored') {
-    return { ...base, type: q.type, payload: q.payload, prompt: q.prompt };
-  }
-  const seed = deriveSeed(ctx.lesson.id, q.id, counter);
-  const failed = (error: string): ResolvedQuestion => ({
-    ...base,
-    type: q.type,
-    payload: undefined,
-    prompt: q.prompt,
-    seed,
-    error,
-  });
-  const generator = ctx.generators[q.generator.id];
-  if (!generator) return failed(`No generator is registered with id "${q.generator.id}".`);
-  const params = generator.paramsSchema.safeParse(q.generator.params);
-  if (!params.success) {
-    return failed(`Generator "${q.generator.id}" rejected its params: ${params.error.message}`);
-  }
-  try {
-    const made = generator.generate(params.data, createRng(seed), ctx.terminology);
-    return { ...base, type: made.type, payload: made.payload, prompt: made.prompt ?? q.prompt, seed };
-  } catch (e) {
-    return failed(`Generator "${q.generator.id}" threw: ${e instanceof Error ? e.message : String(e)}`);
-  }
-}
-
-/** Resolves a list, drawing one counter value per generated question. */
-function resolveAll(
-  ctx: MachineContext,
-  questions: Question[],
-  counter: number,
-): { items: ResolvedQuestion[]; counter: number } {
-  let c = counter;
-  const items = questions.map((q, slot) => {
-    const item = resolveQuestion(ctx, q, slot, c);
-    if (q.source === 'generated') c += 1;
-    return item;
-  });
-  return { items, counter: c };
-}
-
-/**
- * The questions for one challenge round: `count` entries sampled from `pool`.
- * The pool is shuffled with a seed from the lesson id and the attempt counter
- * and dealt out; no entry repeats until the whole pool has been dealt, then it
- * is shuffled again (with the next seed) and dealt on. When the pool has two or
- * more question types, the round always contains at least two of them.
- * Deterministic for the same arguments.
- */
-export function drawChallengeQuestions(
-  pool: readonly Question[],
-  count: number,
-  lessonId: string,
-  attemptCounter: number,
-): Question[] {
-  const drawn: Question[] = [];
-  for (let pass = 0; drawn.length < count; pass += 1) {
-    const rng = createRng(deriveSeed(lessonId, 'challenge-draw', attemptCounter + pass));
-    drawn.push(...rng.shuffle(pool));
-  }
-  drawn.length = count;
-  const types = new Set(drawn.map((q) => q.type));
-  if (types.size < 2) {
-    // Only possible when count is below the pool size, so every entry of another type is still undrawn.
-    const other = pool.find((q) => !types.has(q.type));
-    if (other && drawn.length > 0) drawn[drawn.length - 1] = other;
-  }
-  return drawn;
-}
 
 // --- construction --------------------------------------------------------------------
 

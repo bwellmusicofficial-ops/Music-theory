@@ -17,6 +17,7 @@ import type { Terminology } from '@/engine/types';
 import { generators } from '../generators';
 import type { Lesson } from '../schema';
 import { createInitialState, reduce, type MachineContext } from './machine';
+import { drawChallengeQuestions, resolveAll } from './resolve';
 import { loadContentLessons, SEEDS, TERMINOLOGIES } from './resolve-fixtures';
 
 const SNAPSHOT = join(process.cwd(), 'src/lesson/player/__snapshots__/resolve-before.json.gz');
@@ -71,6 +72,29 @@ describe('resolution snapshot: the machine path', () => {
       for (const seed of SEEDS) {
         for (const t of TERMINOLOGIES) {
           expect(viaMachine(lesson, seed, t), keyOf(lesson, seed, t)).toEqual(recorded[keyOf(lesson, seed, t)]);
+        }
+      }
+    });
+  }
+});
+
+describe('resolution snapshot: resolve.ts called directly', () => {
+  if (process.env.RECORD_RESOLVE_SNAPSHOT === '1') return;
+  const lessons = loadContentLessons();
+  const recorded = JSON.parse(gunzipSync(readFileSync(SNAPSHOT)).toString('utf8')) as Record<string, Recorded>;
+
+  for (const lesson of lessons) {
+    it(`${lesson.id}: resolveAll and drawChallengeQuestions give exactly the recorded items`, () => {
+      for (const seed of SEEDS) {
+        for (const t of TERMINOLOGIES) {
+          const ctx = { lesson, generators, terminology: t };
+          const practice = resolveAll(ctx, lesson.steps.practice.questions, seed).items;
+          const spec = lesson.steps.challenge;
+          const drawn = drawChallengeQuestions(spec.questions, spec.count, lesson.id, seed);
+          const challenge = resolveAll(ctx, drawn, seed).items;
+          const want = recorded[keyOf(lesson, seed, t)]!;
+          expect(plain(practice), `${keyOf(lesson, seed, t)} practice`).toEqual(want.practice);
+          expect(plain(challenge), `${keyOf(lesson, seed, t)} challenge`).toEqual(want.challenge);
         }
       }
     });
