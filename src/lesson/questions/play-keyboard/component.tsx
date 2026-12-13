@@ -9,7 +9,7 @@ import type { QuestionProps } from '@/lesson/contracts';
 import { ResultMark } from '@/lesson/questions/face-view';
 import { useAnswerReporting } from '@/lesson/questions/use-answer-reporting';
 import { playKeyboardInstruction } from './instruction';
-import { name } from './reason';
+import { playedName } from './reason';
 import type { PlayKeyboardAnswer, PlayKeyboardPayload } from './types';
 
 type NotationRenderer = (passage: Passage) => ReactNode;
@@ -28,9 +28,14 @@ export function setPlayKeyboardNotationRenderer(fn: NotationRenderer | null): vo
 const sameKey = (a: Pitch, b: Pitch, octave: PlayKeyboardPayload['octave']) =>
   octave === 'exact' ? pitch.toMidi(a) === pitch.toMidi(b) : pitch.chroma(a) === pitch.chroma(b);
 
-/** Spoken or written name of a played key, with octave: "C sharp 4". */
-function keyName(p: Pitch): string {
-  return `${name(p)}${p.octave}`;
+/**
+ * Spoken or written name of a played key, with octave. The keyboard reports black keys as sharps, so the name is
+ * re-spelled to match the question: flats when any target is a flat or the notation's key signature has flats
+ * (E♭4 G4 B♭4, never D♯4 A♯4), sharps otherwise.
+ */
+export function keyName(p: Pitch, payload: PlayKeyboardPayload): string {
+  const flatKey = payload.passage ? pitch.keySignature(payload.passage.key) < 0 : false;
+  return `${playedName(p, payload.targets, flatKey)}${p.octave}`;
 }
 
 /** After marking: right keys green, wrong keys red, and any note that was missed shows as a target. */
@@ -102,7 +107,7 @@ export function PlayKeyboard({
       const next = [...base, p];
       update(next);
       setAnnounce(
-        `${payload.nameNotes === false ? 'Played a key' : `Played ${keyName(p)}`}. ${next.length} of ${payload.targets.length}.`,
+        `${payload.nameNotes === false ? 'Played a key' : `Played ${keyName(p, payload)}`}. ${next.length} of ${payload.targets.length}.`,
       );
       if (next.length === payload.targets.length) {
         committed.current = true;
@@ -117,7 +122,7 @@ export function PlayKeyboard({
       ? current.filter((q) => pitch.toMidi(q) !== midi)
       : [...current, p].sort((a, b) => pitch.toMidi(a) - pitch.toMidi(b));
     update(next);
-    setAnnounce(`${payload.nameNotes === false ? 'Key' : keyName(p)} ${isOn ? 'off' : 'on'}. ${next.length} ${next.length === 1 ? 'key' : 'keys'} chosen.`);
+    setAnnounce(`${payload.nameNotes === false ? 'Key' : keyName(p, payload)} ${isOn ? 'off' : 'on'}. ${next.length} ${next.length === 1 ? 'key' : 'keys'} chosen.`);
   }
 
   function clear() {
@@ -144,7 +149,7 @@ export function PlayKeyboard({
       ? 'No notes yet'
       : payload.nameNotes === false
         ? `${played.length} ${played.length === 1 ? 'key' : 'keys'}`
-        : played.map(keyName).join(', ');
+        : played.map((q) => keyName(q, payload)).join(', ');
   const instruction = playKeyboardInstruction(payload, hideCheck);
 
   return (

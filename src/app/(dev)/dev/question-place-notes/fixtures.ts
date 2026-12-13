@@ -21,6 +21,7 @@ const make = (clef: Clef, tonic: string, mode: 'major' | 'minor', bars: ScoreEve
 const aHarmonic = pitch.scale(pitch.parsePitchClass('A'), 'harmonic-minor', 4);
 const fMajor = pitch.scale(pitch.parsePitchClass('F'), 'major', 4);
 const cSharpMinor = pitch.triadPitches({ root: pitch.parsePitchClass('C#'), quality: 'minor', inversion: 0 }, 4);
+const gMajorTriad = pitch.triadPitches({ root: pitch.parsePitchClass('G'), quality: 'major', inversion: 0 }, 4);
 const gMajor = pitch.scale(pitch.parsePitchClass('G'), 'major', 4);
 const cMajor = pitch.scale(pitch.parsePitchClass('C'), 'major', 4);
 const down = (p: Pitch) => pitch.transpose(p, { quality: 'perfect', number: 8 }, 'down');
@@ -61,6 +62,18 @@ export const ITEMS: PlaceNotesItem[] = [
     payload: {
       passage: make('treble', 'C#', 'minor', [[note(cSharpMinor, 'semibreve')]]),
       blanks: [{ bar: 0, event: 0, head: 2, role: 'the 5th of the triad' }],
+    },
+  },
+  {
+    id: 'pn-triad-two-blanks',
+    type: 'place-notes',
+    prompt: 'Add the missing notes to complete the **G major** tonic triad.',
+    payload: {
+      passage: make('treble', 'G', 'major', [[note(gMajorTriad, 'semibreve')]]),
+      blanks: [
+        { bar: 0, event: 0, head: 1, role: 'the 3rd of the triad' },
+        { bar: 0, event: 0, head: 2, role: 'the 5th of the triad' },
+      ],
     },
   },
   {

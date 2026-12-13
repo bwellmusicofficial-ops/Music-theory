@@ -151,6 +151,58 @@ describe('PlayKeyboard: together', () => {
   });
 });
 
+describe('PlayKeyboard: spelling of the readout', () => {
+  const wide = { ...chord, low: p('C4'), high: p('C5') };
+  const passageIn = (tonic: string, mode: 'major' | 'minor') => ({
+    clef: 'treble' as const,
+    key: { tonic: pitch.parsePitchClass(tonic), mode },
+    time: { beats: 4, beatUnit: 4 as const },
+    bars: [{ events: [] }],
+  });
+
+  it('an E flat major triad reads E♭4, G4, B♭4, not D♯4 and A♯4', async () => {
+    const user = userEvent.setup();
+    renderQuestion({ ...wide, targets: ps('Eb4', 'G4', 'Bb4') });
+    await user.click(key('D sharp 4'));
+    await user.click(key('G 4'));
+    await user.click(key('A sharp 4'));
+    expect(screen.getByTestId('played-summary')).toHaveTextContent('Chosen: E♭4, G4, B♭4');
+    expect(screen.getByRole('status')).toHaveTextContent('B♭4 on. 3 keys chosen.');
+  });
+
+  it('a sequence in a flat key spells its black keys as flats too', async () => {
+    const user = userEvent.setup();
+    renderQuestion({ ...wide, mode: 'sequence', targets: ps('Eb4', 'G4', 'Bb4') });
+    await user.click(key('D sharp 4'));
+    expect(screen.getByRole('status')).toHaveTextContent('Played E♭4. 1 of 3.');
+    expect(screen.getByTestId('played-summary')).toHaveTextContent('Played: E♭4');
+  });
+
+  it('with only natural targets, a flat key signature on the notation still gives flats', async () => {
+    const user = userEvent.setup();
+    renderQuestion({ ...wide, targets: ps('F4', 'A4', 'C5'), passage: passageIn('F', 'major') });
+    await user.click(key('A sharp 4'));
+    expect(screen.getByTestId('played-summary')).toHaveTextContent('Chosen: B♭4');
+  });
+
+  it('sharp keys keep sharps: F♯ in a G major triad question', async () => {
+    const user = userEvent.setup();
+    renderQuestion({ ...wide, targets: ps('F#4', 'A4', 'C#5') });
+    await user.click(key('F sharp 4'));
+    expect(screen.getByTestId('played-summary')).toHaveTextContent('Chosen: F♯4');
+    await user.click(key('G 4'));
+    expect(screen.getByTestId('played-summary')).toHaveTextContent('Chosen: F♯4, G4');
+  });
+
+  it('the answer sent to marking is unchanged: black keys are still reported as sharps', async () => {
+    const user = userEvent.setup();
+    const { onAnswer } = renderQuestion({ ...wide, targets: ps('Eb4', 'G4', 'Bb4') });
+    await user.click(key('D sharp 4'));
+    await user.click(screen.getByRole('button', { name: 'Check' }));
+    expect(onAnswer).toHaveBeenCalledWith({ played: [p('D#4')] });
+  });
+});
+
 describe('PlayKeyboard: keyboard operation', () => {
   it('a key can be played from the computer keyboard focus (Enter) and Check is a real button', async () => {
     const user = userEvent.setup();

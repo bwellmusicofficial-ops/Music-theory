@@ -34,11 +34,11 @@ export function name(pc: PitchClass): string {
  * A played key's name: its letter for a white key; for a black key a flat if
  * any target is a flat, otherwise a sharp (docs/question-payloads.md 2.5).
  */
-export function playedName(played: Pitch, targets: readonly Pitch[]): string {
+export function playedName(played: Pitch, targets: readonly Pitch[], flatKey = false): string {
   const chroma = pitch.chroma(played);
   const white = WHITE[chroma];
   if (white) return name(white);
-  const useFlats = targets.some((target) => target.accidental < 0);
+  const useFlats = flatKey || targets.some((target) => target.accidental < 0);
   return name((useFlats ? FLAT : SHARP)[chroma] as PitchClass);
 }
 
