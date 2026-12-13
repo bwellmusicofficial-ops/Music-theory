@@ -37,6 +37,7 @@ import {
 } from '../constants';
 import { ARTICULATION_CODES, tempoBeat } from '../notation/to-vexflow';
 import type { VexFlowModule } from '../vexflow-loader';
+import { CURVE_INK_SLACK, curveInk } from './curve-ink';
 
 type VF = VexFlowModule;
 type Note = InstanceType<VF['StaveNote']>;
@@ -370,9 +371,14 @@ export function drawExpression(inp: ExpressionInput): ExpressionOverflow {
         const h = SLUR_MAX_HEIGHT;
         const curve = new vf.Curve(anchor, undefined, { thickness: 2.4, xShift: 0, yShift: 0, cps: [{ x: 0, y: h }, { x: 0, y: h }] });
         curve.setContext(ctx);
-        openGroup(ctx, 'mtn-slur', { 'data-from': key(slur.from), 'data-to': key(slur.to), 'data-side': below ? 'below' : 'above' });
+        const mg = openGroup(ctx, 'mtn-slur', { 'data-from': key(slur.from), 'data-to': key(slur.to), 'data-side': below ? 'below' : 'above' });
         curve.renderCurve({ firstX: st.getTieStartX(), lastX: lastStaveOf(part.system).getTieEndX(), firstY: y, lastY: y, direction: below ? 1 : -1 });
         closeGroup(ctx);
+        const mink = curveInk(mg);
+        if (mink) {
+          if (below) growDown(part.system, mink.bottom + CURVE_INK_SLACK);
+          else growUp(part.system, mink.top - CURVE_INK_SLACK);
+        }
         if (below) growDown(part.system, y + h * 0.75 + 3);
         else growUp(part.system, y - h * 0.75 - 3);
         continue;
@@ -412,18 +418,22 @@ export function drawExpression(inp: ExpressionInput): ExpressionOverflow {
         ],
       });
       curve.setContext(ctx);
-      openGroup(ctx, 'mtn-slur', { 'data-from': key(slur.from), 'data-to': key(slur.to), 'data-side': side });
+      const group = openGroup(ctx, 'mtn-slur', { 'data-from': key(slur.from), 'data-to': key(slur.to), 'data-side': side });
       curve.renderCurve({ firstX: startX, lastX: endX, firstY, lastY, direction: dir });
       closeGroup(ctx);
+      // The curve as drawn: the room is taken from its real ink, whatever the estimate below says.
+      const ink = curveInk(group);
       // Room: where the curve starts and how far it bulges.
       const ys = [first, last].map((n) => (below ? Math.max(...n.getYs()) : Math.min(...n.getYs())));
       const lift = gap + height * 0.75 + 3;
       const reach = (below ? Math.max(...ys) : Math.min(...ys)) + dir * lift;
       const e = slurExtent[part.system];
-      if (below) e.below = Math.max(e.below, reach);
-      else e.above = Math.min(e.above, reach);
-      if (below) growDown(part.system, reach);
-      else growUp(part.system, reach);
+      const realReach = ink ? (below ? ink.bottom + CURVE_INK_SLACK : ink.top - CURVE_INK_SLACK) : reach;
+      const finalReach = below ? Math.max(reach, realReach) : Math.min(reach, realReach);
+      if (below) e.below = Math.max(e.below, finalReach);
+      else e.above = Math.min(e.above, finalReach);
+      if (below) growDown(part.system, finalReach);
+      else growUp(part.system, finalReach);
     }
   }
 
