@@ -158,7 +158,7 @@
     "id": "ritenuto",
     "term": "ritenuto",
     "language": "it",
-    "definition": "Slower straight away, unlike [[ritardando|ritardando]], which slows gradually. Its short forms are riten. and rit.",
+    "definition": "Slower straight away, unlike [[ritardando|ritardando]], which slows gradually. Its short form is riten. (rit. means ritardando).",
     "grade": "2",
     "strand": "terms"
   },
@@ -166,7 +166,7 @@
     "id": "allargando",
     "term": "allargando",
     "language": "it",
-    "definition": "Getting broader and slower, with the sound opening out.",
+    "definition": "Getting broader and slower, and often a little louder, with the sound opening out.",
     "grade": "2",
     "strand": "terms"
   },
@@ -310,7 +310,7 @@
     "id": "semi-staccato",
     "term": "semi-staccato",
     "language": "en",
-    "definition": "Played between tenuto and staccato: held nearly to its full length, with a small gap after it. It is shown by a dot under a short line. It is also called mezzo staccato.",
+    "definition": "Played between tenuto and staccato: held nearly to its full length, with a small gap after it. It is shown by a dot with a short line, or by dots under a slur. It is also called mezzo staccato.",
     "grade": "2",
     "strand": "terms"
   },
