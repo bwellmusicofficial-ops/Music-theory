@@ -1,0 +1,1032 @@
+{
+  "schemaVersion": 1,
+  "id": "g3-intervals-01-perfect-intervals",
+  "title": "Perfect intervals",
+  "summary": "Hear and name the perfect 4th, 5th and octave above the tonic.",
+  "grade": "3",
+  "unit": "harmony-3",
+  "order": 1,
+  "strand": "intervals",
+  "skills": [
+    "intervals.quality.perfect",
+    "intervals.quality.hear"
+  ],
+  "prerequisites": [
+    "g2-intervals-01-intervals-and-degrees-in-new-keys"
+  ],
+  "estimatedMinutes": 7,
+  "newTerms": [
+    "perfect-interval"
+  ],
+  "status": "draft",
+  "steps": {
+    "hook": {
+      "text": "Press play: two leaps up from C. One sounds bright and sweet. The other sounds open and steady, like a firm handshake. Which is which, and which one would you build a tune on?",
+      "exhibit": {
+        "kind": "passage",
+        "passage": {
+          "clef": "treble",
+          "key": {
+            "tonic": {
+              "letter": "C",
+              "accidental": 0
+            },
+            "mode": "major"
+          },
+          "time": {
+            "beats": 4,
+            "beatUnit": 4
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "tempo": 66
+      }
+    },
+    "explore": {
+      "text": "Play low C, then F. Then low C again, then G. Then low C again, then the top C. Listen to each pair. Which one sounds most open and steady?",
+      "instrument": "keyboard",
+      "exhibit": {
+        "kind": "keyboard",
+        "highlight": [
+          "C4",
+          "F4",
+          "G4",
+          "C5"
+        ],
+        "low": "C4",
+        "high": "C5"
+      },
+      "goal": "Play C then F, C then G, and C then the top C."
+    },
+    "name": {
+      "cards": [
+        {
+          "text": "A [[4th|4th]], a [[5th|5th]] or an [[8th|octave]] above the [[tonic|tonic]] is a [[perfect-interval|perfect interval]]. C up to F is a perfect 4th: 5 [[semitone|semitones]]. C up to G is a perfect 5th: 7. C up to the next C is a perfect 8th, the octave: 12.",
+          "exhibit": {
+            "kind": "passage",
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "F",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "tempo": 66
+          }
+        },
+        {
+          "text": "A perfect interval is never called major or minor. It is the same in a major key and a minor key. Above D, the 4th is G, the 5th is A and the octave is D, whether the key is D major or D minor.",
+          "exhibit": {
+            "kind": "passage",
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "D",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "D",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "D",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "A",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "D",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "D",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "tempo": 66
+          }
+        },
+        {
+          "text": "Listen for the sound. A perfect 4th is open but close. A perfect 5th is open and wide. An octave sounds like the same note again, but higher.",
+          "exhibit": {
+            "kind": "keyboard",
+            "highlight": [
+              "C4",
+              "F4",
+              "G4",
+              "C5"
+            ],
+            "low": "C4",
+            "high": "C5"
+          }
+        }
+      ],
+      "alternative": {
+        "text": "Sing it. The first leap of *Twinkle, Twinkle, Little Star* is a perfect 5th. The first leap of *Here Comes the Bride* is a perfect 4th. Press play to hear C up to G, then C up to F, and sing the tunes to match.",
+        "exhibit": {
+          "kind": "passage",
+          "passage": {
+            "clef": "treble",
+            "key": {
+              "tonic": {
+                "letter": "C",
+                "accidental": 0
+              },
+              "mode": "major"
+            },
+            "time": {
+              "beats": 4,
+              "beatUnit": 4
+            },
+            "bars": [
+              {
+                "events": [
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "C",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "minim",
+                      "dots": 0
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "G",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "minim",
+                      "dots": 0
+                    }
+                  }
+                ]
+              },
+              {
+                "events": [
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "C",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "minim",
+                      "dots": 0
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "F",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "minim",
+                      "dots": 0
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "tempo": 66
+        }
+      }
+    },
+    "practice": {
+      "questions": [
+        {
+          "id": "p1-which-interval-by-ear",
+          "type": "by-ear",
+          "skill": "intervals.quality.hear",
+          "prompt": "Which interval is this?",
+          "hint": "An octave sounds like the same note again, higher. A 5th is open and wide. A 4th is open but closer.",
+          "source": "generated",
+          "generator": {
+            "id": "major-or-minor-by-ear",
+            "params": {
+              "ask": "perfect"
+            }
+          }
+        },
+        {
+          "id": "p2-name-the-interval",
+          "type": "multiple-choice",
+          "skill": "intervals.quality.perfect",
+          "prompt": "Name this interval.",
+          "hint": "Count letter names up from the lower note to find the number. A 4th, 5th or octave above the key note is perfect.",
+          "source": "generated",
+          "generator": {
+            "id": "interval-quality",
+            "params": {
+              "ask": "full",
+              "numbers": [
+                4,
+                5,
+                8
+              ],
+              "options": 3,
+              "keys": [
+                "C",
+                "G",
+                "D",
+                "F",
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "p3-play-a-perfect-5th",
+          "type": "play-keyboard",
+          "skill": "intervals.quality.perfect",
+          "prompt": "Play C and the note a [[perfect-interval|perfect]] 5th above it, together.",
+          "hint": "Count up from C, calling it 1: C, D, E, F, G. A perfect 5th is 7 semitones wide.",
+          "source": "authored",
+          "payload": {
+            "low": {
+              "letter": "C",
+              "accidental": 0,
+              "octave": 4
+            },
+            "high": {
+              "letter": "C",
+              "accidental": 0,
+              "octave": 5
+            },
+            "showLabels": true,
+            "targets": [
+              {
+                "letter": "C",
+                "accidental": 0,
+                "octave": 4
+              },
+              {
+                "letter": "G",
+                "accidental": 0,
+                "octave": 4
+              }
+            ],
+            "mode": "together",
+            "octave": "exact"
+          }
+        },
+        {
+          "id": "p4-which-is-perfect",
+          "type": "multiple-choice",
+          "skill": "intervals.quality.perfect",
+          "prompt": "Which of these is a [[perfect-interval|perfect]] interval above C?",
+          "hint": "Count letter names up from C for each choice. Only a 4th, a 5th or an octave can be perfect.",
+          "source": "authored",
+          "payload": {
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "text",
+                  "text": "C up to A"
+                },
+                "reason": "C up to A is a 6th. Only a 4th, a 5th or an octave above the [[tonic|tonic]] is [[perfect-interval|perfect]]."
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "text",
+                  "text": "C up to E"
+                },
+                "reason": "C up to E is a 3rd. Only a 4th, a 5th or an octave above the [[tonic|tonic]] is [[perfect-interval|perfect]]."
+              },
+              {
+                "id": "c",
+                "face": {
+                  "kind": "text",
+                  "text": "C up to F"
+                }
+              }
+            ],
+            "correct": "c"
+          }
+        }
+      ]
+    },
+    "challenge": {
+      "seconds": 90,
+      "count": 8,
+      "passMark": 0.8,
+      "questions": [
+        {
+          "id": "c1-by-ear",
+          "type": "by-ear",
+          "skill": "intervals.quality.hear",
+          "prompt": "Which interval is this?",
+          "hint": "Octave: the same note again, higher. 5th: open and wide. 4th: open but closer.",
+          "source": "generated",
+          "generator": {
+            "id": "major-or-minor-by-ear",
+            "params": {
+              "ask": "perfect"
+            }
+          }
+        },
+        {
+          "id": "c2-by-ear-4th-or-5th",
+          "type": "by-ear",
+          "skill": "intervals.quality.hear",
+          "prompt": "Which interval is this?",
+          "hint": "A 5th sounds wider than a 4th. Listen for how far apart the two notes feel.",
+          "source": "generated",
+          "generator": {
+            "id": "major-or-minor-by-ear",
+            "params": {
+              "ask": "perfect",
+              "perfects": [
+                4,
+                5
+              ]
+            }
+          }
+        },
+        {
+          "id": "c3-name-treble",
+          "type": "multiple-choice",
+          "skill": "intervals.quality.perfect",
+          "prompt": "Name this interval.",
+          "hint": "Count letter names up from the lower note. Perfect intervals are 4ths, 5ths and octaves.",
+          "source": "generated",
+          "generator": {
+            "id": "interval-quality",
+            "params": {
+              "ask": "full",
+              "numbers": [
+                4,
+                5,
+                8
+              ],
+              "options": 3,
+              "keys": [
+                "C",
+                "G",
+                "D",
+                "F",
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "c4-name-bass",
+          "type": "multiple-choice",
+          "skill": "intervals.quality.perfect",
+          "prompt": "Name this interval.",
+          "hint": "Count letter names up from the lower note in the bass clef. Then say whether it is a 4th, 5th or octave.",
+          "source": "generated",
+          "generator": {
+            "id": "interval-quality",
+            "params": {
+              "ask": "full",
+              "numbers": [
+                4,
+                5,
+                8
+              ],
+              "options": 3,
+              "clef": "bass",
+              "keys": [
+                "C",
+                "G",
+                "D",
+                "F",
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "c5-play-a-perfect-4th",
+          "type": "play-keyboard",
+          "skill": "intervals.quality.perfect",
+          "prompt": "Play G and the note a [[perfect-interval|perfect]] 4th above it, together.",
+          "hint": "Count up from G, calling it 1: G, A, B, C. Which key is C?",
+          "source": "authored",
+          "payload": {
+            "low": {
+              "letter": "C",
+              "accidental": 0,
+              "octave": 4
+            },
+            "high": {
+              "letter": "C",
+              "accidental": 0,
+              "octave": 5
+            },
+            "targets": [
+              {
+                "letter": "G",
+                "accidental": 0,
+                "octave": 4
+              },
+              {
+                "letter": "C",
+                "accidental": 0,
+                "octave": 5
+              }
+            ],
+            "mode": "together",
+            "octave": "exact"
+          }
+        },
+        {
+          "id": "c6-play-an-octave",
+          "type": "play-keyboard",
+          "skill": "intervals.quality.perfect",
+          "prompt": "Play F and the [[perfect-interval|perfect]] 8th above it, together.",
+          "hint": "The octave above F is the next F up the keyboard: 8 letters, counting both Fs.",
+          "source": "authored",
+          "payload": {
+            "low": {
+              "letter": "C",
+              "accidental": 0,
+              "octave": 4
+            },
+            "high": {
+              "letter": "C",
+              "accidental": 0,
+              "octave": 6
+            },
+            "targets": [
+              {
+                "letter": "F",
+                "accidental": 0,
+                "octave": 4
+              },
+              {
+                "letter": "F",
+                "accidental": 0,
+                "octave": 5
+              }
+            ],
+            "mode": "together",
+            "octave": "exact"
+          }
+        },
+        {
+          "id": "c7-which-is-perfect-above-d",
+          "type": "multiple-choice",
+          "skill": "intervals.quality.perfect",
+          "prompt": "Which of these is a [[perfect-interval|perfect]] interval above D?",
+          "hint": "Count letter names up from D for each choice. Which numbers can be perfect?",
+          "source": "authored",
+          "payload": {
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "text",
+                  "text": "D up to F"
+                },
+                "reason": "D up to F is a 3rd. Only a 4th, a 5th or an octave above the [[tonic|tonic]] is [[perfect-interval|perfect]]."
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "text",
+                  "text": "D up to A"
+                }
+              },
+              {
+                "id": "c",
+                "face": {
+                  "kind": "text",
+                  "text": "D up to B"
+                },
+                "reason": "D up to B is a 6th. Only a 4th, a 5th or an octave above the [[tonic|tonic]] is [[perfect-interval|perfect]]."
+              }
+            ],
+            "correct": "b"
+          }
+        },
+        {
+          "id": "c8-how-many-semitones",
+          "type": "multiple-choice",
+          "skill": "intervals.quality.perfect",
+          "prompt": "How many [[semitone|semitones]] are in a [[perfect-interval|perfect]] 5th?",
+          "hint": "Count the keys from C up to G on the keyboard, black keys and white keys alike, and do not count the first C.",
+          "source": "authored",
+          "payload": {
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "text",
+                  "text": "5"
+                },
+                "reason": "5 [[semitone|semitones]] make a [[perfect-interval|perfect]] 4th, such as C up to F. A perfect 5th is 2 [[semitone|semitones]] wider, 7."
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "text",
+                  "text": "7"
+                }
+              },
+              {
+                "id": "c",
+                "face": {
+                  "kind": "text",
+                  "text": "12"
+                },
+                "reason": "12 [[semitone|semitones]] make an octave, such as C up to the next C. A [[perfect-interval|perfect]] 5th is 7."
+              }
+            ],
+            "correct": "b"
+          }
+        },
+        {
+          "id": "c9-minor-key-fifth",
+          "type": "multiple-choice",
+          "skill": "intervals.quality.perfect",
+          "prompt": "In A minor, which statement about the 5th above A is true?",
+          "hint": "A 5th, 4th or octave is perfect in every key. Which note is a 5th above A?",
+          "source": "authored",
+          "payload": {
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "text",
+                  "text": "It is a minor 5th"
+                },
+                "reason": "A [[perfect-interval|perfect interval]] is never called major or minor. The 5th above A is a perfect 5th in A minor and in A major."
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "text",
+                  "text": "It is a perfect 5th: E"
+                }
+              },
+              {
+                "id": "c",
+                "face": {
+                  "kind": "text",
+                  "text": "It is a perfect 5th: E♭"
+                },
+                "reason": "It is a perfect 5th, but the note is E, not E♭. A to E is 7 [[semitone|semitones]]; A to E♭ is only 6."
+              }
+            ],
+            "correct": "b"
+          }
+        }
+      ]
+    },
+    "recap": {
+      "points": [
+        "A 4th, 5th or octave above the [[tonic|tonic]] is a [[perfect-interval|perfect interval]]. Perfect intervals are never called major or minor.",
+        "A perfect 4th is 5 [[semitone|semitones]], a perfect 5th is 7 and a perfect octave is 12. C up to F, G and the next C are examples.",
+        "A perfect interval is the same in a major key and a minor key. A perfect 5th sounds open and wide; a perfect 4th is open but closer."
+      ],
+      "exhibit": {
+        "kind": "passage",
+        "passage": {
+          "clef": "treble",
+          "key": {
+            "tonic": {
+              "letter": "C",
+              "accidental": 0
+            },
+            "mode": "major"
+          },
+          "time": {
+            "beats": 4,
+            "beatUnit": 4
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "F",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "tempo": 66
+      }
+    }
+  }
+}
