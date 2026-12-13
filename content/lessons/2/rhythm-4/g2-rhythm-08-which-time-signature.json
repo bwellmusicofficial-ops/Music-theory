@@ -507,7 +507,7 @@
           }
         },
         {
-          "text": "To add [[bar-line|bar lines]], use the time signature as your target. Add up the notes until you reach a full [[bar|bar]], draw a [[[[bar|bar]]-line|[[bar|bar]] line]], then start again from 0. In 3/8 a full [[bar|bar]] is 1½ [[crotchet|crotchets]].",
+          "text": "To add [[bar-line|bar lines]], use the time signature as your target. Add up the notes until you reach a full [[bar|bar]], draw a [[bar-line|bar line]], then start again from 0. In 3/8 a full [[bar|bar]] is 1½ [[crotchet|crotchets]].",
           "exhibit": {
             "kind": "passage",
             "tempo": 84,
@@ -1401,7 +1401,7 @@
           "type": "place-bar-lines",
           "skill": "rhythm.time.add-bar-lines",
           "prompt": "This tune has lost its [[bar-line|bar lines]]. Tap the gaps where they belong.",
-          "hint": "A full [[bar|bar]] of 3/2 holds 6 [[crotchet|crotchets]]. Add up the notes, and draw a [[[[bar|bar]]-line|[[bar|bar]] line]] when you reach 6.",
+          "hint": "A full [[bar|bar]] of 3/2 holds 6 [[crotchet|crotchets]]. Add up the notes, and draw a [[bar-line|bar line]] when you reach 6.",
           "source": "generated",
           "generator": {
             "id": "place-bar-lines",
