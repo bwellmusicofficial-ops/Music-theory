@@ -1,0 +1,1224 @@
+{
+  "schemaVersion": 1,
+  "id": "g3-intervals-02-major-and-minor-intervals",
+  "title": "Major and minor intervals",
+  "summary": "Tell major from minor 2nds, 3rds, 6ths and 7ths above the tonic, in major and minor keys.",
+  "grade": "3",
+  "unit": "harmony-3",
+  "order": 2,
+  "strand": "intervals",
+  "skills": [
+    "intervals.quality.major-minor",
+    "intervals.quality.hear"
+  ],
+  "prerequisites": [
+    "g3-intervals-01-perfect-intervals",
+    "g2-scales-keys-05-the-harmonic-minor-scale"
+  ],
+  "estimatedMinutes": 8,
+  "newTerms": [
+    "major-interval",
+    "minor-interval"
+  ],
+  "status": "draft",
+  "steps": {
+    "hook": {
+      "text": "Press play: C up to E, then C up to E♭. Count the letters and both are a 3rd: C, D, E. Yet one sounds bright and the other sounds dark. What is different between them?",
+      "exhibit": {
+        "kind": "passage",
+        "passage": {
+          "clef": "treble",
+          "key": {
+            "tonic": {
+              "letter": "C",
+              "accidental": 0
+            },
+            "mode": "major"
+          },
+          "time": {
+            "beats": 4,
+            "beatUnit": 4
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": -1,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "tempo": 66
+      }
+    },
+    "explore": {
+      "text": "Play C, then E. Then play C, then the black key just below E. Both are a 3rd, but one gap is a little smaller. Which one sounds brighter?",
+      "instrument": "keyboard",
+      "exhibit": {
+        "kind": "keyboard",
+        "highlight": [
+          "C4",
+          "E4",
+          "Eb4"
+        ],
+        "low": "C4",
+        "high": "C5"
+      },
+      "goal": "Play C then E, then C then E♭."
+    },
+    "name": {
+      "cards": [
+        {
+          "text": "A 2nd, 3rd, 6th or 7th above the [[tonic|tonic]] comes in two sizes. The wider one is a [[major-interval|major interval]]. The one a [[semitone|semitone]] narrower is a [[minor-interval|minor interval]]. C up to E is a major 3rd: 4 semitones. C up to E♭ is a minor 3rd: 3.",
+          "exhibit": {
+            "kind": "passage",
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": -1,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "tempo": 66
+          }
+        },
+        {
+          "text": "In a major key, the 2nd, 3rd, 6th and 7th above the [[tonic|tonic]] are all major. In G major, G up to A, B, E and F♯ are a major 2nd, 3rd, 6th and 7th. The [[key-signature|key signature]] gives the F♯.",
+          "exhibit": {
+            "kind": "passage",
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "G",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "A",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "F",
+                          "accidental": 1,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "tempo": 66
+          }
+        },
+        {
+          "text": "In a minor key the 3rd is minor, which is why minor sounds darker. In A minor, B is a major 2nd and C a minor 3rd. The 6th and 7th depend on the form: F is a minor 6th, F♯ a major 6th, G a minor 7th, G♯ a major 7th. Always name the key first.",
+          "exhibit": {
+            "kind": "passage",
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "A",
+                  "accidental": 0
+                },
+                "mode": "minor"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "A",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "A",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "A",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "F",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "A",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 1,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "tempo": 66
+          }
+        }
+      ],
+      "alternative": {
+        "text": "Count [[semitone|semitones]], black keys and white keys alike. Minor 2nd 1, major 2nd 2. Minor 3rd 3, major 3rd 4. Minor 6th 8, major 6th 9. Minor 7th 10, major 7th 11. A major interval is one semitone wider than its minor. Press the glowing keys: C to E♭ is 3.",
+        "exhibit": {
+          "kind": "keyboard",
+          "highlight": [
+            "C4",
+            "Eb4",
+            "E4"
+          ],
+          "low": "C4",
+          "high": "C5"
+        }
+      }
+    },
+    "practice": {
+      "questions": [
+        {
+          "id": "p1-major-or-minor-by-ear",
+          "type": "by-ear",
+          "skill": "intervals.quality.hear",
+          "prompt": "Is this interval major or minor?",
+          "hint": "Listen to the top note. A major interval sounds brighter, and a minor one a little darker.",
+          "source": "generated",
+          "generator": {
+            "id": "major-or-minor-by-ear",
+            "params": {
+              "ask": "interval",
+              "numbers": [
+                3,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "id": "p2-type-in-major",
+          "type": "multiple-choice",
+          "skill": "intervals.quality.major-minor",
+          "prompt": "What type of interval is this?",
+          "hint": "The key signature gives the sharps or flats. In a major key, every 2nd, 3rd, 6th and 7th above the key note is the wider size.",
+          "source": "generated",
+          "generator": {
+            "id": "interval-quality",
+            "params": {
+              "ask": "type",
+              "keys": [
+                "C",
+                "G",
+                "D",
+                "F",
+                "A"
+              ],
+              "numbers": [
+                2,
+                3,
+                6,
+                7
+              ]
+            }
+          }
+        },
+        {
+          "id": "p3-type-in-minor",
+          "type": "multiple-choice",
+          "skill": "intervals.quality.major-minor",
+          "prompt": "What type of interval is this?",
+          "hint": "In a minor key the 3rd is always minor. For a 6th or 7th, check whether the note has a sign that raises it.",
+          "source": "generated",
+          "generator": {
+            "id": "interval-quality",
+            "params": {
+              "ask": "type",
+              "numbers": [
+                2,
+                3,
+                6,
+                7
+              ],
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "B",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "G",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "p4-match-the-interval",
+          "type": "match-up",
+          "skill": "intervals.quality.major-minor",
+          "prompt": "Match each interval above C to its name.",
+          "hint": "Count semitones from C. A major 6th is 9. A major 3rd is 4. A minor interval is one semitone narrower.",
+          "source": "authored",
+          "payload": {
+            "left": [
+              {
+                "id": "c-eb",
+                "face": {
+                  "kind": "text",
+                  "text": "C up to E♭"
+                },
+                "match": "min3",
+                "reason": "C up to E♭ is 3 [[semitone|semitones]]: a [[minor-interval|minor]] 3rd. The major 3rd is C up to E."
+              },
+              {
+                "id": "c-a",
+                "face": {
+                  "kind": "text",
+                  "text": "C up to A"
+                },
+                "match": "maj6",
+                "reason": "C up to A is 9 [[semitone|semitones]]: a [[major-interval|major]] 6th. The minor 6th is C up to A♭."
+              },
+              {
+                "id": "c-e",
+                "face": {
+                  "kind": "text",
+                  "text": "C up to E"
+                },
+                "match": "maj3",
+                "reason": "C up to E is 4 [[semitone|semitones]]: a [[major-interval|major]] 3rd. The minor 3rd is C up to E♭."
+              },
+              {
+                "id": "c-ab",
+                "face": {
+                  "kind": "text",
+                  "text": "C up to A♭"
+                },
+                "match": "min6",
+                "reason": "C up to A♭ is 8 [[semitone|semitones]]: a [[minor-interval|minor]] 6th. The major 6th is C up to A."
+              }
+            ],
+            "right": [
+              {
+                "id": "maj3",
+                "face": {
+                  "kind": "text",
+                  "text": "major 3rd"
+                }
+              },
+              {
+                "id": "min6",
+                "face": {
+                  "kind": "text",
+                  "text": "minor 6th"
+                }
+              },
+              {
+                "id": "maj6",
+                "face": {
+                  "kind": "text",
+                  "text": "major 6th"
+                }
+              },
+              {
+                "id": "min3",
+                "face": {
+                  "kind": "text",
+                  "text": "minor 3rd"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "p5-play-a-minor-3rd",
+          "type": "play-keyboard",
+          "skill": "intervals.quality.major-minor",
+          "prompt": "Play A and the [[minor-interval|minor]] 3rd above it, together.",
+          "hint": "Count up from A: A, B, C. A minor 3rd is 3 semitones wide. Which key is 3 keys up, black keys included?",
+          "source": "authored",
+          "payload": {
+            "low": {
+              "letter": "C",
+              "accidental": 0,
+              "octave": 4
+            },
+            "high": {
+              "letter": "C",
+              "accidental": 0,
+              "octave": 5
+            },
+            "showLabels": true,
+            "targets": [
+              {
+                "letter": "A",
+                "accidental": 0,
+                "octave": 4
+              },
+              {
+                "letter": "C",
+                "accidental": 0,
+                "octave": 5
+              }
+            ],
+            "mode": "together",
+            "octave": "exact"
+          }
+        }
+      ]
+    },
+    "challenge": {
+      "seconds": 90,
+      "count": 8,
+      "passMark": 0.8,
+      "questions": [
+        {
+          "id": "c1-by-ear-3rds-6ths",
+          "type": "by-ear",
+          "skill": "intervals.quality.hear",
+          "prompt": "Is this interval major or minor?",
+          "hint": "A major interval sounds brighter. A minor one is a semitone narrower and sounds darker.",
+          "source": "generated",
+          "generator": {
+            "id": "major-or-minor-by-ear",
+            "params": {
+              "ask": "interval",
+              "numbers": [
+                3,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "id": "c2-by-ear-2nds-7ths",
+          "type": "by-ear",
+          "skill": "intervals.quality.hear",
+          "prompt": "Is this interval major or minor?",
+          "hint": "Listen to how close the two notes feel. The minor version is one semitone narrower than the major.",
+          "source": "generated",
+          "generator": {
+            "id": "major-or-minor-by-ear",
+            "params": {
+              "ask": "interval",
+              "numbers": [
+                2,
+                7
+              ]
+            }
+          }
+        },
+        {
+          "id": "c3-type-in-major",
+          "type": "multiple-choice",
+          "skill": "intervals.quality.major-minor",
+          "prompt": "What type of interval is this?",
+          "hint": "In a major key, every 2nd, 3rd, 6th and 7th above the key note is major.",
+          "source": "generated",
+          "generator": {
+            "id": "interval-quality",
+            "params": {
+              "ask": "type",
+              "keys": [
+                "C",
+                "G",
+                "D",
+                "F",
+                "A",
+                {
+                  "tonic": {
+                    "letter": "B",
+                    "accidental": -1
+                  },
+                  "mode": "major"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": -1
+                  },
+                  "mode": "major"
+                }
+              ],
+              "numbers": [
+                2,
+                3,
+                6,
+                7
+              ]
+            }
+          }
+        },
+        {
+          "id": "c4-type-in-minor",
+          "type": "multiple-choice",
+          "skill": "intervals.quality.major-minor",
+          "prompt": "What type of interval is this?",
+          "hint": "In a minor key the 3rd is minor. Check a 6th or 7th for a sign that raises it.",
+          "source": "generated",
+          "generator": {
+            "id": "interval-quality",
+            "params": {
+              "ask": "type",
+              "numbers": [
+                2,
+                3,
+                6,
+                7
+              ],
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "F",
+                    "accidental": 1
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "C",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "c5-name-in-bass",
+          "type": "multiple-choice",
+          "skill": "intervals.quality.major-minor",
+          "prompt": "Name this interval.",
+          "hint": "Count letters for the number. Then count semitones, or compare with the key signature, for the type.",
+          "source": "generated",
+          "generator": {
+            "id": "interval-quality",
+            "params": {
+              "ask": "full",
+              "clef": "bass",
+              "numbers": [
+                2,
+                3,
+                6,
+                7
+              ],
+              "options": 3,
+              "keys": [
+                "C",
+                "G",
+                "F",
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "c6-name-in-flats",
+          "type": "multiple-choice",
+          "skill": "intervals.quality.major-minor",
+          "prompt": "Name this interval.",
+          "hint": "The key signature gives the flats. Count letters for the number, then decide major or minor.",
+          "source": "generated",
+          "generator": {
+            "id": "interval-quality",
+            "params": {
+              "ask": "full",
+              "numbers": [
+                2,
+                3,
+                6,
+                7
+              ],
+              "options": 3,
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "B",
+                    "accidental": -1
+                  },
+                  "mode": "major"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": -1
+                  },
+                  "mode": "major"
+                },
+                {
+                  "tonic": {
+                    "letter": "G",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "C",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "c7-play-a-major-6th",
+          "type": "play-keyboard",
+          "skill": "intervals.quality.major-minor",
+          "prompt": "Play F and the [[major-interval|major]] 6th above it, together.",
+          "hint": "Count up from F: F, G, A, B, C, D. A major 6th is 9 semitones wide.",
+          "source": "authored",
+          "payload": {
+            "low": {
+              "letter": "C",
+              "accidental": 0,
+              "octave": 4
+            },
+            "high": {
+              "letter": "C",
+              "accidental": 0,
+              "octave": 6
+            },
+            "targets": [
+              {
+                "letter": "F",
+                "accidental": 0,
+                "octave": 4
+              },
+              {
+                "letter": "D",
+                "accidental": 0,
+                "octave": 5
+              }
+            ],
+            "mode": "together",
+            "octave": "exact"
+          }
+        },
+        {
+          "id": "c8-play-a-minor-7th",
+          "type": "play-keyboard",
+          "skill": "intervals.quality.major-minor",
+          "prompt": "Play E and the [[minor-interval|minor]] 7th above it, together.",
+          "hint": "Count up from E: E, F, G, A, B, C, D. A minor 7th is 10 semitones wide, one less than a major 7th.",
+          "source": "authored",
+          "payload": {
+            "low": {
+              "letter": "C",
+              "accidental": 0,
+              "octave": 4
+            },
+            "high": {
+              "letter": "C",
+              "accidental": 0,
+              "octave": 6
+            },
+            "targets": [
+              {
+                "letter": "E",
+                "accidental": 0,
+                "octave": 4
+              },
+              {
+                "letter": "D",
+                "accidental": 0,
+                "octave": 5
+              }
+            ],
+            "mode": "together",
+            "octave": "exact"
+          }
+        },
+        {
+          "id": "c9-minor-6th-width",
+          "type": "multiple-choice",
+          "skill": "intervals.quality.major-minor",
+          "prompt": "A [[major-interval|major]] 6th is 9 [[semitone|semitones]] wide. How wide is a [[minor-interval|minor]] 6th?",
+          "hint": "A minor interval is one semitone narrower than the major one.",
+          "source": "authored",
+          "payload": {
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "text",
+                  "text": "10 semitones"
+                },
+                "reason": "A [[minor-interval|minor]] interval is narrower than the major one, not wider. 10 [[semitone|semitones]] is a minor 7th."
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "text",
+                  "text": "8 semitones"
+                }
+              },
+              {
+                "id": "c",
+                "face": {
+                  "kind": "text",
+                  "text": "7 semitones"
+                },
+                "reason": "7 [[semitone|semitones]] is a [[perfect-interval|perfect]] 5th. A minor 6th is just one [[semitone|semitone]] narrower than a major 6th: 8."
+              }
+            ],
+            "correct": "b"
+          }
+        },
+        {
+          "id": "c10-third-in-d-minor",
+          "type": "multiple-choice",
+          "skill": "intervals.quality.major-minor",
+          "prompt": "In D minor, what type of 3rd is D up to F?",
+          "hint": "The 3rd of a minor key is the note that makes the key sound dark. Count semitones: D to F is 3.",
+          "source": "authored",
+          "payload": {
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "text",
+                  "text": "A major 3rd"
+                },
+                "reason": "A [[major-interval|major]] 3rd is 4 [[semitone|semitones]] wide, and D up to F is only 3. The 3rd of a minor key is minor."
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "text",
+                  "text": "A minor 3rd"
+                }
+              },
+              {
+                "id": "c",
+                "face": {
+                  "kind": "text",
+                  "text": "It depends on the form of the scale"
+                },
+                "reason": "The 3rd does not change between the natural, harmonic and melodic forms: D up to F is always a [[minor-interval|minor]] 3rd. Only the 6th and 7th change."
+              }
+            ],
+            "correct": "b"
+          }
+        }
+      ]
+    },
+    "recap": {
+      "points": [
+        "A 2nd, 3rd, 6th or 7th above the [[tonic|tonic]] is [[major-interval|major]] or [[minor-interval|minor]]. The minor one is a [[semitone|semitone]] narrower.",
+        "Major 2nd 2 semitones, 3rd 4, 6th 9, 7th 11. Minor 2nd 1, 3rd 3, 6th 8, 7th 10.",
+        "In a major key all four are major. In a minor key the 3rd is minor and the 2nd is major. The 6th and 7th depend on the form, so name the key first."
+      ],
+      "exhibit": {
+        "kind": "passage",
+        "passage": {
+          "clef": "treble",
+          "key": {
+            "tonic": {
+              "letter": "C",
+              "accidental": 0
+            },
+            "mode": "major"
+          },
+          "time": {
+            "beats": 4,
+            "beatUnit": 4
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": -1,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "tempo": 66
+      }
+    }
+  }
+}
