@@ -15,10 +15,6 @@ import { generators } from '../index';
 const ID = 'octave-transpose';
 const SNAPSHOT = join(__dirname, 'pin-snapshot.json');
 
-function jsonFiles(dir: string): string[] {
-  return readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? jsonFiles(join(dir, e.name)) : e.name.endsWith('.json') ? [join(dir, e.name)] : []));
-}
-
 /** C2 built this generator, so no lesson uses it yet: the pinned params are a spread of the choose-mode options. */
 function authoredParams(): unknown[] {
   return [

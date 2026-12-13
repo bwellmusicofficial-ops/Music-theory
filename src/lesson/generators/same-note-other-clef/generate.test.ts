@@ -20,6 +20,10 @@ runBattery({
     { name: 'higher, two options', params: { ask: 'higher', options: 2 } },
     { name: 'higher, from ignored', params: { ask: 'higher', from: 'treble' } },
     { name: 'higher, three ledger lines', params: { ask: 'higher', range: 'three-ledger' } },
+    { name: 'write', params: { ask: 'write' } },
+    { name: 'write, 2 notes from treble', params: { ask: 'write', notes: 2, from: 'treble' } },
+    { name: 'write, 3 notes, three ledger lines', params: { ask: 'write', notes: 3, range: 'three-ledger' } },
+    { name: 'write, 4 notes from bass', params: { ask: 'write', notes: 4, from: 'bass' } },
   ],
 });
 
@@ -169,3 +173,96 @@ interface PassageLike {
   bars: { events: { kind: string; pitches?: Pitch[] }[] }[];
 }
 const notesOf = (passage: PassageLike): Pitch[] => passage.bars.flatMap((b) => b.events.flatMap((e) => e.pitches ?? []));
+
+describe('same-note-other-clef: ask write (place-notes)', () => {
+  interface PN {
+    passage: { clef: string; time: { beats: number; beatUnit: number }; bars: { events: { pitches: Pitch[]; duration: { value: string } }[] }[] };
+    source: { passage: { clef: string; time: { beats: number; beatUnit: number }; bars: { events: { pitches: Pitch[]; duration: { value: string } }[] }[] } };
+    blanks: { bar: number; event: number; role: string; head?: number }[];
+    accidentals?: boolean;
+    speech?: string;
+  }
+  const run = (params: object, seed: number) => {
+    const q = sameNoteOtherClef.generate(parse({ ask: 'write', ...params }), createRng(seed), 'uk');
+    return { q, p: q.payload as PN };
+  };
+
+  it('rng calls: the clef (either only), then one pick of the range per note, and nothing else', () => {
+    const cases: [object, string[]][] = [
+      [{}, ['pick', 'pick']],
+      [{ from: 'treble' }, ['pick']],
+      [{ notes: 3 }, ['pick', 'pick', 'pick', 'pick']],
+      [{ notes: 4, from: 'bass' }, ['pick', 'pick', 'pick', 'pick']],
+    ];
+    for (const [params, expected] of cases) {
+      const r = recordingRng();
+      sameNoteOtherClef.generate(parse({ ask: 'write', ...params }), r.rng, 'uk');
+      expect(r.calls, JSON.stringify(params)).toEqual(expected);
+    }
+  });
+
+  it('1 note: a semibreve in 4/4; 2: two minims; 3: three crotchets in 3/4; 4: four crotchets in 4/4', () => {
+    const shape = (notes: number) => {
+      const { p } = run({ notes }, 3);
+      return [p.passage.time.beats + '/' + p.passage.time.beatUnit, p.passage.bars[0]!.events.map((e) => e.duration.value).join(' ')];
+    };
+    expect(shape(1)).toEqual(['4/4', 'semibreve']);
+    expect(shape(2)).toEqual(['4/4', 'minim minim']);
+    expect(shape(3)).toEqual(['3/4', 'crotchet crotchet crotchet']);
+    expect(shape(4)).toEqual(['4/4', 'crotchet crotchet crotchet crotchet']);
+  });
+
+  it('the source is in `from`, the answer has the same pitches in the other clef, and every note is a blank', () => {
+    for (let seed = 0; seed < 100; seed++) {
+      const { q, p } = run({ notes: 3, from: 'either', range: 'three-ledger' }, seed);
+      expect(q.type).toBe('place-notes');
+      expect(p.source.passage.clef).not.toBe(p.passage.clef);
+      const given = p.source.passage.bars[0]!.events.map((e) => pitch.formatPitch(e.pitches[0]!));
+      const answer = p.passage.bars[0]!.events.map((e) => pitch.formatPitch(e.pitches[0]!));
+      expect(answer).toEqual(given);
+      expect(p.blanks.map((b) => b.event)).toEqual([0, 1, 2]);
+      expect(p.blanks.map((b) => b.role)).toEqual(['note 1', 'note 2', 'note 3']);
+      for (const note of p.passage.bars[0]!.events) {
+        for (const clef of ['treble', 'bass'] as const) {
+          const pos = pitch.stavePosition(note.pitches[0]!, clef);
+          expect(pos).toBeGreaterThanOrEqual(-6);
+          expect(pos).toBeLessThanOrEqual(14);
+        }
+      }
+      expect(p.accidentals).toBe(false);
+      expect(p.speech).toBe('positions');
+    }
+  });
+
+  it('hand-checked: treble C4 on the first ledger line (position -2) becomes bass C4 at position 10', () => {
+    // from treble; pick index 2 of A3 B3 C4 D4 E4
+    const { rng } = recordingRng([0, 2]);
+    const q = sameNoteOtherClef.generate(parse({ ask: 'write' }), rng, 'uk');
+    const p = q.payload as PN;
+    expect(pitch.formatPitch(p.source.passage.bars[0]!.events[0]!.pitches[0]!)).toBe('C4');
+    expect(p.source.passage.clef).toBe('treble');
+    expect(pitch.stavePosition(p.passage.bars[0]!.events[0]!.pitches[0]!, 'bass')).toBe(10);
+    expect(q.prompt).toBe('Write this note at the same pitch in the bass clef.');
+    expect(p.blanks).toEqual([{ bar: 0, event: 0, role: 'the note' }]);
+  });
+
+  it('prompt for several notes', () => {
+    expect(run({ notes: 2, from: 'bass' }, 1).q.prompt).toBe('Write these notes at the same pitch in the treble clef.');
+  });
+
+  it('three-ledger draws from F3 to G4', () => {
+    const seen = new Set<string>();
+    for (let seed = 0; seed < 300; seed++) {
+      for (const e of run({ notes: 4, range: 'three-ledger' }, seed).p.source.passage.bars[0]!.events) seen.add(pitch.formatPitch(e.pitches[0]!));
+    }
+    expect([...seen].sort()).toEqual(['A3', 'B3', 'C4', 'D4', 'E4', 'F3', 'F4', 'G3', 'G4']);
+  });
+
+  it('`notes` is for write only, and write takes no options', () => {
+    expect(paramsSchema.safeParse({ notes: 2 }).success).toBe(false);
+    expect(paramsSchema.safeParse({ ask: 'write', notes: 5 }).success).toBe(false);
+    expect(paramsSchema.safeParse({ ask: 'write', notes: 0 }).success).toBe(false);
+    expect(paramsSchema.safeParse({ ask: 'write', options: 3 }).success).toBe(false);
+    expect(paramsSchema.safeParse({ ask: 'write', notes: 4 }).success).toBe(true);
+  });
+});

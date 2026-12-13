@@ -8,6 +8,8 @@ import { countBeats } from './count-beats';
 import { intervalByNumber } from './interval-by-number';
 import { fixBeaming } from './fix-beaming';
 import { intervalPlace } from './interval-place';
+import { intervalQuality } from './interval-quality';
+import { intervalWrite } from './interval-write';
 import { keyFacts } from './key-facts';
 import { keyboardFind } from './keyboard-find';
 import { majorOrMinorByEar } from './major-or-minor-by-ear';
@@ -20,11 +22,13 @@ import { placeBarLines } from './place-bar-lines';
 import { playScaleOrTriad } from './play-scale-or-triad';
 import { playWrittenNote } from './play-written-note';
 import { rewriteValues } from './rewrite-values';
+import { scaleComplete } from './scale-complete';
 import { sameNoteOtherClef } from './same-note-other-clef';
 import { spotScaleNote } from './spot-scale-note';
 import { spotTheBar } from './spot-the-bar';
 import { tapNoteValues } from './tap-note-values';
 import { tapRestsAndTies } from './tap-rests-and-ties';
+import { triadComplete } from './triad-complete';
 import { toneOrSemitone } from './tone-or-semitone';
 import { writeKeySignature } from './write-key-signature';
 
@@ -39,6 +43,8 @@ export const generators: GeneratorRegistry = {
   [fixBeaming.id]: fixBeaming,
   [intervalByNumber.id]: intervalByNumber,
   [intervalPlace.id]: intervalPlace,
+  [intervalQuality.id]: intervalQuality,
+  [intervalWrite.id]: intervalWrite,
   [keyFacts.id]: keyFacts,
   [keyboardFind.id]: keyboardFind,
   [majorOrMinorByEar.id]: majorOrMinorByEar,
@@ -51,11 +57,13 @@ export const generators: GeneratorRegistry = {
   [playScaleOrTriad.id]: playScaleOrTriad,
   [playWrittenNote.id]: playWrittenNote,
   [rewriteValues.id]: rewriteValues,
+  [scaleComplete.id]: scaleComplete,
   [sameNoteOtherClef.id]: sameNoteOtherClef,
   [spotScaleNote.id]: spotScaleNote,
   [spotTheBar.id]: spotTheBar,
   [tapNoteValues.id]: tapNoteValues,
   [tapRestsAndTies.id]: tapRestsAndTies,
+  [triadComplete.id]: triadComplete,
   [toneOrSemitone.id]: toneOrSemitone,
   [writeKeySignature.id]: writeKeySignature,
 };

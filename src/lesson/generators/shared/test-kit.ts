@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { pitch } from '@/engine/pitch';
 import { rhythm } from '@/engine/rhythm';
 import { createRng } from '@/engine/rng';
-import type { Clef, Key, Passage, Pitch, Terminology } from '@/engine/types';
+import type { Clef, Key, Passage, Pitch, ScoreEvent, Terminology } from '@/engine/types';
 import type { GeneratedQuestion, QuestionGenerator } from '@/lesson/contracts';
 import { questionTypes } from '@/lesson/questions';
 import { stripRichText } from '@/lesson/player/rich-text';
@@ -51,7 +51,7 @@ export function collectTexts(out: GeneratedQuestion): string[] {
   if (out.prompt !== undefined) texts.push(out.prompt);
   const walk = (v: unknown, key: string): void => {
     if (typeof v === 'string') {
-      if (['text', 'reason', 'explanation', 'first', 'last'].includes(key)) texts.push(v);
+      if (['text', 'reason', 'explanation', 'first', 'last', 'role', 'why'].includes(key)) texts.push(v);
     } else if (Array.isArray(v)) v.forEach((x) => walk(x, key));
     else if (isObj(v)) for (const [k, x] of Object.entries(v)) walk(x, k);
   };
@@ -62,6 +62,9 @@ export function collectTexts(out: GeneratedQuestion): string[] {
 export function linkIds(text: string): string[] {
   return [...text.matchAll(/\[\[([^\]|]+)(?:\|[^\]]*)?\]\]/g)].map((m) => m[1]!.trim());
 }
+
+/** The pitches of a note event, or none for a rest. */
+export const pitchesIn = (e: ScoreEvent): Pitch[] => (e.kind === 'note' ? e.pitches : []);
 
 /** Every passage inside a payload. */
 export function passagesIn(v: unknown): { clef: string; time: { beats: number; beatUnit: number }; bars: { events: unknown[] }[] }[] {
@@ -105,6 +108,12 @@ function findFill(
 }
 
 const semitoneUp = (p: Pitch): Pitch => pitch.transpose(p, { quality: 'minor', number: 2 }, 'up');
+
+/** The model pitch of each blank of a place-notes payload. */
+function placeNotesModels(payload: Obj): Pitch[] {
+  const passage = payload.passage as { bars: { events: { kind: string; pitches: Pitch[] }[] }[] };
+  return (payload.blanks as { bar: number; event: number; head?: number }[]).map((b) => passage.bars[b.bar]!.events[b.event]!.pitches[b.head ?? 0]!);
+}
 
 /** The one correct answer, built from the payload alone. */
 export function correctAnswer(type: string, payload: Obj): unknown {
@@ -167,6 +176,8 @@ export function correctAnswer(type: string, payload: Obj): unknown {
     }
     case 'find-in-passage':
       return { chosen: payload.targets };
+    case 'place-notes':
+      return { notes: placeNotesModels(payload).map((p) => ({ pitch: p, sign: p.accidental === 0 ? null : p.accidental })) };
   }
   throw new Error(`no solver for ${type}`);
 }
@@ -267,6 +278,21 @@ export function wrongAnswers(type: string, payload: Obj): Case[] {
         { label: 'first sign one step out', answer: { signs: positions.map((position, i) => ({ sign: kind, position: i === 0 ? (position >= 9 ? position - 1 : position + 1) : position })) } },
         ...(positions.length < 7 ? [{ label: 'one sign too many', answer: { signs: [...positions, 4].map((position) => ({ sign: kind, position })) } }] : []),
       ];
+    }
+    case 'place-notes': {
+      // Each blank in turn written one line or space higher (or lower at the top of the stave), the rest right.
+      const clef = (payload.passage as Passage).clef;
+      const blanks = payload.blanks as { alsoAccept?: Pitch[] }[];
+      const models = placeNotesModels(payload);
+      return models.map((model, i) => {
+        const accepted = [model, ...(blanks[i]!.alsoAccept ?? [])];
+        const at = pitch.stavePosition(model, clef);
+        const step = at + 1 > 14 ? -1 : 1;
+        const moved = pitch.pitchAtStavePosition(at + step, clef);
+        const notes = models.map((m, k) => ({ pitch: k === i ? moved : m, sign: null }));
+        if (accepted.some((a) => a.letter === moved.letter && a.octave === moved.octave)) throw new Error('place-notes: the moved note is also accepted');
+        return { label: `blank ${i + 1} one step out`, answer: { notes } };
+      });
     }
     case 'find-in-passage': {
       const targets = payload.targets as { bar: number; event?: number }[];
