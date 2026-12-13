@@ -1,0 +1,1506 @@
+{
+  "schemaVersion": 1,
+  "id": "g3-scales-keys-04-g-c-and-f-minor",
+  "title": "G, C and F minor",
+  "summary": "Find the relative minors of B♭, E♭ and A♭ major and build their harmonic minor scales.",
+  "grade": "3",
+  "unit": "scales-5",
+  "order": 2,
+  "strand": "scales-keys",
+  "skills": [
+    "scales-keys.minor.relative",
+    "scales-keys.minor.harmonic",
+    "scales-keys.signature.read-minor",
+    "scales-keys.signature.write"
+  ],
+  "prerequisites": [
+    "g3-scales-keys-03-b-f-sharp-and-c-sharp-minor"
+  ],
+  "estimatedMinutes": 7,
+  "newTerms": [],
+  "status": "draft",
+  "steps": {
+    "hook": {
+      "text": "This tune has two [[flat|flats]], just like B♭ major, but it sounds darker. Press play and listen to the last note. Is it B♭?",
+      "exhibit": {
+        "kind": "passage",
+        "tempo": 84,
+        "passage": {
+          "clef": "treble",
+          "key": {
+            "tonic": {
+              "letter": "G",
+              "accidental": 0
+            },
+            "mode": "minor"
+          },
+          "time": {
+            "beats": 4,
+            "beatUnit": 4
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": -1,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "D",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": -1,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": -1,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "A",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "F",
+                      "accidental": 1,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "semibreve",
+                    "dots": 0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "explore": {
+      "text": "Use only the notes of B♭ major, but start on G and stop on the next G: G, A, B♭, C, D, E♭, F, G. Listen to the sound that comes out.",
+      "instrument": "keyboard",
+      "exhibit": {
+        "kind": "keyboard",
+        "highlight": [
+          "G4",
+          "A4",
+          "Bb4",
+          "C5",
+          "D5",
+          "Eb5",
+          "F5",
+          "G5"
+        ],
+        "low": "G4",
+        "high": "G5"
+      },
+      "goal": "Play G up to the next G, using only the notes of B♭ major."
+    },
+    "name": {
+      "cards": [
+        {
+          "text": "The [[relative-minor|relative minor]] starts on the 6th note of a major scale. B♭ major gives G minor, E♭ major gives C minor and A♭ major gives F minor. Each pair shares one [[key-signature|key signature]].",
+          "exhibit": {
+            "kind": "passage",
+            "tempo": 84,
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "G",
+                  "accidental": 0
+                },
+                "mode": "minor"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "A",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": -1,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "D",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": -1,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "F",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "text": "For the [[harmonic-minor-scale|harmonic minor]], raise the 7th note by a [[semitone|semitone]]. In G minor, F becomes F♯. From note 6 to note 7 is still three [[semitone|semitones]]: E♭ to F♯.",
+          "exhibit": {
+            "kind": "passage",
+            "tempo": 84,
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "G",
+                  "accidental": 0
+                },
+                "mode": "minor"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "A",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": -1,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "D",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": -1,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "F",
+                          "accidental": 1,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "text": "Raising a note does not always add a sharp. In C minor the 7th note is B♭, so raising it gives B natural. In F minor, E♭ becomes E natural. The natural sign cancels the flat in the signature.",
+          "exhibit": {
+            "kind": "passage",
+            "tempo": 84,
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "minor"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "D",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": -1,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "F",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "A",
+                          "accidental": -1,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "alternative": {
+        "text": "To find a relative minor on the keyboard, count three keys down from the major key note. From B♭: A, then A♭, then G. Play up from there, using only the notes of B♭ major.",
+        "exhibit": {
+          "kind": "keyboard",
+          "highlight": [
+            "Bb4",
+            "A4",
+            "Ab4",
+            "G4"
+          ],
+          "low": "G4",
+          "high": "C5"
+        }
+      }
+    },
+    "practice": {
+      "questions": [
+        {
+          "id": "p1-relative-minor",
+          "type": "multiple-choice",
+          "skill": "scales-keys.minor.relative",
+          "prompt": "What is the relative minor of this major key?",
+          "hint": "Count to the 6th note of the major scale, or three keys down from the key note.",
+          "source": "generated",
+          "generator": {
+            "id": "key-facts",
+            "params": {
+              "ask": "relative",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "B",
+                    "accidental": -1
+                  },
+                  "mode": "major"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": -1
+                  },
+                  "mode": "major"
+                },
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": -1
+                  },
+                  "mode": "major"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "p2-play-harmonic-minor",
+          "type": "play-keyboard",
+          "skill": "scales-keys.minor.harmonic",
+          "prompt": "Play the harmonic minor scale, going up.",
+          "hint": "Use the notes of the relative major, then raise the 7th note by a semitone.",
+          "source": "generated",
+          "generator": {
+            "id": "play-scale-or-triad",
+            "params": {
+              "ask": "scale",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "G",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "C",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "F",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "forms": [
+                "harmonic"
+              ],
+              "showLabels": true
+            }
+          }
+        },
+        {
+          "id": "p3-name-the-minor-key",
+          "type": "multiple-choice",
+          "skill": "scales-keys.signature.read-minor",
+          "prompt": "Which minor key has this key signature?",
+          "hint": "Name the major key with this signature, then go to its relative minor.",
+          "source": "generated",
+          "generator": {
+            "id": "key-facts",
+            "params": {
+              "ask": "name-key",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "G",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "C",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "F",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "options": 4
+            }
+          }
+        },
+        {
+          "id": "p4-spot-the-wrong-note",
+          "type": "spot-mistake",
+          "skill": "scales-keys.minor.harmonic",
+          "prompt": "Tap the wrong note.",
+          "hint": "Check each note against the key signature. Then check that the 7th note is raised.",
+          "source": "generated",
+          "generator": {
+            "id": "spot-scale-note",
+            "params": {
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "G",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "C",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "F",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "forms": [
+                "harmonic"
+              ],
+              "faults": [
+                "missing-sign",
+                "wrong-letter"
+              ]
+            }
+          }
+        },
+        {
+          "id": "p5-write-the-signature",
+          "type": "write-key-signature",
+          "skill": "scales-keys.signature.write",
+          "prompt": "Write the key signature.",
+          "hint": "Find the relative major first. The minor key has the same signature.",
+          "source": "generated",
+          "generator": {
+            "id": "write-key-signature",
+            "params": {
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "G",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "C",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "F",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "clefs": [
+                "treble"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "challenge": {
+      "seconds": 90,
+      "count": 8,
+      "passMark": 0.8,
+      "questions": [
+        {
+          "id": "c1-play-up",
+          "type": "play-keyboard",
+          "skill": "scales-keys.minor.harmonic",
+          "prompt": "Play the harmonic minor scale, going up.",
+          "hint": "Raise the 7th note by a semitone.",
+          "source": "generated",
+          "generator": {
+            "id": "play-scale-or-triad",
+            "params": {
+              "ask": "scale",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "G",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "C",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "F",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "forms": [
+                "harmonic"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c2-play-down",
+          "type": "play-keyboard",
+          "skill": "scales-keys.minor.harmonic",
+          "prompt": "Play the harmonic minor scale, going down.",
+          "hint": "The raised 7th is still there on the way down.",
+          "source": "generated",
+          "generator": {
+            "id": "play-scale-or-triad",
+            "params": {
+              "ask": "scale",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "G",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "C",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "F",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "forms": [
+                "harmonic"
+              ],
+              "direction": "down"
+            }
+          }
+        },
+        {
+          "id": "c3-relative-major",
+          "type": "multiple-choice",
+          "skill": "scales-keys.minor.relative",
+          "prompt": "What is the relative major of this minor key?",
+          "hint": "The relative major starts on the 3rd note of the minor scale.",
+          "source": "generated",
+          "generator": {
+            "id": "key-facts",
+            "params": {
+              "ask": "relative",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "G",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "C",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "F",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "c4-relative-minor",
+          "type": "multiple-choice",
+          "skill": "scales-keys.minor.relative",
+          "prompt": "What is the relative minor of this major key?",
+          "hint": "Go to the 6th note of the major scale.",
+          "source": "generated",
+          "generator": {
+            "id": "key-facts",
+            "params": {
+              "ask": "relative",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "B",
+                    "accidental": -1
+                  },
+                  "mode": "major"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": -1
+                  },
+                  "mode": "major"
+                },
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": -1
+                  },
+                  "mode": "major"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "c5-name-the-minor-key",
+          "type": "multiple-choice",
+          "skill": "scales-keys.signature.read-minor",
+          "prompt": "Which minor key has this key signature?",
+          "hint": "Name the major key first, then its relative minor.",
+          "source": "generated",
+          "generator": {
+            "id": "key-facts",
+            "params": {
+              "ask": "name-key",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "G",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "C",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "F",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "options": 4
+            }
+          }
+        },
+        {
+          "id": "c6-name-the-minor-key-bass",
+          "type": "multiple-choice",
+          "skill": "scales-keys.signature.read-minor",
+          "prompt": "Which minor key has this key signature?",
+          "hint": "The signs sit lower in the bass clef. Count them the same way.",
+          "source": "generated",
+          "generator": {
+            "id": "key-facts",
+            "params": {
+              "ask": "name-key",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "G",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "C",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "F",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "clef": "bass",
+              "options": 4
+            }
+          }
+        },
+        {
+          "id": "c7-spot-in-treble",
+          "type": "spot-mistake",
+          "skill": "scales-keys.minor.harmonic",
+          "prompt": "Tap the wrong note.",
+          "hint": "Check the key signature, then the raised 7th.",
+          "source": "generated",
+          "generator": {
+            "id": "spot-scale-note",
+            "params": {
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "G",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "C",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "F",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "forms": [
+                "harmonic"
+              ],
+              "faults": [
+                "missing-sign",
+                "wrong-letter"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c8-spot-in-bass",
+          "type": "spot-mistake",
+          "skill": "scales-keys.minor.harmonic",
+          "prompt": "Tap the wrong note.",
+          "hint": "The clef moves the notes, but the scale is the same.",
+          "source": "generated",
+          "generator": {
+            "id": "spot-scale-note",
+            "params": {
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "G",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "C",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "F",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "forms": [
+                "harmonic"
+              ],
+              "clef": "bass",
+              "faults": [
+                "missing-sign",
+                "wrong-letter"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c9-write-in-treble",
+          "type": "write-key-signature",
+          "skill": "scales-keys.signature.write",
+          "prompt": "Write the key signature.",
+          "hint": "Find the relative major first.",
+          "source": "generated",
+          "generator": {
+            "id": "write-key-signature",
+            "params": {
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "G",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "C",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "F",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "clefs": [
+                "treble"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c10-write-in-bass",
+          "type": "write-key-signature",
+          "skill": "scales-keys.signature.write",
+          "prompt": "Write the key signature in the bass clef.",
+          "hint": "Same order, two steps lower than in the treble clef.",
+          "source": "generated",
+          "generator": {
+            "id": "write-key-signature",
+            "params": {
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "G",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "C",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "F",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "clefs": [
+                "bass"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c11-the-step",
+          "type": "multiple-choice",
+          "skill": "scales-keys.minor.harmonic",
+          "prompt": "What is the step between these two notes?",
+          "hint": "In the harmonic minor, notes 6 to 7 are the wide step.",
+          "source": "generated",
+          "generator": {
+            "id": "tone-or-semitone",
+            "params": {
+              "source": "minor-scale",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "G",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "C",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "F",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "forms": [
+                "harmonic"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c12-which-note",
+          "type": "multiple-choice",
+          "skill": "scales-keys.minor.harmonic",
+          "prompt": "Which note is this number of the scale?",
+          "hint": "Note 7 is raised in the harmonic minor. Check whether the key signature has a sign for that letter.",
+          "source": "generated",
+          "generator": {
+            "id": "key-facts",
+            "params": {
+              "ask": "degree-note",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "G",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "C",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "F",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "forms": [
+                "harmonic"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "recap": {
+      "points": [
+        "B♭, E♭ and A♭ major have the relative minors G, C and F minor. Each starts on the 6th note of its major scale and shares its [[key-signature|key signature]].",
+        "The [[harmonic-minor-scale|harmonic minor]] raises the 7th note: F♯ in G minor, B natural in C minor, E natural in F minor.",
+        "Raising a note means up one [[semitone|semitone]]. When the signature has a flat on that letter, the raised note is a natural."
+      ],
+      "exhibit": {
+        "kind": "passage",
+        "tempo": 84,
+        "passage": {
+          "clef": "treble",
+          "key": {
+            "tonic": {
+              "letter": "F",
+              "accidental": 0
+            },
+            "mode": "minor"
+          },
+          "time": {
+            "beats": 4,
+            "beatUnit": 4
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "F",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "A",
+                      "accidental": -1,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": -1,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "D",
+                      "accidental": -1,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "F",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

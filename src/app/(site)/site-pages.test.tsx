@@ -93,7 +93,10 @@ describe('learn page (course map)', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Start here' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'Grade 1' })).toBeInTheDocument();
     for (const g of [2, 3, 4, 5, 6, 7, 8]) expect(screen.getByRole('heading', { level: 2, name: `Grade ${g}` })).toBeInTheDocument();
-    expect(screen.getByText('Compound time, keys to four sharps and flats, intervals by type.')).toBeInTheDocument();
+    // A grade with lessons shows them, not its "coming soon" summary; the summary appears only for grades without lessons.
+    const grade3Summary = 'Compound time, keys to four sharps and flats, intervals by type.';
+    if (lessons.some((l) => l.grade === '3')) expect(screen.queryByText(grade3Summary)).not.toBeInTheDocument();
+    else expect(screen.getByText(grade3Summary)).toBeInTheDocument();
     expect(screen.getAllByText('Coming soon')).toHaveLength(['2', '3', '4', '5', '6', '7', '8'].filter((g) => !lessons.some((l) => l.grade === g)).length);
     // Unit headers open unit pages; drafts (and only drafts) are badged.
     expect(screen.getByRole('link', { name: /Note values and time/ })).toHaveAttribute('href', '/learn/1/rhythm-1');
