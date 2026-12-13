@@ -63,6 +63,32 @@ export const GALLERY: GalleryItem[] = [
     expect: { 'vf-tuplet': 2 },
   },
   {
+    id: 'triplet-first-line-rests-down',
+    title: 'Triplet brackets above the top line, with rests (stems down, B4)',
+    passage: make(
+      [
+        bar([r('quaver', T3), n('B4', 'quaver', {}, T3), n('B4', 'quaver', {}, T3), n('B4', 'quaver', {}, T3), n('B4', 'quaver', {}, T3), r('quaver', T3)]),
+        bar([r('quaver', T3), n('B4', 'quaver', {}, T3), n('B4', 'quaver', {}, T3), n('B4', 'quaver', {}, T3), n('B4', 'quaver', {}, T3), r('quaver', T3)]),
+      ],
+      undefined,
+      { time: { beats: 2, beatUnit: 4 } },
+    ),
+    expect: { 'vf-tuplet': 4 },
+  },
+  {
+    id: 'triplet-first-line-stems-up',
+    title: 'Triplet brackets above the top line (stems up, low notes and a high note)',
+    passage: make(
+      [
+        bar([n('C4', 'quaver', {}, T3), n('D4', 'quaver', {}, T3), n('E4', 'quaver', {}, T3), r('quaver', T3), n('G4', 'quaver', {}, T3), n('A4', 'quaver', {}, T3)]),
+        bar([n('A5', 'quaver', {}, T3), n('G5', 'quaver', {}, T3), n('A5', 'quaver', {}, T3), n('C4', 'crotchet')]),
+      ],
+      undefined,
+      { time: { beats: 2, beatUnit: 4 } },
+    ),
+    expect: { 'vf-tuplet': 3 },
+  },
+  {
     id: 'triplet-six',
     title: 'Six triplet quavers are two brackets, with a rest inside one',
     passage: make([

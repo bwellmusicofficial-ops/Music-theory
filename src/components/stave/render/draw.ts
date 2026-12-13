@@ -13,6 +13,7 @@ import {
   MULTIREST_PER_BAR,
   POSITION_UNITS,
   SYSTEM_GAP,
+  TUPLET_INK,
   TUPLET_ROOM,
 } from '../constants';
 import { signsForBar } from '../edit/accidentals';
@@ -491,14 +492,17 @@ function drawPass(
         build.tuplets.forEach((t) => {
           t.setContext(ctx).draw();
           // The bracket and its number sit beyond the notes' own boxes: make room for them.
-          const tt = t as unknown as { location?: number; notes?: { getBoundingBox(): { y: number; h: number } }[] };
+          const tt = t as unknown as { location?: number; getYPosition?: () => number; notes?: { getBoundingBox(): { y: number; h: number } }[] };
           const boxes = (tt.notes ?? []).map((nn) => nn.getBoundingBox());
           if (boxes.length === 0) return;
+          // Where VexFlow actually put the bracket line (it sits above the top stave line even for stems down); the number and hooks reach past it.
+          const lineY = tt.getYPosition?.();
+          const bracketY = typeof lineY === 'number' && Number.isFinite(lineY) ? lineY : null;
           if (tt.location === -1) {
-            const low = Math.max(...boxes.map((b) => b.y + b.h)) + TUPLET_ROOM;
+            const low = Math.max(Math.max(...boxes.map((b) => b.y + b.h)) + TUPLET_ROOM, bracketY === null ? -Infinity : bracketY + TUPLET_INK);
             if (low > systemTop + box.height) overflows[si].down = Math.max(overflows[si].down, Math.ceil((low - systemTop - box.height) / POSITION_UNITS));
           } else {
-            const high = Math.min(...boxes.map((b) => b.y)) - TUPLET_ROOM;
+            const high = Math.min(Math.min(...boxes.map((b) => b.y)) - TUPLET_ROOM, bracketY === null ? Infinity : bracketY - TUPLET_INK);
             if (high < systemTop) overflows[si].up = Math.max(overflows[si].up, Math.ceil((systemTop - high) / POSITION_UNITS));
           }
         });
