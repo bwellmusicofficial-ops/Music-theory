@@ -1,0 +1,2392 @@
+{
+  "schemaVersion": 1,
+  "id": "g3-scales-keys-05-the-melodic-minor-scale",
+  "title": "The melodic minor scale",
+  "summary": "Raise the 6th and 7th going up, and come down with the key signature’s own notes.",
+  "grade": "3",
+  "unit": "scales-5",
+  "order": 3,
+  "strand": "scales-keys",
+  "skills": [
+    "scales-keys.minor.melodic"
+  ],
+  "prerequisites": [
+    "g3-scales-keys-04-g-c-and-f-minor"
+  ],
+  "estimatedMinutes": 7,
+  "newTerms": [
+    "melodic-minor-scale"
+  ],
+  "status": "draft",
+  "steps": {
+    "hook": {
+      "text": "Press play: a minor scale going up, then coming back down. Listen to the 6th and 7th notes on the way up, and again on the way down. Do they sound the same?",
+      "exhibit": {
+        "kind": "passage",
+        "tempo": 84,
+        "passage": {
+          "clef": "treble",
+          "key": {
+            "tonic": {
+              "letter": "A",
+              "accidental": 0
+            },
+            "mode": "minor"
+          },
+          "time": {
+            "beats": 4,
+            "beatUnit": 4
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "A",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "D",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "F",
+                      "accidental": 1,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 1,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "A",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "F",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "D",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "A",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "explore": {
+      "text": "Play A up to the next A, using F♯ and G♯ on the way up. Then come back down, using the white keys F and G. Does the way down sound different from the way up?",
+      "instrument": "keyboard",
+      "exhibit": {
+        "kind": "keyboard",
+        "highlight": [
+          "F5",
+          "F#5",
+          "G5",
+          "G#5"
+        ],
+        "low": "A4",
+        "high": "A5"
+      },
+      "goal": "Play A up with F♯ and G♯, then back down with F and G."
+    },
+    "name": {
+      "cards": [
+        {
+          "text": "In the [[melodic-minor-scale|melodic minor scale]], going up, you raise both the 6th and 7th notes by a [[semitone|semitone]]: A, B, C, D, E, F♯, G♯, A. That avoids the wide gap of the [[harmonic-minor-scale|harmonic minor]].",
+          "exhibit": {
+            "kind": "passage",
+            "tempo": 84,
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "A",
+                  "accidental": 0
+                },
+                "mode": "minor"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "A",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "D",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "F",
+                          "accidental": 1,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 1,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "A",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "text": "Coming down, the 6th and 7th notes go back to the notes of the [[key-signature|key signature]]: A, G, F, E, D, C, B, A. Going down, the melodic minor is the [[natural-minor-scale|natural minor]].",
+          "exhibit": {
+            "kind": "passage",
+            "tempo": 84,
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "A",
+                  "accidental": 0
+                },
+                "mode": "minor"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "A",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "F",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "D",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "A",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "text": "In D minor, going up: D, E, F, G, A, B, C♯, D. The B♭ of the signature becomes B natural, and C becomes C♯. Coming down, they go back to C and B♭.",
+          "exhibit": {
+            "kind": "passage",
+            "tempo": 84,
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "D",
+                  "accidental": 0
+                },
+                "mode": "minor"
+              },
+              "time": {
+                "beats": 4,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "D",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "F",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "A",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 1,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "D",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": -1,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "A",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "F",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "D",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "minim",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "alternative": {
+        "text": "Going up, the 6th and 7th notes are pulled towards the top note, so they rise. Coming down, nothing pulls them, so they relax back to the notes of the key signature.",
+        "exhibit": {
+          "kind": "keyboard",
+          "highlight": [
+            "F5",
+            "F#5",
+            "G5",
+            "G#5"
+          ],
+          "low": "E5",
+          "high": "A5"
+        }
+      }
+    },
+    "practice": {
+      "questions": [
+        {
+          "id": "p1-play-up",
+          "type": "play-keyboard",
+          "skill": "scales-keys.minor.melodic",
+          "prompt": "Play the melodic minor scale, going up.",
+          "hint": "Start with the notes of the key signature, then raise the 6th and 7th notes by a semitone.",
+          "source": "generated",
+          "generator": {
+            "id": "play-scale-or-triad",
+            "params": {
+              "ask": "scale",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "forms": [
+                "melodic"
+              ],
+              "showLabels": true
+            }
+          }
+        },
+        {
+          "id": "p2-play-down",
+          "type": "play-keyboard",
+          "skill": "scales-keys.minor.melodic",
+          "prompt": "Play the melodic minor scale, going down.",
+          "hint": "Going down, use only the notes of the key signature.",
+          "source": "generated",
+          "generator": {
+            "id": "play-scale-or-triad",
+            "params": {
+              "ask": "scale",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "forms": [
+                "melodic"
+              ],
+              "direction": "down",
+              "showLabels": true
+            }
+          }
+        },
+        {
+          "id": "p3-which-is-melodic",
+          "type": "by-ear",
+          "skill": "scales-keys.minor.melodic",
+          "prompt": "Both clips go up in A minor. Which clip is the melodic minor?",
+          "hint": "Listen to the last four notes. In the melodic minor they climb in small, bright steps to the top note.",
+          "source": "authored",
+          "payload": {
+            "clips": [
+              {
+                "bpm": 90,
+                "passage": {
+                  "clef": "treble",
+                  "key": {
+                    "tonic": {
+                      "letter": "A",
+                      "accidental": 0
+                    },
+                    "mode": "minor"
+                  },
+                  "time": {
+                    "beats": 4,
+                    "beatUnit": 4
+                  },
+                  "bars": [
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "A",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "B",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "C",
+                              "accidental": 0,
+                              "octave": 5
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "D",
+                              "accidental": 0,
+                              "octave": 5
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 5
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "F",
+                              "accidental": 1,
+                              "octave": 5
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "G",
+                              "accidental": 1,
+                              "octave": 5
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "A",
+                              "accidental": 0,
+                              "octave": 5
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "bpm": 90,
+                "passage": {
+                  "clef": "treble",
+                  "key": {
+                    "tonic": {
+                      "letter": "A",
+                      "accidental": 0
+                    },
+                    "mode": "minor"
+                  },
+                  "time": {
+                    "beats": 4,
+                    "beatUnit": 4
+                  },
+                  "bars": [
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "A",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "B",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "C",
+                              "accidental": 0,
+                              "octave": 5
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "D",
+                              "accidental": 0,
+                              "octave": 5
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 5
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "F",
+                              "accidental": 0,
+                              "octave": 5
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "G",
+                              "accidental": 0,
+                              "octave": 5
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "A",
+                              "accidental": 0,
+                              "octave": 5
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "text",
+                  "text": "Clip A"
+                }
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "text",
+                  "text": "Clip B"
+                },
+                "reason": "Clip B keeps the 6th and 7th notes low, with no raised notes, so the top of the scale sounds darker. That is the natural minor. The melodic minor raises both notes going up."
+              }
+            ],
+            "correct": "a"
+          }
+        },
+        {
+          "id": "p4-spot-the-wrong-note",
+          "type": "spot-mistake",
+          "skill": "scales-keys.minor.melodic",
+          "prompt": "Tap the wrong note.",
+          "hint": "Going up, notes 6 and 7 are raised. Going down, they are not.",
+          "source": "generated",
+          "generator": {
+            "id": "spot-scale-note",
+            "params": {
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "G",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "B",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "forms": [
+                "melodic"
+              ],
+              "direction": "either",
+              "faults": [
+                "missing-sign",
+                "extra-sign",
+                "wrong-letter"
+              ]
+            }
+          }
+        },
+        {
+          "id": "p5-complete-the-scale",
+          "type": "place-notes",
+          "skill": "scales-keys.minor.melodic",
+          "prompt": "Complete the scale.",
+          "hint": "Which notes does the melodic minor raise going up? Write them with their signs.",
+          "source": "generated",
+          "generator": {
+            "id": "scale-complete",
+            "params": {
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "G",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "B",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "forms": [
+                "melodic"
+              ],
+              "direction": "up",
+              "blanks": "raised"
+            }
+          }
+        }
+      ]
+    },
+    "challenge": {
+      "seconds": 90,
+      "count": 8,
+      "passMark": 0.8,
+      "questions": [
+        {
+          "id": "c1-play-up",
+          "type": "play-keyboard",
+          "skill": "scales-keys.minor.melodic",
+          "prompt": "Play the melodic minor scale, going up.",
+          "hint": "Raise the 6th and 7th notes.",
+          "source": "generated",
+          "generator": {
+            "id": "play-scale-or-triad",
+            "params": {
+              "ask": "scale",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "forms": [
+                "melodic"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c2-play-down",
+          "type": "play-keyboard",
+          "skill": "scales-keys.minor.melodic",
+          "prompt": "Play the melodic minor scale, going down.",
+          "hint": "Going down, use the notes of the key signature.",
+          "source": "generated",
+          "generator": {
+            "id": "play-scale-or-triad",
+            "params": {
+              "ask": "scale",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "forms": [
+                "melodic"
+              ],
+              "direction": "down"
+            }
+          }
+        },
+        {
+          "id": "c3-spot-in-treble",
+          "type": "spot-mistake",
+          "skill": "scales-keys.minor.melodic",
+          "prompt": "Tap the wrong note.",
+          "hint": "Is the scale going up or down? That decides notes 6 and 7.",
+          "source": "generated",
+          "generator": {
+            "id": "spot-scale-note",
+            "params": {
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "G",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "B",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "forms": [
+                "melodic"
+              ],
+              "direction": "either",
+              "faults": [
+                "missing-sign",
+                "extra-sign",
+                "wrong-letter"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c4-spot-in-bass",
+          "type": "spot-mistake",
+          "skill": "scales-keys.minor.melodic",
+          "prompt": "Tap the wrong note.",
+          "hint": "The clef moves the notes, but the rule is the same.",
+          "source": "generated",
+          "generator": {
+            "id": "spot-scale-note",
+            "params": {
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "G",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "B",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "forms": [
+                "melodic"
+              ],
+              "direction": "either",
+              "clef": "bass",
+              "faults": [
+                "missing-sign",
+                "extra-sign",
+                "wrong-letter"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c5-complete-raised",
+          "type": "place-notes",
+          "skill": "scales-keys.minor.melodic",
+          "prompt": "Complete the scale.",
+          "hint": "Write the raised 6th and 7th with their signs.",
+          "source": "generated",
+          "generator": {
+            "id": "scale-complete",
+            "params": {
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "G",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "B",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "forms": [
+                "melodic"
+              ],
+              "direction": "up",
+              "blanks": "raised"
+            }
+          }
+        },
+        {
+          "id": "c6-complete-either",
+          "type": "place-notes",
+          "skill": "scales-keys.minor.melodic",
+          "prompt": "Complete the scale.",
+          "hint": "Check whether it goes up or down before you write the 6th and 7th.",
+          "source": "generated",
+          "generator": {
+            "id": "scale-complete",
+            "params": {
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "G",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "B",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "forms": [
+                "melodic"
+              ],
+              "direction": "either",
+              "blanks": 3
+            }
+          }
+        },
+        {
+          "id": "c7-complete-in-bass",
+          "type": "place-notes",
+          "skill": "scales-keys.minor.melodic",
+          "prompt": "Complete the scale.",
+          "hint": "The clef moves the notes. The raised notes are still notes 6 and 7.",
+          "source": "generated",
+          "generator": {
+            "id": "scale-complete",
+            "params": {
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "G",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "B",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "forms": [
+                "melodic"
+              ],
+              "direction": "up",
+              "clef": "bass",
+              "blanks": "raised"
+            }
+          }
+        },
+        {
+          "id": "c8-which-note",
+          "type": "multiple-choice",
+          "skill": "scales-keys.minor.melodic",
+          "prompt": "Which note is this number of the scale?",
+          "hint": "Going up, notes 6 and 7 are both raised.",
+          "source": "generated",
+          "generator": {
+            "id": "key-facts",
+            "params": {
+              "ask": "degree-note",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "G",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "B",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "forms": [
+                "melodic"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c9-the-step",
+          "type": "multiple-choice",
+          "skill": "scales-keys.minor.melodic",
+          "prompt": "What is the step between these two notes?",
+          "hint": "Going up, the melodic minor has no wide step.",
+          "source": "generated",
+          "generator": {
+            "id": "tone-or-semitone",
+            "params": {
+              "source": "minor-scale",
+              "keys": [
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "D",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "G",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "B",
+                    "accidental": 0
+                  },
+                  "mode": "minor"
+                }
+              ],
+              "forms": [
+                "melodic"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c10-which-is-melodic",
+          "type": "by-ear",
+          "skill": "scales-keys.minor.melodic",
+          "prompt": "Both clips go up in D minor. Which clip is the melodic minor?",
+          "hint": "Listen to the 6th and 7th notes. In the melodic minor they are raised, so the top sounds brighter.",
+          "source": "authored",
+          "payload": {
+            "clips": [
+              {
+                "bpm": 90,
+                "passage": {
+                  "clef": "treble",
+                  "key": {
+                    "tonic": {
+                      "letter": "D",
+                      "accidental": 0
+                    },
+                    "mode": "minor"
+                  },
+                  "time": {
+                    "beats": 4,
+                    "beatUnit": 4
+                  },
+                  "bars": [
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "D",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "F",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "G",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "A",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "B",
+                              "accidental": -1,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "C",
+                              "accidental": 0,
+                              "octave": 5
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "D",
+                              "accidental": 0,
+                              "octave": 5
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "bpm": 90,
+                "passage": {
+                  "clef": "treble",
+                  "key": {
+                    "tonic": {
+                      "letter": "D",
+                      "accidental": 0
+                    },
+                    "mode": "minor"
+                  },
+                  "time": {
+                    "beats": 4,
+                    "beatUnit": 4
+                  },
+                  "bars": [
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "D",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "E",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "F",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "G",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "events": [
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "A",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "B",
+                              "accidental": 0,
+                              "octave": 4
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "C",
+                              "accidental": 1,
+                              "octave": 5
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "D",
+                              "accidental": 0,
+                              "octave": 5
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "options": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "text",
+                  "text": "Clip A"
+                },
+                "reason": "Clip A keeps the 6th and 7th notes low, with no raised notes, so the top of the scale sounds darker. That is the natural minor. The melodic minor raises both notes going up."
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "text",
+                  "text": "Clip B"
+                }
+              }
+            ],
+            "correct": "b"
+          }
+        }
+      ]
+    },
+    "recap": {
+      "points": [
+        "The [[melodic-minor-scale|melodic minor scale]] raises the 6th and 7th notes by a [[semitone|semitone]] going up: A minor has F♯ and G♯.",
+        "Coming down, the melodic minor uses the notes of the [[key-signature|key signature]], like the [[natural-minor-scale|natural minor]]: G and F in A minor.",
+        "A raised note can be a natural sign: in D minor, B♭ becomes B natural going up."
+      ],
+      "exhibit": {
+        "kind": "passage",
+        "tempo": 84,
+        "passage": {
+          "clef": "treble",
+          "key": {
+            "tonic": {
+              "letter": "A",
+              "accidental": 0
+            },
+            "mode": "minor"
+          },
+          "time": {
+            "beats": 4,
+            "beatUnit": 4
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "A",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "D",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "F",
+                      "accidental": 1,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 1,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "A",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "F",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "D",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "A",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "minim",
+                    "dots": 0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}
