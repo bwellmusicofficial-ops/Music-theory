@@ -49,6 +49,7 @@ export const UNIT_TITLES: Record<string, string> = {
   '3/scales-5': 'Minor keys and the melodic minor',
   '3/pitch-3': 'High, low and an octave apart',
   '3/harmony-3': 'Intervals by type, and tonic triads',
+  '3/terms-3': 'Speed, character and signs',
   '1/harmony-1': 'Intervals and triads',
   '1/terms-1': 'Terms and signs',
 };
