@@ -416,7 +416,7 @@ export function createMasteryStore(options: MasteryStoreOptions = {}): MasterySt
     let cp = stored ?? emptyCheckpoint();
     try {
       cp = settleOnOpen(cp, attempts, mocks, now, opts, clock);
-      if (cp !== stored && (stored !== null || cp.settledThrough > 0 || rebuilt)) writeCheckpoint(cp);
+      if (cp !== stored && (stored !== null || Object.keys(cp.skills).length > 0 || cp.totals.xp > 0)) writeCheckpoint(cp);
     } catch {
       /* a model problem must not reach the UI: fall through with what we have */
     }

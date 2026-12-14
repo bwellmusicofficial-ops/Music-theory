@@ -81,23 +81,30 @@ export function useLearnerModel(options: UseLearnerModelOptions = {}): LearnerMo
   }, [store]);
 
   useEffect(() => {
-    let r: OpenResult;
-    try {
-      const now = nowFn ? nowFn() : Date.now();
-      r = store.open(now);
-    } catch {
-      return;
-    }
-    setState({
-      status: 'ready',
-      model: r.model,
-      mistakes: r.mistakes,
-      attempts: r.attempts,
-      checkpoint: r.checkpoint,
-      opts: r.opts,
-      now: r.now,
-      today: clock.dayIndex(r.now),
+    let cancelled = false;
+    // Read after mount, off the effect's own turn (no server render, no state set synchronously in the effect).
+    void Promise.resolve().then(() => {
+      if (cancelled) return;
+      let r: OpenResult;
+      try {
+        r = store.open(nowFn ? nowFn() : Date.now());
+      } catch {
+        return;
+      }
+      setState({
+        status: 'ready',
+        model: r.model,
+        mistakes: r.mistakes,
+        attempts: r.attempts,
+        checkpoint: r.checkpoint,
+        opts: r.opts,
+        now: r.now,
+        today: clock.dayIndex(r.now),
+      });
     });
+    return () => {
+      cancelled = true;
+    };
   }, [store, clock, nowFn, tick]);
 
   return { ...state, refresh };
@@ -117,8 +124,15 @@ export function useMixProgress(today: number, options: { store?: MasteryStore } 
   const [saved, setSaved] = useState<StoredMix | null>(null);
   const [loaded, setLoaded] = useState(false);
   useEffect(() => {
-    setSaved(store.readMix(today));
-    setLoaded(true);
+    let cancelled = false;
+    void Promise.resolve().then(() => {
+      if (cancelled) return;
+      setSaved(store.readMix(today));
+      setLoaded(true);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [store, today]);
   const save = useCallback(
     (mix: StoredMix) => {
