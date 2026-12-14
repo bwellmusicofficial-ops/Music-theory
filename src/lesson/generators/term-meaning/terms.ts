@@ -99,7 +99,12 @@ export function termBank(): { entries: readonly GlossaryEntry[]; byId: ReadonlyM
     const meaning = { uk: richMeaning(e.definition, 'uk', lookup), us: richMeaning(e.definition, 'us', lookup) };
     const plain = { uk: stripRichText(meaning.uk), us: stripRichText(meaning.us) };
     const spellings = e.us ? [e.term, e.us] : [e.term];
-    const selfReferring = spellings.some((s) => containsTerm(plain.uk, s) || containsTerm(plain.us, s));
+    // The meaning gives the answer away if it spells the term, links to the term's own entry (a tap would show the
+    // definition), or only repeats the entry's name ("Ottava, meaning eighth." for 8va: the real meaning is in the next sentence).
+    const linksToSelf = [...meaning.uk.matchAll(/\[\[([^\]|]+)/g)].some((m) => m[1]!.trim() === e.id);
+    const onlyNamesIt = plain.uk.toLowerCase().startsWith(e.id.toLowerCase());
+    const selfReferring =
+      linksToSelf || onlyNamesIt || spellings.some((s) => containsTerm(plain.uk, s) || containsTerm(plain.us, s));
     const short = wordCount(plain.uk) <= MAX_MEANING_WORDS && wordCount(plain.us) <= MAX_MEANING_WORDS;
     byId.set(e.id, {
       id: e.id,
@@ -127,9 +132,18 @@ export const capitalFirst = (s: string): string => (s ? s[0]!.toUpperCase() + s.
 /** The spellings a learner could see for this term, so a check works in either terminology. */
 export const spellings = (info: TermInfo): string[] => (info.us ? [info.term, info.us] : [info.term]);
 
-/** True when the meaning text of `holder` contains any spelling of `asked`. */
+const mentionCache = new Map<string, boolean>();
+
+/** True when the meaning of `holder` spells `asked` or links to its entry. Remembered: it is asked thousands of times. */
 export function meaningMentions(holder: TermInfo, asked: TermInfo): boolean {
-  return spellings(asked).some((s) => containsTerm(holder.plain.uk, s) || containsTerm(holder.plain.us, s));
+  const key = `${holder.id}|${asked.id}`;
+  let found = mentionCache.get(key);
+  if (found === undefined) {
+    const linked = [...holder.meaning.uk.matchAll(/\[\[([^\]|]+)/g)].some((m) => m[1]!.trim() === asked.id);
+    found = linked || spellings(asked).some((s) => containsTerm(holder.plain.uk, s) || containsTerm(holder.plain.us, s));
+    mentionCache.set(key, found);
+  }
+  return found;
 }
 
 /** Two entries that could not fairly be told apart from each other's meaning: listed pairs, or word for word the same. */

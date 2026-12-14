@@ -17,17 +17,6 @@ const linked = (info: TermInfo, t: Terminology): string => `[[${info.id}|${capit
 /** The meaning in quotes, without its closing full stop. */
 const quoted = (info: TermInfo, t: Terminology): string => `“${info.meaning[t].replace(/\.$/, '')}”`;
 
-const cache = new Map<string, TermInfo[]>();
-function askableCached(params: TermMeaningParams, direction: Direction): TermInfo[] {
-  const key = `${JSON.stringify(params)}|${direction}`;
-  let found = cache.get(key);
-  if (!found) {
-    found = askable(params, direction);
-    cache.set(key, found);
-  }
-  return found;
-}
-
 /**
  * Rng calls, in order:
  * 1. `mixed` only: pick the direction (from those that have a question to ask);
@@ -38,9 +27,9 @@ function askableCached(params: TermMeaningParams, direction: Direction): TermInf
  */
 export function generate(params: TermMeaningParams, rng: Rng, t: Terminology): GeneratedQuestion {
   const options = params.options ?? DEFAULT_OPTIONS;
-  const directions = directionsFor(params).filter((d) => askableCached(params, d).length > 0);
+  const directions = directionsFor(params).filter((d) => askable(params, d).length > 0);
   const direction = directions.length > 1 ? rng.pick(directions) : directions[0]!;
-  const correct = rng.pick(askableCached(params, direction));
+  const correct = rng.pick(askable(params, direction));
 
   const asked = resolveAsked(params);
   const buttonText = (info: TermInfo): string[] =>
@@ -51,6 +40,7 @@ export function generate(params: TermMeaningParams, rng: Rng, t: Terminology): G
   const wrongs: TermInfo[] = [];
   for (const tier of distractorTiers(asked, correct, direction)) {
     if (wrongs.length === options - 1) break;
+    if (tier.length === 0) continue;
     for (const candidate of rng.shuffle(tier)) {
       const texts = buttonText(candidate);
       if (texts.some((x) => used.has(x))) continue;

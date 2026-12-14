@@ -7,8 +7,21 @@ export type Direction = 'meaning' | 'term';
 export const DEFAULT_GRADES = ['1'] as const;
 export const DEFAULT_OPTIONS = 4;
 
+const keyOf = (params: TermMeaningParams): string => JSON.stringify(params);
+const askedCache = new Map<string, TermInfo[]>();
+
 /** Usable entries the params ask about, in glossary order. */
 export function resolveAsked(params: TermMeaningParams): TermInfo[] {
+  const key = keyOf(params);
+  let found = askedCache.get(key);
+  if (!found) {
+    found = computeAsked(params);
+    askedCache.set(key, found);
+  }
+  return found;
+}
+
+function computeAsked(params: TermMeaningParams): TermInfo[] {
   const { byId, ids } = termBank();
   const explicit = params.terms ? new Set(params.terms) : null;
   const grades = new Set<string>(params.grades ?? (explicit ? [] : DEFAULT_GRADES));
@@ -59,7 +72,18 @@ const countOf = (tiers: TermInfo[][]): number => tiers.reduce((n, t) => n + t.le
  * Entries that can make a question in this direction: they have enough wrong answers, and (for a term
  * question) a meaning short enough to sit in a prompt of 20 words in either terminology.
  */
+const askableCache = new Map<string, TermInfo[]>();
 export function askable(params: TermMeaningParams, direction: Direction): TermInfo[] {
+  const key = `${keyOf(params)}|${direction}`;
+  let found = askableCache.get(key);
+  if (!found) {
+    found = computeAskable(params, direction);
+    askableCache.set(key, found);
+  }
+  return found;
+}
+
+function computeAskable(params: TermMeaningParams, direction: Direction): TermInfo[] {
   const asked = resolveAsked(params);
   const options = params.options ?? DEFAULT_OPTIONS;
   return asked.filter((a) => {
