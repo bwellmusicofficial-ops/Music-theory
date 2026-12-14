@@ -1,0 +1,2077 @@
+{
+  "schemaVersion": 1,
+  "id": "g3-rhythm-06-simple-or-compound",
+  "title": "Simple or compound?",
+  "summary": "Work out any Grade 3 time signature from a bar, tell 3/8 from 6/8, and add bar lines.",
+  "usSummary": "Work out any Grade 3 time signature from a measure, tell 3/8 from 6/8, and add bar lines.",
+  "grade": "3",
+  "unit": "rhythm-6",
+  "order": 2,
+  "strand": "rhythm",
+  "skills": [
+    "rhythm.time.identify",
+    "rhythm.time.classify",
+    "rhythm.time.add-bar-lines"
+  ],
+  "prerequisites": [
+    "g3-rhythm-02-nine-eight-and-twelve-eight",
+    "g3-rhythm-04-grouping-in-compound-time"
+  ],
+  "estimatedMinutes": 7,
+  "newTerms": [],
+  "status": "draft",
+  "steps": {
+    "hook": {
+      "text": "Press play and count the big beats in each [[bar|bar]]. Now imagine the same 12 [[quaver|quavers]] with a [[bar-line|bar line]] after every 3. Would the music feel the same, or would the beats change?",
+      "exhibit": {
+        "kind": "passage",
+        "passage": {
+          "clef": "treble",
+          "key": {
+            "tonic": {
+              "letter": "C",
+              "accidental": 0
+            },
+            "mode": "major"
+          },
+          "time": {
+            "beats": 6,
+            "beatUnit": 8
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "tempo": 60
+      }
+    },
+    "explore": {
+      "instrument": "rhythm-pad",
+      "text": "Here are the same 12 [[quaver|quavers]], barred in threes. The click marks each beat. Tap every note and count the clicks in a [[bar|bar]]. Is that more clicks or fewer than in the 6/8 clip?",
+      "exhibit": {
+        "kind": "passage",
+        "passage": {
+          "clef": "treble",
+          "key": {
+            "tonic": {
+              "letter": "C",
+              "accidental": 0
+            },
+            "mode": "major"
+          },
+          "time": {
+            "beats": 3,
+            "beatUnit": 8
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "tempo": 88
+      },
+      "goal": "Tap all 12 notes, along with the click."
+    },
+    "name": {
+      "cards": [
+        {
+          "text": "Start by counting the [[bar|bar]] in [[quaver|quavers]]. 3 fill a bar of 3/8, 6 fill 6/8, 9 fill 9/8 and 12 fill 12/8. But 3/8 is [[simple-time|simple time]]: every quaver is a [[beat|beat]], so it has 3 beats. 6/8 is [[compound-time|compound time]]: 6 quavers make 2 big beats.",
+          "exhibit": {
+            "kind": "passage",
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 3,
+                "beatUnit": 8
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "tempo": 88
+          }
+        },
+        {
+          "text": "Some bars could be two time signatures. 6 [[quaver|quavers]] fit 6/8 and 3/4. Look at the [[beam|beams]]. Beamed in threes, they are 2 dotted [[crotchet|crotchet]] beats: 6/8. Beamed in twos, as here, they are 3 [[crotchet|crotchet]] beats: 3/4.",
+          "exhibit": {
+            "kind": "passage",
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 3,
+                "beatUnit": 4
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "tempo": 72
+          }
+        },
+        {
+          "text": "To add [[bar-line|bar lines]], count along from the start. A [[dotted-note|dotted]] [[crotchet|crotchet]] is worth 3 [[quaver|quavers]] and a [[crotchet|crotchet]] is worth 2. In 6/8, draw a bar line each time the count reaches 6. Here that is after the second note, and after the last.",
+          "exhibit": {
+            "kind": "passage",
+            "passage": {
+              "clef": "treble",
+              "key": {
+                "tonic": {
+                  "letter": "C",
+                  "accidental": 0
+                },
+                "mode": "major"
+              },
+              "time": {
+                "beats": 6,
+                "beatUnit": 8
+              },
+              "bars": [
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 1
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "events": [
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "E",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "G",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "quaver",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "C",
+                          "accidental": 0,
+                          "octave": 5
+                        }
+                      ],
+                      "duration": {
+                        "value": "crotchet",
+                        "dots": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "tempo": 56
+          }
+        }
+      ],
+      "alternative": {
+        "text": "Say the notes aloud and lean on some. ONE two three FOUR five six: two groups of three, so 6/8. ONE two THREE four FIVE six: three groups of two, so 3/4. Your voice, or your foot, can tell you which one it is.",
+        "exhibit": {
+          "kind": "passage",
+          "passage": {
+            "clef": "treble",
+            "key": {
+              "tonic": {
+                "letter": "C",
+                "accidental": 0
+              },
+              "mode": "major"
+            },
+            "time": {
+              "beats": 6,
+              "beatUnit": 8
+            },
+            "bars": [
+              {
+                "events": [
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "E",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "G",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "C",
+                        "accidental": 0,
+                        "octave": 5
+                      }
+                    ],
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "G",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "E",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "G",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "tempo": 56
+        }
+      }
+    },
+    "practice": {
+      "questions": [
+        {
+          "id": "p1-which-time-signature",
+          "type": "multiple-choice",
+          "skill": "rhythm.time.identify",
+          "prompt": "Which time signature fits this [[bar|bar]]?",
+          "hint": "Count the bar in [[quaver|quavers]]. A [[dotted-note|dotted]] [[crotchet|crotchet]] counts as 3.",
+          "source": "generated",
+          "generator": {
+            "id": "count-beats",
+            "params": {
+              "ask": "fits",
+              "showBar": true,
+              "times": [
+                {
+                  "beats": 3,
+                  "beatUnit": 8
+                },
+                {
+                  "beats": 6,
+                  "beatUnit": 8
+                },
+                {
+                  "beats": 9,
+                  "beatUnit": 8
+                }
+              ],
+              "values": [
+                {
+                  "value": "crotchet",
+                  "dots": 0
+                },
+                {
+                  "value": "quaver",
+                  "dots": 0
+                }
+              ],
+              "options": 3
+            }
+          }
+        },
+        {
+          "id": "p2-add-the-bar-lines",
+          "type": "place-bar-lines",
+          "skill": "rhythm.time.add-bar-lines",
+          "prompt": "Add the [[bar-line|bar lines]] to this 6/8 tune.",
+          "hint": "Count along. A [[dotted-note|dotted]] [[crotchet|crotchet]] counts as 3 [[quaver|quavers]], a [[crotchet|crotchet]] as 2. Each [[bar|bar]] holds 6.",
+          "source": "generated",
+          "generator": {
+            "id": "place-bar-lines",
+            "params": {
+              "time": {
+                "beats": 6,
+                "beatUnit": 8
+              },
+              "values": [
+                {
+                  "value": "crotchet",
+                  "dots": 1
+                },
+                {
+                  "value": "crotchet",
+                  "dots": 0
+                },
+                {
+                  "value": "quaver",
+                  "dots": 0
+                }
+              ],
+              "bars": 2
+            }
+          }
+        },
+        {
+          "id": "p3-match-the-bars",
+          "type": "match-up",
+          "skill": "rhythm.time.identify",
+          "prompt": "Match each [[bar|bar]] with its time signature.",
+          "hint": "Count the [[quaver|quavers]]. If there are 6, look at the [[beam|beams]]: in threes or in twos?",
+          "source": "authored",
+          "payload": {
+            "left": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 6,
+                      "beatUnit": 8
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "E",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "C",
+                                "accidental": 0,
+                                "octave": 5
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "E",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "hideTime": true
+                },
+                "match": "six-eight",
+                "reason": "6 [[quaver|quavers]] beamed in threes make 2 dotted [[crotchet|crotchet]] beats. That is 6/8, not 3/4."
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 3,
+                      "beatUnit": 4
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "E",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "C",
+                                "accidental": 0,
+                                "octave": 5
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "E",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "hideTime": true
+                },
+                "match": "three-four",
+                "reason": "6 [[quaver|quavers]] beamed in twos make 3 [[crotchet|crotchet]] beats. That is 3/4, not 6/8."
+              },
+              {
+                "id": "c",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 3,
+                      "beatUnit": 8
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "E",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "C",
+                                "accidental": 0,
+                                "octave": 5
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "hideTime": true
+                },
+                "match": "three-eight",
+                "reason": "This [[bar|bar]] holds only 3 [[quaver|quavers]], one beat each. That is 3/8, not 6/8."
+              },
+              {
+                "id": "d",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 9,
+                      "beatUnit": 8
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "E",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 1
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 1
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "C",
+                                "accidental": 0,
+                                "octave": 5
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 1
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "hideTime": true
+                },
+                "match": "nine-eight",
+                "reason": "3 dotted [[crotchet|crotchets]] are 9 [[quaver|quavers]] in all. That is 9/8."
+              }
+            ],
+            "right": [
+              {
+                "id": "three-eight",
+                "face": {
+                  "kind": "text",
+                  "text": "3/8"
+                }
+              },
+              {
+                "id": "three-four",
+                "face": {
+                  "kind": "text",
+                  "text": "3/4"
+                }
+              },
+              {
+                "id": "nine-eight",
+                "face": {
+                  "kind": "text",
+                  "text": "9/8"
+                }
+              },
+              {
+                "id": "six-eight",
+                "face": {
+                  "kind": "text",
+                  "text": "6/8"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "p4-spot-the-bar",
+          "type": "spot-mistake",
+          "skill": "rhythm.time.classify",
+          "prompt": "One of these 6/8 [[bar|bars]] does not hold 6 [[quaver|quavers]]. Tap it.",
+          "hint": "Add up each bar in quavers. A dotted [[crotchet|crotchet]] is 3, a [[crotchet|crotchet]] is 2.",
+          "source": "generated",
+          "generator": {
+            "id": "spot-the-bar",
+            "params": {
+              "time": {
+                "beats": 6,
+                "beatUnit": 8
+              },
+              "values": [
+                {
+                  "value": "crotchet",
+                  "dots": 1
+                },
+                {
+                  "value": "crotchet",
+                  "dots": 0
+                },
+                {
+                  "value": "quaver",
+                  "dots": 0
+                }
+              ],
+              "bars": 3
+            }
+          }
+        },
+        {
+          "id": "p5-what-kind-of-time",
+          "type": "multiple-choice",
+          "skill": "rhythm.time.classify",
+          "prompt": "What kind of time is this time signature?",
+          "hint": "Does each beat split in 2 or in 3? Then count the beats: 2, 3 or 4.",
+          "source": "generated",
+          "generator": {
+            "id": "count-beats",
+            "params": {
+              "ask": "metre",
+              "times": [
+                {
+                  "beats": 3,
+                  "beatUnit": 8
+                },
+                {
+                  "beats": 6,
+                  "beatUnit": 8
+                },
+                {
+                  "beats": 9,
+                  "beatUnit": 8
+                },
+                {
+                  "beats": 12,
+                  "beatUnit": 8
+                },
+                {
+                  "beats": 3,
+                  "beatUnit": 4
+                }
+              ],
+              "options": 3
+            }
+          }
+        }
+      ]
+    },
+    "challenge": {
+      "seconds": 90,
+      "count": 7,
+      "passMark": 0.8,
+      "questions": [
+        {
+          "id": "c1-which-time-signature",
+          "type": "multiple-choice",
+          "skill": "rhythm.time.identify",
+          "prompt": "Which time signature fits this [[bar|bar]]?",
+          "hint": "Count the bar in [[quaver|quavers]]. A [[dotted-note|dotted]] [[crotchet|crotchet]] counts as 3.",
+          "source": "generated",
+          "generator": {
+            "id": "count-beats",
+            "params": {
+              "ask": "fits",
+              "showBar": true,
+              "times": [
+                {
+                  "beats": 3,
+                  "beatUnit": 8
+                },
+                {
+                  "beats": 6,
+                  "beatUnit": 8
+                },
+                {
+                  "beats": 12,
+                  "beatUnit": 8
+                }
+              ],
+              "values": [
+                {
+                  "value": "crotchet",
+                  "dots": 0
+                },
+                {
+                  "value": "quaver",
+                  "dots": 0
+                }
+              ],
+              "options": 3
+            }
+          }
+        },
+        {
+          "id": "c2-simple-or-compound-bar",
+          "type": "multiple-choice",
+          "skill": "rhythm.time.identify",
+          "prompt": "Which time signature fits this [[bar|bar]]?",
+          "hint": "Count the bar in [[quaver|quavers]], then look at the [[beam|beams]].",
+          "source": "generated",
+          "generator": {
+            "id": "count-beats",
+            "params": {
+              "ask": "fits",
+              "showBar": true,
+              "times": [
+                {
+                  "beats": 2,
+                  "beatUnit": 4
+                },
+                {
+                  "beats": 9,
+                  "beatUnit": 8
+                },
+                {
+                  "beats": 3,
+                  "beatUnit": 8
+                }
+              ],
+              "values": [
+                {
+                  "value": "crotchet",
+                  "dots": 0
+                },
+                {
+                  "value": "quaver",
+                  "dots": 0
+                }
+              ],
+              "options": 3
+            }
+          }
+        },
+        {
+          "id": "c3-what-kind-of-time",
+          "type": "multiple-choice",
+          "skill": "rhythm.time.classify",
+          "prompt": "What kind of time is this time signature?",
+          "hint": "Does each beat split in 2 or in 3? Then count the beats.",
+          "source": "generated",
+          "generator": {
+            "id": "count-beats",
+            "params": {
+              "ask": "metre",
+              "times": [
+                {
+                  "beats": 6,
+                  "beatUnit": 8
+                },
+                {
+                  "beats": 9,
+                  "beatUnit": 8
+                },
+                {
+                  "beats": 12,
+                  "beatUnit": 8
+                },
+                {
+                  "beats": 3,
+                  "beatUnit": 8
+                },
+                {
+                  "beats": 3,
+                  "beatUnit": 4
+                },
+                {
+                  "beats": 4,
+                  "beatUnit": 4
+                }
+              ],
+              "options": 4
+            }
+          }
+        },
+        {
+          "id": "c4-bar-lines-nine-eight",
+          "type": "place-bar-lines",
+          "skill": "rhythm.time.add-bar-lines",
+          "prompt": "Add the [[bar-line|bar lines]] to this 9/8 tune.",
+          "hint": "Each [[bar|bar]] holds 9 [[quaver|quavers]]. A [[dotted-note|dotted]] [[crotchet|crotchet]] counts as 3.",
+          "source": "generated",
+          "generator": {
+            "id": "place-bar-lines",
+            "params": {
+              "time": {
+                "beats": 9,
+                "beatUnit": 8
+              },
+              "values": [
+                {
+                  "value": "crotchet",
+                  "dots": 1
+                },
+                {
+                  "value": "crotchet",
+                  "dots": 0
+                },
+                {
+                  "value": "quaver",
+                  "dots": 0
+                }
+              ],
+              "bars": 2
+            }
+          }
+        },
+        {
+          "id": "c5-bar-lines-three-eight",
+          "type": "place-bar-lines",
+          "skill": "rhythm.time.add-bar-lines",
+          "prompt": "Add the [[bar-line|bar lines]] to this 3/8 tune.",
+          "hint": "Each [[bar|bar]] holds 3 [[quaver|quavers]]. A [[crotchet|crotchet]] counts as 2.",
+          "source": "generated",
+          "generator": {
+            "id": "place-bar-lines",
+            "params": {
+              "time": {
+                "beats": 3,
+                "beatUnit": 8
+              },
+              "values": [
+                {
+                  "value": "crotchet",
+                  "dots": 0
+                },
+                {
+                  "value": "quaver",
+                  "dots": 0
+                }
+              ],
+              "bars": 3
+            }
+          }
+        },
+        {
+          "id": "c6-spot-in-twelve-eight",
+          "type": "spot-mistake",
+          "skill": "rhythm.time.classify",
+          "prompt": "One of these 12/8 [[bar|bars]] does not hold 12 [[quaver|quavers]]. Tap it.",
+          "hint": "Add up each bar in quavers. A dotted [[crotchet|crotchet]] is 3, a [[crotchet|crotchet]] is 2.",
+          "source": "generated",
+          "generator": {
+            "id": "spot-the-bar",
+            "params": {
+              "time": {
+                "beats": 12,
+                "beatUnit": 8
+              },
+              "values": [
+                {
+                  "value": "crotchet",
+                  "dots": 1
+                },
+                {
+                  "value": "crotchet",
+                  "dots": 0
+                },
+                {
+                  "value": "quaver",
+                  "dots": 0
+                }
+              ],
+              "bars": 3
+            }
+          }
+        },
+        {
+          "id": "c7-spot-in-three-eight",
+          "type": "spot-mistake",
+          "skill": "rhythm.time.classify",
+          "prompt": "One of these 3/8 [[bar|bars]] does not hold 3 [[quaver|quavers]]. Tap it.",
+          "hint": "Add up each bar in quavers. A [[crotchet|crotchet]] is 2.",
+          "source": "generated",
+          "generator": {
+            "id": "spot-the-bar",
+            "params": {
+              "time": {
+                "beats": 3,
+                "beatUnit": 8
+              },
+              "values": [
+                {
+                  "value": "crotchet",
+                  "dots": 0
+                },
+                {
+                  "value": "quaver",
+                  "dots": 0
+                }
+              ],
+              "bars": 3
+            }
+          }
+        },
+        {
+          "id": "c8-match-the-bars",
+          "type": "match-up",
+          "skill": "rhythm.time.identify",
+          "prompt": "Match each [[bar|bar]] with its time signature.",
+          "hint": "Count the [[quaver|quavers]], then look at the [[beam|beams]].",
+          "source": "authored",
+          "payload": {
+            "left": [
+              {
+                "id": "a",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 12,
+                      "beatUnit": 8
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "E",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 1
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 1
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "C",
+                                "accidental": 0,
+                                "octave": 5
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 1
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 1
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "hideTime": true
+                },
+                "match": "twelve-eight",
+                "reason": "4 dotted [[crotchet|crotchets]] are 12 [[quaver|quavers]] in all. That is 12/8."
+              },
+              {
+                "id": "b",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 6,
+                      "beatUnit": 8
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "C",
+                                "accidental": 0,
+                                "octave": 5
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 1
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "E",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "hideTime": true
+                },
+                "match": "six-eight",
+                "reason": "This [[bar|bar]] holds 6 [[quaver|quavers]], in 2 big beats. That is 6/8."
+              },
+              {
+                "id": "c",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 3,
+                      "beatUnit": 4
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "C",
+                                "accidental": 0,
+                                "octave": 5
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "E",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "hideTime": true
+                },
+                "match": "three-four",
+                "reason": "This [[bar|bar]] holds 3 [[crotchet|crotchet]] beats, with [[beam|beams]] in twos. That is 3/4."
+              },
+              {
+                "id": "d",
+                "face": {
+                  "kind": "passage",
+                  "passage": {
+                    "clef": "treble",
+                    "key": {
+                      "tonic": {
+                        "letter": "C",
+                        "accidental": 0
+                      },
+                      "mode": "major"
+                    },
+                    "time": {
+                      "beats": 3,
+                      "beatUnit": 8
+                    },
+                    "bars": [
+                      {
+                        "events": [
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "C",
+                                "accidental": 0,
+                                "octave": 5
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "G",
+                                "accidental": 0,
+                                "octave": 4
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "hideTime": true
+                },
+                "match": "three-eight",
+                "reason": "This [[bar|bar]] holds only 3 [[quaver|quavers]]. That is 3/8."
+              }
+            ],
+            "right": [
+              {
+                "id": "three-four",
+                "face": {
+                  "kind": "text",
+                  "text": "3/4"
+                }
+              },
+              {
+                "id": "three-eight",
+                "face": {
+                  "kind": "text",
+                  "text": "3/8"
+                }
+              },
+              {
+                "id": "six-eight",
+                "face": {
+                  "kind": "text",
+                  "text": "6/8"
+                }
+              },
+              {
+                "id": "twelve-eight",
+                "face": {
+                  "kind": "text",
+                  "text": "12/8"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "recap": {
+      "points": [
+        "Count the [[bar|bar]] in [[quaver|quavers]]: 3 fill 3/8, 6 fill 6/8, 9 fill 9/8 and 12 fill 12/8. 3/8 is simple time with 3 quaver beats. 6/8, 9/8 and 12/8 are compound time.",
+        "6 [[quaver|quavers]] can be 6/8 or 3/4. Beamed in threes they are 2 dotted [[crotchet|crotchet]] beats: 6/8. Beamed in twos they are 3 [[crotchet|crotchet]] beats: 3/4.",
+        "To add [[bar-line|bar lines]], count along and draw one each time the count reaches the top number. A dotted [[crotchet|crotchet]] counts 3 [[quaver|quavers]] in compound time."
+      ],
+      "exhibit": {
+        "kind": "passage",
+        "passage": {
+          "clef": "treble",
+          "key": {
+            "tonic": {
+              "letter": "C",
+              "accidental": 0
+            },
+            "mode": "major"
+          },
+          "time": {
+            "beats": 6,
+            "beatUnit": 8
+          },
+          "bars": [
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 1
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 1
+                  }
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "E",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "G",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "C",
+                      "accidental": 0,
+                      "octave": 5
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
+                    "dots": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "tempo": 56
+      }
+    }
+  }
+}
