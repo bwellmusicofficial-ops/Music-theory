@@ -280,6 +280,9 @@ function mergeTotals(a: Totals, b: Totals): Totals {
     streakDays: streak.streakDays,
     streakLastDay: streak.streakLastDay,
     bestStreakDays: Math.max(a.bestStreakDays, b.bestStreakDays, streak.streakDays),
+    ...(streak.freezeWeek !== undefined || streak.freezeUsed !== undefined
+      ? { freezeWeek: streak.freezeWeek ?? null, freezeUsed: streak.freezeUsed ?? 0 }
+      : {}),
     goalWeeksMet: Math.max(a.goalWeeksMet, b.goalWeeksMet),
     goalRunWeeks: goalRun.goalRunWeeks,
     goalLastWeek: goalRun.goalLastWeek,

@@ -88,6 +88,12 @@ export interface Totals {
   streakDays: number;
   streakLastDay: number | null;
   bestStreakDays: number;
+  /**
+   * The week whose free rest days are being used, and how many are used (additive, optional: absent in older
+   * checkpoints and read as "none used"). Lets a streak carry across a checkpoint exactly.
+   */
+  freezeWeek?: number | null;
+  freezeUsed?: number;
   /** Weeks the weekly goal was met, in total / in a row, and the local week index of the last one. */
   goalWeeksMet: number;
   goalRunWeeks: number;
