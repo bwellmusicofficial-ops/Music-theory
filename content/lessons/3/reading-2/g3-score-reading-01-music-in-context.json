@@ -161,52 +161,6 @@
                   "kind": "note",
                   "pitches": [
                     {
-                      "letter": "A",
-                      "accidental": -1,
-                      "octave": 4
-                    }
-                  ],
-                  "duration": {
-                    "value": "crotchet",
-                    "dots": 1
-                  }
-                },
-                {
-                  "kind": "note",
-                  "pitches": [
-                    {
-                      "letter": "B",
-                      "accidental": 0,
-                      "octave": 4
-                    }
-                  ],
-                  "duration": {
-                    "value": "crotchet",
-                    "dots": 0
-                  }
-                },
-                {
-                  "kind": "note",
-                  "pitches": [
-                    {
-                      "letter": "C",
-                      "accidental": 0,
-                      "octave": 5
-                    }
-                  ],
-                  "duration": {
-                    "value": "quaver",
-                    "dots": 0
-                  }
-                }
-              ]
-            },
-            {
-              "events": [
-                {
-                  "kind": "note",
-                  "pitches": [
-                    {
                       "letter": "D",
                       "accidental": 0,
                       "octave": 5
@@ -420,60 +374,14 @@
                   "kind": "note",
                   "pitches": [
                     {
-                      "letter": "C",
-                      "accidental": 0,
-                      "octave": 5
-                    }
-                  ],
-                  "duration": {
-                    "value": "quaver",
-                    "dots": 0
-                  }
-                }
-              ]
-            },
-            {
-              "events": [
-                {
-                  "kind": "note",
-                  "pitches": [
-                    {
                       "letter": "B",
                       "accidental": 0,
                       "octave": 4
                     }
                   ],
                   "duration": {
-                    "value": "crotchet",
-                    "dots": 0
-                  }
-                },
-                {
-                  "kind": "note",
-                  "pitches": [
-                    {
-                      "letter": "C",
-                      "accidental": 0,
-                      "octave": 5
-                    }
-                  ],
-                  "duration": {
                     "value": "quaver",
                     "dots": 0
-                  }
-                },
-                {
-                  "kind": "note",
-                  "pitches": [
-                    {
-                      "letter": "D",
-                      "accidental": 0,
-                      "octave": 5
-                    }
-                  ],
-                  "duration": {
-                    "value": "crotchet",
-                    "dots": 1
                   }
                 }
               ]
@@ -499,12 +407,7 @@
           ],
           "expression": {
             "tempo": {
-              "text": "Andantino",
-              "bpm": 50,
-              "beat": {
-                "value": "crotchet",
-                "dots": 1
-              }
+              "text": "Andantino"
             },
             "dynamics": [
               {
@@ -516,14 +419,14 @@
               },
               {
                 "at": {
-                  "bar": 6,
+                  "bar": 5,
                   "event": 0
                 },
                 "level": "f"
               },
               {
                 "at": {
-                  "bar": 9,
+                  "bar": 7,
                   "event": 0
                 },
                 "level": "p"
@@ -532,7 +435,7 @@
             "dynamicAccents": [
               {
                 "at": {
-                  "bar": 7,
+                  "bar": 6,
                   "event": 0
                 },
                 "kind": "sf"
@@ -541,22 +444,22 @@
             "hairpins": [
               {
                 "from": {
-                  "bar": 4,
+                  "bar": 3,
                   "event": 0
                 },
                 "to": {
-                  "bar": 5,
+                  "bar": 4,
                   "event": 3
                 },
                 "kind": "cresc"
               },
               {
                 "from": {
-                  "bar": 8,
-                  "event": 0
+                  "bar": 6,
+                  "event": 1
                 },
                 "to": {
-                  "bar": 8,
+                  "bar": 6,
                   "event": 2
                 },
                 "kind": "dim"
@@ -577,11 +480,11 @@
             "ottava": [
               {
                 "from": {
-                  "bar": 5,
+                  "bar": 4,
                   "event": 0
                 },
                 "to": {
-                  "bar": 6,
+                  "bar": 5,
                   "event": 2
                 },
                 "kind": "8va"
@@ -589,15 +492,15 @@
             ],
             "voltas": [
               {
-                "fromBar": 3,
-                "toBar": 3,
+                "fromBar": 2,
+                "toBar": 2,
                 "endings": [
                   1
                 ]
               },
               {
-                "fromBar": 4,
-                "toBar": 4,
+                "fromBar": 3,
+                "toBar": 3,
                 "endings": [
                   2
                 ],
@@ -607,8 +510,8 @@
             "tempoChanges": [
               {
                 "at": {
-                  "bar": 8,
-                  "event": 0
+                  "bar": 6,
+                  "event": 1
                 },
                 "kind": "riten"
               }
@@ -759,52 +662,6 @@
                   "kind": "note",
                   "pitches": [
                     {
-                      "letter": "A",
-                      "accidental": -1,
-                      "octave": 4
-                    }
-                  ],
-                  "duration": {
-                    "value": "crotchet",
-                    "dots": 1
-                  }
-                },
-                {
-                  "kind": "note",
-                  "pitches": [
-                    {
-                      "letter": "B",
-                      "accidental": 0,
-                      "octave": 4
-                    }
-                  ],
-                  "duration": {
-                    "value": "crotchet",
-                    "dots": 0
-                  }
-                },
-                {
-                  "kind": "note",
-                  "pitches": [
-                    {
-                      "letter": "C",
-                      "accidental": 0,
-                      "octave": 5
-                    }
-                  ],
-                  "duration": {
-                    "value": "quaver",
-                    "dots": 0
-                  }
-                }
-              ]
-            },
-            {
-              "events": [
-                {
-                  "kind": "note",
-                  "pitches": [
-                    {
                       "letter": "D",
                       "accidental": 0,
                       "octave": 5
@@ -1018,60 +875,14 @@
                   "kind": "note",
                   "pitches": [
                     {
-                      "letter": "C",
-                      "accidental": 0,
-                      "octave": 5
-                    }
-                  ],
-                  "duration": {
-                    "value": "quaver",
-                    "dots": 0
-                  }
-                }
-              ]
-            },
-            {
-              "events": [
-                {
-                  "kind": "note",
-                  "pitches": [
-                    {
                       "letter": "B",
                       "accidental": 0,
                       "octave": 4
                     }
                   ],
                   "duration": {
-                    "value": "crotchet",
-                    "dots": 0
-                  }
-                },
-                {
-                  "kind": "note",
-                  "pitches": [
-                    {
-                      "letter": "C",
-                      "accidental": 0,
-                      "octave": 5
-                    }
-                  ],
-                  "duration": {
                     "value": "quaver",
                     "dots": 0
-                  }
-                },
-                {
-                  "kind": "note",
-                  "pitches": [
-                    {
-                      "letter": "D",
-                      "accidental": 0,
-                      "octave": 5
-                    }
-                  ],
-                  "duration": {
-                    "value": "crotchet",
-                    "dots": 1
                   }
                 }
               ]
@@ -1097,12 +908,7 @@
           ],
           "expression": {
             "tempo": {
-              "text": "Andantino",
-              "bpm": 50,
-              "beat": {
-                "value": "crotchet",
-                "dots": 1
-              }
+              "text": "Andantino"
             },
             "dynamics": [
               {
@@ -1114,14 +920,14 @@
               },
               {
                 "at": {
-                  "bar": 6,
+                  "bar": 5,
                   "event": 0
                 },
                 "level": "f"
               },
               {
                 "at": {
-                  "bar": 9,
+                  "bar": 7,
                   "event": 0
                 },
                 "level": "p"
@@ -1130,7 +936,7 @@
             "dynamicAccents": [
               {
                 "at": {
-                  "bar": 7,
+                  "bar": 6,
                   "event": 0
                 },
                 "kind": "sf"
@@ -1139,22 +945,22 @@
             "hairpins": [
               {
                 "from": {
-                  "bar": 4,
+                  "bar": 3,
                   "event": 0
                 },
                 "to": {
-                  "bar": 5,
+                  "bar": 4,
                   "event": 3
                 },
                 "kind": "cresc"
               },
               {
                 "from": {
-                  "bar": 8,
-                  "event": 0
+                  "bar": 6,
+                  "event": 1
                 },
                 "to": {
-                  "bar": 8,
+                  "bar": 6,
                   "event": 2
                 },
                 "kind": "dim"
@@ -1175,11 +981,11 @@
             "ottava": [
               {
                 "from": {
-                  "bar": 5,
+                  "bar": 4,
                   "event": 0
                 },
                 "to": {
-                  "bar": 6,
+                  "bar": 5,
                   "event": 2
                 },
                 "kind": "8va"
@@ -1187,15 +993,15 @@
             ],
             "voltas": [
               {
-                "fromBar": 3,
-                "toBar": 3,
+                "fromBar": 2,
+                "toBar": 2,
                 "endings": [
                   1
                 ]
               },
               {
-                "fromBar": 4,
-                "toBar": 4,
+                "fromBar": 3,
+                "toBar": 3,
                 "endings": [
                   2
                 ],
@@ -1205,8 +1011,8 @@
             "tempoChanges": [
               {
                 "at": {
-                  "bar": 8,
-                  "event": 0
+                  "bar": 6,
+                  "event": 1
                 },
                 "kind": "riten"
               }
@@ -1355,12 +1161,7 @@
               ],
               "expression": {
                 "tempo": {
-                  "text": "Andantino",
-                  "bpm": 50,
-                  "beat": {
-                    "value": "crotchet",
-                    "dots": 1
-                  }
+                  "text": "Andantino"
                 },
                 "dynamics": [
                   {
@@ -1699,9 +1500,9 @@
                       "kind": "note",
                       "pitches": [
                         {
-                          "letter": "C",
+                          "letter": "B",
                           "accidental": 0,
-                          "octave": 5
+                          "octave": 4
                         }
                       ],
                       "duration": {
@@ -1722,6 +1523,19 @@
                     "level": "f"
                   }
                 ],
+                "hairpins": [
+                  {
+                    "from": {
+                      "bar": 2,
+                      "event": 1
+                    },
+                    "to": {
+                      "bar": 2,
+                      "event": 2
+                    },
+                    "kind": "dim"
+                  }
+                ],
                 "dynamicAccents": [
                   {
                     "at": {
@@ -1729,6 +1543,15 @@
                       "event": 0
                     },
                     "kind": "sf"
+                  }
+                ],
+                "tempoChanges": [
+                  {
+                    "at": {
+                      "bar": 2,
+                      "event": 1
+                    },
+                    "kind": "riten"
                   }
                 ],
                 "ottava": [
@@ -1751,7 +1574,7 @@
         }
       ],
       "alternative": {
-        "text": "Read it in the order you would play it. Play [[bar|bars]] 1 to 4, go back to the start, play [[bar|bars]] 1 to 3, skip [[bar|bar]] 4 and play [[bar|bar]] 5, then carry on to the end. The sign you want is always somewhere on that route.",
+        "text": "Read it in the order you would play it. Play [[bar|bars]] 1 to 3, go back to the start, play [[bar|bars]] 1 and 2, skip [[bar|bar]] 3 and play [[bar|bar]] 4, then carry on to the end. The sign you want is always somewhere on that route.",
         "exhibit": {
           "kind": "passage",
           "passage": {
@@ -1812,7 +1635,8 @@
                       "dots": 0
                     }
                   }
-                ]
+                ],
+                "repeatStart": true
               },
               {
                 "events": [
@@ -1889,69 +1713,130 @@
                     "kind": "note",
                     "pitches": [
                       {
+                        "letter": "D",
+                        "accidental": 0,
+                        "octave": 5
+                      }
+                    ],
+                    "duration": {
+                      "value": "crotchet",
+                      "dots": 1
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "B",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "crotchet",
+                      "dots": 1
+                    }
+                  }
+                ],
+                "endBarline": "repeat-end"
+              },
+              {
+                "events": [
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "D",
+                        "accidental": 0,
+                        "octave": 5
+                      }
+                    ],
+                    "duration": {
+                      "value": "crotchet",
+                      "dots": 0
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "B",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "C",
+                        "accidental": 0,
+                        "octave": 5
+                      }
+                    ],
+                    "duration": {
+                      "value": "crotchet",
+                      "dots": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "events": [
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "E",
+                        "accidental": -1,
+                        "octave": 5
+                      }
+                    ],
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "F",
+                        "accidental": 0,
+                        "octave": 5
+                      }
+                    ],
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "G",
+                        "accidental": 0,
+                        "octave": 5
+                      }
+                    ],
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
                         "letter": "A",
                         "accidental": -1,
-                        "octave": 4
-                      }
-                    ],
-                    "duration": {
-                      "value": "crotchet",
-                      "dots": 1
-                    }
-                  },
-                  {
-                    "kind": "note",
-                    "pitches": [
-                      {
-                        "letter": "B",
-                        "accidental": 0,
-                        "octave": 4
-                      }
-                    ],
-                    "duration": {
-                      "value": "crotchet",
-                      "dots": 0
-                    }
-                  },
-                  {
-                    "kind": "note",
-                    "pitches": [
-                      {
-                        "letter": "C",
-                        "accidental": 0,
                         "octave": 5
-                      }
-                    ],
-                    "duration": {
-                      "value": "quaver",
-                      "dots": 0
-                    }
-                  }
-                ]
-              },
-              {
-                "events": [
-                  {
-                    "kind": "note",
-                    "pitches": [
-                      {
-                        "letter": "D",
-                        "accidental": 0,
-                        "octave": 5
-                      }
-                    ],
-                    "duration": {
-                      "value": "crotchet",
-                      "dots": 1
-                    }
-                  },
-                  {
-                    "kind": "note",
-                    "pitches": [
-                      {
-                        "letter": "B",
-                        "accidental": 0,
-                        "octave": 4
                       }
                     ],
                     "duration": {
@@ -1967,6 +1852,66 @@
                     "kind": "note",
                     "pitches": [
                       {
+                        "letter": "B",
+                        "accidental": -1,
+                        "octave": 5
+                      }
+                    ],
+                    "duration": {
+                      "value": "crotchet",
+                      "dots": 0
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "A",
+                        "accidental": -1,
+                        "octave": 5
+                      }
+                    ],
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "G",
+                        "accidental": 0,
+                        "octave": 5
+                      }
+                    ],
+                    "duration": {
+                      "value": "crotchet",
+                      "dots": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "events": [
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "E",
+                        "accidental": -1,
+                        "octave": 5
+                      }
+                    ],
+                    "duration": {
+                      "value": "crotchet",
+                      "dots": 1
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
                         "letter": "D",
                         "accidental": 0,
                         "octave": 5
@@ -1990,7 +1935,11 @@
                       "value": "quaver",
                       "dots": 0
                     }
-                  },
+                  }
+                ]
+              },
+              {
+                "events": [
                   {
                     "kind": "note",
                     "pitches": [
@@ -2001,7 +1950,7 @@
                       }
                     ],
                     "duration": {
-                      "value": "crotchet",
+                      "value": "minim",
                       "dots": 1
                     }
                   }
@@ -2010,12 +1959,7 @@
             ],
             "expression": {
               "tempo": {
-                "text": "Andantino",
-                "bpm": 50,
-                "beat": {
-                  "value": "crotchet",
-                  "dots": 1
-                }
+                "text": "Andantino"
               },
               "dynamics": [
                 {
@@ -2024,6 +1968,53 @@
                     "event": 0
                   },
                   "level": "p"
+                },
+                {
+                  "at": {
+                    "bar": 5,
+                    "event": 0
+                  },
+                  "level": "f"
+                },
+                {
+                  "at": {
+                    "bar": 7,
+                    "event": 0
+                  },
+                  "level": "p"
+                }
+              ],
+              "dynamicAccents": [
+                {
+                  "at": {
+                    "bar": 6,
+                    "event": 0
+                  },
+                  "kind": "sf"
+                }
+              ],
+              "hairpins": [
+                {
+                  "from": {
+                    "bar": 3,
+                    "event": 0
+                  },
+                  "to": {
+                    "bar": 4,
+                    "event": 3
+                  },
+                  "kind": "cresc"
+                },
+                {
+                  "from": {
+                    "bar": 6,
+                    "event": 1
+                  },
+                  "to": {
+                    "bar": 6,
+                    "event": 2
+                  },
+                  "kind": "dim"
                 }
               ],
               "slurs": [
@@ -2036,6 +2027,45 @@
                     "bar": 1,
                     "event": 2
                   }
+                }
+              ],
+              "ottava": [
+                {
+                  "from": {
+                    "bar": 4,
+                    "event": 0
+                  },
+                  "to": {
+                    "bar": 5,
+                    "event": 2
+                  },
+                  "kind": "8va"
+                }
+              ],
+              "voltas": [
+                {
+                  "fromBar": 2,
+                  "toBar": 2,
+                  "endings": [
+                    1
+                  ]
+                },
+                {
+                  "fromBar": 3,
+                  "toBar": 3,
+                  "endings": [
+                    2
+                  ],
+                  "open": true
+                }
+              ],
+              "tempoChanges": [
+                {
+                  "at": {
+                    "bar": 6,
+                    "event": 1
+                  },
+                  "kind": "riten"
                 }
               ]
             }
@@ -2190,52 +2220,6 @@
                       "kind": "note",
                       "pitches": [
                         {
-                          "letter": "A",
-                          "accidental": -1,
-                          "octave": 4
-                        }
-                      ],
-                      "duration": {
-                        "value": "crotchet",
-                        "dots": 1
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "B",
-                          "accidental": 0,
-                          "octave": 4
-                        }
-                      ],
-                      "duration": {
-                        "value": "crotchet",
-                        "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "C",
-                          "accidental": 0,
-                          "octave": 5
-                        }
-                      ],
-                      "duration": {
-                        "value": "quaver",
-                        "dots": 0
-                      }
-                    }
-                  ]
-                },
-                {
-                  "events": [
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
                           "letter": "D",
                           "accidental": 0,
                           "octave": 5
@@ -2449,60 +2433,14 @@
                       "kind": "note",
                       "pitches": [
                         {
-                          "letter": "C",
-                          "accidental": 0,
-                          "octave": 5
-                        }
-                      ],
-                      "duration": {
-                        "value": "quaver",
-                        "dots": 0
-                      }
-                    }
-                  ]
-                },
-                {
-                  "events": [
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
                           "letter": "B",
                           "accidental": 0,
                           "octave": 4
                         }
                       ],
                       "duration": {
-                        "value": "crotchet",
-                        "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "C",
-                          "accidental": 0,
-                          "octave": 5
-                        }
-                      ],
-                      "duration": {
                         "value": "quaver",
                         "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "D",
-                          "accidental": 0,
-                          "octave": 5
-                        }
-                      ],
-                      "duration": {
-                        "value": "crotchet",
-                        "dots": 1
                       }
                     }
                   ]
@@ -2528,12 +2466,7 @@
               ],
               "expression": {
                 "tempo": {
-                  "text": "Andantino",
-                  "bpm": 50,
-                  "beat": {
-                    "value": "crotchet",
-                    "dots": 1
-                  }
+                  "text": "Andantino"
                 },
                 "dynamics": [
                   {
@@ -2545,14 +2478,14 @@
                   },
                   {
                     "at": {
-                      "bar": 6,
+                      "bar": 5,
                       "event": 0
                     },
                     "level": "f"
                   },
                   {
                     "at": {
-                      "bar": 9,
+                      "bar": 7,
                       "event": 0
                     },
                     "level": "p"
@@ -2561,7 +2494,7 @@
                 "dynamicAccents": [
                   {
                     "at": {
-                      "bar": 7,
+                      "bar": 6,
                       "event": 0
                     },
                     "kind": "sf"
@@ -2570,22 +2503,22 @@
                 "hairpins": [
                   {
                     "from": {
-                      "bar": 4,
+                      "bar": 3,
                       "event": 0
                     },
                     "to": {
-                      "bar": 5,
+                      "bar": 4,
                       "event": 3
                     },
                     "kind": "cresc"
                   },
                   {
                     "from": {
-                      "bar": 8,
-                      "event": 0
+                      "bar": 6,
+                      "event": 1
                     },
                     "to": {
-                      "bar": 8,
+                      "bar": 6,
                       "event": 2
                     },
                     "kind": "dim"
@@ -2606,11 +2539,11 @@
                 "ottava": [
                   {
                     "from": {
-                      "bar": 5,
+                      "bar": 4,
                       "event": 0
                     },
                     "to": {
-                      "bar": 6,
+                      "bar": 5,
                       "event": 2
                     },
                     "kind": "8va"
@@ -2618,15 +2551,15 @@
                 ],
                 "voltas": [
                   {
-                    "fromBar": 3,
-                    "toBar": 3,
+                    "fromBar": 2,
+                    "toBar": 2,
                     "endings": [
                       1
                     ]
                   },
                   {
-                    "fromBar": 4,
-                    "toBar": 4,
+                    "fromBar": 3,
+                    "toBar": 3,
                     "endings": [
                       2
                     ],
@@ -2636,8 +2569,8 @@
                 "tempoChanges": [
                   {
                     "at": {
-                      "bar": 8,
-                      "event": 0
+                      "bar": 6,
+                      "event": 1
                     },
                     "kind": "riten"
                   }
@@ -2647,7 +2580,7 @@
             "select": "event",
             "targets": [
               {
-                "bar": 7,
+                "bar": 6,
                 "event": 0
               }
             ],
@@ -2796,12 +2729,7 @@
                 ],
                 "expression": {
                   "tempo": {
-                    "text": "Andantino",
-                    "bpm": 50,
-                    "beat": {
-                      "value": "crotchet",
-                      "dots": 1
-                    }
+                    "text": "Andantino"
                   },
                   "dynamics": [
                     {
@@ -2907,6 +2835,34 @@
                   "tonic": {
                     "letter": "A",
                     "accidental": -1
+                  },
+                  "mode": "major"
+                },
+                {
+                  "tonic": {
+                    "letter": "C",
+                    "accidental": 1
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "major"
+                },
+                {
+                  "tonic": {
+                    "letter": "F",
+                    "accidental": 1
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
                   },
                   "mode": "major"
                 }
@@ -3058,52 +3014,6 @@
                       "kind": "note",
                       "pitches": [
                         {
-                          "letter": "A",
-                          "accidental": -1,
-                          "octave": 4
-                        }
-                      ],
-                      "duration": {
-                        "value": "crotchet",
-                        "dots": 1
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "B",
-                          "accidental": 0,
-                          "octave": 4
-                        }
-                      ],
-                      "duration": {
-                        "value": "crotchet",
-                        "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "C",
-                          "accidental": 0,
-                          "octave": 5
-                        }
-                      ],
-                      "duration": {
-                        "value": "quaver",
-                        "dots": 0
-                      }
-                    }
-                  ]
-                },
-                {
-                  "events": [
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
                           "letter": "D",
                           "accidental": 0,
                           "octave": 5
@@ -3317,60 +3227,14 @@
                       "kind": "note",
                       "pitches": [
                         {
-                          "letter": "C",
-                          "accidental": 0,
-                          "octave": 5
-                        }
-                      ],
-                      "duration": {
-                        "value": "quaver",
-                        "dots": 0
-                      }
-                    }
-                  ]
-                },
-                {
-                  "events": [
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
                           "letter": "B",
                           "accidental": 0,
                           "octave": 4
                         }
                       ],
                       "duration": {
-                        "value": "crotchet",
-                        "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "C",
-                          "accidental": 0,
-                          "octave": 5
-                        }
-                      ],
-                      "duration": {
                         "value": "quaver",
                         "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "D",
-                          "accidental": 0,
-                          "octave": 5
-                        }
-                      ],
-                      "duration": {
-                        "value": "crotchet",
-                        "dots": 1
                       }
                     }
                   ]
@@ -3396,12 +3260,7 @@
               ],
               "expression": {
                 "tempo": {
-                  "text": "Andantino",
-                  "bpm": 50,
-                  "beat": {
-                    "value": "crotchet",
-                    "dots": 1
-                  }
+                  "text": "Andantino"
                 },
                 "dynamics": [
                   {
@@ -3413,14 +3272,14 @@
                   },
                   {
                     "at": {
-                      "bar": 6,
+                      "bar": 5,
                       "event": 0
                     },
                     "level": "f"
                   },
                   {
                     "at": {
-                      "bar": 9,
+                      "bar": 7,
                       "event": 0
                     },
                     "level": "p"
@@ -3429,7 +3288,7 @@
                 "dynamicAccents": [
                   {
                     "at": {
-                      "bar": 7,
+                      "bar": 6,
                       "event": 0
                     },
                     "kind": "sf"
@@ -3438,22 +3297,22 @@
                 "hairpins": [
                   {
                     "from": {
-                      "bar": 4,
+                      "bar": 3,
                       "event": 0
                     },
                     "to": {
-                      "bar": 5,
+                      "bar": 4,
                       "event": 3
                     },
                     "kind": "cresc"
                   },
                   {
                     "from": {
-                      "bar": 8,
-                      "event": 0
+                      "bar": 6,
+                      "event": 1
                     },
                     "to": {
-                      "bar": 8,
+                      "bar": 6,
                       "event": 2
                     },
                     "kind": "dim"
@@ -3474,11 +3333,11 @@
                 "ottava": [
                   {
                     "from": {
-                      "bar": 5,
+                      "bar": 4,
                       "event": 0
                     },
                     "to": {
-                      "bar": 6,
+                      "bar": 5,
                       "event": 2
                     },
                     "kind": "8va"
@@ -3486,15 +3345,15 @@
                 ],
                 "voltas": [
                   {
-                    "fromBar": 3,
-                    "toBar": 3,
+                    "fromBar": 2,
+                    "toBar": 2,
                     "endings": [
                       1
                     ]
                   },
                   {
-                    "fromBar": 4,
-                    "toBar": 4,
+                    "fromBar": 3,
+                    "toBar": 3,
                     "endings": [
                       2
                     ],
@@ -3504,8 +3363,8 @@
                 "tempoChanges": [
                   {
                     "at": {
-                      "bar": 8,
-                      "event": 0
+                      "bar": 6,
+                      "event": 1
                     },
                     "kind": "riten"
                   }
@@ -3515,7 +3374,7 @@
             "select": "bar",
             "targets": [
               {
-                "bar": 4
+                "bar": 3
               }
             ],
             "feature": "the second-time [[bar|bar]]"
@@ -3526,7 +3385,7 @@
           "type": "by-ear",
           "skill": "score-reading.passage.key-and-shape",
           "prompt": "Which [[bar|bar]] of the tune did you hear?",
-          "hint": "Count the notes. Do they last the same time, and do they rise or fall?",
+          "hint": "Count the notes. Which one lasts longest, and does it come first, in the middle or last?",
           "source": "authored",
           "payload": {
             "clips": [
@@ -3557,78 +3416,41 @@
                             }
                           ],
                           "duration": {
-                            "value": "quaver",
-                            "dots": 0
-                          },
-                          "articulations": [
-                            "staccato"
-                          ]
+                            "value": "crotchet",
+                            "dots": 1
+                          }
                         },
                         {
                           "kind": "note",
                           "pitches": [
                             {
-                              "letter": "B",
+                              "letter": "E",
                               "accidental": -1,
-                              "octave": 4
-                            }
-                          ],
-                          "duration": {
-                            "value": "quaver",
-                            "dots": 0
-                          },
-                          "articulations": [
-                            "staccato"
-                          ]
-                        },
-                        {
-                          "kind": "note",
-                          "pitches": [
-                            {
-                              "letter": "A",
-                              "accidental": -1,
-                              "octave": 4
-                            }
-                          ],
-                          "duration": {
-                            "value": "quaver",
-                            "dots": 0
-                          },
-                          "articulations": [
-                            "staccato"
-                          ]
-                        },
-                        {
-                          "kind": "note",
-                          "pitches": [
-                            {
-                              "letter": "G",
-                              "accidental": 0,
-                              "octave": 4
+                              "octave": 5
                             }
                           ],
                           "duration": {
                             "value": "crotchet",
-                            "dots": 1
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
+                              "letter": "D",
+                              "accidental": 0,
+                              "octave": 5
+                            }
+                          ],
+                          "duration": {
+                            "value": "quaver",
+                            "dots": 0
                           }
                         }
                       ]
                     }
-                  ],
-                  "expression": {
-                    "slurs": [
-                      {
-                        "from": {
-                          "bar": 0,
-                          "event": 0
-                        },
-                        "to": {
-                          "bar": 0,
-                          "event": 2
-                        }
-                      }
-                    ]
-                  }
+                  ]
                 },
                 "bpm": 60
               }
@@ -3701,7 +3523,7 @@
                     ]
                   }
                 },
-                "reason": "That [[bar|bar]] has 3 notes: a medium one, a quick one and a long one. You heard 4 notes, 3 quick ones and then a long one."
+                "reason": "That [[bar|bar]] starts with a medium note and ends on the long one. You heard the long note first."
               },
               {
                 "id": "b",
@@ -3733,78 +3555,41 @@
                               }
                             ],
                             "duration": {
-                              "value": "quaver",
-                              "dots": 0
-                            },
-                            "articulations": [
-                              "staccato"
-                            ]
+                              "value": "crotchet",
+                              "dots": 1
+                            }
                           },
                           {
                             "kind": "note",
                             "pitches": [
                               {
-                                "letter": "B",
+                                "letter": "E",
                                 "accidental": -1,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "quaver",
-                              "dots": 0
-                            },
-                            "articulations": [
-                              "staccato"
-                            ]
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "A",
-                                "accidental": -1,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "quaver",
-                              "dots": 0
-                            },
-                            "articulations": [
-                              "staccato"
-                            ]
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "G",
-                                "accidental": 0,
-                                "octave": 4
+                                "octave": 5
                               }
                             ],
                             "duration": {
                               "value": "crotchet",
-                              "dots": 1
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
+                                "letter": "D",
+                                "accidental": 0,
+                                "octave": 5
+                              }
+                            ],
+                            "duration": {
+                              "value": "quaver",
+                              "dots": 0
                             }
                           }
                         ]
                       }
-                    ],
-                    "expression": {
-                      "slurs": [
-                        {
-                          "from": {
-                            "bar": 0,
-                            "event": 0
-                          },
-                          "to": {
-                            "bar": 0,
-                            "event": 2
-                          }
-                        }
-                      ]
-                    }
+                    ]
                   }
                 }
               },
@@ -3861,7 +3646,7 @@
                     ]
                   }
                 },
-                "reason": "That [[bar|bar]] has only 2 long notes. You heard 3 quick notes first, then 1 long one."
+                "reason": "That [[bar|bar]] has only 2 long notes. You heard 3 notes: a long one, then a medium one and a quick one."
               }
             ],
             "correct": "b"
@@ -4018,52 +3803,6 @@
                       "kind": "note",
                       "pitches": [
                         {
-                          "letter": "A",
-                          "accidental": -1,
-                          "octave": 4
-                        }
-                      ],
-                      "duration": {
-                        "value": "crotchet",
-                        "dots": 1
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "B",
-                          "accidental": 0,
-                          "octave": 4
-                        }
-                      ],
-                      "duration": {
-                        "value": "crotchet",
-                        "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "C",
-                          "accidental": 0,
-                          "octave": 5
-                        }
-                      ],
-                      "duration": {
-                        "value": "quaver",
-                        "dots": 0
-                      }
-                    }
-                  ]
-                },
-                {
-                  "events": [
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
                           "letter": "D",
                           "accidental": 0,
                           "octave": 5
@@ -4277,60 +4016,14 @@
                       "kind": "note",
                       "pitches": [
                         {
-                          "letter": "C",
-                          "accidental": 0,
-                          "octave": 5
-                        }
-                      ],
-                      "duration": {
-                        "value": "quaver",
-                        "dots": 0
-                      }
-                    }
-                  ]
-                },
-                {
-                  "events": [
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
                           "letter": "B",
                           "accidental": 0,
                           "octave": 4
                         }
                       ],
                       "duration": {
-                        "value": "crotchet",
-                        "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "C",
-                          "accidental": 0,
-                          "octave": 5
-                        }
-                      ],
-                      "duration": {
                         "value": "quaver",
                         "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "D",
-                          "accidental": 0,
-                          "octave": 5
-                        }
-                      ],
-                      "duration": {
-                        "value": "crotchet",
-                        "dots": 1
                       }
                     }
                   ]
@@ -4356,12 +4049,7 @@
               ],
               "expression": {
                 "tempo": {
-                  "text": "Andantino",
-                  "bpm": 50,
-                  "beat": {
-                    "value": "crotchet",
-                    "dots": 1
-                  }
+                  "text": "Andantino"
                 },
                 "dynamics": [
                   {
@@ -4373,14 +4061,14 @@
                   },
                   {
                     "at": {
-                      "bar": 6,
+                      "bar": 5,
                       "event": 0
                     },
                     "level": "f"
                   },
                   {
                     "at": {
-                      "bar": 9,
+                      "bar": 7,
                       "event": 0
                     },
                     "level": "p"
@@ -4389,7 +4077,7 @@
                 "dynamicAccents": [
                   {
                     "at": {
-                      "bar": 7,
+                      "bar": 6,
                       "event": 0
                     },
                     "kind": "sf"
@@ -4398,22 +4086,22 @@
                 "hairpins": [
                   {
                     "from": {
-                      "bar": 4,
+                      "bar": 3,
                       "event": 0
                     },
                     "to": {
-                      "bar": 5,
+                      "bar": 4,
                       "event": 3
                     },
                     "kind": "cresc"
                   },
                   {
                     "from": {
-                      "bar": 8,
-                      "event": 0
+                      "bar": 6,
+                      "event": 1
                     },
                     "to": {
-                      "bar": 8,
+                      "bar": 6,
                       "event": 2
                     },
                     "kind": "dim"
@@ -4434,11 +4122,11 @@
                 "ottava": [
                   {
                     "from": {
-                      "bar": 5,
+                      "bar": 4,
                       "event": 0
                     },
                     "to": {
-                      "bar": 6,
+                      "bar": 5,
                       "event": 2
                     },
                     "kind": "8va"
@@ -4446,15 +4134,15 @@
                 ],
                 "voltas": [
                   {
-                    "fromBar": 3,
-                    "toBar": 3,
+                    "fromBar": 2,
+                    "toBar": 2,
                     "endings": [
                       1
                     ]
                   },
                   {
-                    "fromBar": 4,
-                    "toBar": 4,
+                    "fromBar": 3,
+                    "toBar": 3,
                     "endings": [
                       2
                     ],
@@ -4464,8 +4152,8 @@
                 "tempoChanges": [
                   {
                     "at": {
-                      "bar": 8,
-                      "event": 0
+                      "bar": 6,
+                      "event": 1
                     },
                     "kind": "riten"
                   }
@@ -4475,7 +4163,7 @@
             "select": "event",
             "targets": [
               {
-                "bar": 6,
+                "bar": 5,
                 "event": 0
               }
             ],
@@ -4626,52 +4314,6 @@
                       "kind": "note",
                       "pitches": [
                         {
-                          "letter": "A",
-                          "accidental": -1,
-                          "octave": 4
-                        }
-                      ],
-                      "duration": {
-                        "value": "crotchet",
-                        "dots": 1
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "B",
-                          "accidental": 0,
-                          "octave": 4
-                        }
-                      ],
-                      "duration": {
-                        "value": "crotchet",
-                        "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "C",
-                          "accidental": 0,
-                          "octave": 5
-                        }
-                      ],
-                      "duration": {
-                        "value": "quaver",
-                        "dots": 0
-                      }
-                    }
-                  ]
-                },
-                {
-                  "events": [
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
                           "letter": "D",
                           "accidental": 0,
                           "octave": 5
@@ -4885,60 +4527,14 @@
                       "kind": "note",
                       "pitches": [
                         {
-                          "letter": "C",
-                          "accidental": 0,
-                          "octave": 5
-                        }
-                      ],
-                      "duration": {
-                        "value": "quaver",
-                        "dots": 0
-                      }
-                    }
-                  ]
-                },
-                {
-                  "events": [
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
                           "letter": "B",
                           "accidental": 0,
                           "octave": 4
                         }
                       ],
                       "duration": {
-                        "value": "crotchet",
-                        "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "C",
-                          "accidental": 0,
-                          "octave": 5
-                        }
-                      ],
-                      "duration": {
                         "value": "quaver",
                         "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "D",
-                          "accidental": 0,
-                          "octave": 5
-                        }
-                      ],
-                      "duration": {
-                        "value": "crotchet",
-                        "dots": 1
                       }
                     }
                   ]
@@ -4964,12 +4560,7 @@
               ],
               "expression": {
                 "tempo": {
-                  "text": "Andantino",
-                  "bpm": 50,
-                  "beat": {
-                    "value": "crotchet",
-                    "dots": 1
-                  }
+                  "text": "Andantino"
                 },
                 "dynamics": [
                   {
@@ -4981,14 +4572,14 @@
                   },
                   {
                     "at": {
-                      "bar": 6,
+                      "bar": 5,
                       "event": 0
                     },
                     "level": "f"
                   },
                   {
                     "at": {
-                      "bar": 9,
+                      "bar": 7,
                       "event": 0
                     },
                     "level": "p"
@@ -4997,7 +4588,7 @@
                 "dynamicAccents": [
                   {
                     "at": {
-                      "bar": 7,
+                      "bar": 6,
                       "event": 0
                     },
                     "kind": "sf"
@@ -5006,22 +4597,22 @@
                 "hairpins": [
                   {
                     "from": {
-                      "bar": 4,
+                      "bar": 3,
                       "event": 0
                     },
                     "to": {
-                      "bar": 5,
+                      "bar": 4,
                       "event": 3
                     },
                     "kind": "cresc"
                   },
                   {
                     "from": {
-                      "bar": 8,
-                      "event": 0
+                      "bar": 6,
+                      "event": 1
                     },
                     "to": {
-                      "bar": 8,
+                      "bar": 6,
                       "event": 2
                     },
                     "kind": "dim"
@@ -5042,11 +4633,11 @@
                 "ottava": [
                   {
                     "from": {
-                      "bar": 5,
+                      "bar": 4,
                       "event": 0
                     },
                     "to": {
-                      "bar": 6,
+                      "bar": 5,
                       "event": 2
                     },
                     "kind": "8va"
@@ -5054,15 +4645,15 @@
                 ],
                 "voltas": [
                   {
-                    "fromBar": 3,
-                    "toBar": 3,
+                    "fromBar": 2,
+                    "toBar": 2,
                     "endings": [
                       1
                     ]
                   },
                   {
-                    "fromBar": 4,
-                    "toBar": 4,
+                    "fromBar": 3,
+                    "toBar": 3,
                     "endings": [
                       2
                     ],
@@ -5072,8 +4663,8 @@
                 "tempoChanges": [
                   {
                     "at": {
-                      "bar": 8,
-                      "event": 0
+                      "bar": 6,
+                      "event": 1
                     },
                     "kind": "riten"
                   }
@@ -5242,52 +4833,6 @@
                       "kind": "note",
                       "pitches": [
                         {
-                          "letter": "A",
-                          "accidental": -1,
-                          "octave": 4
-                        }
-                      ],
-                      "duration": {
-                        "value": "crotchet",
-                        "dots": 1
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "B",
-                          "accidental": 0,
-                          "octave": 4
-                        }
-                      ],
-                      "duration": {
-                        "value": "crotchet",
-                        "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "C",
-                          "accidental": 0,
-                          "octave": 5
-                        }
-                      ],
-                      "duration": {
-                        "value": "quaver",
-                        "dots": 0
-                      }
-                    }
-                  ]
-                },
-                {
-                  "events": [
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
                           "letter": "D",
                           "accidental": 0,
                           "octave": 5
@@ -5501,60 +5046,14 @@
                       "kind": "note",
                       "pitches": [
                         {
-                          "letter": "C",
-                          "accidental": 0,
-                          "octave": 5
-                        }
-                      ],
-                      "duration": {
-                        "value": "quaver",
-                        "dots": 0
-                      }
-                    }
-                  ]
-                },
-                {
-                  "events": [
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
                           "letter": "B",
                           "accidental": 0,
                           "octave": 4
                         }
                       ],
                       "duration": {
-                        "value": "crotchet",
-                        "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "C",
-                          "accidental": 0,
-                          "octave": 5
-                        }
-                      ],
-                      "duration": {
                         "value": "quaver",
                         "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "D",
-                          "accidental": 0,
-                          "octave": 5
-                        }
-                      ],
-                      "duration": {
-                        "value": "crotchet",
-                        "dots": 1
                       }
                     }
                   ]
@@ -5580,12 +5079,7 @@
               ],
               "expression": {
                 "tempo": {
-                  "text": "Andantino",
-                  "bpm": 50,
-                  "beat": {
-                    "value": "crotchet",
-                    "dots": 1
-                  }
+                  "text": "Andantino"
                 },
                 "dynamics": [
                   {
@@ -5597,14 +5091,14 @@
                   },
                   {
                     "at": {
-                      "bar": 6,
+                      "bar": 5,
                       "event": 0
                     },
                     "level": "f"
                   },
                   {
                     "at": {
-                      "bar": 9,
+                      "bar": 7,
                       "event": 0
                     },
                     "level": "p"
@@ -5613,7 +5107,7 @@
                 "dynamicAccents": [
                   {
                     "at": {
-                      "bar": 7,
+                      "bar": 6,
                       "event": 0
                     },
                     "kind": "sf"
@@ -5622,22 +5116,22 @@
                 "hairpins": [
                   {
                     "from": {
-                      "bar": 4,
+                      "bar": 3,
                       "event": 0
                     },
                     "to": {
-                      "bar": 5,
+                      "bar": 4,
                       "event": 3
                     },
                     "kind": "cresc"
                   },
                   {
                     "from": {
-                      "bar": 8,
-                      "event": 0
+                      "bar": 6,
+                      "event": 1
                     },
                     "to": {
-                      "bar": 8,
+                      "bar": 6,
                       "event": 2
                     },
                     "kind": "dim"
@@ -5658,11 +5152,11 @@
                 "ottava": [
                   {
                     "from": {
-                      "bar": 5,
+                      "bar": 4,
                       "event": 0
                     },
                     "to": {
-                      "bar": 6,
+                      "bar": 5,
                       "event": 2
                     },
                     "kind": "8va"
@@ -5670,15 +5164,15 @@
                 ],
                 "voltas": [
                   {
-                    "fromBar": 3,
-                    "toBar": 3,
+                    "fromBar": 2,
+                    "toBar": 2,
                     "endings": [
                       1
                     ]
                   },
                   {
-                    "fromBar": 4,
-                    "toBar": 4,
+                    "fromBar": 3,
+                    "toBar": 3,
                     "endings": [
                       2
                     ],
@@ -5688,8 +5182,8 @@
                 "tempoChanges": [
                   {
                     "at": {
-                      "bar": 8,
-                      "event": 0
+                      "bar": 6,
+                      "event": 1
                     },
                     "kind": "riten"
                   }
@@ -5699,7 +5193,7 @@
             "select": "bar",
             "targets": [
               {
-                "bar": 6
+                "bar": 5
               }
             ],
             "feature": "the [[bar|bar]] with the f sign"
@@ -5849,52 +5343,6 @@
                       "kind": "note",
                       "pitches": [
                         {
-                          "letter": "A",
-                          "accidental": -1,
-                          "octave": 4
-                        }
-                      ],
-                      "duration": {
-                        "value": "crotchet",
-                        "dots": 1
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "B",
-                          "accidental": 0,
-                          "octave": 4
-                        }
-                      ],
-                      "duration": {
-                        "value": "crotchet",
-                        "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "C",
-                          "accidental": 0,
-                          "octave": 5
-                        }
-                      ],
-                      "duration": {
-                        "value": "quaver",
-                        "dots": 0
-                      }
-                    }
-                  ]
-                },
-                {
-                  "events": [
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
                           "letter": "D",
                           "accidental": 0,
                           "octave": 5
@@ -6108,60 +5556,14 @@
                       "kind": "note",
                       "pitches": [
                         {
-                          "letter": "C",
-                          "accidental": 0,
-                          "octave": 5
-                        }
-                      ],
-                      "duration": {
-                        "value": "quaver",
-                        "dots": 0
-                      }
-                    }
-                  ]
-                },
-                {
-                  "events": [
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
                           "letter": "B",
                           "accidental": 0,
                           "octave": 4
                         }
                       ],
                       "duration": {
-                        "value": "crotchet",
-                        "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "C",
-                          "accidental": 0,
-                          "octave": 5
-                        }
-                      ],
-                      "duration": {
                         "value": "quaver",
                         "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "D",
-                          "accidental": 0,
-                          "octave": 5
-                        }
-                      ],
-                      "duration": {
-                        "value": "crotchet",
-                        "dots": 1
                       }
                     }
                   ]
@@ -6187,12 +5589,7 @@
               ],
               "expression": {
                 "tempo": {
-                  "text": "Andantino",
-                  "bpm": 50,
-                  "beat": {
-                    "value": "crotchet",
-                    "dots": 1
-                  }
+                  "text": "Andantino"
                 },
                 "dynamics": [
                   {
@@ -6204,14 +5601,14 @@
                   },
                   {
                     "at": {
-                      "bar": 6,
+                      "bar": 5,
                       "event": 0
                     },
                     "level": "f"
                   },
                   {
                     "at": {
-                      "bar": 9,
+                      "bar": 7,
                       "event": 0
                     },
                     "level": "p"
@@ -6220,7 +5617,7 @@
                 "dynamicAccents": [
                   {
                     "at": {
-                      "bar": 7,
+                      "bar": 6,
                       "event": 0
                     },
                     "kind": "sf"
@@ -6229,22 +5626,22 @@
                 "hairpins": [
                   {
                     "from": {
-                      "bar": 4,
+                      "bar": 3,
                       "event": 0
                     },
                     "to": {
-                      "bar": 5,
+                      "bar": 4,
                       "event": 3
                     },
                     "kind": "cresc"
                   },
                   {
                     "from": {
-                      "bar": 8,
-                      "event": 0
+                      "bar": 6,
+                      "event": 1
                     },
                     "to": {
-                      "bar": 8,
+                      "bar": 6,
                       "event": 2
                     },
                     "kind": "dim"
@@ -6265,11 +5662,11 @@
                 "ottava": [
                   {
                     "from": {
-                      "bar": 5,
+                      "bar": 4,
                       "event": 0
                     },
                     "to": {
-                      "bar": 6,
+                      "bar": 5,
                       "event": 2
                     },
                     "kind": "8va"
@@ -6277,15 +5674,15 @@
                 ],
                 "voltas": [
                   {
-                    "fromBar": 3,
-                    "toBar": 3,
+                    "fromBar": 2,
+                    "toBar": 2,
                     "endings": [
                       1
                     ]
                   },
                   {
-                    "fromBar": 4,
-                    "toBar": 4,
+                    "fromBar": 3,
+                    "toBar": 3,
                     "endings": [
                       2
                     ],
@@ -6295,8 +5692,8 @@
                 "tempoChanges": [
                   {
                     "at": {
-                      "bar": 8,
-                      "event": 0
+                      "bar": 6,
+                      "event": 1
                     },
                     "kind": "riten"
                   }
@@ -6306,7 +5703,7 @@
             "select": "bar",
             "targets": [
               {
-                "bar": 8
+                "bar": 6
               }
             ],
             "feature": "the *riten.* [[bar|bar]]"
@@ -6342,13 +5739,27 @@
                           "kind": "note",
                           "pitches": [
                             {
+                              "letter": "D",
+                              "accidental": 0,
+                              "octave": 5
+                            }
+                          ],
+                          "duration": {
+                            "value": "crotchet",
+                            "dots": 0
+                          }
+                        },
+                        {
+                          "kind": "note",
+                          "pitches": [
+                            {
                               "letter": "B",
                               "accidental": 0,
                               "octave": 4
                             }
                           ],
                           "duration": {
-                            "value": "crotchet",
+                            "value": "quaver",
                             "dots": 0
                           }
                         },
@@ -6362,51 +5773,13 @@
                             }
                           ],
                           "duration": {
-                            "value": "quaver",
-                            "dots": 0
-                          }
-                        },
-                        {
-                          "kind": "note",
-                          "pitches": [
-                            {
-                              "letter": "D",
-                              "accidental": 0,
-                              "octave": 5
-                            }
-                          ],
-                          "duration": {
                             "value": "crotchet",
                             "dots": 1
                           }
                         }
                       ]
                     }
-                  ],
-                  "expression": {
-                    "hairpins": [
-                      {
-                        "from": {
-                          "bar": 0,
-                          "event": 0
-                        },
-                        "to": {
-                          "bar": 0,
-                          "event": 2
-                        },
-                        "kind": "dim"
-                      }
-                    ],
-                    "tempoChanges": [
-                      {
-                        "at": {
-                          "bar": 0,
-                          "event": 0
-                        },
-                        "kind": "riten"
-                      }
-                    ]
-                  }
+                  ]
                 },
                 "bpm": 60
               }
@@ -6436,13 +5809,27 @@
                             "kind": "note",
                             "pitches": [
                               {
+                                "letter": "D",
+                                "accidental": 0,
+                                "octave": 5
+                              }
+                            ],
+                            "duration": {
+                              "value": "crotchet",
+                              "dots": 0
+                            }
+                          },
+                          {
+                            "kind": "note",
+                            "pitches": [
+                              {
                                 "letter": "B",
                                 "accidental": 0,
                                 "octave": 4
                               }
                             ],
                             "duration": {
-                              "value": "crotchet",
+                              "value": "quaver",
                               "dots": 0
                             }
                           },
@@ -6456,51 +5843,13 @@
                               }
                             ],
                             "duration": {
-                              "value": "quaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "D",
-                                "accidental": 0,
-                                "octave": 5
-                              }
-                            ],
-                            "duration": {
                               "value": "crotchet",
                               "dots": 1
                             }
                           }
                         ]
                       }
-                    ],
-                    "expression": {
-                      "hairpins": [
-                        {
-                          "from": {
-                            "bar": 0,
-                            "event": 0
-                          },
-                          "to": {
-                            "bar": 0,
-                            "event": 2
-                          },
-                          "kind": "dim"
-                        }
-                      ],
-                      "tempoChanges": [
-                        {
-                          "at": {
-                            "bar": 0,
-                            "event": 0
-                          },
-                          "kind": "riten"
-                        }
-                      ]
-                    }
+                    ]
                   }
                 }
               },
@@ -6568,18 +5917,7 @@
                           }
                         ]
                       }
-                    ],
-                    "expression": {
-                      "dynamics": [
-                        {
-                          "at": {
-                            "bar": 0,
-                            "event": 0
-                          },
-                          "level": "p"
-                        }
-                      ]
-                    }
+                    ]
                   }
                 },
                 "reason": "That [[bar|bar]] starts with its long note. You heard the long note last, after a medium note and a quick one."
@@ -6608,58 +5946,21 @@
                             "kind": "note",
                             "pitches": [
                               {
-                                "letter": "C",
+                                "letter": "D",
                                 "accidental": 0,
                                 "octave": 5
                               }
                             ],
                             "duration": {
-                              "value": "quaver",
-                              "dots": 0
-                            },
-                            "articulations": [
-                              "staccato"
-                            ]
+                              "value": "crotchet",
+                              "dots": 1
+                            }
                           },
                           {
                             "kind": "note",
                             "pitches": [
                               {
                                 "letter": "B",
-                                "accidental": -1,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "quaver",
-                              "dots": 0
-                            },
-                            "articulations": [
-                              "staccato"
-                            ]
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "A",
-                                "accidental": -1,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "quaver",
-                              "dots": 0
-                            },
-                            "articulations": [
-                              "staccato"
-                            ]
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "G",
                                 "accidental": 0,
                                 "octave": 4
                               }
@@ -6671,24 +5972,10 @@
                           }
                         ]
                       }
-                    ],
-                    "expression": {
-                      "slurs": [
-                        {
-                          "from": {
-                            "bar": 0,
-                            "event": 0
-                          },
-                          "to": {
-                            "bar": 0,
-                            "event": 2
-                          }
-                        }
-                      ]
-                    }
+                    ]
                   }
                 },
-                "reason": "That [[bar|bar]] has 3 quick notes before its long one. You heard only 2 notes before it: a medium one and a quick one."
+                "reason": "That [[bar|bar]] has only 2 long notes. You heard 3 notes: a medium one, a quick one and then a long one."
               }
             ],
             "correct": "a"
@@ -6698,7 +5985,7 @@
           "id": "c6-eight-va",
           "type": "multiple-choice",
           "skill": "score-reading.passage.key-and-shape",
-          "prompt": "What does the **8va** bracket over [[bar|bars]] 6 and 7 ask for?",
+          "prompt": "What does the **8va** bracket over [[bar|bars]] 5 and 6 ask for?",
           "hint": "*8va* is short for *ottava*, meaning eighth. Think of an octave, and of where the bracket sits.",
           "source": "authored",
           "payload": {
@@ -6933,6 +6220,34 @@
                     "accidental": -1
                   },
                   "mode": "major"
+                },
+                {
+                  "tonic": {
+                    "letter": "C",
+                    "accidental": 1
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "E",
+                    "accidental": 0
+                  },
+                  "mode": "major"
+                },
+                {
+                  "tonic": {
+                    "letter": "F",
+                    "accidental": 1
+                  },
+                  "mode": "minor"
+                },
+                {
+                  "tonic": {
+                    "letter": "A",
+                    "accidental": 0
+                  },
+                  "mode": "major"
                 }
               ]
             }
@@ -7080,12 +6395,7 @@
                 ],
                 "expression": {
                   "tempo": {
-                    "text": "Andantino",
-                    "bpm": 50,
-                    "beat": {
-                      "value": "crotchet",
-                      "dots": 1
-                    }
+                    "text": "Andantino"
                   },
                   "dynamics": [
                     {
@@ -7282,12 +6592,7 @@
                 ],
                 "expression": {
                   "tempo": {
-                    "text": "Andantino",
-                    "bpm": 50,
-                    "beat": {
-                      "value": "crotchet",
-                      "dots": 1
-                    }
+                    "text": "Andantino"
                   },
                   "dynamics": [
                     {
@@ -7417,7 +6722,8 @@
                         }
                       ]
                     }
-                  }
+                  },
+                  "hideTime": true
                 },
                 "reason": "The 3rd note here is G. In the tune it is A♭, so the pitch has changed."
               },
@@ -7523,7 +6829,8 @@
                         }
                       ]
                     }
-                  }
+                  },
+                  "hideTime": true
                 }
               },
               {
@@ -7605,7 +6912,8 @@
                         ]
                       }
                     ]
-                  }
+                  },
+                  "hideTime": true
                 },
                 "reason": "The notes and rhythm match, but this copy has lost the slur and the dots. The tune has them on the first 3 notes."
               }
@@ -7617,7 +6925,7 @@
           "id": "c10-degree-of-ab",
           "type": "multiple-choice",
           "skill": "score-reading.passage.key-and-shape",
-          "prompt": "Which degree of C minor is the A♭ in [[bar|bar]] 3?",
+          "prompt": "Which degree of C minor is the A♭ in [[bar|bar]] 2?",
           "hint": "Count up from C as 1: C D E F G A. Remember that the key signature makes the E, A and B flat.",
           "source": "authored",
           "payload": {
@@ -7643,34 +6951,6 @@
                         "kind": "note",
                         "pitches": [
                           {
-                            "letter": "A",
-                            "accidental": -1,
-                            "octave": 4
-                          }
-                        ],
-                        "duration": {
-                          "value": "crotchet",
-                          "dots": 1
-                        }
-                      },
-                      {
-                        "kind": "note",
-                        "pitches": [
-                          {
-                            "letter": "B",
-                            "accidental": 0,
-                            "octave": 4
-                          }
-                        ],
-                        "duration": {
-                          "value": "crotchet",
-                          "dots": 0
-                        }
-                      },
-                      {
-                        "kind": "note",
-                        "pitches": [
-                          {
                             "letter": "C",
                             "accidental": 0,
                             "octave": 5
@@ -7679,11 +6959,76 @@
                         "duration": {
                           "value": "quaver",
                           "dots": 0
+                        },
+                        "articulations": [
+                          "staccato"
+                        ]
+                      },
+                      {
+                        "kind": "note",
+                        "pitches": [
+                          {
+                            "letter": "B",
+                            "accidental": -1,
+                            "octave": 4
+                          }
+                        ],
+                        "duration": {
+                          "value": "quaver",
+                          "dots": 0
+                        },
+                        "articulations": [
+                          "staccato"
+                        ]
+                      },
+                      {
+                        "kind": "note",
+                        "pitches": [
+                          {
+                            "letter": "A",
+                            "accidental": -1,
+                            "octave": 4
+                          }
+                        ],
+                        "duration": {
+                          "value": "quaver",
+                          "dots": 0
+                        },
+                        "articulations": [
+                          "staccato"
+                        ]
+                      },
+                      {
+                        "kind": "note",
+                        "pitches": [
+                          {
+                            "letter": "G",
+                            "accidental": 0,
+                            "octave": 4
+                          }
+                        ],
+                        "duration": {
+                          "value": "crotchet",
+                          "dots": 1
                         }
                       }
                     ]
                   }
-                ]
+                ],
+                "expression": {
+                  "slurs": [
+                    {
+                      "from": {
+                        "bar": 0,
+                        "event": 0
+                      },
+                      "to": {
+                        "bar": 0,
+                        "event": 2
+                      }
+                    }
+                  ]
+                }
               },
               "tempo": 60
             },
@@ -7888,52 +7233,6 @@
                   "duration": {
                     "value": "crotchet",
                     "dots": 1
-                  }
-                }
-              ]
-            },
-            {
-              "events": [
-                {
-                  "kind": "note",
-                  "pitches": [
-                    {
-                      "letter": "A",
-                      "accidental": -1,
-                      "octave": 4
-                    }
-                  ],
-                  "duration": {
-                    "value": "crotchet",
-                    "dots": 1
-                  }
-                },
-                {
-                  "kind": "note",
-                  "pitches": [
-                    {
-                      "letter": "B",
-                      "accidental": 0,
-                      "octave": 4
-                    }
-                  ],
-                  "duration": {
-                    "value": "crotchet",
-                    "dots": 0
-                  }
-                },
-                {
-                  "kind": "note",
-                  "pitches": [
-                    {
-                      "letter": "C",
-                      "accidental": 0,
-                      "octave": 5
-                    }
-                  ],
-                  "duration": {
-                    "value": "quaver",
-                    "dots": 0
                   }
                 }
               ]
@@ -8157,60 +7456,14 @@
                   "kind": "note",
                   "pitches": [
                     {
-                      "letter": "C",
-                      "accidental": 0,
-                      "octave": 5
-                    }
-                  ],
-                  "duration": {
-                    "value": "quaver",
-                    "dots": 0
-                  }
-                }
-              ]
-            },
-            {
-              "events": [
-                {
-                  "kind": "note",
-                  "pitches": [
-                    {
                       "letter": "B",
                       "accidental": 0,
                       "octave": 4
                     }
                   ],
                   "duration": {
-                    "value": "crotchet",
-                    "dots": 0
-                  }
-                },
-                {
-                  "kind": "note",
-                  "pitches": [
-                    {
-                      "letter": "C",
-                      "accidental": 0,
-                      "octave": 5
-                    }
-                  ],
-                  "duration": {
                     "value": "quaver",
                     "dots": 0
-                  }
-                },
-                {
-                  "kind": "note",
-                  "pitches": [
-                    {
-                      "letter": "D",
-                      "accidental": 0,
-                      "octave": 5
-                    }
-                  ],
-                  "duration": {
-                    "value": "crotchet",
-                    "dots": 1
                   }
                 }
               ]
@@ -8236,12 +7489,7 @@
           ],
           "expression": {
             "tempo": {
-              "text": "Andantino",
-              "bpm": 50,
-              "beat": {
-                "value": "crotchet",
-                "dots": 1
-              }
+              "text": "Andantino"
             },
             "dynamics": [
               {
@@ -8253,14 +7501,14 @@
               },
               {
                 "at": {
-                  "bar": 6,
+                  "bar": 5,
                   "event": 0
                 },
                 "level": "f"
               },
               {
                 "at": {
-                  "bar": 9,
+                  "bar": 7,
                   "event": 0
                 },
                 "level": "p"
@@ -8269,7 +7517,7 @@
             "dynamicAccents": [
               {
                 "at": {
-                  "bar": 7,
+                  "bar": 6,
                   "event": 0
                 },
                 "kind": "sf"
@@ -8278,22 +7526,22 @@
             "hairpins": [
               {
                 "from": {
-                  "bar": 4,
+                  "bar": 3,
                   "event": 0
                 },
                 "to": {
-                  "bar": 5,
+                  "bar": 4,
                   "event": 3
                 },
                 "kind": "cresc"
               },
               {
                 "from": {
-                  "bar": 8,
-                  "event": 0
+                  "bar": 6,
+                  "event": 1
                 },
                 "to": {
-                  "bar": 8,
+                  "bar": 6,
                   "event": 2
                 },
                 "kind": "dim"
@@ -8314,11 +7562,11 @@
             "ottava": [
               {
                 "from": {
-                  "bar": 5,
+                  "bar": 4,
                   "event": 0
                 },
                 "to": {
-                  "bar": 6,
+                  "bar": 5,
                   "event": 2
                 },
                 "kind": "8va"
@@ -8326,15 +7574,15 @@
             ],
             "voltas": [
               {
-                "fromBar": 3,
-                "toBar": 3,
+                "fromBar": 2,
+                "toBar": 2,
                 "endings": [
                   1
                 ]
               },
               {
-                "fromBar": 4,
-                "toBar": 4,
+                "fromBar": 3,
+                "toBar": 3,
                 "endings": [
                   2
                 ],
@@ -8344,8 +7592,8 @@
             "tempoChanges": [
               {
                 "at": {
-                  "bar": 8,
-                  "event": 0
+                  "bar": 6,
+                  "event": 1
                 },
                 "kind": "riten"
               }

@@ -3084,32 +3084,7 @@
                         }
                       ]
                     }
-                  ],
-                  "expression": {
-                    "slurs": [
-                      {
-                        "from": {
-                          "bar": 0,
-                          "event": 0
-                        },
-                        "to": {
-                          "bar": 0,
-                          "event": 3
-                        }
-                      }
-                    ],
-                    "words": [
-                      {
-                        "at": {
-                          "bar": 0,
-                          "event": 0
-                        },
-                        "text": "espress.",
-                        "place": "above",
-                        "lang": "it"
-                      }
-                    ]
-                  }
+                  ]
                 },
                 "bpm": 60
               }
@@ -3180,18 +3155,7 @@
                           }
                         ]
                       }
-                    ],
-                    "expression": {
-                      "tempoChanges": [
-                        {
-                          "at": {
-                            "bar": 0,
-                            "event": 0
-                          },
-                          "kind": "riten"
-                        }
-                      ]
-                    }
+                    ]
                   }
                 },
                 "reason": "That [[bar|bar]] has 2 short notes and then 1 long one. You heard 4 short notes of the same length."
@@ -3229,10 +3193,7 @@
                             "duration": {
                               "value": "crotchet",
                               "dots": 0
-                            },
-                            "articulations": [
-                              "tenuto"
-                            ]
+                            }
                           },
                           {
                             "kind": "note",
@@ -3246,10 +3207,7 @@
                             "duration": {
                               "value": "crotchet",
                               "dots": 0
-                            },
-                            "articulations": [
-                              "tenuto"
-                            ]
+                            }
                           },
                           {
                             "kind": "note",
@@ -3267,22 +3225,7 @@
                           }
                         ]
                       }
-                    ],
-                    "expression": {
-                      "hairpins": [
-                        {
-                          "from": {
-                            "bar": 0,
-                            "event": 0
-                          },
-                          "to": {
-                            "bar": 0,
-                            "event": 2
-                          },
-                          "kind": "cresc"
-                        }
-                      ]
-                    }
+                    ]
                   }
                 },
                 "reason": "That [[bar|bar]] climbs and ends on a long note. What you heard fell, in 4 short notes of the same length."
@@ -3366,32 +3309,7 @@
                           }
                         ]
                       }
-                    ],
-                    "expression": {
-                      "slurs": [
-                        {
-                          "from": {
-                            "bar": 0,
-                            "event": 0
-                          },
-                          "to": {
-                            "bar": 0,
-                            "event": 3
-                          }
-                        }
-                      ],
-                      "words": [
-                        {
-                          "at": {
-                            "bar": 0,
-                            "event": 0
-                          },
-                          "text": "espress.",
-                          "place": "above",
-                          "lang": "it"
-                        }
-                      ]
-                    }
+                    ]
                   }
                 }
               }
@@ -6138,25 +6056,11 @@
                           "duration": {
                             "value": "minim",
                             "dots": 0
-                          },
-                          "articulations": [
-                            "marcato"
-                          ]
+                          }
                         }
                       ]
                     }
-                  ],
-                  "expression": {
-                    "dynamics": [
-                      {
-                        "at": {
-                          "bar": 0,
-                          "event": 0
-                        },
-                        "level": "f"
-                      }
-                    ]
-                  }
+                  ]
                 },
                 "bpm": 60
               }
@@ -6223,25 +6127,11 @@
                             "duration": {
                               "value": "minim",
                               "dots": 0
-                            },
-                            "articulations": [
-                              "marcato"
-                            ]
+                            }
                           }
                         ]
                       }
-                    ],
-                    "expression": {
-                      "dynamics": [
-                        {
-                          "at": {
-                            "bar": 0,
-                            "event": 0
-                          },
-                          "level": "f"
-                        }
-                      ]
-                    }
+                    ]
                   }
                 }
               },
@@ -6348,10 +6238,7 @@
                             "duration": {
                               "value": "crotchet",
                               "dots": 0
-                            },
-                            "articulations": [
-                              "staccatissimo"
-                            ]
+                            }
                           },
                           {
                             "kind": "note",
@@ -6379,25 +6266,11 @@
                             "duration": {
                               "value": "crotchet",
                               "dots": 0
-                            },
-                            "articulations": [
-                              "staccatissimo"
-                            ]
+                            }
                           }
                         ]
                       }
-                    ],
-                    "expression": {
-                      "dynamics": [
-                        {
-                          "at": {
-                            "bar": 0,
-                            "event": 0
-                          },
-                          "level": "p"
-                        }
-                      ]
-                    }
+                    ]
                   }
                 },
                 "reason": "That [[bar|bar]] has 4 short notes. You heard only 2 short notes, then 1 long one."
