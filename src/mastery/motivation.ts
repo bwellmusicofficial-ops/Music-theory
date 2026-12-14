@@ -164,7 +164,13 @@ export interface StreakBase {
 export const EMPTY_STREAK_BASE: StreakBase = { streakDays: 0, streakLastDay: null, bestStreakDays: 0 };
 
 export function streakBaseOf(totals: Totals): StreakBase {
-  return { streakDays: totals.streakDays, streakLastDay: totals.streakLastDay, bestStreakDays: totals.bestStreakDays };
+  return {
+    streakDays: totals.streakDays,
+    streakLastDay: totals.streakLastDay,
+    bestStreakDays: totals.bestStreakDays,
+    freezeWeek: totals.freezeWeek ?? null,
+    freezeUsed: totals.freezeUsed ?? 0,
+  };
 }
 
 /** Everything needed to carry a streak forward, including the freeze that Totals cannot store. */
@@ -458,6 +464,8 @@ export function foldMotivation(base: Totals, runs: readonly Run[], clock: DayClo
     streakDays: walk.len,
     streakLastDay: walk.last,
     bestStreakDays,
+    freezeWeek: walk.freezeWeek,
+    freezeUsed: walk.freezeUsed,
     goalWeeksMet,
     goalRunWeeks,
     goalLastWeek,
