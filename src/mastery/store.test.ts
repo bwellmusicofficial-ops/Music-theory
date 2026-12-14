@@ -207,7 +207,7 @@ describe('trimming', () => {
     const w = whole(all, now);
     expect({ skills: m.skills, totals: m.totals }).toEqual({ skills: w.skills, totals: w.totals });
     // Same open mistakes. Only `firstAt` (earliest miss "still on record", never used to choose questions) can move.
-    const noFirst = (l: ReturnType<typeof mistakeBank>) => l.map(({ firstAt: _f, ...rest }) => rest);
+    const noFirst = (l: ReturnType<typeof mistakeBank>) => l.map((m) => ({ ...m, firstAt: 0 }));
     expect(noFirst(mistakeBank(r.kept, utcClock, now, OPTS))).toEqual(noFirst(mistakeBank(all, utcClock, now, OPTS)));
     // the oldest are what went, so everything from the last 30 days is still held
     const cut30 = now - 30 * DAY;
