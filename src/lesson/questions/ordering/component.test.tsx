@@ -32,6 +32,15 @@ const currentOrder = () =>
     .map((row) => row.querySelector('[data-face]')?.textContent);
 
 describe('Ordering component', () => {
+  it('gives each text item a minimum width so a long word wraps the buttons below instead of clipping', () => {
+    renderQuestion();
+    for (const row of screen.getAllByRole('listitem')) {
+      const text = row.querySelector('[data-face]')?.parentElement as HTMLElement;
+      expect(text.className).toMatch(/min-w-\[8rem\]/);
+      expect(text.className).toContain('break-words');
+    }
+  });
+
   it('shows the items in array order with the end labels', () => {
     renderQuestion();
     expect(currentOrder()).toEqual(['Minim', 'Semibreve', 'Crotchet']);
