@@ -1998,7 +1998,7 @@
           "type": "find-in-passage",
           "skill": "terms.expression.italian",
           "prompt": "Tap the [[bar|bar]] marked with the word for **sad**.",
-          "hint": "Four words are written above the bars. Which one means sad?",
+          "hint": "Four words are written above the [[bar|bars]]. Which one means sad?",
           "source": "authored",
           "payload": {
             "passage": {
@@ -2298,7 +2298,7 @@
                 "bar": 1
               }
             ],
-            "feature": "bars marked with the word for sad"
+            "feature": "[[bar|bars]] marked with the word for sad"
           }
         },
         {
@@ -7111,7 +7111,7 @@
                 "bar": 3
               }
             ],
-            "feature": "bars marked with the word for calm"
+            "feature": "[[bar|bars]] marked with the word for calm"
           }
         }
       ],

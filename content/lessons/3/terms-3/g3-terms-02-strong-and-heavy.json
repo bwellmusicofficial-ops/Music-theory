@@ -3521,7 +3521,7 @@
           "type": "find-in-passage",
           "skill": "terms.expression.italian",
           "prompt": "Tap the [[bar|bar]] marked with the word for **heavy**.",
-          "hint": "Four words are written above the bars. Which one means heavy?",
+          "hint": "Four words are written above the [[bar|bars]]. Which one means heavy?",
           "source": "authored",
           "payload": {
             "passage": {
@@ -3821,7 +3821,7 @@
                 "bar": 2
               }
             ],
-            "feature": "bars marked with the word for heavy"
+            "feature": "[[bar|bars]] marked with the word for heavy"
           }
         },
         {
@@ -7763,7 +7763,7 @@
                 "bar": 3
               }
             ],
-            "feature": "bars marked with the word for restless"
+            "feature": "[[bar|bars]] marked with the word for restless"
           }
         }
       ],
