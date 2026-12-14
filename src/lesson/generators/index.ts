@@ -26,6 +26,7 @@ import { scaleComplete } from './scale-complete';
 import { sameNoteOtherClef } from './same-note-other-clef';
 import { spotScaleNote } from './spot-scale-note';
 import { spotTheBar } from './spot-the-bar';
+import { termMeaning } from './term-meaning';
 import { tapNoteValues } from './tap-note-values';
 import { tapRestsAndTies } from './tap-rests-and-ties';
 import { triadComplete } from './triad-complete';
@@ -62,6 +63,7 @@ export const generators: GeneratorRegistry = {
   [spotScaleNote.id]: spotScaleNote,
   [spotTheBar.id]: spotTheBar,
   [tapNoteValues.id]: tapNoteValues,
+  [termMeaning.id]: termMeaning,
   [tapRestsAndTies.id]: tapRestsAndTies,
   [triadComplete.id]: triadComplete,
   [toneOrSemitone.id]: toneOrSemitone,
