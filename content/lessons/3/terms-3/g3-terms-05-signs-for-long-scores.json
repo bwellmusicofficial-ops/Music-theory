@@ -4769,7 +4769,7 @@
                   {
                     "from": {
                       "bar": 0,
-                      "event": 0
+                      "event": 2
                     },
                     "to": {
                       "bar": 1,
@@ -4782,14 +4782,6 @@
             },
             "select": "event",
             "targets": [
-              {
-                "bar": 0,
-                "event": 0
-              },
-              {
-                "bar": 0,
-                "event": 1
-              },
               {
                 "bar": 0,
                 "event": 2
