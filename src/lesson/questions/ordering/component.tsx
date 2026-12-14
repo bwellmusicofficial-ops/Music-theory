@@ -152,8 +152,8 @@ export function Ordering({
               >
                 {index + 1}
               </span>
-              {/* Notation does not shrink: below its width the buttons wrap under it instead of clipping the notes. */}
-              <span className={cn('flex-1 text-lg font-semibold', item.face.kind === 'passage' ? 'min-w-[9rem]' : 'min-w-0')}>
+              {/* The item never shrinks below a readable width: below it the buttons wrap under it instead of clipping the notes or the word. */}
+              <span className={cn('flex-1 break-words text-lg font-semibold', item.face.kind === 'passage' ? 'min-w-[9rem]' : 'min-w-[8rem]')}>
                 <FaceView face={item.face} />
               </span>
               {result !== null ? (
