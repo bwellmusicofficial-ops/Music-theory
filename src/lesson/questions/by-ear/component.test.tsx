@@ -240,6 +240,17 @@ describe('ByEar: locked and result', () => {
     expect(screen.getByRole('button', { name: /Long notes/ })).toHaveAttribute('data-state', 'right');
   });
 
+  it('puts each result label in its own mark wrapper inside the option, so it can sit under notation', async () => {
+    const user = userEvent.setup();
+    const { rerenderWith } = setup(oneClip);
+    await playToEnd(user, 'Play the clip');
+    await user.click(option('Short notes'));
+    rerenderWith(true, { correct: false, score: 0, reason: 'Those are short.' });
+    const mark = screen.getByText('Correct answer').closest('[data-option-mark]');
+    expect(mark).not.toBeNull();
+    expect(screen.getByRole('button', { name: /Long notes/ })).toContainElement(mark as HTMLElement);
+  });
+
   it('does not hide the unlock hint behind a locked state, and lets the learner replay', async () => {
     const user = userEvent.setup();
     setup(oneClip, { locked: true, result: { correct: true, score: 1 } });
