@@ -355,7 +355,7 @@
     },
     "explore": {
       "instrument": "stave",
-      "text": "Play this bar. It has 4 [[beat|beats]]: 1 note in the first, then 2, then 4, then 8. Watch the lines that join the notes together, called [[beam|beams]]. How many beams join the notes in the last beat?",
+      "text": "Play these 3 [[bar|bars]]. In each, the first [[beat|beat]] is split into more notes: 2, then 4, then 8. Watch the lines that join the notes together, called [[beam|beams]]. How many beams join the notes in the last bar?",
       "exhibit": {
         "kind": "passage",
         "passage": {
@@ -368,7 +368,7 @@
             "mode": "major"
           },
           "time": {
-            "beats": 4,
+            "beats": 2,
             "beatUnit": 4
           },
           "bars": [
@@ -384,38 +384,42 @@
                     }
                   ],
                   "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
                     "value": "crotchet",
                     "dots": 0
                   }
-                },
-                {
-                  "kind": "note",
-                  "pitches": [
-                    {
-                      "letter": "B",
-                      "accidental": 0,
-                      "octave": 4
-                    }
-                  ],
-                  "duration": {
-                    "value": "quaver",
-                    "dots": 0
-                  }
-                },
-                {
-                  "kind": "note",
-                  "pitches": [
-                    {
-                      "letter": "B",
-                      "accidental": 0,
-                      "octave": 4
-                    }
-                  ],
-                  "duration": {
-                    "value": "quaver",
-                    "dots": 0
-                  }
-                },
+                }
+              ]
+            },
+            {
+              "events": [
                 {
                   "kind": "note",
                   "pitches": [
@@ -482,10 +486,14 @@
                     }
                   ],
                   "duration": {
-                    "value": "demisemiquaver",
+                    "value": "crotchet",
                     "dots": 0
                   }
-                },
+                }
+              ]
+            },
+            {
+              "events": [
                 {
                   "kind": "note",
                   "pitches": [
@@ -581,6 +589,34 @@
                   ],
                   "duration": {
                     "value": "demisemiquaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "demisemiquaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
                     "dots": 0
                   }
                 }
@@ -590,7 +626,7 @@
         },
         "tempo": 60
       },
-      "goal": "Play the bar and count the beams joining the notes in each beat."
+      "goal": "Play the 3 bars and count the beams joining the notes in each first beat."
     },
     "name": {
       "cards": [
@@ -624,119 +660,119 @@
                         }
                       ],
                       "duration": {
+                        "value": "demisemiquaver",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "demisemiquaver",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "demisemiquaver",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "demisemiquaver",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "demisemiquaver",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "demisemiquaver",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "demisemiquaver",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "demisemiquaver",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
                         "value": "crotchet",
-                        "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "B",
-                          "accidental": 0,
-                          "octave": 4
-                        }
-                      ],
-                      "duration": {
-                        "value": "demisemiquaver",
-                        "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "B",
-                          "accidental": 0,
-                          "octave": 4
-                        }
-                      ],
-                      "duration": {
-                        "value": "demisemiquaver",
-                        "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "B",
-                          "accidental": 0,
-                          "octave": 4
-                        }
-                      ],
-                      "duration": {
-                        "value": "demisemiquaver",
-                        "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "B",
-                          "accidental": 0,
-                          "octave": 4
-                        }
-                      ],
-                      "duration": {
-                        "value": "demisemiquaver",
-                        "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "B",
-                          "accidental": 0,
-                          "octave": 4
-                        }
-                      ],
-                      "duration": {
-                        "value": "demisemiquaver",
-                        "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "B",
-                          "accidental": 0,
-                          "octave": 4
-                        }
-                      ],
-                      "duration": {
-                        "value": "demisemiquaver",
-                        "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "B",
-                          "accidental": 0,
-                          "octave": 4
-                        }
-                      ],
-                      "duration": {
-                        "value": "demisemiquaver",
-                        "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "B",
-                          "accidental": 0,
-                          "octave": 4
-                        }
-                      ],
-                      "duration": {
-                        "value": "demisemiquaver",
                         "dots": 0
                       }
                     }
@@ -991,7 +1027,7 @@
               "mode": "major"
             },
             "time": {
-              "beats": 4,
+              "beats": 2,
               "beatUnit": 4
             },
             "bars": [
@@ -1007,38 +1043,42 @@
                       }
                     ],
                     "duration": {
+                      "value": "quaver",
+                      "dots": 0
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "B",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "quaver",
+                      "dots": 0
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "B",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
                       "value": "crotchet",
                       "dots": 0
                     }
-                  },
-                  {
-                    "kind": "note",
-                    "pitches": [
-                      {
-                        "letter": "B",
-                        "accidental": 0,
-                        "octave": 4
-                      }
-                    ],
-                    "duration": {
-                      "value": "quaver",
-                      "dots": 0
-                    }
-                  },
-                  {
-                    "kind": "note",
-                    "pitches": [
-                      {
-                        "letter": "B",
-                        "accidental": 0,
-                        "octave": 4
-                      }
-                    ],
-                    "duration": {
-                      "value": "quaver",
-                      "dots": 0
-                    }
-                  },
+                  }
+                ]
+              },
+              {
+                "events": [
                   {
                     "kind": "note",
                     "pitches": [
@@ -1105,10 +1145,14 @@
                       }
                     ],
                     "duration": {
-                      "value": "demisemiquaver",
+                      "value": "crotchet",
                       "dots": 0
                     }
-                  },
+                  }
+                ]
+              },
+              {
+                "events": [
                   {
                     "kind": "note",
                     "pitches": [
@@ -1204,6 +1248,34 @@
                     ],
                     "duration": {
                       "value": "demisemiquaver",
+                      "dots": 0
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "B",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "demisemiquaver",
+                      "dots": 0
+                    }
+                  },
+                  {
+                    "kind": "note",
+                    "pitches": [
+                      {
+                        "letter": "B",
+                        "accidental": 0,
+                        "octave": 4
+                      }
+                    ],
+                    "duration": {
+                      "value": "crotchet",
                       "dots": 0
                     }
                   }
@@ -1316,13 +1388,13 @@
           "id": "p4-which-bar-did-you-hear",
           "type": "by-ear",
           "skill": "rhythm.note-values.demisemiquaver",
-          "prompt": "Listen to the clip. Which [[bar|bar]] of 2/4 did you hear?",
-          "hint": "Listen for the very fast flurry. Does it come first or last, and how many notes does it have?",
+          "prompt": "Listen to the clip. Which [[bar|bar]] of 3/8 did you hear?",
+          "hint": "Listen for the very fast flurry. Does it come first or last in the [[bar|bar]]?",
           "source": "authored",
           "payload": {
             "clips": [
               {
-                "bpm": 56,
+                "bpm": 96,
                 "passage": {
                   "clef": "treble",
                   "key": {
@@ -1333,8 +1405,8 @@
                     "mode": "major"
                   },
                   "time": {
-                    "beats": 2,
-                    "beatUnit": 4
+                    "beats": 3,
+                    "beatUnit": 8
                   },
                   "bars": [
                     {
@@ -1377,77 +1449,7 @@
                             }
                           ],
                           "duration": {
-                            "value": "demisemiquaver",
-                            "dots": 0
-                          }
-                        },
-                        {
-                          "kind": "note",
-                          "pitches": [
-                            {
-                              "letter": "B",
-                              "accidental": 0,
-                              "octave": 4
-                            }
-                          ],
-                          "duration": {
-                            "value": "demisemiquaver",
-                            "dots": 0
-                          }
-                        },
-                        {
-                          "kind": "note",
-                          "pitches": [
-                            {
-                              "letter": "B",
-                              "accidental": 0,
-                              "octave": 4
-                            }
-                          ],
-                          "duration": {
-                            "value": "demisemiquaver",
-                            "dots": 0
-                          }
-                        },
-                        {
-                          "kind": "note",
-                          "pitches": [
-                            {
-                              "letter": "B",
-                              "accidental": 0,
-                              "octave": 4
-                            }
-                          ],
-                          "duration": {
-                            "value": "demisemiquaver",
-                            "dots": 0
-                          }
-                        },
-                        {
-                          "kind": "note",
-                          "pitches": [
-                            {
-                              "letter": "B",
-                              "accidental": 0,
-                              "octave": 4
-                            }
-                          ],
-                          "duration": {
-                            "value": "demisemiquaver",
-                            "dots": 0
-                          }
-                        },
-                        {
-                          "kind": "note",
-                          "pitches": [
-                            {
-                              "letter": "B",
-                              "accidental": 0,
-                              "octave": 4
-                            }
-                          ],
-                          "duration": {
-                            "value": "demisemiquaver",
+                            "value": "semiquaver",
                             "dots": 0
                           }
                         },
@@ -1486,8 +1488,8 @@
                       "mode": "major"
                     },
                     "time": {
-                      "beats": 2,
-                      "beatUnit": 4
+                      "beats": 3,
+                      "beatUnit": 8
                     },
                     "bars": [
                       {
@@ -1530,77 +1532,7 @@
                               }
                             ],
                             "duration": {
-                              "value": "demisemiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "demisemiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "demisemiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "demisemiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "demisemiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "demisemiquaver",
+                              "value": "semiquaver",
                               "dots": 0
                             }
                           },
@@ -1638,40 +1570,12 @@
                       "mode": "major"
                     },
                     "time": {
-                      "beats": 2,
-                      "beatUnit": 4
+                      "beats": 3,
+                      "beatUnit": 8
                     },
                     "bars": [
                       {
                         "events": [
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "semiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "semiquaver",
-                              "dots": 0
-                            }
-                          },
                           {
                             "kind": "note",
                             "pitches": [
@@ -1719,7 +1623,7 @@
                     ]
                   }
                 },
-                "reason": "That [[bar|bar]] has 4 [[semiquaver|semiquavers]] in its first beat, half as many as you heard. The clip had 8 faster notes: [[demisemiquaver|demisemiquavers]]."
+                "reason": "That [[bar|bar]] starts with two [[semiquaver|semiquavers]]. The clip started with two faster notes, [[demisemiquaver|demisemiquavers]], then a slower one."
               },
               {
                 "id": "c",
@@ -1735,8 +1639,8 @@
                       "mode": "major"
                     },
                     "time": {
-                      "beats": 2,
-                      "beatUnit": 4
+                      "beats": 3,
+                      "beatUnit": 8
                     },
                     "bars": [
                       {
@@ -1793,77 +1697,7 @@
                               }
                             ],
                             "duration": {
-                              "value": "demisemiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "demisemiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "demisemiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "demisemiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "demisemiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "demisemiquaver",
+                              "value": "semiquaver",
                               "dots": 0
                             }
                           }
@@ -2061,13 +1895,13 @@
           "id": "c5-which-bar-did-you-hear",
           "type": "by-ear",
           "skill": "rhythm.note-values.demisemiquaver",
-          "prompt": "Which 2/4 [[bar|bar]] did you hear?",
-          "hint": "Are both beats fast, or only one? Count roughly how many notes you hear.",
+          "prompt": "Which 3/8 [[bar|bar]] did you hear?",
+          "hint": "Listen for where the very fast notes sit: at the start of the [[bar|bar]] or at the end?",
           "source": "authored",
           "payload": {
             "clips": [
               {
-                "bpm": 52,
+                "bpm": 84,
                 "passage": {
                   "clef": "treble",
                   "key": {
@@ -2078,8 +1912,8 @@
                     "mode": "major"
                   },
                   "time": {
-                    "beats": 2,
-                    "beatUnit": 4
+                    "beats": 3,
+                    "beatUnit": 8
                   },
                   "bars": [
                     {
@@ -2094,7 +1928,7 @@
                             }
                           ],
                           "duration": {
-                            "value": "demisemiquaver",
+                            "value": "crotchet",
                             "dots": 0
                           }
                         },
@@ -2136,175 +1970,7 @@
                             }
                           ],
                           "duration": {
-                            "value": "demisemiquaver",
-                            "dots": 0
-                          }
-                        },
-                        {
-                          "kind": "note",
-                          "pitches": [
-                            {
-                              "letter": "B",
-                              "accidental": 0,
-                              "octave": 4
-                            }
-                          ],
-                          "duration": {
-                            "value": "demisemiquaver",
-                            "dots": 0
-                          }
-                        },
-                        {
-                          "kind": "note",
-                          "pitches": [
-                            {
-                              "letter": "B",
-                              "accidental": 0,
-                              "octave": 4
-                            }
-                          ],
-                          "duration": {
-                            "value": "demisemiquaver",
-                            "dots": 0
-                          }
-                        },
-                        {
-                          "kind": "note",
-                          "pitches": [
-                            {
-                              "letter": "B",
-                              "accidental": 0,
-                              "octave": 4
-                            }
-                          ],
-                          "duration": {
-                            "value": "demisemiquaver",
-                            "dots": 0
-                          }
-                        },
-                        {
-                          "kind": "note",
-                          "pitches": [
-                            {
-                              "letter": "B",
-                              "accidental": 0,
-                              "octave": 4
-                            }
-                          ],
-                          "duration": {
-                            "value": "demisemiquaver",
-                            "dots": 0
-                          }
-                        },
-                        {
-                          "kind": "note",
-                          "pitches": [
-                            {
-                              "letter": "B",
-                              "accidental": 0,
-                              "octave": 4
-                            }
-                          ],
-                          "duration": {
-                            "value": "demisemiquaver",
-                            "dots": 0
-                          }
-                        },
-                        {
-                          "kind": "note",
-                          "pitches": [
-                            {
-                              "letter": "B",
-                              "accidental": 0,
-                              "octave": 4
-                            }
-                          ],
-                          "duration": {
-                            "value": "demisemiquaver",
-                            "dots": 0
-                          }
-                        },
-                        {
-                          "kind": "note",
-                          "pitches": [
-                            {
-                              "letter": "B",
-                              "accidental": 0,
-                              "octave": 4
-                            }
-                          ],
-                          "duration": {
-                            "value": "demisemiquaver",
-                            "dots": 0
-                          }
-                        },
-                        {
-                          "kind": "note",
-                          "pitches": [
-                            {
-                              "letter": "B",
-                              "accidental": 0,
-                              "octave": 4
-                            }
-                          ],
-                          "duration": {
-                            "value": "demisemiquaver",
-                            "dots": 0
-                          }
-                        },
-                        {
-                          "kind": "note",
-                          "pitches": [
-                            {
-                              "letter": "B",
-                              "accidental": 0,
-                              "octave": 4
-                            }
-                          ],
-                          "duration": {
-                            "value": "demisemiquaver",
-                            "dots": 0
-                          }
-                        },
-                        {
-                          "kind": "note",
-                          "pitches": [
-                            {
-                              "letter": "B",
-                              "accidental": 0,
-                              "octave": 4
-                            }
-                          ],
-                          "duration": {
-                            "value": "demisemiquaver",
-                            "dots": 0
-                          }
-                        },
-                        {
-                          "kind": "note",
-                          "pitches": [
-                            {
-                              "letter": "B",
-                              "accidental": 0,
-                              "octave": 4
-                            }
-                          ],
-                          "duration": {
-                            "value": "demisemiquaver",
-                            "dots": 0
-                          }
-                        },
-                        {
-                          "kind": "note",
-                          "pitches": [
-                            {
-                              "letter": "B",
-                              "accidental": 0,
-                              "octave": 4
-                            }
-                          ],
-                          "duration": {
-                            "value": "demisemiquaver",
+                            "value": "semiquaver",
                             "dots": 0
                           }
                         }
@@ -2329,8 +1995,8 @@
                       "mode": "major"
                     },
                     "time": {
-                      "beats": 2,
-                      "beatUnit": 4
+                      "beats": 3,
+                      "beatUnit": 8
                     },
                     "bars": [
                       {
@@ -2345,77 +2011,7 @@
                               }
                             ],
                             "duration": {
-                              "value": "semiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "semiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "semiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "semiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "semiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "semiquaver",
+                              "value": "crotchet",
                               "dots": 0
                             }
                           },
@@ -2452,7 +2048,7 @@
                     ]
                   }
                 },
-                "reason": "That [[bar|bar]] has 8 [[semiquaver|semiquavers]] in all. The clip was twice as busy: 16 [[demisemiquaver|demisemiquavers]]."
+                "reason": "That [[bar|bar]] ends with two [[semiquaver|semiquavers]]. The clip ended with two faster notes, [[demisemiquaver|demisemiquavers]], then a slower one."
               },
               {
                 "id": "b",
@@ -2468,8 +2064,8 @@
                       "mode": "major"
                     },
                     "time": {
-                      "beats": 2,
-                      "beatUnit": 4
+                      "beats": 3,
+                      "beatUnit": 8
                     },
                     "bars": [
                       {
@@ -2484,7 +2080,7 @@
                               }
                             ],
                             "duration": {
-                              "value": "demisemiquaver",
+                              "value": "crotchet",
                               "dots": 0
                             }
                           },
@@ -2526,175 +2122,7 @@
                               }
                             ],
                             "duration": {
-                              "value": "demisemiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "demisemiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "demisemiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "demisemiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "demisemiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "demisemiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "demisemiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "demisemiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "demisemiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "demisemiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "demisemiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "demisemiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "demisemiquaver",
+                              "value": "semiquaver",
                               "dots": 0
                             }
                           }
@@ -2718,8 +2146,8 @@
                       "mode": "major"
                     },
                     "time": {
-                      "beats": 2,
-                      "beatUnit": 4
+                      "beats": 3,
+                      "beatUnit": 8
                     },
                     "bars": [
                       {
@@ -2762,7 +2190,7 @@
                               }
                             ],
                             "duration": {
-                              "value": "demisemiquaver",
+                              "value": "semiquaver",
                               "dots": 0
                             }
                           },
@@ -2776,91 +2204,7 @@
                               }
                             ],
                             "duration": {
-                              "value": "demisemiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "demisemiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "demisemiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "demisemiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "demisemiquaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "quaver",
-                              "dots": 0
-                            }
-                          },
-                          {
-                            "kind": "note",
-                            "pitches": [
-                              {
-                                "letter": "B",
-                                "accidental": 0,
-                                "octave": 4
-                              }
-                            ],
-                            "duration": {
-                              "value": "quaver",
+                              "value": "crotchet",
                               "dots": 0
                             }
                           }
@@ -2869,7 +2213,7 @@
                     ]
                   }
                 },
-                "reason": "That [[bar|bar]] has fast notes in the first beat only. In the clip the second beat was fast as well."
+                "reason": "That [[bar|bar]] has the fast notes at the start. In the clip the long note came first."
               }
             ],
             "correct": "b"
@@ -2944,7 +2288,7 @@
           "type": "spot-mistake",
           "skill": "rhythm.note-values.demisemiquaver",
           "prompt": "One of these 2/4 [[bar|bars]] does not hold 2 [[beat|beats]]. Tap it.",
-          "hint": "Count each beat in [[demisemiquaver|demisemiquavers]]: a [[crotchet|crotchet]] is 8, a [[semiquaver|semiquaver]] is 2.",
+          "hint": "Count each beat in [[demisemiquaver|demisemiquavers]]: a [[crotchet|crotchet]] is 8 and a [[quaver|quaver]] is 4. Each beat needs 8.",
           "source": "authored",
           "payload": {
             "passage": {
@@ -3029,49 +2373,7 @@
                         }
                       ],
                       "duration": {
-                        "value": "demisemiquaver",
-                        "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "B",
-                          "accidental": 0,
-                          "octave": 4
-                        }
-                      ],
-                      "duration": {
-                        "value": "demisemiquaver",
-                        "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "B",
-                          "accidental": 0,
-                          "octave": 4
-                        }
-                      ],
-                      "duration": {
-                        "value": "demisemiquaver",
-                        "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "B",
-                          "accidental": 0,
-                          "octave": 4
-                        }
-                      ],
-                      "duration": {
-                        "value": "demisemiquaver",
+                        "value": "quaver",
                         "dots": 0
                       }
                     },
@@ -3173,49 +2475,7 @@
                         }
                       ],
                       "duration": {
-                        "value": "demisemiquaver",
-                        "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "B",
-                          "accidental": 0,
-                          "octave": 4
-                        }
-                      ],
-                      "duration": {
-                        "value": "demisemiquaver",
-                        "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "B",
-                          "accidental": 0,
-                          "octave": 4
-                        }
-                      ],
-                      "duration": {
-                        "value": "demisemiquaver",
-                        "dots": 0
-                      }
-                    },
-                    {
-                      "kind": "note",
-                      "pitches": [
-                        {
-                          "letter": "B",
-                          "accidental": 0,
-                          "octave": 4
-                        }
-                      ],
-                      "duration": {
-                        "value": "demisemiquaver",
+                        "value": "quaver",
                         "dots": 0
                       }
                     }
@@ -3247,7 +2507,21 @@
                         }
                       ],
                       "duration": {
-                        "value": "semiquaver",
+                        "value": "demisemiquaver",
+                        "dots": 0
+                      }
+                    },
+                    {
+                      "kind": "note",
+                      "pitches": [
+                        {
+                          "letter": "B",
+                          "accidental": 0,
+                          "octave": 4
+                        }
+                      ],
+                      "duration": {
+                        "value": "demisemiquaver",
                         "dots": 0
                       }
                     },
@@ -3329,7 +2603,7 @@
             "mistake": {
               "bar": 2
             },
-            "explanation": "[[bar|Bar]] 3 starts with a [[crotchet|crotchet]] (8). Its second beat has a [[semiquaver|semiquaver]] (2) and five [[demisemiquaver|demisemiquavers]] (5), which is 7. It needs 8, so it is one short."
+            "explanation": "[[bar|Bar]] 3 starts with a [[crotchet|crotchet]] (8). Its second beat has only 7 [[demisemiquaver|demisemiquavers]], and a beat needs 8. It is one short."
           }
         }
       ]
@@ -3352,7 +2626,7 @@
             "mode": "major"
           },
           "time": {
-            "beats": 4,
+            "beats": 2,
             "beatUnit": 4
           },
           "bars": [
@@ -3368,38 +2642,42 @@
                     }
                   ],
                   "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "quaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
                     "value": "crotchet",
                     "dots": 0
                   }
-                },
-                {
-                  "kind": "note",
-                  "pitches": [
-                    {
-                      "letter": "B",
-                      "accidental": 0,
-                      "octave": 4
-                    }
-                  ],
-                  "duration": {
-                    "value": "quaver",
-                    "dots": 0
-                  }
-                },
-                {
-                  "kind": "note",
-                  "pitches": [
-                    {
-                      "letter": "B",
-                      "accidental": 0,
-                      "octave": 4
-                    }
-                  ],
-                  "duration": {
-                    "value": "quaver",
-                    "dots": 0
-                  }
-                },
+                }
+              ]
+            },
+            {
+              "events": [
                 {
                   "kind": "note",
                   "pitches": [
@@ -3466,10 +2744,14 @@
                     }
                   ],
                   "duration": {
-                    "value": "demisemiquaver",
+                    "value": "crotchet",
                     "dots": 0
                   }
-                },
+                }
+              ]
+            },
+            {
+              "events": [
                 {
                   "kind": "note",
                   "pitches": [
@@ -3565,6 +2847,34 @@
                   ],
                   "duration": {
                     "value": "demisemiquaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "demisemiquaver",
+                    "dots": 0
+                  }
+                },
+                {
+                  "kind": "note",
+                  "pitches": [
+                    {
+                      "letter": "B",
+                      "accidental": 0,
+                      "octave": 4
+                    }
+                  ],
+                  "duration": {
+                    "value": "crotchet",
                     "dots": 0
                   }
                 }
