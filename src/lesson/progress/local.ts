@@ -17,6 +17,16 @@ export const PROGRESS_KEY = 'mtn:v1:progress';
 export const ATTEMPTS_KEY = 'mtn:v1:attempts';
 export const MAX_ATTEMPTS = 2000;
 
+/**
+ * Chooses which answers to keep when there are more than `cap`. The mastery store registers one that settles
+ * the checkpoint before anything is dropped (src/mastery/store.ts); without one the oldest are cut.
+ */
+export type AttemptTrimmer = (all: AttemptEvent[], cap: number, storage?: Storage) => AttemptEvent[];
+let trimmer: AttemptTrimmer | null = null;
+export function setAttemptTrimmer(fn: AttemptTrimmer | null): void {
+  trimmer = fn;
+}
+
 export type LocalProgressSink = ProgressSink & {
   /** Stored attempts, oldest first. Not part of the ProgressSink contract. */
   loadAttempts(): Promise<AttemptEvent[]>;
@@ -122,7 +132,15 @@ export function createLocalProgressSink(storage?: Storage): LocalProgressSink {
     async recordAttempt(event) {
       const all = readAttempts();
       all.push(event);
-      write(ATTEMPTS_KEY, JSON.stringify(all.length > MAX_ATTEMPTS ? all.slice(-MAX_ATTEMPTS) : all));
+      let kept = all;
+      if (all.length > MAX_ATTEMPTS) {
+        try {
+          kept = trimmer ? trimmer(all, MAX_ATTEMPTS, backing) : all.slice(-MAX_ATTEMPTS);
+        } catch {
+          kept = all.slice(-MAX_ATTEMPTS);
+        }
+      }
+      write(ATTEMPTS_KEY, JSON.stringify(kept));
     },
     async saveLessonProgress(progress) {
       const all = readProgress();
