@@ -1,29 +1,21 @@
 'use client';
 
-import { useMemo, useRef, useState, type ReactNode } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Keyboard } from '@/components/keyboard';
 import { Button } from '@/components/ui';
 import { pitch } from '@/engine/pitch';
-import type { Passage, Pitch } from '@/engine/types';
+import type { Pitch } from '@/engine/types';
 import type { QuestionProps } from '@/lesson/contracts';
 import { ResultMark } from '@/lesson/questions/face-view';
 import { useAnswerReporting } from '@/lesson/questions/use-answer-reporting';
+import { getPlayKeyboardNotationRenderer } from './notation-slot';
+
+export { setPlayKeyboardNotationRenderer } from './notation-slot';
 import { playKeyboardInstruction } from './instruction';
 import { playedName } from './reason';
 import type { PlayKeyboardAnswer, PlayKeyboardPayload } from './types';
 
-type NotationRenderer = (passage: Passage) => ReactNode;
 type Highlight = { pitch: Pitch; state: 'target' | 'correct' | 'wrong' };
-
-let notationRenderer: NotationRenderer | null = null;
-
-/**
- * Optional injection point (the app wires the stave in; this folder does not import it).
- * Pass null to remove it. Without one, a placeholder label stands in for the notation.
- */
-export function setPlayKeyboardNotationRenderer(fn: NotationRenderer | null): void {
-  notationRenderer = fn;
-}
 
 const sameKey = (a: Pitch, b: Pitch, octave: PlayKeyboardPayload['octave']) =>
   octave === 'exact' ? pitch.toMidi(a) === pitch.toMidi(b) : pitch.chroma(a) === pitch.chroma(b);
@@ -152,12 +144,14 @@ export function PlayKeyboard({
         : played.map((q) => keyName(q, payload)).join(', ');
   const instruction = playKeyboardInstruction(payload, hideCheck);
 
+  const renderNotation = getPlayKeyboardNotationRenderer();
+
   return (
     <div className="flex flex-col gap-4">
       {payload.passage ? (
         <div data-testid="notation">
-          {notationRenderer ? (
-            notationRenderer(payload.passage)
+          {renderNotation ? (
+            renderNotation(payload.passage)
           ) : (
             <p className="rounded-md border border-border-subtle p-3 text-fg-secondary">Notation</p>
           )}

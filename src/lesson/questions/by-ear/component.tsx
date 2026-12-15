@@ -1,28 +1,19 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { getAudioEngine } from '@/audio';
 import { Button } from '@/components/ui';
 import { cn } from '@/components/ui/cn';
-import type { Passage } from '@/engine/types';
 import type { QuestionProps } from '@/lesson/contracts';
 import { FaceView, ResultMark, SelectedMark } from '@/lesson/questions/face-view';
 import { useAnswerReporting } from '@/lesson/questions/use-answer-reporting';
+import { getByEarNotationRenderer } from './notation-slot';
+
+export { setByEarNotationRenderer } from './notation-slot';
 import type { ByEarAnswer, ByEarPayload } from './types';
 
 const LETTERS = ['A', 'B', 'C', 'D'] as const;
 const CLIP_LABELS = ['A', 'B', 'C'] as const;
-
-type NotationRenderer = (passage: Passage, display?: { hideClef?: boolean; hideTime?: boolean }) => ReactNode;
-let notationRenderer: NotationRenderer | null = null;
-
-/**
- * Optional injection point for drawing a `passage` face on an option (the app wires the stave in).
- * Clips themselves are never drawn. Pass null to remove it.
- */
-export function setByEarNotationRenderer(fn: NotationRenderer | null): void {
-  notationRenderer = fn;
-}
 
 /** Play buttons for the clips, then the options, which stay disabled until every clip has been heard to the end once. */
 export function ByEar({
@@ -120,6 +111,8 @@ export function ByEar({
 
   const optionsOff = locked || !allHeard;
 
+  const renderNotation = getByEarNotationRenderer();
+
   return (
     <div className="flex flex-col gap-4">
       <ul aria-label="Clips to listen to" className="flex flex-wrap gap-3">
@@ -190,7 +183,7 @@ export function ByEar({
                   {LETTERS[index]}
                 </span>
                 <span className="flex min-w-0 flex-1 items-center text-lg font-semibold">
-                  <FaceView face={option.face} {...(notationRenderer ? { renderPassage: notationRenderer } : {})} />
+                  <FaceView face={option.face} {...(renderNotation ? { renderPassage: renderNotation } : {})} />
                 </span>
                 {state === 'selected' || state === 'right' || state === 'wrong' ? (
                   <span

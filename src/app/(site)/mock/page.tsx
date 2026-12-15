@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { MockList } from '@/mock/components/mock-list';
 import { listMockConfigs } from '@/mock/load';
-import { configQuestionCount } from '@/mock/schema';
+import { configQuestionCount } from '@/mock/count';
 
 export const metadata: Metadata = { title: 'Mock tests' };
 

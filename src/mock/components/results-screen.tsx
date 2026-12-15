@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { Badge, Button, Card, ProgressBar } from '@/components/ui';
 import type { Terminology } from '@/engine/types';
-import { RichTextView, makeGlossaryLookup, type GlossarySource } from '@/lesson/player';
+import { makeGlossaryLookup, type GlossarySource } from '@/lesson/player/rich-text';
+import { RichTextView } from '@/lesson/player/rich-text-view';
 import { useMemo } from 'react';
 import { BAND_LABEL, type MockBand, type MockResult, type QuestionResult } from '../engine';
 import { duration, marks, percent, plural, skillLabel } from '../format';

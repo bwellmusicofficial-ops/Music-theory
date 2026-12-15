@@ -409,7 +409,9 @@ Each task below is sized for one sub-agent in its own worktree
 same wave can run in parallel because their owned files do not overlap.
 Shared registry files (`src/lesson/generators/index.ts`,
 `src/lesson/questions/index.ts`, `src/components/site/games.ts`) take a
-one-line addition each; the orchestrator merges those lines.
+one-line addition each; the orchestrator merges those lines. Since 15 Dec 2026 a
+generator or question type also takes a line in its folder's `load.ts` (the
+on-demand loader; `load.test.ts` fails if the two disagree).
 
 ### Wave 0: the owner (blocks some tasks, not all)
 

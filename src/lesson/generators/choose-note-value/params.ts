@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { Duration, TimeSignature } from '@/engine/types';
-import { gradeTimeSchema, isQuarterBeat } from '../shared/bars';
+import { isQuarterBeat } from '../shared/bars';
+import { gradeTimeSchema } from '../shared/bars-schema';
 import { D, checkPool, durationListSchema } from '../shared/params';
 import { isCountable } from '../shared/value-text';
 

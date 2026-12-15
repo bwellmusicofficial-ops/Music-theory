@@ -3,14 +3,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getAudioEngine } from '@/audio';
 import { Button } from '@/components/ui';
-import { generators } from '@/lesson/generators';
-import { LessonContextProvider } from '@/lesson/player';
-import { questionTypes as defaultQuestionTypes } from '@/lesson/questions';
+import { LessonContextProvider } from '@/lesson/player/context';
 import type { GeneratorRegistry, LearnerSettings, QuestionTypeRegistry } from '@/lesson/contracts';
 import type { GlossaryEntry } from '@/lesson/schema';
 import '@/lesson/setup';
-import { buildPaper, createMockTest, type Clock, type LessonRef, type MockTest, systemClock } from '../engine';
-import { configQuestionCount, type MockConfig } from '../schema';
+import { buildPaper, createMockTest, type Clock, type LessonRef, type MockTest, type Paper, systemClock } from '../engine';
+import { configQuestionCount } from '../count';
+import { buildPaperLoading, loadMockModules, type MockModules } from '../modules';
+import type { MockConfig } from '../schema';
 import { withAccountSyncMock } from '@/sync';
 import { createLocalMockResultSink, toAttempt, type MockResultSink } from '../store';
 import { IntroScreen } from './intro-screen';
@@ -27,6 +27,11 @@ export interface MockRunnerProps {
   /** Lessons that can be linked to from the weak skills. */
   lessons: readonly (LessonRef & { title: string })[];
   sink?: MockResultSink;
+  /**
+   * The registries to build and mark the paper with. Give both (the tests do) and the test starts at once; leave them
+   * out and the generators and question types this config uses load on demand (docs/architecture.md, Performance
+   * budget), giving the same paper.
+   */
   questionTypes?: QuestionTypeRegistry;
   generatorRegistry?: GeneratorRegistry;
   clock?: Clock;
@@ -45,27 +50,76 @@ export function MockRunner(props: MockRunnerProps) {
     glossary,
     settings,
     lessons,
-    questionTypes = defaultQuestionTypes,
-    generatorRegistry = generators,
     clock = systemClock,
     makeSeed = () => Math.floor(clock.now() % 2_147_483_647),
   } = props;
+  const given = useMemo<MockModules | null>(
+    () =>
+      props.questionTypes && props.generatorRegistry
+        ? { questionTypes: props.questionTypes, generators: props.generatorRegistry }
+        : null,
+    [props.questionTypes, props.generatorRegistry],
+  );
   const [defaultSink] = useState(() => withAccountSyncMock(createLocalMockResultSink()));
   const sink = props.sink ?? defaultSink;
-  const [test, setTest] = useState<MockTest | null>(null);
+  const [test, setTest] = useState<{ test: MockTest; questionTypes: QuestionTypeRegistry } | null>(null);
   const [runs, setRuns] = useState(0);
+  const [starting, setStarting] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
   const { best } = useBestResult(sink, config.id, runs);
 
+  // Start loading this config's generators and question types as soon as the intro shows.
+  const modules = useRef<{ key: string; promise: Promise<MockModules> } | null>(null);
+  const loadModules = useCallback((): Promise<MockModules> => {
+    const key = `${config.id}|${settings.terminology}`;
+    if (!modules.current || modules.current.key !== key) {
+      const promise = loadMockModules(config, settings.terminology);
+      // A failed load is tried again on the next start.
+      promise.catch(() => {
+        if (modules.current?.promise === promise) modules.current = null;
+      });
+      modules.current = { key, promise };
+    }
+    return modules.current.promise;
+  }, [config, settings.terminology]);
+  useEffect(() => {
+    if (given) return;
+    loadModules().catch((e) => warn('loading the questions', e));
+  }, [given, loadModules]);
+
+  const begin = useCallback(
+    (paper: Paper, questionTypes: QuestionTypeRegistry) => {
+      // Test hook (dev routes only): the browser tests read the generated paper to answer it.
+      if (process.env.NEXT_PUBLIC_ENABLE_DEV_ROUTES === '1') (window as unknown as { __mockPaper?: unknown }).__mockPaper = paper;
+      setTest({ test: createMockTest({ config, paper, questionTypes, clock, untimed: settings.untimed, lessons }), questionTypes });
+    },
+    [config, clock, settings.untimed, lessons],
+  );
+
   const start = useCallback(() => {
-    const paper = buildPaper(config, makeSeed(), {
-      generators: generatorRegistry,
-      questionTypes,
-      terminology: settings.terminology,
-    });
-    // Test hook (dev routes only): the browser tests read the generated paper to answer it.
-    if (process.env.NEXT_PUBLIC_ENABLE_DEV_ROUTES === '1') (window as unknown as { __mockPaper?: unknown }).__mockPaper = paper;
-    setTest(createMockTest({ config, paper, questionTypes, clock, untimed: settings.untimed, lessons }));
-  }, [config, makeSeed, generatorRegistry, questionTypes, settings.terminology, settings.untimed, clock, lessons]);
+    const seed = makeSeed();
+    if (given) {
+      const paper = buildPaper(config, seed, {
+        generators: given.generators,
+        questionTypes: given.questionTypes,
+        terminology: settings.terminology,
+      });
+      begin(paper, given.questionTypes);
+      return;
+    }
+    setStarting(true);
+    setLoadFailed(false);
+    loadModules()
+      .then((m) => buildPaperLoading(config, seed, { ...m, terminology: settings.terminology }))
+      .then(
+        ({ paper, questionTypes }) => begin(paper, questionTypes),
+        (e) => {
+          warn('loading the questions', e);
+          setLoadFailed(true);
+        },
+      )
+      .finally(() => setStarting(false));
+  }, [config, makeSeed, given, settings.terminology, loadModules, begin]);
 
   const lessonLinks: LessonLink[] = useMemo(() => lessons.map((l) => ({ id: l.id, title: l.title })), [lessons]);
 
@@ -83,9 +137,18 @@ export function MockRunner(props: MockRunnerProps) {
             } catch {
               // Sound is best effort and the paper needs none.
             }
-            start();
+            if (!starting) start();
           }}
         />
+        {starting ? (
+          <p role="status" className="mt-3 text-center text-fg-secondary">
+            Loading the questions
+          </p>
+        ) : loadFailed ? (
+          <p role="alert" className="mt-3 text-center">
+            The questions could not load. Check your connection and press Start again.
+          </p>
+        ) : null}
       </Frame>
     );
   }
@@ -94,11 +157,11 @@ export function MockRunner(props: MockRunnerProps) {
     <LessonContextProvider settings={settings} glossary={glossary}>
       <Frame>
         <Running
-          test={test}
+          test={test.test}
           config={config}
           glossary={glossary}
           settings={settings}
-          questionTypes={questionTypes}
+          questionTypes={test.questionTypes}
           lessons={lessonLinks}
           sink={sink}
           onAgain={() => {

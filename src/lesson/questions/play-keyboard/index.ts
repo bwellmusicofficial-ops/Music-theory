@@ -5,7 +5,7 @@ import { payloadSchema } from './schema';
 import type { PlayKeyboardAnswer, PlayKeyboardPayload } from './types';
 
 export type { PlayKeyboardAnswer, PlayKeyboardPayload } from './types';
-export { setPlayKeyboardNotationRenderer } from './component';
+export { setPlayKeyboardNotationRenderer } from './notation-slot';
 
 export const playKeyboard: QuestionTypeModule<PlayKeyboardPayload, PlayKeyboardAnswer> = {
   type: 'play-keyboard',

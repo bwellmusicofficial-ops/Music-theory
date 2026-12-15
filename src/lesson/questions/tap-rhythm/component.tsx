@@ -1,36 +1,19 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { getAudioEngine } from '@/audio';
 import { CountInOverlay, RhythmPad, onsetRefs, useTapAlong } from '@/components/rhythm-pad';
-import type { StaveMark } from '@/components/stave';
 import { Button } from '@/components/ui';
 import { rhythm } from '@/engine/rhythm';
 import type { Passage, Terminology } from '@/engine/types';
 import type { QuestionProps } from '@/lesson/contracts';
 import { ResultMark, SelectedMark } from '@/lesson/questions/face-view';
-import { useLearnerSettings } from '@/lesson/player';
+import { useLearnerSettings } from '@/lesson/player/context';
 import { useAnswerReporting } from '@/lesson/questions/use-answer-reporting';
+import { getTapRhythmNotationRenderer, type TapRhythmNotationLive } from './notation-slot';
 import { DEFAULT_TOLERANCE_MS, matchWindowMs, type TapRhythmAnswer, type TapRhythmPayload } from './types';
 
-/** Live feedback for the notation: marks keyed "bar:event" and the note due now. */
-export interface TapRhythmNotationLive {
-  marks?: Record<string, StaveMark>;
-  cursor?: { bar: number; event: number } | null;
-}
-
-/** `live` is omitted when nothing is happening, so a renderer that takes only the passage still works. */
-type NotationRenderer = (passage: Passage, live?: TapRhythmNotationLive) => ReactNode;
-
-let notationRenderer: NotationRenderer | null = null;
-
-/**
- * Optional injection point (the app wires the stave in; this folder does not import it).
- * Pass null to remove it. Without one, the rhythm is described in words.
- */
-export function setTapRhythmNotationRenderer(fn: NotationRenderer | null): void {
-  notationRenderer = fn;
-}
+export { setTapRhythmNotationRenderer, type TapRhythmNotationLive } from './notation-slot';
 
 /** The payload as a Passage in treble clef and C major, for playback and the notation renderer. */
 export function toPassage(payload: TapRhythmPayload): Passage {
@@ -154,12 +137,14 @@ export function TapRhythm({
   const mustListen = payload.listenFirst && listening !== 'heard' && !locked;
   const bar = terminology === 'us' ? 'Measure' : 'Bar';
 
+  const renderNotation = getTapRhythmNotationRenderer();
+
   return (
     <div className="flex flex-col gap-4">
       {payload.showNotation ? (
         <div data-testid="notation" className="relative rounded-lg border-2 border-border bg-surface p-3">
-          {notationRenderer ? (
-            live ? notationRenderer(passage, live) : notationRenderer(passage)
+          {renderNotation ? (
+            live ? renderNotation(passage, live) : renderNotation(passage)
           ) : (
             <ol aria-label="The rhythm in words" className="flex flex-col gap-1 text-fg">
               {lines.map((line, index) => (
