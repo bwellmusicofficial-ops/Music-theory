@@ -29,6 +29,8 @@ const ROUTE_BUDGET_KB = {
   '/mock/[id]': 330,
   '/lessons': 172,
   '/lessons/[id]': 310,
+  // The Daily Mix plays lesson questions, so it carries the lesson player and every question type, plus the mastery code (M7, measured 346).
+  '/mix': 375,
   '/settings': 185,
   '/accessibility': 172,
   '/privacy': 172,
