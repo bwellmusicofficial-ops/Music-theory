@@ -2,7 +2,8 @@ import { z } from 'zod';
 import { rhythm } from '@/engine/rhythm';
 import { createRng } from '@/engine/rng';
 import type { Bar, Duration, Rng, TimeSignature } from '@/engine/types';
-import { barIsClean, buildBars, crotchetBeats, gradeTimeSchema, isQuarterBeat, sameTime } from '../shared/bars';
+import { barIsClean, buildBars, crotchetBeats, isQuarterBeat, sameTime } from '../shared/bars';
+import { gradeTimeSchema } from '../shared/bars-schema';
 import { D, durationListSchema } from '../shared/params';
 import { isEighthBeat } from '../shared/value-text';
 

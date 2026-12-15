@@ -62,6 +62,8 @@ function setup(settings: Partial<LearnerSettings> = {}, sink: MockResultSink = n
       settings={{ ...DEFAULT_SETTINGS, ...settings }}
       lessons={lessons}
       sink={sink}
+      questionTypes={questionTypes}
+      generatorRegistry={generators}
       makeSeed={() => SEED}
     />,
   );
@@ -361,5 +363,28 @@ describe('the clock', () => {
     fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Finish test' }));
     expect(screen.getByTestId('mock-results')).toBeInTheDocument();
     expect(screen.queryByTestId('timed-out')).toBeNull();
+  });
+});
+
+describe('mock test with on-demand registries (as on the site)', () => {
+  it('loads the generators and question types it needs and builds the same paper', async () => {
+    const user = userEvent.setup();
+    render(
+      <MockRunner
+        config={config}
+        glossary={glossary}
+        settings={DEFAULT_SETTINGS}
+        lessons={lessons}
+        sink={new MemorySink()}
+        makeSeed={() => SEED}
+      />,
+    );
+    await start(user);
+    expect(await screen.findByTestId('position', {}, { timeout: 10_000 })).toHaveTextContent(`Question 1 of ${N}`);
+    // The first question is the same multiple-choice question the full registries give, with its options drawn.
+    const mc = paper.questions[0]!;
+    expect(mc.type).toBe('multiple-choice');
+    const options = (mc.payload as { options: unknown[] }).options;
+    expect(within(panel()).getAllByRole('button').filter((b) => b.closest('ul[aria-label="Answer options"]'))).toHaveLength(options.length);
   });
 });

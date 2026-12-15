@@ -1,7 +1,8 @@
 import { z } from 'zod';
 import type { Duration, TimeSignature } from '@/engine/types';
 import { createRng } from '@/engine/rng';
-import { gradeTimeSchema, sameTime } from '../shared/bars';
+import { sameTime } from '../shared/bars';
+import { gradeTimeSchema } from '../shared/bars-schema';
 import { D, checkPool, durationListSchema } from '../shared/params';
 import { buildCase, pairedTime, scaleValue, sourcesFor, timeText, type Direction } from './rewrite';
 

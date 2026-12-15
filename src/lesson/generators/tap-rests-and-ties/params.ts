@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { Duration, TimeSignature } from '@/engine/types';
-import { canFillBar, gradeTimeSchema, isCompound, type Candidate } from '../shared/bars';
+import { canFillBar, isCompound, type Candidate } from '../shared/bars';
+import { gradeTimeSchema } from '../shared/bars-schema';
 import { durationListSchema } from '../shared/params';
 
 /** docs/generators-grade-1.md 3.7 and docs/generators-grades-2-3.md 3.2 */

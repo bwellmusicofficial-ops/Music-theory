@@ -17,7 +17,8 @@
 
 import type { Terminology } from '@/engine/types';
 import type { AttemptEvent, GeneratorRegistry, LessonProgress, LessonState, MarkResult } from '../contracts';
-import { STEP_ORDER, type Lesson, type StepId } from '../schema';
+import type { Lesson, StepId } from '../schema';
+import { STEP_ORDER } from '../vocab';
 import { deriveSeed, drawChallengeQuestions, resolveAll, type ResolvedQuestion } from './resolve';
 
 // Question resolution lives in resolve.ts; these keep the machine's long-standing exports.
