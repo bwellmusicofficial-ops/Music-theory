@@ -6,7 +6,7 @@ import { Button } from '@/components/ui';
 import { LessonPlayer } from '@/lesson/player';
 import { loadLessonModules, type LessonModules } from '@/lesson/player/load-modules';
 import { createLocalProgressSink } from '@/lesson/progress';
-import { passageExhibitRenderer } from '@/lesson/questions/notation';
+import { passageExhibitRenderer } from '@/lesson/questions/notation/render';
 import type { GlossaryEntry, Lesson } from '@/lesson/schema';
 import '@/lesson/setup';
 import { withAccountSync } from '@/sync';
