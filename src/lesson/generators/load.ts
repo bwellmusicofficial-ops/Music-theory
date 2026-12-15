@@ -37,6 +37,7 @@ const loaders: Record<string, () => Promise<QuestionGenerator<any>>> = {
   'spot-the-bar': () => import('./spot-the-bar').then((m) => m.spotTheBar),
   'tap-note-values': () => import('./tap-note-values').then((m) => m.tapNoteValues),
   'tap-rests-and-ties': () => import('./tap-rests-and-ties').then((m) => m.tapRestsAndTies),
+  'term-meaning': () => import('./term-meaning').then((m) => m.termMeaning),
   'tone-or-semitone': () => import('./tone-or-semitone').then((m) => m.toneOrSemitone),
   'triad-complete': () => import('./triad-complete').then((m) => m.triadComplete),
   'write-key-signature': () => import('./write-key-signature').then((m) => m.writeKeySignature),
