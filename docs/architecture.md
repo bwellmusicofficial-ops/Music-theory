@@ -236,13 +236,41 @@ stave `marks` and `cursor` (see docs/stave-interaction.md section 5.4).
 after the build. It reads `.next/diagnostics/route-bundle-stats.json` and fails if:
 
 - a route's first-load JavaScript, gzipped, is over its line in `ROUTE_BUDGET_KB` (set about 8 percent above the
-  numbers measured on 25 Nov 2026: `/privacy` 157 KB, `/learn` 169, `/` 227, a lesson 284, a mock test 304);
+  numbers measured on 25 Nov 2026: `/privacy` 157 KB, `/learn` 169, `/` 227, a lesson 284, a mock test 304; the lesson
+  and mock lines were lowered to 250 on 15 Dec 2026, see below);
 - VexFlow or Tone is in any route's first-load list (both must load on demand with `import()`);
-- a page that never shows a lesson (`/learn`, `/games`, `/settings`, the static pages) downloads zod;
+- any learner page downloads zod up front (about 30 KB gzipped);
 - the on-demand VexFlow chunk grows past 410 KB gzipped (now 381) or the Tone chunk past 90 KB (now 79).
 
+**Dev routes.** The test harness pages under `/dev/` exist only in builds made with `NEXT_PUBLIC_ENABLE_DEV_ROUTES=1`
+(the end-to-end tests). Learners never download them and the production build CI checks does not contain them, but
+a local `check:budget` after an end-to-end build does see them. They load every generator and question type at once
+on purpose, so they have their own explicit line, `DEV_ROUTE_BUDGET_KB` (400 KB, about 320 measured), rather than the
+learner budgets or the 250 KB default; the zod rule does not apply to them, the VexFlow and Tone rules do.
+
+**On-demand generators and question types (15 Dec 2026).** By 10 Dec the Grade 2 and 3 work had pushed a lesson to
+318 KB, a mock test to 339 and Tap It to 260, because the lesson and mock pages imported the full registries
+(`generators/index.ts`, every generator and its zod params schema; `questions/index.ts`, every question type with its
+component and zod payload schema), and `generators/shared/bars.ts` built a zod schema at module level, which brought
+zod into Tap It. Now:
+
+- `src/lesson/generators/load.ts` and `src/lesson/questions/load.ts` load generators and question types by id with
+  `import()`. The lesson page (`src/lesson/player/load-modules.ts`) loads the ones its lesson names before the player
+  starts; the mock page (`src/mock/modules.ts`) loads the config's generators while the intro shows, and on Start
+  builds the paper, loading any question type the build asked for and did not have, then builds again. The loaded
+  registries hold the same objects as the full ones, so resolution and papers are identical: `load-modules.test.ts`
+  and `src/mock/modules.test.ts` compare every lesson and mock config against the full registries, and
+  `resolve.equivalence.test.ts` is unchanged. **A new generator or question type is added to both the `index.ts`
+  registry and its `load.ts`**; `load.test.ts` fails if they differ.
+- The notation renderer slots that `src/lesson/setup.tsx` fills live in each type's `notation-slot.ts`, so filling
+  them does not download the type.
+- `gradeTimeSchema` lives in `generators/shared/bars-schema.ts`; mock question counts in `src/mock/count.ts`.
+
 Rules that keep the numbers down: import `STRANDS`, `GRADES`, `STEP_ORDER` from `src/lesson/vocab.ts`, not from
-`schema.ts`, in code that runs outside lessons; do not import `zod` in anything the dashboard, course map or games load
+`schema.ts`, in code that runs on a page; never import a question type's or generator's `index.ts` (or the full
+registries) from page code, only through the `load.ts` files; prefer importing the file you need over a folder's
+`index.ts` barrel (`@/lesson/player/context`, not `@/lesson/player`); do not build zod schemas at module level in files
+that non-lesson code imports; do not import `zod` in anything the dashboard, course map or games load
 (`src/mock/store.ts` validates by hand, with `attempt-schema.test.ts` keeping it in step with the zod schema); the
 navigation bar's links do not prefetch. When a change makes a page heavier on purpose, raise its line in the script in
 the same commit and say why. Sizes are for a production build with accounts off, as on Vercel.

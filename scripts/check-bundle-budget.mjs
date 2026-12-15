@@ -7,8 +7,9 @@
 // what a phone downloads. Code loaded later by `import()` (VexFlow when a stave is drawn, Tone for sound) is not in
 // that list, which is the point: the second check below fails if either ever ends up in it.
 //
-// Budgets sit a little above the numbers measured when they were set (P1-17, 25 Nov 2026). When a change makes a page
-// heavier on purpose, raise its line here in the same commit and say why in the message. docs/architecture.md,
+// Budgets sit a little above the numbers measured when they were set (P1-17, 25 Nov 2026; lesson and mock pages
+// lowered on 15 Dec 2026 when their generators and question types moved to on-demand chunks). When a change makes a
+// page heavier on purpose, raise its line here in the same commit and say why in the message. docs/architecture.md,
 // "Performance budget", explains how to read the numbers.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -26,9 +27,9 @@ const ROUTE_BUDGET_KB = {
   '/games/tap-it': 235,
   '/games/term-blitz': 245,
   '/mock': 240,
-  '/mock/[id]': 330,
+  '/mock/[id]': 250,
   '/lessons': 172,
-  '/lessons/[id]': 310,
+  '/lessons/[id]': 250,
   '/settings': 185,
   '/accessibility': 172,
   '/privacy': 172,
@@ -37,6 +38,16 @@ const ROUTE_BUDGET_KB = {
 };
 /** A route that is not in the table must still be lean: add it above once its size is known. */
 const DEFAULT_BUDGET_KB = 250;
+
+/**
+ * The test harness pages under /dev/ exist only in builds made with NEXT_PUBLIC_ENABLE_DEV_ROUTES=1 (the end-to-end
+ * tests); learners never download them, and the production build that CI checks does not contain them. They load
+ * every generator and question type at once on purpose, so they get this one generous line instead of the learner
+ * budgets; it is there so that a local check after an end-to-end build still passes, and still catches VexFlow or
+ * Tone loaded up front.
+ */
+const DEV_ROUTE_PREFIX = '/dev/';
+const DEV_ROUTE_BUDGET_KB = 400;
 
 /** Async chunks that load on demand: how big each may grow (a library upgrade is the usual cause). */
 const ASYNC_BUDGET_KB = { vexflow: 410, tone: 90 };
@@ -48,18 +59,10 @@ const MARKERS = {
   zod: ['$ZodType', 'ZodError'],
 };
 
-/** Routes that never show a lesson: they must not download zod (the lesson file checker, about 40 KB gzipped). */
-const NO_ZOD_ROUTES = new Set([
-  '/learn',
-  '/learn/[grade]/[unit]',
-  '/games',
-  '/lessons',
-  '/settings',
-  '/accessibility',
-  '/privacy',
-  '/terms',
-  '/_not-found',
-]);
+/**
+ * No learner page downloads zod (about 30 KB gzipped) up front: lesson files are checked on the server, and the
+ * generators and question types that check params and payloads with zod load on demand. Only the /dev/ harness may.
+ */
 
 const STATS = '.next/diagnostics/route-bundle-stats.json';
 const CHUNKS = '.next/static/chunks';
@@ -78,13 +81,14 @@ const problems = [];
 const rows = [];
 const stats = JSON.parse(text(STATS));
 for (const { route, firstLoadChunkPaths } of stats) {
-  const budget = ROUTE_BUDGET_KB[route] ?? DEFAULT_BUDGET_KB;
+  const dev = route.startsWith(DEV_ROUTE_PREFIX);
+  const budget = dev ? DEV_ROUTE_BUDGET_KB : (ROUTE_BUDGET_KB[route] ?? DEFAULT_BUDGET_KB);
   const size = kb(firstLoadChunkPaths.reduce((sum, p) => sum + gz(p), 0));
-  rows.push({ route, size, budget });
+  rows.push({ route: dev ? `${route} (dev only)` : route, size, budget });
   if (size > budget) {
     problems.push(
       `${route}: ${size.toFixed(0)} KB of JavaScript to load, budget ${budget} KB.` +
-        (route in ROUTE_BUDGET_KB ? '' : ' (This route has no line in ROUTE_BUDGET_KB; the default applies.)'),
+        (dev || route in ROUTE_BUDGET_KB ? '' : ' (This route has no line in ROUTE_BUDGET_KB; the default applies.)'),
     );
   }
   for (const p of firstLoadChunkPaths) {
@@ -92,8 +96,12 @@ for (const { route, firstLoadChunkPaths } of stats) {
     for (const kind of ['vexflow', 'tone']) {
       if (has(source, kind)) problems.push(`${route}: ${kind === 'vexflow' ? 'VexFlow' : 'Tone'} is loaded up front (${p}). It must only load on demand, with import().`);
     }
-    if (NO_ZOD_ROUTES.has(route) && has(source, 'zod')) {
-      problems.push(`${route}: zod is loaded up front (${p}). Something on this page imports lesson/schema.ts or zod: import the constants from lesson/vocab.ts instead.`);
+    if (!dev && has(source, 'zod')) {
+      problems.push(
+        `${route}: zod is loaded up front (${p}). Something on this page imports zod, lesson/schema.ts, or a generator or ` +
+          `question type's index or schema file: import constants from lesson/vocab.ts, and load generators and ` +
+          `question types with generators/load.ts and questions/load.ts.`,
+      );
     }
   }
 }
