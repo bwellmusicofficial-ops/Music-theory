@@ -152,6 +152,13 @@ export const GENERATOR_SKILLS: Readonly<Record<string, readonly string[]>> = {
     'harmony.tonic-triad.build',
     'harmony.tonic-triad.minor',
   ],
+  'term-meaning': [
+    'terms.dynamics.signs',
+    'terms.tempo.italian',
+    'terms.expression.italian',
+    'terms.articulation.signs',
+    'terms.signs.repeats-and-pauses',
+  ],
   'tone-or-semitone': [
     'pitch.steps.semitone',
     'pitch.steps.tone',
