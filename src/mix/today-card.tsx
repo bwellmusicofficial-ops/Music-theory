@@ -58,7 +58,7 @@ function ChipIcon({ kind }: { kind: MixItemKind }) {
 
 function NextLink({ next, variant = 'primary' }: { next: NextTarget; variant?: 'primary' | 'secondary' }) {
   return (
-    <Link href={next.href} className={buttonClasses(variant, 'lg', 'relative w-full sm:w-auto sm:self-start')}>
+    <Link href={next.href} className={buttonClasses(variant, 'lg', 'relative w-full py-2 sm:w-auto sm:self-start')}>
       <span className="min-w-0 text-center">Next lesson: {next.title}</span>
       <IconArrowRight width={20} height={20} />
     </Link>
