@@ -239,7 +239,8 @@ after the build. It reads `.next/diagnostics/route-bundle-stats.json` and fails 
   numbers measured on 25 Nov 2026: `/privacy` 157 KB, `/learn` 169, `/` 227, a lesson 284, a mock test 304; the lesson
   and mock lines were lowered to 250 on 15 Dec 2026, see below);
 - VexFlow or Tone is in any route's first-load list (both must load on demand with `import()`);
-- any learner page downloads zod up front (about 30 KB gzipped);
+- a learner page downloads zod up front (about 30 KB gzipped); only the account pages, which check their forms with
+  zod and exist only in builds with accounts on, and the dev routes may;
 - the on-demand VexFlow chunk grows past 410 KB gzipped (now 381) or the Tone chunk past 90 KB (now 79).
 
 **Dev routes.** The test harness pages under `/dev/` exist only in builds made with `NEXT_PUBLIC_ENABLE_DEV_ROUTES=1`

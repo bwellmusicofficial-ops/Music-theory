@@ -61,8 +61,11 @@ const MARKERS = {
 
 /**
  * No learner page downloads zod (about 30 KB gzipped) up front: lesson files are checked on the server, and the
- * generators and question types that check params and payloads with zod load on demand. Only the /dev/ harness may.
+ * generators and question types that check params and payloads with zod load on demand. The exceptions: the /dev/
+ * harness, and the account pages (sign-in, sign-up, recover), which check their forms with zod and exist only in
+ * builds with accounts on.
  */
+const ZOD_ALLOWED_PREFIXES = [DEV_ROUTE_PREFIX, '/account/'];
 
 const STATS = '.next/diagnostics/route-bundle-stats.json';
 const CHUNKS = '.next/static/chunks';
@@ -96,7 +99,7 @@ for (const { route, firstLoadChunkPaths } of stats) {
     for (const kind of ['vexflow', 'tone']) {
       if (has(source, kind)) problems.push(`${route}: ${kind === 'vexflow' ? 'VexFlow' : 'Tone'} is loaded up front (${p}). It must only load on demand, with import().`);
     }
-    if (!dev && has(source, 'zod')) {
+    if (!ZOD_ALLOWED_PREFIXES.some((prefix) => route.startsWith(prefix)) && has(source, 'zod')) {
       problems.push(
         `${route}: zod is loaded up front (${p}). Something on this page imports zod, lesson/schema.ts, or a generator or ` +
           `question type's index or schema file: import constants from lesson/vocab.ts, and load generators and ` +
@@ -118,11 +121,12 @@ for (const [kind, limit] of Object.entries(ASYNC_BUDGET_KB)) {
   else if (biggest[kind] > limit) problems.push(`The ${kind} chunk is ${biggest[kind].toFixed(0)} KB, budget ${limit} KB.`);
 }
 
+const width = Math.max(25, ...rows.map((r) => r.route.length + 1));
 for (const r of rows.sort((a, b) => b.size - a.size)) {
-  console.log(`${r.route.padEnd(24)} ${r.size.toFixed(0).padStart(4)} KB gz  (budget ${r.budget})`);
+  console.log(`${r.route.padEnd(width)} ${r.size.toFixed(0).padStart(4)} KB gz  (budget ${r.budget})`);
 }
-console.log(`${'VexFlow chunk (on demand)'.padEnd(24)} ${biggest.vexflow.toFixed(0).padStart(4)} KB gz  (budget ${ASYNC_BUDGET_KB.vexflow})`);
-console.log(`${'Tone chunk (on demand)'.padEnd(24)} ${biggest.tone.toFixed(0).padStart(4)} KB gz  (budget ${ASYNC_BUDGET_KB.tone})`);
+console.log(`${'VexFlow chunk (on demand)'.padEnd(width)} ${biggest.vexflow.toFixed(0).padStart(4)} KB gz  (budget ${ASYNC_BUDGET_KB.vexflow})`);
+console.log(`${'Tone chunk (on demand)'.padEnd(width)} ${biggest.tone.toFixed(0).padStart(4)} KB gz  (budget ${ASYNC_BUDGET_KB.tone})`);
 
 if (problems.length) {
   console.error('\nBundle budget exceeded:\n- ' + problems.join('\n- '));
