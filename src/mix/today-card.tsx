@@ -136,7 +136,7 @@ export function TodayCard(props: TodayCardProps) {
           <div className="relative flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             {props.next ? <NextLink next={props.next} /> : null}
             {props.warmupHref ? (
-              <Link href={props.warmupHref} className={buttonClasses(props.next ? 'secondary' : 'primary', 'lg', 'w-full sm:w-auto')}>
+              <Link href={props.warmupHref} className={buttonClasses(props.next ? 'secondary' : 'primary', 'lg', 'w-full py-2 text-center sm:w-auto')}>
                 Quick warm-up (2 minutes)
               </Link>
             ) : null}
