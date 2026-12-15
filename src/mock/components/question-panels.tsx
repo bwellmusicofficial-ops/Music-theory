@@ -3,7 +3,9 @@
 import { useMemo } from 'react';
 import type { Terminology } from '@/engine/types';
 import type { QuestionTypeRegistry } from '@/lesson/contracts';
-import { QuestionBoundary, RichTextView, makeGlossaryLookup, type GlossarySource } from '@/lesson/player';
+import { QuestionBoundary } from '@/lesson/player/question-boundary';
+import { makeGlossaryLookup, type GlossarySource } from '@/lesson/player/rich-text';
+import { RichTextView } from '@/lesson/player/rich-text-view';
 import type { PaperQuestion, QuestionResult } from '../engine';
 
 export interface QuestionPanelsProps {

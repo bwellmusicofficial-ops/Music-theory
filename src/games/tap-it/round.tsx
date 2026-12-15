@@ -5,7 +5,7 @@ import { CountInOverlay, RhythmPad, useTapAlong, type PadClock, type TapResult }
 import { rhythm } from '@/engine/rhythm';
 import type { Passage, Terminology } from '@/engine/types';
 import { matchWindowMs } from '@/lesson/questions/tap-rhythm/types';
-import { PassageView } from '@/lesson/questions/notation';
+import { PassageView } from '@/lesson/questions/notation/passage-view';
 import type { Verdict } from './engine';
 import type { TapRhythm } from './rhythms';
 

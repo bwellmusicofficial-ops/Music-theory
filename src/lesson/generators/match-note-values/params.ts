@@ -2,7 +2,8 @@ import { z } from 'zod';
 import { rhythm } from '@/engine/rhythm';
 import type { Duration, TimeSignature } from '@/engine/types';
 import { plainDurationSchema } from '@/lesson/questions/face-view/face-schema';
-import { gradeTimeSchema, isQuarterBeat, lengthOf } from '../shared/bars';
+import { isQuarterBeat, lengthOf } from '../shared/bars';
+import { gradeTimeSchema } from '../shared/bars-schema';
 import { D, checkPool, durationListSchema } from '../shared/params';
 import { isCountable } from '../shared/value-text';
 

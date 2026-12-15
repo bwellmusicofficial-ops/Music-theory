@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { rhythm } from '@/engine/rhythm';
 import { createRng } from '@/engine/rng';
 import type { Fraction, TimeSignature } from '@/engine/types';
-import { GRADE_TIMES, allowedAt, buildBar, canFillBar, dur, gradeTimeSchema, isQuadruple, noteCandidates, tripletCandidate, tripletEvents } from './bars';
+import { GRADE_TIMES, allowedAt, buildBar, canFillBar, dur, isQuadruple, noteCandidates, tripletCandidate, tripletEvents } from './bars';
+import { gradeTimeSchema } from './bars-schema';
 
 const T = (beats: number, beatUnit: TimeSignature['beatUnit']): TimeSignature => ({ beats, beatUnit });
 const at = (n: number, d: number): Fraction => ({ n, d });
