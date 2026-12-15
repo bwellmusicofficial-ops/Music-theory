@@ -107,12 +107,4 @@ export type MockItem = z.infer<typeof mockItemSchema>;
 export type GeneratedMockItem = z.infer<typeof generatedItemSchema>;
 export type AuthoredMockItem = z.infer<typeof authoredItemSchema>;
 
-/** Number of questions an item adds to a paper. */
-export function itemQuestionCount(item: MockItem): number {
-  return item.kind === 'generated' ? item.count : (item.draw ?? item.bank.length);
-}
-
-/** Number of questions in a paper built from this config. */
-export function configQuestionCount(config: MockConfig): number {
-  return config.sections.reduce((n, s) => n + s.items.reduce((m, i) => m + itemQuestionCount(i), 0), 0);
-}
+export { configQuestionCount, itemQuestionCount } from './count';

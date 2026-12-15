@@ -3,7 +3,8 @@
 import { Badge, Button, Card } from '@/components/ui';
 import { BAND_LABEL } from '../engine';
 import { duration, marks, percent, plural, shortDate } from '../format';
-import { itemQuestionCount, type MockConfig } from '../schema';
+import { itemQuestionCount } from '../count';
+import type { MockConfig } from '../schema';
 import type { MockAttempt } from '../store';
 
 export interface IntroScreenProps {

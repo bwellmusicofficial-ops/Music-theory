@@ -1,7 +1,8 @@
 import { z } from 'zod';
 import { createRng } from '@/engine/rng';
 import type { Bar, Duration, Rng, TimeSignature } from '@/engine/types';
-import { barIsClean, buildBars, canFillBar, gradeTimeSchema, isGradeTime } from '../shared/bars';
+import { barIsClean, buildBars, canFillBar, isGradeTime } from '../shared/bars';
+import { gradeTimeSchema } from '../shared/bars-schema';
 import { D, checkPool, durationListSchema } from '../shared/params';
 
 /** docs/generators-grade-1.md 3.21 and docs/generators-grades-2-3.md 3.5 */

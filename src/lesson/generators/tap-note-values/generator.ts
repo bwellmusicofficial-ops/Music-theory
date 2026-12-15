@@ -3,7 +3,8 @@ import { TheoryError } from '@/engine/api';
 import type { Bar, Duration, Rng, TimeSignature } from '@/engine/types';
 import { plainDurationSchema } from '@/lesson/questions/face-view/face-schema';
 import type { GeneratedQuestion, QuestionGenerator } from '@/lesson/contracts';
-import { allowsTriplets, barIsClean, buildBar, canFillBar, gradeTimeSchema, isCompound, noteCandidates, sameDuration, tripletCandidate } from '../shared/bars';
+import { allowsTriplets, barIsClean, buildBar, canFillBar, isCompound, noteCandidates, sameDuration, tripletCandidate } from '../shared/bars';
+import { gradeTimeSchema } from '../shared/bars-schema';
 
 /** docs/question-payloads.md 3.2 and docs/generators-grades-2-3.md 3.1 */
 export interface TapNoteValuesParams {

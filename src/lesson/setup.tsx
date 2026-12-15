@@ -8,11 +8,12 @@
 
 import type { ReactNode } from 'react';
 import type { Passage } from '@/engine/types';
-import { useLessonText } from '@/lesson/player';
-import { setByEarNotationRenderer } from '@/lesson/questions/by-ear';
-import { PassageView } from '@/lesson/questions/notation';
-import { setPlayKeyboardNotationRenderer } from '@/lesson/questions/play-keyboard';
-import { setTapRhythmNotationRenderer, type TapRhythmNotationLive } from '@/lesson/questions/tap-rhythm';
+import { useLessonText } from '@/lesson/player/context';
+// The renderer slots, not the question types' index files: those would download each whole type (and zod) up front.
+import { setByEarNotationRenderer } from '@/lesson/questions/by-ear/notation-slot';
+import { PassageView } from '@/lesson/questions/notation/passage-view';
+import { setPlayKeyboardNotationRenderer } from '@/lesson/questions/play-keyboard/notation-slot';
+import { setTapRhythmNotationRenderer, type TapRhythmNotationLive } from '@/lesson/questions/tap-rhythm/notation-slot';
 
 /** A read-only stave that follows the lesson's terminology setting. */
 function LessonPassage({

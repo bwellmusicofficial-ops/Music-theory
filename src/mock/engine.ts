@@ -14,9 +14,10 @@
 import { createRng } from '@/engine/rng';
 import type { Rng, Terminology } from '@/engine/types';
 import type { GeneratorRegistry, MarkResult, QuestionTypeRegistry } from '@/lesson/contracts';
-import { deriveSeed } from '@/lesson/player';
+import { deriveSeed } from '@/lesson/player/resolve';
 import type { QuestionTypeId, Strand } from '@/lesson/schema';
-import { itemQuestionCount, type MockConfig } from './schema';
+import { itemQuestionCount } from './count';
+import type { MockConfig } from './schema';
 
 // --- paper -----------------------------------------------------------------------
 

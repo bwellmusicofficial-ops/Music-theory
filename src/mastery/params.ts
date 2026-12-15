@@ -115,10 +115,21 @@ export const PLACEMENT = {
   questionsPerProbe: 2,
   questionsPerSplitProbe: 3,
   stopMinutes: 12,
+  /** `stopMinutes` in ms. */
+  stopMs: 12 * 60 * 1000,
   stopQuestions: 45,
   testedSkill: { halfLifeDays: 8, accuracy: 0.9 },
   untestedSkill: { halfLifeDays: 3, accuracy: 0.75 },
+  /** First screen "some": the first probe of each track is this far along it (about a third, 7.2). */
+  someStartFraction: 1 / 3,
 } as const;
+
+/**
+ * Probe question preference (7.2: "generated preferred; quick types preferred; tapping and listening only when
+ * the lesson has nothing else"). Not in Appendix A as numbers; the doc names the groups in words.
+ */
+export const PLACEMENT_QUICK_TYPES: readonly string[] = ['multiple-choice', 'note-on-stave', 'spot-mistake', 'find-in-passage'];
+export const PLACEMENT_TAP_LISTEN_TYPES: readonly string[] = ['tap-rhythm', 'by-ear'];
 
 // --- badges, goal limits (6.3, 6.4) -------------------------------------------------
 /** Weekly goal days are always kept within these (Totals.weeklyGoalDays is 1..7). */

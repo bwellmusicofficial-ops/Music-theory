@@ -10,7 +10,8 @@ import type {
   ProgressSink,
   QuestionTypeRegistry,
 } from '../contracts';
-import { STEP_ORDER, type GlossaryEntry, type Lesson, type StepId } from '../schema';
+import type { GlossaryEntry, Lesson, StepId } from '../schema';
+import { STEP_ORDER } from '../vocab';
 import { LessonContextProvider } from './context';
 import { ChallengeIntro, ChallengeResultScreen } from './challenge-screens';
 import { ExploreStage } from './explore-stage';

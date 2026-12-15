@@ -1,6 +1,5 @@
 import { rhythm } from '@/engine/rhythm';
 import { createRng } from '@/engine/rng';
-import { timeSchema } from '@/lesson/questions/face-view/face-schema';
 import type { Bar, Duration, Fraction, Key, Passage, Pitch, Rng, ScoreEvent, TimeSignature } from '@/engine/types';
 
 export const B4: Pitch = { letter: 'B', accidental: 0, octave: 4 };
@@ -20,14 +19,6 @@ export const GRADE_TIMES: readonly TimeSignature[] = [
   { beats: 9, beatUnit: 8 },
   { beats: 12, beatUnit: 8 },
 ];
-
-/**
- * Any Grade 1 to 3 time signature: 2/4, 3/4, 4/4, 2/2, 3/2, 4/2, 3/8, 6/8, 9/8, 12/8. An optional `symbol`
- * (C or alla breve) changes only the drawing. Times are compared by `beats` and `beatUnit` only.
- */
-export const gradeTimeSchema = timeSchema.refine((t) => isGradeTime(t), {
-  message: 'Use 2/4, 3/4, 4/4, 2/2, 3/2, 4/2, 3/8, 6/8, 9/8 or 12/8',
-});
 
 export const isGradeTime = (t: TimeSignature): boolean => GRADE_TIMES.some((g) => sameTime(g, t));
 export const sameTime = (a: TimeSignature, b: TimeSignature): boolean => a.beats === b.beats && a.beatUnit === b.beatUnit;

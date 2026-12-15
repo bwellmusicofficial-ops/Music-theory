@@ -9,7 +9,8 @@ generator calls it and never hard-codes the answer.
 
 Code: `src/lesson/generators/<id>/` (`index.ts`, `params.ts`, `generate.ts`,
 `generate.test.ts`). Shared helpers: `src/lesson/generators/shared/`.
-Registry: `src/lesson/generators/index.ts`. Skill coverage map:
+Registry: `src/lesson/generators/index.ts`, and the on-demand loader
+`src/lesson/generators/load.ts` (a new generator goes in both). Skill coverage map:
 `src/lesson/generators/coverage.ts`.
 
 ## Author's quick reference
