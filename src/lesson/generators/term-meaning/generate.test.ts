@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createRng } from '@/engine/rng';
 import type { Terminology } from '@/engine/types';
 import { stripRichText } from '@/lesson/player/rich-text';
-import { GLOSSARY_IDS_FOR_TEST, termsOf } from './test-helpers';
+import { termsOf } from './test-helpers';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { recordingRng, runBattery } from '../shared/test-kit';

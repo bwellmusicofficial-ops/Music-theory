@@ -2,7 +2,7 @@ import type { Rng, Terminology } from '@/engine/types';
 import type { GeneratedQuestion, QuestionGenerator } from '@/lesson/contracts';
 import type { Face } from '@/lesson/questions/shared';
 import { placeOptions } from '../shared/options';
-import { askable, DEFAULT_OPTIONS, directionsFor, distractorTiers, resolveAsked, type Direction } from './pool';
+import { askable, DEFAULT_OPTIONS, directionsFor, distractorTiers, resolveAsked } from './pool';
 import { paramsSchema, type TermMeaningParams } from './params';
 import { capitalFirst, confusable, termName, type TermInfo } from './terms';
 
