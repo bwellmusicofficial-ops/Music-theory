@@ -6,7 +6,7 @@ import { MixRunner } from '@/mix/mix-runner';
 export const metadata: Metadata = { title: 'Daily mix' };
 
 export default function MixPage() {
-  const { lessons, metas, glossary } = loadMixPageData();
+  const { metas, glossary } = loadMixPageData();
   return (
     // useSearchParams (the round asked for in the address) needs a Suspense boundary on a prerendered page.
     <Suspense
@@ -16,7 +16,7 @@ export default function MixPage() {
         </div>
       }
     >
-      <MixRunner lessons={lessons} lessonMetas={metas} glossary={glossary} />
+      <MixRunner lessonMetas={metas} glossary={glossary} />
     </Suspense>
   );
 }

@@ -12,7 +12,8 @@ import { emptyCheckpoint } from '../mastery/checkpoint';
 import { DAY_MS } from '../mastery/params';
 import { createMasteryStore, localDayClock, MASTERY_KEY, MIX_KEY } from '../mastery/store';
 import type { Checkpoint, SkillState } from '../mastery/types';
-import { newSessionRecord, planMix } from './plan';
+import { planMixLoading } from './modules';
+import { newSessionRecord } from './plan';
 import type { PlanWithSession } from './types';
 import { SETTINGS_KEY } from '../settings/storage';
 
@@ -99,12 +100,12 @@ export function seedScenario(scenario: Scenario, lessons: readonly Lesson[], now
  * For 'in-progress' and 'done': plans today's mix from the seeded learner and saves it part-way or all the way
  * through, the way the player would have.
  */
-export function seedMixProgress(scenario: Scenario, lessons: readonly Lesson[], now: number, storage: Storage = localStorage): void {
+export async function seedMixProgress(scenario: Scenario, lessons: readonly Lesson[], now: number, storage: Storage = localStorage): Promise<void> {
   if (scenario !== 'in-progress' && scenario !== 'done') return;
   const store = createMasteryStore({ storage });
   const open = store.open(now);
   const completed = new Set<string>(Object.keys(JSON.parse(storage.getItem(PROGRESS_KEY) ?? '{}') as Record<string, unknown>));
-  const plan = planMix({ learner: open, lessons, completedLessonIds: completed, terminology: 'uk' });
+  const plan = await planMixLoading({ learner: open, lessons, completedLessonIds: completed, terminology: 'uk' });
   if (plan.items.length === 0) return;
   const record = newSessionRecord(plan, open.model.skills, open.model.totals.xp, now - 60_000);
   const upTo = scenario === 'done' ? plan.items.length : Math.min(3, plan.items.length - 1);

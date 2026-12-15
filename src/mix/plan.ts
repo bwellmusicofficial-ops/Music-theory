@@ -3,7 +3,7 @@
  * generators, the learner's settings and clock. Used by the player and by the home card.
  */
 
-import { generators } from '../lesson/generators';
+import type { GeneratorRegistry } from '../lesson/contracts';
 import type { Lesson } from '../lesson/schema';
 import { buildDailyMix } from '../mastery/review';
 import { localDayClock } from '../mastery/store';
@@ -18,6 +18,8 @@ export interface PlanInput {
   lessons: readonly Lesson[];
   completedLessonIds: ReadonlySet<string>;
   terminology: Terminology;
+  /** The generators the plan may draw from (see `planMixLoading` in modules.ts for loading them on demand). */
+  generators: GeneratorRegistry;
   mode?: MixMode;
   /** Same value on reload; a new one for another round. */
   seed?: number;
@@ -35,7 +37,7 @@ export function planMix(input: PlanInput): MixPlan {
     attempts: input.learner.attempts,
     lessons: input.lessons,
     completedLessonIds: input.completedLessonIds,
-    generators,
+    generators: input.generators,
     terminology: input.terminology,
   });
 }

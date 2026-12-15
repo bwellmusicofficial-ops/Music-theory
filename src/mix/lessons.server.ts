@@ -12,7 +12,7 @@ export interface MixPageData {
   glossary: GlossaryEntry[];
 }
 
-/** What a page that plans or plays a mix needs from content/. Server only. */
+/** What the mix page needs from content/ (cards and glossary; the questions are fetched per lesson). The dev harness also uses `lessons`. Server only. */
 export function loadMixPageData(): MixPageData {
   const all = listLessons();
   return { lessons: mixLessons(all), metas: all.map(toLessonMeta), glossary: loadGlossary('3') };

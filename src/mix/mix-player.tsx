@@ -2,21 +2,20 @@
 
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { getAudioEngine } from '@/audio';
-import { LessonContextProvider } from '@/lesson/player';
+import { LessonContextProvider } from '@/lesson/player/context';
 import { QuestionStage } from '@/lesson/player/question-stage';
 import { createLocalProgressSink } from '@/lesson/progress';
-import { questionTypes } from '@/lesson/questions';
 import type { GlossaryEntry } from '@/lesson/schema';
 import '@/lesson/setup';
 import { withAccountSync } from '@/sync';
-import type { MarkResult } from '../lesson/contracts';
+import type { MarkResult, QuestionTypeRegistry } from '../lesson/contracts';
 import type { MixProgress } from '../mastery/hooks';
 import { localDayClock } from '../mastery/store';
 import type { MixMode, MixPlan } from '../mastery/types';
 import { nextLesson, lessonHref, lessonTitle, type LessonMeta } from '../progress-view';
 import { EndScreen } from './end-screen';
 import { MixShell } from './mix-shell';
-import { planMix } from './plan';
+import { useMixPlan } from './use-mix-plan';
 import { createSession, firstUnsettled, progressOf, questionNumber, reduceSession, totalQuestions, type SessionAction, type SessionState } from './session';
 import { summarise } from './summary';
 import { questionTag } from './tags';
@@ -35,6 +34,8 @@ export interface PlayLaunch {
 
 export interface MixPlayerProps {
   launch: PlayLaunch;
+  /** The question types of the plan's questions, loaded before play (`loadPlanQuestionTypes`). */
+  questionTypes: QuestionTypeRegistry;
   inputs: MixInputs;
   mix: MixProgress;
   lessons: readonly Lesson[];
@@ -55,7 +56,7 @@ function warn(what: string, e: unknown) {
  * question stage the lesson player uses, records every answer through the same progress sink a lesson uses, saves
  * the position after every question so a half-done mix resumes, and shows the end screen.
  */
-export function MixPlayer({ launch, inputs, mix, lessons, lessonMetas, glossary, onAnother, onExit }: MixPlayerProps) {
+export function MixPlayer({ launch, questionTypes, inputs, mix, lessons, lessonMetas, glossary, onAnother, onExit }: MixPlayerProps) {
   const { plan, record, seed, day } = launch;
   const { settings, learner } = inputs;
   const [sink] = useState(() => withAccountSync(createLocalProgressSink()));
@@ -129,18 +130,20 @@ export function MixPlayer({ launch, inputs, mix, lessons, lessonMetas, glossary,
     const n = nextLesson(lessonMetas, inputs.stored.progress);
     return n ? { title: lessonTitle(n.lesson, terminology), href: lessonHref(n.lesson) } : null;
   }, [lessonMetas, inputs.stored.progress, terminology]);
-  const another = useMemo(() => {
-    if (!modelFresh) return null;
-    const mode: MixMode = plan.mode === 'quick-warmup' ? 'quick-warmup' : 'another-round';
-    const p = planMix({
-      learner: { model: learner.model, attempts: learner.attempts, opts: learner.opts, now: learner.now },
-      lessons,
-      completedLessonIds: inputs.completedLessonIds,
-      terminology,
-      mode,
-    });
-    return p.items.length > 0 ? { mode, label: mode === 'quick-warmup' ? 'Another quick warm-up' : 'Another round' } : null;
-  }, [modelFresh, plan.mode, learner.model, learner.attempts, learner.opts, learner.now, lessons, inputs.completedLessonIds, terminology]);
+  // What "Another round" would play. Only worth planning once the end screen can show it.
+  const anotherMode: MixMode = plan.mode === 'quick-warmup' ? 'quick-warmup' : 'another-round';
+  const anotherPlan = useMixPlan({
+    learner: { model: learner.model, attempts: learner.attempts, opts: learner.opts, now: learner.now },
+    lessons,
+    completedLessonIds: inputs.completedLessonIds,
+    terminology,
+    mode: anotherMode,
+    enabled: modelFresh,
+  });
+  const another =
+    modelFresh && anotherPlan && anotherPlan.items.length > 0
+      ? { mode: anotherMode, label: anotherMode === 'quick-warmup' ? 'Another quick warm-up' : 'Another round' }
+      : null;
 
   // --- screens ---------------------------------------------------------------------------------------
   const total = totalQuestions(state);

@@ -19,13 +19,14 @@ export function MixHarness({ lessons, metas }: { lessons: readonly Lesson[]; met
   useEffect(() => {
     let cancelled = false;
     // Off the effect's own turn, like the hooks that read this storage.
-    void Promise.resolve().then(() => {
+    void Promise.resolve().then(async () => {
       if (cancelled) return;
       if (!keep) {
         const now = Date.now();
         seedScenario(scenario, lessons, now);
-        seedMixProgress(scenario, lessons, now);
+        await seedMixProgress(scenario, lessons, now);
       }
+      if (cancelled) return;
       setSeeded(keep ? 'kept' : scenario);
     });
     return () => {
@@ -41,7 +42,7 @@ export function MixHarness({ lessons, metas }: { lessons: readonly Lesson[]; met
       </p>
       {seeded ? (
         <>
-          <TodayCardLive lessons={lessons} lessonMetas={metas} onSummary={setSummary} />
+          <TodayCardLive lessonMetas={metas} onSummary={setSummary} />
           <p className="sr-only" data-testid="harness-summary">
             {summary ? `${summary.state} mix=${summary.hasMix} backlog=${summary.backlog}` : 'waiting'}
           </p>
