@@ -4,7 +4,7 @@ import type { Face } from '@/lesson/questions/shared';
 import { placeOptions } from '../shared/options';
 import { askable, DEFAULT_OPTIONS, directionsFor, distractorTiers, resolveAsked, type Direction } from './pool';
 import { paramsSchema, type TermMeaningParams } from './params';
-import { capitalFirst, termName, type TermInfo } from './terms';
+import { capitalFirst, confusable, termName, type TermInfo } from './terms';
 
 const text = (s: string): Face => ({ kind: 'text', text: s });
 
@@ -38,15 +38,28 @@ export function generate(params: TermMeaningParams, rng: Rng, t: Terminology): G
       : [termName(info, 'uk').toLowerCase(), termName(info, 'us').toLowerCase()];
   const used = new Set(buttonText(correct));
   const wrongs: TermInfo[] = [];
-  for (const tier of distractorTiers(asked, correct, direction)) {
+  const tiers = distractorTiers(asked, correct, direction);
+  const take = (candidate: TermInfo, strict: boolean): boolean => {
+    const texts = buttonText(candidate);
+    if (texts.some((x) => used.has(x))) return false;
+    // No two choices a learner could mix up with each other (largo and lento): none of them could then be argued right.
+    if (strict && wrongs.some((w) => confusable(w, candidate))) return false;
+    texts.forEach((x) => used.add(x));
+    wrongs.push(candidate);
+    return true;
+  };
+  for (const tier of tiers) {
     if (wrongs.length === options - 1) break;
     if (tier.length === 0) continue;
     for (const candidate of rng.shuffle(tier)) {
-      const texts = buttonText(candidate);
-      if (texts.some((x) => used.has(x))) continue;
-      texts.forEach((x) => used.add(x));
-      wrongs.push(candidate);
+      take(candidate, true);
       if (wrongs.length === options - 1) break;
+    }
+  }
+  // Rare: the strict rule left too few (a small pool made of look-alikes). Fill from the nearest tiers in order, with no rng call.
+  for (const tier of tiers) {
+    for (const candidate of tier) {
+      if (wrongs.length < options - 1) take(candidate, false);
     }
   }
 
