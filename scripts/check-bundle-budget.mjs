@@ -30,7 +30,8 @@ const ROUTE_BUDGET_KB = {
   '/mock/[id]': 250,
   '/lessons': 172,
   '/lessons/[id]': 250,
-  '/mix': 375,
+  // Measured 265 on 15 Dec 2026, of which about 30 is zod from src/mastery/store.ts (see the zod rule below); about 235 without it.
+  '/mix': 275,
   '/settings': 185,
   '/accessibility': 172,
   '/privacy': 172,
