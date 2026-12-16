@@ -173,6 +173,12 @@ export interface LearnerSettings {
    * subtracts this from every tap time before scoring. Default 0.
    */
   latencyOffsetMs: number;
+  /**
+   * Show the day streak on the home page and the progress page. Optional so that older stored settings and
+   * existing code read as "on"; `showStreak !== false` is the test. The weekly goal is not here: it is kept
+   * with the learner's totals (`Totals.weeklyGoalDays`), which is where the mastery fold reads it.
+   */
+  showStreak?: boolean;
 }
 
 export const DEFAULT_SETTINGS: LearnerSettings = {
@@ -182,4 +188,5 @@ export const DEFAULT_SETTINGS: LearnerSettings = {
   untimed: false,
   theme: 'dark',
   latencyOffsetMs: 0,
+  showStreak: true,
 };

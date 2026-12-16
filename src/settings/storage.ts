@@ -34,6 +34,7 @@ export function parseSettings(raw: string | null, prefersReducedMotion = false):
       typeof offset === 'number' && Number.isFinite(offset)
         ? Math.min(LATENCY_MAX_MS, Math.max(LATENCY_MIN_MS, Math.round(offset)))
         : base.latencyOffsetMs,
+    showStreak: typeof value.showStreak === 'boolean' ? value.showStreak : base.showStreak,
   };
 }
 

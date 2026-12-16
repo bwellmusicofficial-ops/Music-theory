@@ -6,6 +6,8 @@ import { Button } from '@/components/ui';
 export interface ChoiceOption<T extends string> {
   value: T;
   label: string;
+  /** A fuller spoken name when the visible label is short ("5" is read as "5 days"). It must start with the visible label. */
+  ariaLabel?: string;
 }
 
 export interface ChoiceProps<T extends string> {
@@ -14,10 +16,12 @@ export interface ChoiceProps<T extends string> {
   options: ChoiceOption<T>[];
   value: T;
   onChange: (value: T) => void;
+  /** Replaces the default minimum button width (for a row of short labels such as the numbers 1 to 7). */
+  buttonClassName?: string;
 }
 
 /** One setting with two or three named options, shown as a row of toggle buttons. */
-export function Choice<T extends string>({ legend, description, options, value, onChange }: ChoiceProps<T>) {
+export function Choice<T extends string>({ legend, description, options, value, onChange, buttonClassName }: ChoiceProps<T>) {
   const descriptionId = useId();
   return (
     <fieldset className="m-0 border-0 p-0" aria-describedby={description ? descriptionId : undefined}>
@@ -36,8 +40,9 @@ export function Choice<T extends string>({ legend, description, options, value, 
               size="lg"
               variant={selected ? 'primary' : 'secondary'}
               aria-pressed={selected}
+              aria-label={option.ariaLabel}
               onClick={() => onChange(option.value)}
-              className="min-w-28"
+              className={buttonClassName ?? 'min-w-28'}
             >
               {selected ? <span aria-hidden="true">&#10003;</span> : null}
               {option.label}
