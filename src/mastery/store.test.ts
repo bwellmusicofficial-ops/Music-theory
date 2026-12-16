@@ -282,3 +282,45 @@ describe('progress keys', () => {
     expect(PROGRESS_STORAGE_KEYS).toContain(MIX_KEY);
   });
 });
+
+describe('stored shapes are checked by hand', () => {
+  const good = () => {
+    const cp = emptyCheckpoint();
+    cp.skills.a = { skill: 'a', halfLifeDays: 2, accuracy: 0.9, lastAt: 5, sessions: 1, lapses: 0, masteredAt: null, source: 'practice' };
+    return JSON.parse(JSON.stringify(cp));
+  };
+  const parse = (cp: unknown) => parseCheckpoint(JSON.stringify(cp));
+
+  it('accepts a good checkpoint and refuses each kind of bad field', () => {
+    expect(parse(good())).not.toBeNull();
+    const bad: ((c: ReturnType<typeof good>) => void)[] = [
+      (c) => { c.version = 2; },
+      (c) => { c.settledThrough = -1; },
+      (c) => { c.skills.a.accuracy = 1.5; },
+      (c) => { c.skills.a.halfLifeDays = 'x'; },
+      (c) => { c.skills.a.source = 'other'; },
+      (c) => { c.skills.a.sessions = 1.5; },
+      (c) => { c.skills.b = c.skills.a; },
+      (c) => { c.totals.weeklyGoalDays = 9; },
+      (c) => { c.totals.xp = Infinity; },
+      (c) => { c.totals.badges = [1]; },
+      (c) => { c.skills = []; },
+    ];
+    for (const mutate of bad) {
+      const c = good();
+      mutate(c);
+      expect(parse(c)).toBeNull();
+    }
+    expect(parseCheckpoint('{')).toBeNull();
+    expect(parseCheckpoint(null)).toBeNull();
+  });
+
+  it('refuses a saved mix whose items are the wrong shape, and removes it', () => {
+    const s = new MemStorage();
+    const store = createMasteryStore({ storage: s, clock: utcClock });
+    const plan = { status: 'ready', mode: 'daily', items: [{ kind: 'nope' }], budgetSeconds: 300, plannedSeconds: 0, backlog: false, fixupsOpen: 0 };
+    s.setItem(MIX_KEY, JSON.stringify({ version: 1, day: 3, seed: 0, position: 0, plan }));
+    expect(store.readMix(3)).toBeNull();
+    expect(s.getItem(MIX_KEY)).toBeNull();
+  });
+});

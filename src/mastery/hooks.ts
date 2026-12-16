@@ -118,12 +118,17 @@ export interface MixProgress {
   clear(): void;
 }
 
-/** A half-done Daily Mix for local day `today` (a plan from an earlier day reads as none). */
-export function useMixProgress(today: number, options: { store?: MasteryStore } = {}): MixProgress {
+/**
+ * A half-done Daily Mix for local day `today` (a plan from an earlier day reads as none, and is deleted).
+ * Pass `null` until the real day is known (`useLearnerModel` is `'ready'`): while it is null nothing is read,
+ * so a mix saved today cannot be thrown away for being compared with a placeholder day. `loaded` stays false.
+ */
+export function useMixProgress(today: number | null, options: { store?: MasteryStore } = {}): MixProgress {
   const store = useMemo(() => options.store ?? createMasteryStore(), [options.store]);
   const [saved, setSaved] = useState<StoredMix | null>(null);
   const [loaded, setLoaded] = useState(false);
   useEffect(() => {
+    if (today === null) return;
     let cancelled = false;
     void Promise.resolve().then(() => {
       if (cancelled) return;

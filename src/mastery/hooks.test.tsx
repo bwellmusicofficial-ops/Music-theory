@@ -80,4 +80,21 @@ describe('useMixProgress', () => {
     act(() => b.result.current.clear());
     expect(b.result.current.saved).toBeNull();
   });
+
+  it('does not read, and so never deletes, a saved mix while the day is not known', async () => {
+    const s = storageWith({});
+    const store = createMasteryStore({ storage: s, clock: utcClock });
+    store.writeMix(mix);
+    const { result, rerender } = renderHook(({ day }: { day: number | null }) => useMixProgress(day, { store }), { initialProps: { day: null as number | null } });
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    expect(result.current.loaded).toBe(false);
+    expect(result.current.saved).toBeNull();
+    expect(store.readMix(7)).toEqual(mix); // still on the device
+    rerender({ day: 7 });
+    await waitFor(() => expect(result.current.loaded).toBe(true));
+    expect(result.current.saved).toEqual(mix);
+  });
 });

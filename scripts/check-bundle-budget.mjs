@@ -30,6 +30,8 @@ const ROUTE_BUDGET_KB = {
   '/mock/[id]': 250,
   '/lessons': 172,
   '/lessons/[id]': 250,
+  // The Daily Mix plays lesson questions, so it carries the lesson player, the mastery code and the stave glue (measured 234 on 15 Dec 2026).
+  '/mix': 250,
   '/settings': 185,
   '/accessibility': 172,
   '/privacy': 172,

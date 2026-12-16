@@ -5,7 +5,7 @@
  *   mtn:v1:mix      -> a half-done Daily Mix: { version, day, seed, position, plan }, device only
  *
  * Everything here reads and writes through an injectable `Storage`, never throws (a blocked, full or
- * corrupt store reads as "nothing stored"; failed writes are ignored), checks what it reads with zod, and
+ * corrupt store reads as "nothing stored"; failed writes are ignored), checks what it reads by hand (no zod: see below), and
  * falls back to rebuilding the checkpoint from the raw answers still held. Time and the day clock are
  * injected; the pure functions never read a clock.
  *
@@ -18,7 +18,6 @@
  *   counts exactly), and at least 7 days of answers stay unsettled.
  */
 
-import { z } from 'zod';
 import type { AttemptEvent } from '../lesson/contracts';
 import { MAX_ATTEMPTS, ATTEMPTS_KEY } from '../lesson/progress/local';
 import { MOCK_RESULTS_KEY, parseMockAttempt } from '../mock/store';
@@ -36,6 +35,7 @@ import type {
   Mistake,
   MixPlan,
   MockEvidenceInput,
+  SkillState,
   ModelOptions,
   Totals,
 } from './types';
@@ -74,96 +74,115 @@ function isWeekStart(ms: number, clock: DayClock): boolean {
   return clock.weekIndex(ms) !== clock.weekIndex(ms - 1);
 }
 
-// --- schemas -------------------------------------------------------------------------
+// --- validation -----------------------------------------------------------------------
+// By hand, not zod: this file is on the home page and /mix, which must not download zod (docs/architecture.md,
+// Performance budget). The checks are the ones the zod schemas here made, field for field.
 
-const num = z.number().finite();
-const count = z.number().int().min(0).max(1e9);
+type Obj = Record<string, unknown>;
+const isObj = (v: unknown): v is Obj => typeof v === 'object' && v !== null && !Array.isArray(v);
+const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+const inRange = (v: unknown, min: number, max = Infinity): v is number => isNum(v) && v >= min && v <= max;
+const isCount = (v: unknown): v is number => isNum(v) && Number.isInteger(v) && v >= 0 && v <= 1e9;
+const numOrNull = (v: unknown): v is number | null => v === null || isNum(v);
 
-const skillStateSchema = z.object({
-  skill: z.string().min(1),
-  halfLifeDays: num.min(0).max(1000),
-  accuracy: num.min(0).max(1),
-  lastAt: num,
-  sessions: count,
-  lapses: count,
-  masteredAt: num.nullable(),
-  source: z.enum(['practice', 'placement']),
-});
+function validSkillState(v: unknown): v is SkillState {
+  return (
+    isObj(v) &&
+    typeof v.skill === 'string' &&
+    v.skill.length > 0 &&
+    inRange(v.halfLifeDays, 0, 1000) &&
+    inRange(v.accuracy, 0, 1) &&
+    isNum(v.lastAt) &&
+    isCount(v.sessions) &&
+    isCount(v.lapses) &&
+    numOrNull(v.masteredAt) &&
+    (v.source === 'practice' || v.source === 'placement')
+  );
+}
 
-const totalsSchema = z.object({
-  xp: num.min(0),
-  streakDays: count,
-  streakLastDay: num.nullable(),
-  bestStreakDays: count,
-  freezeWeek: num.nullable().optional(),
-  freezeUsed: count.optional(),
-  goalWeeksMet: count,
-  goalRunWeeks: count,
-  goalLastWeek: num.nullable(),
-  weeklyGoalDays: z.number().int().min(1).max(7),
-  badges: z.array(z.string()).max(500),
-  placementAt: num.nullable(),
-});
-
-const checkpointSchema = z.object({
-  version: z.literal(1),
-  settledThrough: num.min(0),
-  skills: z.record(z.string(), skillStateSchema),
-  totals: totalsSchema,
-});
+function validTotals(v: unknown): v is Totals {
+  return (
+    isObj(v) &&
+    inRange(v.xp, 0) &&
+    isCount(v.streakDays) &&
+    numOrNull(v.streakLastDay) &&
+    isCount(v.bestStreakDays) &&
+    (v.freezeWeek === undefined || numOrNull(v.freezeWeek)) &&
+    (v.freezeUsed === undefined || isCount(v.freezeUsed)) &&
+    isCount(v.goalWeeksMet) &&
+    isCount(v.goalRunWeeks) &&
+    numOrNull(v.goalLastWeek) &&
+    typeof v.weeklyGoalDays === 'number' &&
+    Number.isInteger(v.weeklyGoalDays) &&
+    v.weeklyGoalDays >= 1 &&
+    v.weeklyGoalDays <= 7 &&
+    Array.isArray(v.badges) &&
+    v.badges.length <= 500 &&
+    v.badges.every((b) => typeof b === 'string') &&
+    numOrNull(v.placementAt)
+  );
+}
 
 /** Parses stored checkpoint text. Null when missing, corrupt or the wrong shape. Fields added later get defaults. */
 export function parseCheckpoint(raw: string | null): Checkpoint | null {
   if (!raw) return null;
   try {
-    const parsed = checkpointSchema.safeParse(JSON.parse(raw));
-    if (!parsed.success) return null;
-    const cp = parsed.data;
-    for (const [key, s] of Object.entries(cp.skills)) if (key !== s.skill) return null;
-    const totals: Totals = { ...emptyTotals(), ...cp.totals, badges: [...new Set(cp.totals.badges)].sort() };
-    if (cp.totals.freezeWeek === undefined) delete totals.freezeWeek;
-    if (cp.totals.freezeUsed === undefined) delete totals.freezeUsed;
-    return { version: 1, settledThrough: cp.settledThrough, skills: { ...cp.skills }, totals };
+    const cp: unknown = JSON.parse(raw);
+    if (!isObj(cp) || cp.version !== 1 || !inRange(cp.settledThrough, 0) || !isObj(cp.skills) || !validTotals(cp.totals)) return null;
+    const skills: Record<string, SkillState> = {};
+    for (const [key, s] of Object.entries(cp.skills)) {
+      if (!validSkillState(s) || key !== s.skill) return null;
+      skills[key] = { ...s };
+    }
+    const t = cp.totals;
+    const totals: Totals = { ...emptyTotals(), ...t, badges: [...new Set(t.badges)].sort() };
+    if (t.freezeWeek === undefined) delete totals.freezeWeek;
+    if (t.freezeUsed === undefined) delete totals.freezeUsed;
+    return { version: 1, settledThrough: cp.settledThrough, skills, totals };
   } catch {
     return null;
   }
 }
 
-const mixItemSchema = z
-  .object({
-    kind: z.enum(['fixup', 'due', 'weak', 'warmup']),
-    skill: z.string(),
-    lessonId: z.string(),
-    pool: z.enum(['practice', 'challenge']),
-    questionId: z.string(),
-    generated: z.boolean(),
-    step: z.literal('practice'),
-    seconds: num,
-    question: z.record(z.string(), z.unknown()),
-  })
-  .passthrough();
+const MIX_KINDS = ['fixup', 'due', 'weak', 'warmup'];
+const MIX_STATUSES = ['ready', 'new-learner', 'all-caught-up', 'nothing-available'];
+const MIX_MODES = ['daily', 'another-round', 'quick-warmup'];
 
-const mixPlanSchema = z
-  .object({
-    status: z.enum(['ready', 'new-learner', 'all-caught-up', 'nothing-available']),
-    mode: z.enum(['daily', 'another-round', 'quick-warmup']),
-    items: z.array(mixItemSchema).max(200),
-    budgetSeconds: num,
-    plannedSeconds: num,
-    backlog: z.boolean(),
-    fixupsOpen: count,
-  })
-  .passthrough();
+function validMixItem(v: unknown): boolean {
+  return (
+    isObj(v) &&
+    typeof v.kind === 'string' && MIX_KINDS.includes(v.kind) &&
+    typeof v.skill === 'string' &&
+    typeof v.lessonId === 'string' &&
+    (v.pool === 'practice' || v.pool === 'challenge') &&
+    typeof v.questionId === 'string' &&
+    typeof v.generated === 'boolean' &&
+    v.step === 'practice' &&
+    isNum(v.seconds) &&
+    isObj(v.question)
+  );
+}
 
-const mixEnvelopeSchema = z.object({
-  version: z.literal(1),
-  /** Local day index the plan was built for. */
-  day: num,
-  seed: num,
-  /** Index of the next item to play; items before it are done. */
-  position: count,
-  plan: mixPlanSchema,
-});
+function validMixPlan(v: unknown): v is MixPlan {
+  return (
+    isObj(v) &&
+    typeof v.status === 'string' && MIX_STATUSES.includes(v.status) &&
+    typeof v.mode === 'string' && MIX_MODES.includes(v.mode) &&
+    Array.isArray(v.items) &&
+    v.items.length <= 200 &&
+    v.items.every(validMixItem) &&
+    isNum(v.budgetSeconds) &&
+    isNum(v.plannedSeconds) &&
+    typeof v.backlog === 'boolean' &&
+    isCount(v.fixupsOpen)
+  );
+}
+
+/** Reads a stored mix envelope; fields on the plan that are not known are kept (the player adds a session record). */
+function parseMixEnvelope(v: unknown): { day: number; seed: number; position: number; plan: MixPlan } | null {
+  if (!isObj(v) || v.version !== 1 || !isNum(v.day) || !isNum(v.seed) || !isCount(v.position) || !validMixPlan(v.plan)) return null;
+  return { day: v.day, seed: v.seed, position: v.position, plan: v.plan };
+}
 
 export interface StoredMix {
   day: number;
@@ -439,13 +458,12 @@ export function createMasteryStore(options: MasteryStoreOptions = {}): MasterySt
     const raw = get(backing, MIX_KEY);
     if (!raw) return null;
     try {
-      const parsed = mixEnvelopeSchema.safeParse(JSON.parse(raw));
-      if (!parsed.success || parsed.data.day !== today || parsed.data.position > parsed.data.plan.items.length) {
+      const parsed = parseMixEnvelope(JSON.parse(raw));
+      if (!parsed || parsed.day !== today || parsed.position > parsed.plan.items.length) {
         drop(backing, MIX_KEY);
         return null;
       }
-      const { day, seed, position, plan } = parsed.data;
-      return { day, seed, position, plan: plan as unknown as MixPlan };
+      return parsed;
     } catch {
       drop(backing, MIX_KEY);
       return null;
