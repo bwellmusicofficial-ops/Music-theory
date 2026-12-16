@@ -27,7 +27,7 @@ const KNOWN_SKILLS = new Set([
 ]);
 
 const glossaryIds = new Set(
-  ['start', '1'].flatMap((g) =>
+  ['start', '1', '2', '3'].flatMap((g) =>
     z.array(glossaryEntrySchema).parse(JSON.parse(readFileSync(join(root, 'content/glossary', `${g}.json`), 'utf8'))).map((e) => e.id),
   ),
 );
