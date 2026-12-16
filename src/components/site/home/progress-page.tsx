@@ -144,8 +144,8 @@ export function ProgressPage({ lessons }: { lessons: readonly LessonMeta[] }) {
             <h2 id="skills-heading" className="text-xl font-extrabold tracking-tight">
               Skills by strand
             </h2>
-            {m.strands.map((s, i) => (
-              <StrandSection key={s.strand} strand={s} rows={m.rows.filter((r) => r.strand === s.strand)} defaultOpen={i === 0} />
+            {m.strands.map((s) => (
+              <StrandSection key={s.strand} strand={s} rows={m.rows.filter((r) => r.strand === s.strand)} defaultOpen={false} />
             ))}
           </section>
         </>
