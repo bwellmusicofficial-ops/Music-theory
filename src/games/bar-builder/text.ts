@@ -14,7 +14,10 @@ export const barWord = (t: Terminology): string => (t === 'us' ? 'measure' : 'ba
 /** A length in words, no markup: "1 beat", "½ beat", "3 quavers", "2 minim beats". */
 export function lengthText(len: Fraction, time: TimeSignature, t: Terminology): string {
   // `beats` says a count of 1 or less in the singular ("0 beat"); nothing is "0 beats" there, so borrow a plural.
-  if (len.n === 0) return lengthText({ n: 2, d: 1 }, time, t).replace(/^2/, '0');
+  if (len.n === 0) {
+    const unit = rhythm.durationLength(rhythm.beatInfo(time).countUnit);
+    return lengthText({ n: unit.n * 2, d: unit.d }, time, t).replace(/^2/, '0');
+  }
   try {
     return plainText(beats(len, time, t));
   } catch {

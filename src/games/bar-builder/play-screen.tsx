@@ -419,7 +419,7 @@ export function PlayScreen({ settings, config, seed, onFinished, onExit }: PlayS
             <Stave
               passage={passage}
               mode="read"
-              size="md"
+              size="lg"
               marks={marks}
               terminology={t}
               show={{ finalBarline: false }}
@@ -451,7 +451,7 @@ export function PlayScreen({ settings, config, seed, onFinished, onExit }: PlayS
                   {Word} complete <span className="tabular-nums" data-testid="bb-points">+{solved.points}</span>
                 </p>
                 <p className="m-0 mt-0.5 text-sm font-bold">
-                  {Word} {solved.base}
+                  Adds up {solved.base}
                   {solved.firstTry > 0 ? `, first try ${solved.firstTry}` : ''}
                   {solved.tidy > 0 ? `, tidy ${solved.tidy}` : ''}
                   {solved.multiplier > 1 ? `, times ${solved.multiplier}` : ''}
@@ -500,8 +500,7 @@ export function PlayScreen({ settings, config, seed, onFinished, onExit }: PlayS
             data-testid="bb-tiles"
             {...(dev ? { 'data-test-solution': JSON.stringify(challenge.solution) } : {})}
           >
-            <div className="bb-tiles">{notes.map(renderTile)}</div>
-            {rests.length > 0 ? <div className="bb-tiles">{rests.map(renderTile)}</div> : null}
+            <div className="bb-tiles">{[...notes, ...rests].map(renderTile)}</div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
