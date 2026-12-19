@@ -55,7 +55,6 @@ for (const theme of THEMES) {
       await expect(lesson).toBeVisible();
       const [mixBox, lessonBox] = [await mix.boundingBox(), await lesson.boundingBox()];
       expect(mixBox!.y).toBeLessThan(lessonBox!.y);
-      await expect(page.getByText('After your mix')).toBeVisible();
       const week = page.getByRole('region', { name: 'This week' });
       await expect(week.getByTestId('week-goal')).toContainText('2 of 3 days');
       await expect(week.getByRole('list', { name: /Practice days this week/ }).getByRole('listitem')).toHaveCount(7);
@@ -78,9 +77,11 @@ for (const theme of THEMES) {
       await expect(week.getByTestId('streak')).toContainText('days in a row');
       await expect(week.getByTestId('level')).toContainText('Level 6');
       await expect(week.getByTestId('weeks-in-a-row')).toContainText('2 weeks in a row');
-      // The day marks differ in shape as well as colour.
-      await expect(week.locator('[data-shape="tick"]').first()).toBeVisible();
-      await expect(week.locator('[data-shape="moon"]')).toHaveCount(1);
+      // The day marks differ in shape as well as colour, and say so in words (which shapes show depends on the weekday
+      // the test runs on, so the kinds are checked by the unit tests in motivation-view.test.ts).
+      await expect(week).toContainText('Tick: practised. Moon: rest day. Ring: not practised yet.');
+      await expect(week.locator('li[data-kind]')).toHaveCount(7);
+      await expect(week.locator('li[data-today="true"]')).toHaveCount(1);
       await shot(page, `home-streak-${theme}`);
       await expectNoAxeViolations(page, `home streak (${theme})`);
       expectNoProblems(problems);

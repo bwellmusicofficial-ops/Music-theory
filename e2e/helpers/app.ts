@@ -65,6 +65,7 @@ export { expect };
 
 export const STATIC_ROUTES = [
   '/',
+  '/progress',
   '/learn',
   '/learn/start/pulse-1',
   '/learn/1/rhythm-1',
