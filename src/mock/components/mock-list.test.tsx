@@ -16,6 +16,13 @@ afterEach(cleanup);
 const entry = { id: 'grade-1', grade: '1', title: 'Grade 1 mock test', summary: 'A paper.', minutes: 40, questionCount: 31 };
 
 describe('MockList', () => {
+  it('shows a Draft badge only on draft papers', () => {
+    render(<MockList entries={[entry, { ...entry, id: 'grade-2', title: 'Grade 2 mock test', status: 'draft' }]} />);
+    expect(screen.getAllByText('Draft')).toHaveLength(1);
+    expect(screen.getByRole('heading', { name: /Grade 2 mock test\s*Draft/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Grade 1 mock test' })).toBeInTheDocument();
+  });
+
   it('links to each test and says when it has not been attempted', async () => {
     const store = new Map<string, string>();
     const sink = createLocalMockResultSink({ getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) } as unknown as Storage);

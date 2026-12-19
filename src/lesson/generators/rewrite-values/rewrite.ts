@@ -79,6 +79,7 @@ export function wrongBars(correct: Bar, time: TimeSignature): WrongBar[] {
   const ds = durationsOf(correct);
   const out: WrongBar[] = [];
   const add = (candidate: WrongBar): void => {
+    if (candidate.bar.events.length > MAX_NOTES) return; // too wide for an option card on a 320px phone
     if (!barIsClean(candidate.bar, time)) return;
     if (sameBar(candidate.bar, correct) || out.some((o) => sameBar(o.bar, candidate.bar))) return;
     out.push(candidate);
@@ -104,6 +105,9 @@ export function wrongBars(correct: Bar, time: TimeSignature): WrongBar[] {
   return out;
 }
 
+/** Most notes in any bar of the question: the options sit in cards about 250px wide on a 320px phone. */
+export const MAX_NOTES = 6;
+
 export interface Case {
   source: TimeSignature;
   target: TimeSignature;
@@ -127,7 +131,7 @@ export function buildCase(rng: Rng, direction: Direction, times: TimeSignature[]
   let fallback: Case | null = null;
   for (let attempt = 0; attempt < 50; attempt += 1) {
     const original = buildBars(rng, source, values, 1)?.[0];
-    if (!original || original.events.length < 3 || original.events.length > 6) continue;
+    if (!original || original.events.length < 3 || original.events.length > MAX_NOTES) continue;
     if (!barIsClean(original, source)) continue;
     const rewritten = rewriteBar(original, direction);
     if (!rewritten || !barIsClean(rewritten, target)) continue;

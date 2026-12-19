@@ -10,7 +10,10 @@ export interface FaceViewProps {
   face: Face;
   /** Overrides how a glyph is drawn. Default: the notation `GlyphView`. */
   renderGlyph?: (glyph: Glyph) => ReactNode;
-  /** Overrides how a passage is drawn. Default: the notation `PassageView` (a read-only stave). */
+  /**
+   * Overrides how a passage is drawn. Default: the notation `PassageView` (a read-only stave) at the small size, because a
+   * face sits in an option card or a match-up row, about 250px wide on a 320px phone.
+   */
   renderPassage?: (passage: Passage, display?: { hideClef?: boolean; hideTime?: boolean }) => ReactNode;
 }
 
@@ -47,7 +50,7 @@ export function FaceView({ face, renderGlyph, renderPassage }: FaceViewProps) {
           {renderPassage ? (
             renderPassage(face.passage, { hideClef: face.hideClef, hideTime: face.hideTime })
           ) : (
-            <PassageView passage={face.passage} terminology={terminology} hideClef={face.hideClef} hideTime={face.hideTime} />
+            <PassageView passage={face.passage} terminology={terminology} hideClef={face.hideClef} hideTime={face.hideTime} size="sm" />
           )}
         </span>
       );

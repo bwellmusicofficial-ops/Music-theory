@@ -4,6 +4,7 @@
   "grade": "3",
   "title": "Grade 3 mock test",
   "summary": "A practice paper in the style of a Grade 3 theory exam: rhythm, pitch, keys and scales, intervals, tonic triads, terms and signs, and a melody to read.",
+  "status": "draft",
   "minutes": 50,
   "sections": [
     {

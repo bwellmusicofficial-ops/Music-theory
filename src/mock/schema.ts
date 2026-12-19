@@ -79,6 +79,8 @@ export const mockConfigSchema = z
     title: z.string().min(1).max(60),
     /** One or two sentences for the intro screen and the list. */
     summary: z.string().min(1).max(200),
+    /** Absent means reviewed (Grade 1 predates the field). A "draft" paper shows a Draft badge until the owner reviews it. */
+    status: z.enum(['draft', 'reviewed']).default('reviewed'),
     /** Time allowed, in minutes. */
     minutes: z.number().int().min(1).max(240),
     /** Fraction of the marks needed to pass. */
