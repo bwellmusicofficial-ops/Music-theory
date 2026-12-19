@@ -144,19 +144,20 @@ export const FAMILIES: readonly Family[] = [
       {
         time: t(6, 8),
         from: 1,
-        notes: [n('crotchet', 1, DOT), n('crotchet', 1), n('quaver', 1), n('semiquaver', 3), n('quaver', 3, DOT)],
+        // Owner default (not yet ruled): compound bars use dotted crotchets, crotchets and quavers only.
+        notes: [n('crotchet', 1, DOT), n('crotchet', 1), n('quaver', 1)],
         rests: [n('crotchet', 1, DOT), n('quaver', 1), n('crotchet', 2)],
       },
       {
         time: t(9, 8),
         from: 2,
-        notes: [n('crotchet', 1, DOT), n('crotchet', 1), n('quaver', 1), n('semiquaver', 3), n('quaver', 3, DOT)],
+        notes: [n('crotchet', 1, DOT), n('crotchet', 1), n('quaver', 1)],
         rests: [n('crotchet', 1, DOT), n('quaver', 1), n('crotchet', 2)],
       },
       {
         time: t(12, 8),
         from: 3,
-        notes: [n('crotchet', 1, DOT), n('crotchet', 1), n('quaver', 1), n('semiquaver', 3), n('quaver', 3, DOT)],
+        notes: [n('crotchet', 1, DOT), n('crotchet', 1), n('quaver', 1)],
         rests: [n('crotchet', 1, DOT), n('quaver', 1), n('crotchet', 2)],
       },
     ],
