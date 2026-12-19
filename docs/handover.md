@@ -145,7 +145,8 @@ CLAUDE.md                     rules for any session (read first)
 content/
   lessons/<grade>/<unit>/<id>.json   lessons (grade is `start` or `1`)
   glossary/<grade>.json              glossary entries
-  mocks/grade-1.json                 mock test paper definition
+  mocks/grade-<n>.json               mock test paper definitions (optional `status`: "draft" shows a Draft badge on /mock and
+                                     the intro; absent means reviewed. Grades 2 and 3 are draft until the owner reviews them)
 docs/
   handover.md                 this file
   architecture.md             decisions, layout, dependency rules, component contracts

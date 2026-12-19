@@ -14,6 +14,7 @@ export interface MockListEntry {
   title: string;
   summary: string;
   minutes: number;
+  status?: 'draft' | 'reviewed';
   questionCount: number;
 }
 
@@ -25,7 +26,10 @@ function Entry({ entry, sink }: { entry: MockListEntry; sink: MockResultSink }) 
         <Card raised padding="lg" className="flex flex-col gap-3 group-hover:border-accent">
           <div>
             <p className="text-sm font-bold uppercase tracking-wide text-muted">Grade {entry.grade}</p>
-            <h2 className="mt-1 text-2xl font-extrabold">{entry.title}</h2>
+            <h2 className="mt-1 flex flex-wrap items-center gap-2 text-2xl font-extrabold">
+              {entry.title}
+              {entry.status === 'draft' ? <Badge tone="warning">Draft</Badge> : null}
+            </h2>
             <p className="mt-2 text-fg-secondary">{entry.summary}</p>
           </div>
           <p className="text-sm text-fg-secondary">

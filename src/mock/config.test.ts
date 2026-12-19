@@ -27,7 +27,7 @@ const KNOWN_SKILLS = new Set([
 ]);
 
 const glossaryIds = new Set(
-  ['start', '1'].flatMap((g) =>
+  ['start', '1', '2', '3'].flatMap((g) =>
     z.array(glossaryEntrySchema).parse(JSON.parse(readFileSync(join(root, 'content/glossary', `${g}.json`), 'utf8'))).map((e) => e.id),
   ),
 );
@@ -205,6 +205,20 @@ describe('mock config schema', () => {
     ],
   });
   const parse = (c: unknown) => mockConfigSchema.safeParse(c);
+
+  it('treats a paper with no status as reviewed, and accepts draft', () => {
+    const r = parse(minimal());
+    expect(r.success && r.data.status).toBe('reviewed');
+    expect(mutate((c) => { (c as { status?: string }).status = 'draft'; }).success).toBe(true);
+    expect(mutate((c) => { (c as { status?: string }).status = 'done'; }).success).toBe(false);
+  });
+
+  it('keeps Grade 1 reviewed and the new Grade 2 and 3 papers in draft until the owner reviews them', () => {
+    const status = (f: string) => parseMockConfig(JSON.parse(readFileSync(join(MOCKS_DIR, f), 'utf8')), f).status;
+    expect(status('grade-1.json')).toBe('reviewed');
+    expect(status('grade-2.json')).toBe('draft');
+    expect(status('grade-3.json')).toBe('draft');
+  });
 
   it('fills in the default marks and counts', () => {
     const r = parse(minimal());

@@ -12,6 +12,7 @@ export default function MockListPage() {
     title: c.title,
     summary: c.summary,
     minutes: c.minutes,
+    status: c.status,
     questionCount: configQuestionCount(c),
   }));
   return (

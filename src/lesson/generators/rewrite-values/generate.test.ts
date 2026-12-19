@@ -5,7 +5,7 @@ import type { Bar, Duration, Passage, TimeSignature } from '@/engine/types';
 import { D } from '../shared/params';
 import { recordingRng, runBattery } from '../shared/test-kit';
 import { rewriteValues, paramsSchema } from './index';
-import { HALF_PAIRS, pairedTime, scaleValue, sourcesFor, wrongBars } from './rewrite';
+import { HALF_PAIRS, MAX_NOTES, pairedTime, scaleValue, sourcesFor, wrongBars } from './rewrite';
 
 const parse = (input: object) => paramsSchema.parse(input);
 const T = (beats: number, beatUnit: 2 | 4 | 8): TimeSignature => ({ beats, beatUnit });
@@ -150,7 +150,7 @@ describe('rewrite-values: ask rhythm', () => {
           expect(b[i]!.duration.dots).toBe(e.duration.dots);
         });
         expect(a.length).toBeGreaterThanOrEqual(3);
-        expect(a.length).toBeLessThanOrEqual(6);
+        expect(a.length).toBeLessThanOrEqual(MAX_NOTES);
         expect(new Set(p.options.map((o) => tokens(o.face.passage!.bars[0]!))).size).toBe(p.options.length);
       }
     }
@@ -165,6 +165,22 @@ describe('rewrite-values: ask rhythm', () => {
     // A bar of demisemiquavers cannot be split; a bar of one repeated value has no swap.
     expect(wrongBars(bar(D('demisemiquaver'), D('demisemiquaver')), T(4, 4)).map((x) => x.kind)).not.toContain('split');
     expect(wrongBars(bar(D('crotchet'), D('crotchet'), D('crotchet'), D('crotchet')), T(4, 4)).map((x) => x.kind)).toEqual(['split', 'merge']);
+  });
+});
+
+describe('rewrite-values: options fit a phone card', () => {
+  it('no option has more than MAX_NOTES (six) notes, and option bars are drawn without the clef (the exhibit keeps it)', () => {
+    for (const direction of ['half', 'double'] as const) {
+      for (let seed = 0; seed < 300; seed += 1) {
+        const out = rewriteValues.generate(parse({ direction, options: 4 }), createRng(seed), 'uk');
+        const p = out.payload as Payload & { options: { face: { hideClef?: boolean } }[] };
+        for (const o of p.options) {
+          expect(o.face.passage!.bars[0]!.events.length).toBeLessThanOrEqual(MAX_NOTES);
+          expect((o.face as { hideClef?: boolean }).hideClef).toBe(true);
+        }
+        expect((p.exhibit as { hideClef?: boolean }).hideClef).toBeUndefined();
+      }
+    }
   });
 });
 

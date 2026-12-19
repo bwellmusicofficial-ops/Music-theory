@@ -71,7 +71,8 @@ export function generate(params: RewriteValuesParams, rng: Rng, t: Terminology):
     };
   }
 
-  const face = (b: Bar): Face => ({ kind: 'passage', passage: rhythmPassage(target, [b]) });
+  // Options are drawn without the clef (the exhibit above keeps it): it saves width in a narrow option card.
+  const face = (b: Bar): Face => ({ kind: 'passage', passage: rhythmPassage(target, [b]), hideClef: true });
   const reasons = {
     swap: (w: ReturnType<typeof wrongBars>[number]) => `That ${bar} has the right notes in the wrong order: the ${noteLink(w.x, t)} and the ${noteLink(w.y, t)} are swapped.`,
     split: (w: ReturnType<typeof wrongBars>[number]) => `That ${bar} splits the ${noteLink(w.x, t)} into two ${noteLink(w.y, t, { plural: true })}. Each note should be rewritten as one note of ${word} its value.`,

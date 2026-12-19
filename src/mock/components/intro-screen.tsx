@@ -20,7 +20,10 @@ export function IntroScreen({ config, untimed, best, questionCount, onStart }: I
     <div className="flex flex-1 flex-col gap-6 py-6" data-testid="mock-intro">
       <div>
         <p className="text-sm font-bold uppercase tracking-wide text-muted">Grade {config.grade} practice paper</p>
-        <h1 className="mt-1 text-3xl font-extrabold tracking-tight">{config.title}</h1>
+        <h1 className="mt-1 flex flex-wrap items-center gap-3 text-3xl font-extrabold tracking-tight">
+          {config.title}
+          {config.status === 'draft' ? <Badge tone="warning">Draft</Badge> : null}
+        </h1>
         <p className="mt-3 text-lg text-fg-secondary">{config.summary}</p>
       </div>
 
