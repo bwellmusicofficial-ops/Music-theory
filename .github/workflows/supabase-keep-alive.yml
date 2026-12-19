@@ -1,13 +1,15 @@
 # Keeps the free-plan Supabase project from being paused for inactivity.
-# Twice a week it makes one read-only database request with the public
-# (publishable) key. Row-level security means it reads no learner data:
-# the answer is an empty list or a permission refusal, and either counts as
-# activity. The URL and publishable key are public by design; no secrets here.
+# Supabase pauses a Free project with too little database activity in a week and
+# suggests "a few requests a day", so this runs daily. It calls keep_alive()
+# (migration 0008), a function that runs `select 1` and reads no table, with the
+# public (publishable) key. Until 0008 is applied it falls back to a read that the
+# database refuses (no learner data is ever returned). The URL and publishable key
+# are public by design; no secrets here.
 name: Supabase keep-alive
 
 on:
   schedule:
-    - cron: '17 6 * * 1,4' # Mondays and Thursdays, 06:17 UTC
+    - cron: '17 6 * * *' # every day, 06:17 UTC
   workflow_dispatch:
 
 permissions: {}
@@ -22,12 +24,23 @@ jobs:
           SUPABASE_URL: https://rnefqcvlxbvhacyjmknz.supabase.co
           SUPABASE_PUBLISHABLE_KEY: sb_publishable_CviqSlSdQVKOzn13uTzyPA_hKmthc9Q
         run: |
-          status=$(curl -s -o body.txt -w '%{http_code}' --max-time 30 \
-            -H "apikey: $SUPABASE_PUBLISHABLE_KEY" \
-            "$SUPABASE_URL/rest/v1/blocked_names?select=id&limit=1")
-          echo "Supabase answered HTTP $status: $(head -c 300 body.txt)"
-          # 2xx, 401 or 403 all mean the database was reached. Anything else
-          # (including a paused project) fails the run so it shows up in GitHub.
+          set +e
+          call() {
+            curl -s -o body.txt -w '%{http_code}' --max-time 30 -H "apikey: $SUPABASE_PUBLISHABLE_KEY" "$@"
+          }
+          status=$(call -X POST -H 'Content-Type: application/json' -d '{}' "$SUPABASE_URL/rest/v1/rpc/keep_alive")
+          code=$?
+          echo "keep_alive(): curl exit $code, HTTP $status: $(head -c 300 body.txt 2>/dev/null)"
+          if [ "$code" -ne 0 ]; then
+            echo "::error::Could not reach Supabase (curl exit $code). The project is probably paused: restore it in the Supabase dashboard."
+            exit 1
+          fi
+          case "$status" in
+            2??) exit 0 ;;
+          esac
+          # 0008 not applied yet: fall back to a refused read, which still reaches the database.
+          status=$(call "$SUPABASE_URL/rest/v1/blocked_names?select=id&limit=1")
+          echo "fallback read: HTTP $status: $(head -c 300 body.txt 2>/dev/null)"
           case "$status" in
             2??|401|403) exit 0 ;;
             *) exit 1 ;;
