@@ -21,12 +21,17 @@ export async function expectNotationDrawn(scope: Locator, min = 1): Promise<void
     await expect(svg, `stave ${i} has no notation SVG`).toHaveCount(1);
     // Staff lines are paths in .vf-stave groups.
     await expect.poll(() => svg.locator('.vf-stave path').count(), { message: `stave ${i} has an SVG but no staff lines in it` }).toBeGreaterThanOrEqual(5);
-    const info = await svg.evaluate((el) => {
-      const box = el.getBoundingClientRect();
-      // SMuFL symbols live in the Unicode private-use area and are drawn as <text>.
-      const glyphs = [...el.querySelectorAll('text')].filter((t) => [...(t.textContent ?? '')].some((c) => (c.codePointAt(0) ?? 0) >= 0xe000 && (c.codePointAt(0) ?? 0) <= 0xf8ff)).length;
-      return { w: box.width, h: box.height, glyphs, lines: el.querySelectorAll('.vf-stave path').length };
-    });
+    const measure = () =>
+      svg.evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        // SMuFL symbols live in the Unicode private-use area and are drawn as <text>.
+        const glyphs = [...el.querySelectorAll('text')].filter((t) => [...(t.textContent ?? '')].some((c) => (c.codePointAt(0) ?? 0) >= 0xe000 && (c.codePointAt(0) ?? 0) <= 0xf8ff)).length;
+        return { w: box.width, h: box.height, glyphs, lines: el.querySelectorAll('.vf-stave path').length };
+      });
+    // A stave redraws once when fonts or the container width settle, and is empty for a moment: wait for it.
+    const drawn = async () => { const m = await measure(); return m.w > 20 && m.h > 20 && m.glyphs > 0; };
+    await expect.poll(async () => (await drawn()) && (await svg.page().waitForTimeout(300), await drawn()), { message: `stave ${i} never finished drawing` }).toBe(true);
+    const info = await measure();
     expect(info.lines % 5, `stave ${i} has ${info.lines} staff line paths`).toBe(0);
     expect(info.w, `stave ${i} SVG has no width`).toBeGreaterThan(20);
     expect(info.h, `stave ${i} SVG has no height`).toBeGreaterThan(20);
