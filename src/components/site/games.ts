@@ -57,4 +57,13 @@ export const GAMES: readonly GameInfo[] = [
     // Same key as BEST_SCORE_KEY in src/app/(site)/games/key-hunt/runner.tsx (a JSON map of mode to score).
     best: { key: 'mtn:v1:key-hunt-best', shape: 'by-deck' },
   },
+  {
+    id: 'bar-builder',
+    name: 'Bar Builder',
+    description: 'Fill the bar with notes and rests until it adds up, and write it neatly for a bonus.',
+    strand: 'rhythm',
+    href: '/games/bar-builder',
+    // Same key as BEST_SCORE_KEY in src/app/(site)/games/bar-builder/runner.tsx (a JSON map of family and timing to score).
+    best: { key: 'mtn:v1:bar-builder-best', shape: 'by-deck' },
+  },
 ];

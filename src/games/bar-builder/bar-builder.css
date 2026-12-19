@@ -1,0 +1,304 @@
+/* Bar Builder. Colours come from tokens only; --strand-rhythm is the game's accent. */
+
+.bb-root {
+  --bb-accent: var(--strand-rhythm);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border-subtle);
+  color: var(--text);
+  background:
+    radial-gradient(120% 80% at 85% -10%, color-mix(in srgb, var(--bb-accent) 22%, transparent), transparent 60%),
+    radial-gradient(90% 70% at 0% 110%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%),
+    var(--bg-raised);
+  box-shadow: var(--elev-lg);
+}
+
+.bb-title {
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  font-size: clamp(2.75rem, 11vw, 5rem);
+  text-transform: uppercase;
+  font-style: italic;
+  background: linear-gradient(100deg, var(--text) 10%, var(--bb-accent) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bb-score {
+  font-variant-numeric: tabular-nums;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-size: clamp(2rem, 9vw, 3.25rem);
+  text-shadow: 0 0 28px color-mix(in srgb, var(--bb-accent) 55%, transparent);
+}
+
+.bb-stat {
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  padding: 0.25rem 0.625rem;
+}
+
+.bb-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  flex: 1;
+  min-height: 3.5rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--r-md);
+  border: 2px solid var(--border);
+  font-weight: 800;
+  text-align: center;
+  cursor: pointer;
+  background: var(--surface);
+}
+input:checked + .bb-choice {
+  border-color: var(--bb-accent);
+  background: color-mix(in srgb, var(--bb-accent) 22%, var(--surface));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--bb-accent) 40%, transparent);
+}
+input:focus-visible + .bb-choice {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.bb-pip {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--border-subtle);
+}
+.bb-pip--on {
+  background: var(--bb-accent);
+  box-shadow: 0 0 8px var(--bb-accent);
+}
+
+/* The shrinking round clock. The fill is scaled from the left edge by the frame loop. */
+.bb-bar {
+  position: relative;
+  height: 0.75rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+.bb-bar-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  background: var(--bb-accent);
+  box-shadow: 0 0 12px var(--bb-accent);
+}
+.bb-bar[data-low='true'] .bb-bar-fill {
+  background: var(--warning);
+  box-shadow: 0 0 12px var(--warning);
+}
+
+/* The bar being built. */
+.bb-exhibit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 7.5rem;
+  border-radius: var(--r-md);
+  border: 2px solid var(--border);
+  background: var(--surface);
+  padding: 0.25rem 0.5rem;
+}
+.bb-exhibit[data-state='full'] {
+  border-color: var(--success);
+}
+.bb-exhibit[data-state='long'],
+.bb-exhibit[data-state='wrong'] {
+  border-color: var(--danger);
+}
+
+.bb-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  padding: 0.125rem 0.75rem;
+  font-weight: 800;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.bb-count[data-state='full'] {
+  border-color: var(--success);
+}
+.bb-count[data-state='long'] {
+  border-color: var(--danger);
+}
+
+/* Tiles: a note or rest on a button, at least 44 px each way (these are 56 x 72). */
+.bb-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.25rem, 1fr));
+  gap: 0.375rem;
+}
+.bb-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.125rem;
+  min-width: 2.75rem;
+  min-height: 4.5rem;
+  padding: 0.25rem 0.125rem 0.25rem;
+  border-radius: var(--r-md);
+  border: 2px solid color-mix(in srgb, var(--bb-accent) 60%, var(--border-subtle));
+  background: linear-gradient(180deg, var(--surface-raised), var(--surface));
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--motion-duration-fast) var(--motion-ease-standard),
+    box-shadow var(--motion-duration-fast) var(--motion-ease-standard);
+}
+.bb-tile[data-rest='true'] {
+  border-style: dashed;
+}
+.bb-tile:hover:not(:disabled) {
+  box-shadow: 0 0 16px color-mix(in srgb, var(--bb-accent) 45%, transparent);
+}
+.bb-tile:active:not(:disabled) {
+  transform: translateY(2px) scale(0.97);
+  background: color-mix(in srgb, var(--bb-accent) 30%, var(--surface));
+}
+.bb-tile:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.bb-tile:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+.bb-tile-name {
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.bb-tile-glyph {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 2.5rem;
+}
+.bb-tuplet {
+  position: absolute;
+  top: -0.15rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
+  border-bottom: 2px solid currentColor;
+  padding: 0 0.3rem 0.05rem;
+}
+.bb-num {
+  position: absolute;
+  left: 0.25rem;
+  top: 0.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 0.3rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 0.65rem;
+  font-weight: 800;
+}
+.bb-num::before {
+  content: attr(data-n);
+}
+@media (hover: none) {
+  .bb-num {
+    display: none;
+  }
+}
+
+/* The message under the bar. */
+.bb-panel {
+  min-height: 5.25rem;
+}
+.bb-note {
+  border-radius: var(--r-md);
+  border: 2px solid var(--border);
+  background: var(--surface);
+  padding: 0.5rem 0.75rem;
+}
+.bb-note[data-kind='wrong'] {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 10%, var(--surface));
+}
+.bb-note[data-kind='solved'] {
+  border-color: var(--success);
+  background: color-mix(in srgb, var(--success) 12%, var(--surface));
+}
+.bb-note[data-kind='tip'] {
+  border-color: var(--warning);
+}
+.bb-toast {
+  font-weight: 900;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: var(--bb-accent);
+}
+
+.bb-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 19rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  text-align: center;
+}
+.bb-count-down {
+  font-size: 5rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--bb-accent);
+  text-shadow: 0 0 30px var(--bb-accent);
+}
+
+.bb-root:not([data-reduced='true']) .bb-note {
+  animation: bb-pop var(--motion-duration-slow) var(--motion-ease-spring);
+}
+.bb-root:not([data-reduced='true']) .bb-count-down {
+  animation: bb-pop 0.6s var(--motion-ease-spring);
+}
+
+@keyframes bb-pop {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
