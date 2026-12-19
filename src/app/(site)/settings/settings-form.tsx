@@ -3,6 +3,8 @@
 import { LatencyCalibration } from '@/components/rhythm-pad';
 import { Button, Card } from '@/components/ui';
 import { useSettings } from '@/settings';
+import { useWeeklyGoal } from '@/settings/goals';
+import { WEEKLY_GOAL_MAX_DAYS, WEEKLY_GOAL_MIN_DAYS } from '@/mastery/params';
 import { Choice } from './choice';
 
 const onOff = [
@@ -10,8 +12,14 @@ const onOff = [
   { value: 'off', label: 'Off' },
 ] as const;
 
+const GOAL_OPTIONS = Array.from({ length: WEEKLY_GOAL_MAX_DAYS - WEEKLY_GOAL_MIN_DAYS + 1 }, (_, i) => {
+  const n = WEEKLY_GOAL_MIN_DAYS + i;
+  return { value: String(n), label: String(n), ariaLabel: n === 1 ? '1 day' : `${n} days` };
+});
+
 export function SettingsForm() {
   const { settings, update, loaded } = useSettings();
+  const goal = useWeeklyGoal();
   // Until the stored settings are read the controls would show the defaults, so they are drawn but hidden and
   // unreachable. The page keeps its final height (no jump when they appear) and nobody can change a default by mistake.
   return (
@@ -61,6 +69,38 @@ export function SettingsForm() {
             options={[...onOff]}
             value={settings.untimed ? 'on' : 'off'}
             onChange={(v) => update({ untimed: v === 'on' })}
+          />
+        </Card>
+
+        <Card as="section" aria-labelledby="goals-heading" className="flex flex-col gap-6">
+          <div>
+            <h2 id="goals-heading" className="text-lg font-bold">
+              Goals
+            </h2>
+            <p className="text-fg-secondary">
+              A practice day is a day you answer about ten questions, which one lesson or one Daily Mix does. Missing a
+              week costs nothing: the next Monday is a fresh start.
+            </p>
+          </div>
+          <div data-testid="goal-choice" className={goal.loaded ? undefined : 'invisible'} inert={!goal.loaded}>
+            <Choice
+              legend="Weekly goal"
+              description="How many days a week you would like to practise, Monday to Sunday."
+              options={GOAL_OPTIONS}
+              value={String(goal.days)}
+              onChange={(v) => goal.setDays(Number(v))}
+              buttonClassName="min-w-11 px-0"
+            />
+            <p className="mt-2 text-fg-secondary" data-testid="goal-current">
+              {`Your goal: ${goal.days} ${goal.days === 1 ? 'day' : 'days'} a week.`}
+            </p>
+          </div>
+          <Choice
+            legend="Show my day streak"
+            description="Counts days in a row, with one rest day a week built in. Turn it off to hide it everywhere."
+            options={[...onOff]}
+            value={settings.showStreak === false ? 'off' : 'on'}
+            onChange={(v) => update({ showStreak: v === 'on' })}
           />
         </Card>
 

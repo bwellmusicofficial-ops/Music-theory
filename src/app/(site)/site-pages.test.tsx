@@ -47,13 +47,14 @@ describe('home page', () => {
     expect(within(cont).getByRole('link', { name: /Continue lesson/ })).toHaveAttribute('href', `/lessons/${b!.id}`);
     expect(within(cont).getByRole('progressbar')).toHaveAttribute('aria-valuenow', '33');
     expect(within(cont).getByText(/Step 3 of 6: Name it/)).toBeInTheDocument();
-    const week = screen.getByRole('region', { name: 'This week' });
-    expect(within(week).getByText('session')).toBeInTheDocument();
-    expect(within(week).getByText('day streak').previousElementSibling).toHaveTextContent('1');
+    const week = await screen.findByRole('region', { name: 'This week' });
+    expect(within(week).getByTestId('week-goal')).toHaveTextContent('0 of 3 days');
+    expect(within(week).getByRole('list', { name: /Practice days this week/ }).children).toHaveLength(7);
+    expect(within(week).getByTestId('streak')).toHaveTextContent('Start a new streak today');
+    expect(within(week).getByTestId('level')).toHaveTextContent('Level 1');
     expect(screen.getByRole('region', { name: 'Your journey' })).toBeInTheDocument();
-    expect(screen.getByRole('region', { name: 'By strand' })).toBeInTheDocument();
-    const look = screen.getByRole('region', { name: 'Worth another look' });
-    expect(within(look).getAllByRole('link').length).toBeGreaterThan(0);
+    expect(await screen.findByRole('region', { name: 'Strands' })).toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Worth another look' })).toBeNull();
     expect(screen.getByRole('region', { name: 'Recently opened' })).toBeInTheDocument();
   });
 

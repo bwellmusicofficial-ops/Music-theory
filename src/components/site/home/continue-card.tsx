@@ -8,8 +8,11 @@ import type { Terminology } from '@/engine/types';
 import { STEP_LABELS, lessonHref, lessonTitle, unitTitle, type NextLesson } from '@/progress-view';
 import { STEP_ORDER } from '@/lesson/vocab';
 
-/** The big card at the top of the dashboard: the next lesson, with a bar across its six steps when it is under way. */
-export function ContinueCard({ next, terminology }: { next: NextLesson; terminology: Terminology }) {
+/**
+ * The big card at the top of the dashboard: the next lesson, with a bar across its six steps when it is under way.
+ * While reviews are piling up the Daily Mix sits above it and this says "After your mix"; the lesson stays open.
+ */
+export function ContinueCard({ next, terminology, afterMix = false }: { next: NextLesson; terminology: Terminology; afterMix?: boolean }) {
   const { lesson } = next;
   const colour = strandColour(lesson.strand);
   const inProgress = next.state === 'in-progress';
@@ -22,7 +25,7 @@ export function ContinueCard({ next, terminology }: { next: NextLesson; terminol
     >
       <span aria-hidden="true" className="absolute -right-10 -top-10 size-40 rounded-full opacity-30 blur-2xl" style={{ background: colour }} />
       <div className="relative flex flex-wrap items-center gap-x-3 gap-y-1">
-        <p className="text-sm font-extrabold uppercase tracking-wider text-fg">{inProgress ? 'Continue' : 'Up next'}</p>
+        <p className="text-sm font-extrabold uppercase tracking-wider text-fg">{afterMix ? 'After your mix' : inProgress ? 'Continue' : 'Up next'}</p>
         <span aria-hidden="true" className="size-1 rounded-full bg-fg-secondary" />
         <p className="text-sm font-semibold text-fg-secondary">
           {unitTitle(lesson.grade, lesson.unit)} · {STRAND_NAMES[lesson.strand]}
