@@ -1577,7 +1577,7 @@
               "id": "sign-tenuto",
               "type": "multiple-choice",
               "skill": "terms.articulation.signs",
-              "prompt": "What does the short line above the first note ask for?",
+              "prompt": "What does the short line by the first note ask for?",
               "source": "authored",
               "payload": {
                 "options": [
@@ -1702,7 +1702,7 @@
               "id": "sign-staccatissimo",
               "type": "multiple-choice",
               "skill": "terms.articulation.signs",
-              "prompt": "What does the small wedge above the first note ask for?",
+              "prompt": "What does the small wedge by the first note ask for?",
               "source": "authored",
               "payload": {
                 "options": [
@@ -1827,7 +1827,7 @@
               "id": "sign-strong-accent",
               "type": "multiple-choice",
               "skill": "terms.articulation.signs",
-              "prompt": "What does the pointed roof sign above the first note ask for?",
+              "prompt": "What does the pointed roof sign by the first note ask for?",
               "source": "authored",
               "payload": {
                 "options": [
@@ -2529,8 +2529,7 @@
                   ],
                   "expression": {
                     "tempo": {
-                      "text": "Andante",
-                      "bpm": 76
+                      "text": "Andante"
                     },
                     "dynamics": [
                       {
@@ -2866,8 +2865,7 @@
                   ],
                   "expression": {
                     "tempo": {
-                      "text": "Alla marcia",
-                      "bpm": 56
+                      "text": "Alla marcia"
                     },
                     "dynamics": [
                       {
@@ -3208,8 +3206,7 @@
                   ],
                   "expression": {
                     "tempo": {
-                      "text": "Moderato",
-                      "bpm": 100
+                      "text": "Moderato"
                     },
                     "dynamics": [
                       {
@@ -3535,8 +3532,7 @@
                   ],
                   "expression": {
                     "tempo": {
-                      "text": "Con moto",
-                      "bpm": 66
+                      "text": "Con moto"
                     },
                     "dynamics": [
                       {
@@ -3846,8 +3842,7 @@
                     ],
                     "expression": {
                       "tempo": {
-                        "text": "Andante",
-                        "bpm": 76
+                        "text": "Andante"
                       },
                       "dynamics": [
                         {
@@ -3907,8 +3902,7 @@
                         }
                       ]
                     }
-                  },
-                  "tempo": 76
+                  }
                 }
               }
             },
@@ -4213,8 +4207,7 @@
                     ],
                     "expression": {
                       "tempo": {
-                        "text": "Alla marcia",
-                        "bpm": 56
+                        "text": "Alla marcia"
                       },
                       "dynamics": [
                         {
@@ -4240,8 +4233,7 @@
                         }
                       ]
                     }
-                  },
-                  "tempo": 56
+                  }
                 }
               }
             },
@@ -4581,8 +4573,7 @@
                     ],
                     "expression": {
                       "tempo": {
-                        "text": "Moderato",
-                        "bpm": 100
+                        "text": "Moderato"
                       },
                       "dynamics": [
                         {
@@ -4619,8 +4610,7 @@
                         }
                       ]
                     }
-                  },
-                  "tempo": 100
+                  }
                 }
               }
             },
@@ -4939,8 +4929,7 @@
                     ],
                     "expression": {
                       "tempo": {
-                        "text": "Con moto",
-                        "bpm": 66
+                        "text": "Con moto"
                       },
                       "dynamics": [
                         {
@@ -4966,8 +4955,7 @@
                         }
                       ]
                     }
-                  },
-                  "tempo": 66
+                  }
                 }
               }
             }
@@ -5244,8 +5232,7 @@
                     ],
                     "expression": {
                       "tempo": {
-                        "text": "Andante",
-                        "bpm": 76
+                        "text": "Andante"
                       },
                       "dynamics": [
                         {
@@ -5305,8 +5292,7 @@
                         }
                       ]
                     }
-                  },
-                  "tempo": 76
+                  }
                 }
               }
             },
@@ -5611,8 +5597,7 @@
                     ],
                     "expression": {
                       "tempo": {
-                        "text": "Alla marcia",
-                        "bpm": 56
+                        "text": "Alla marcia"
                       },
                       "dynamics": [
                         {
@@ -5638,8 +5623,7 @@
                         }
                       ]
                     }
-                  },
-                  "tempo": 56
+                  }
                 }
               }
             },
@@ -5979,8 +5963,7 @@
                     ],
                     "expression": {
                       "tempo": {
-                        "text": "Moderato",
-                        "bpm": 100
+                        "text": "Moderato"
                       },
                       "dynamics": [
                         {
@@ -6017,8 +6000,7 @@
                         }
                       ]
                     }
-                  },
-                  "tempo": 100
+                  }
                 }
               }
             },
@@ -6337,8 +6319,7 @@
                     ],
                     "expression": {
                       "tempo": {
-                        "text": "Con moto",
-                        "bpm": 66
+                        "text": "Con moto"
                       },
                       "dynamics": [
                         {
@@ -6364,8 +6345,7 @@
                         }
                       ]
                     }
-                  },
-                  "tempo": 66
+                  }
                 }
               }
             }

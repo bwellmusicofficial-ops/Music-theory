@@ -2537,7 +2537,7 @@
               "id": "sign-strong-accent",
               "type": "multiple-choice",
               "skill": "terms.articulation.signs",
-              "prompt": "What does the pointed roof sign above the first note ask for?",
+              "prompt": "What does the pointed roof sign by the first note ask for?",
               "source": "authored",
               "payload": {
                 "options": [
@@ -2662,7 +2662,7 @@
               "id": "sign-tenuto",
               "type": "multiple-choice",
               "skill": "terms.articulation.signs",
-              "prompt": "What does the short line above the first note ask for?",
+              "prompt": "What does the short line by the first note ask for?",
               "source": "authored",
               "payload": {
                 "options": [
@@ -3111,12 +3111,7 @@
                   ],
                   "expression": {
                     "tempo": {
-                      "text": "Andantino",
-                      "bpm": 60,
-                      "beat": {
-                        "value": "crotchet",
-                        "dots": 1
-                      }
+                      "text": "Andantino"
                     },
                     "dynamics": [
                       {
@@ -3421,12 +3416,7 @@
                   ],
                   "expression": {
                     "tempo": {
-                      "text": "Moderato",
-                      "bpm": 56,
-                      "beat": {
-                        "value": "crotchet",
-                        "dots": 1
-                      }
+                      "text": "Moderato"
                     },
                     "dynamics": [
                       {
@@ -3760,8 +3750,7 @@
                   ],
                   "expression": {
                     "tempo": {
-                      "text": "Moderato",
-                      "bpm": 88
+                      "text": "Moderato"
                     },
                     "dynamics": [
                       {
@@ -4065,8 +4054,7 @@
                   ],
                   "expression": {
                     "tempo": {
-                      "text": "Tranquillo",
-                      "bpm": 58
+                      "text": "Tranquillo"
                     },
                     "dynamics": [
                       {
@@ -4473,12 +4461,7 @@
                     ],
                     "expression": {
                       "tempo": {
-                        "text": "Andantino",
-                        "bpm": 60,
-                        "beat": {
-                          "value": "crotchet",
-                          "dots": 1
-                        }
+                        "text": "Andantino"
                       },
                       "dynamics": [
                         {
@@ -4522,8 +4505,7 @@
                         }
                       ]
                     }
-                  },
-                  "tempo": 60
+                  }
                 }
               }
             },
@@ -4813,12 +4795,7 @@
                     ],
                     "expression": {
                       "tempo": {
-                        "text": "Moderato",
-                        "bpm": 56,
-                        "beat": {
-                          "value": "crotchet",
-                          "dots": 1
-                        }
+                        "text": "Moderato"
                       },
                       "dynamics": [
                         {
@@ -4856,8 +4833,7 @@
                         }
                       ]
                     }
-                  },
-                  "tempo": 56
+                  }
                 }
               }
             },
@@ -5182,8 +5158,7 @@
                     ],
                     "expression": {
                       "tempo": {
-                        "text": "Moderato",
-                        "bpm": 88
+                        "text": "Moderato"
                       },
                       "dynamics": [
                         {
@@ -5218,8 +5193,7 @@
                         }
                       ]
                     }
-                  },
-                  "tempo": 88
+                  }
                 }
               }
             },
@@ -5518,8 +5492,7 @@
                     ],
                     "expression": {
                       "tempo": {
-                        "text": "Tranquillo",
-                        "bpm": 58
+                        "text": "Tranquillo"
                       },
                       "dynamics": [
                         {
@@ -5558,8 +5531,7 @@
                         }
                       ]
                     }
-                  },
-                  "tempo": 58
+                  }
                 }
               }
             }
@@ -5920,12 +5892,7 @@
                     ],
                     "expression": {
                       "tempo": {
-                        "text": "Andantino",
-                        "bpm": 60,
-                        "beat": {
-                          "value": "crotchet",
-                          "dots": 1
-                        }
+                        "text": "Andantino"
                       },
                       "dynamics": [
                         {
@@ -5969,8 +5936,7 @@
                         }
                       ]
                     }
-                  },
-                  "tempo": 60
+                  }
                 }
               }
             },
@@ -6260,12 +6226,7 @@
                     ],
                     "expression": {
                       "tempo": {
-                        "text": "Moderato",
-                        "bpm": 56,
-                        "beat": {
-                          "value": "crotchet",
-                          "dots": 1
-                        }
+                        "text": "Moderato"
                       },
                       "dynamics": [
                         {
@@ -6303,8 +6264,7 @@
                         }
                       ]
                     }
-                  },
-                  "tempo": 56
+                  }
                 }
               }
             },
@@ -6629,8 +6589,7 @@
                     ],
                     "expression": {
                       "tempo": {
-                        "text": "Moderato",
-                        "bpm": 88
+                        "text": "Moderato"
                       },
                       "dynamics": [
                         {
@@ -6665,8 +6624,7 @@
                         }
                       ]
                     }
-                  },
-                  "tempo": 88
+                  }
                 }
               }
             },
@@ -6965,8 +6923,7 @@
                     ],
                     "expression": {
                       "tempo": {
-                        "text": "Tranquillo",
-                        "bpm": 58
+                        "text": "Tranquillo"
                       },
                       "dynamics": [
                         {
@@ -7005,8 +6962,7 @@
                         }
                       ]
                     }
-                  },
-                  "tempo": 58
+                  }
                 }
               }
             }
