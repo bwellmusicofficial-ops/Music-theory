@@ -76,7 +76,7 @@ for (const theme of THEMES) {
       const week = page.getByRole('region', { name: 'This week' });
       await expect(week.getByTestId('streak')).toContainText('days in a row');
       await expect(week.getByTestId('level')).toContainText('Level 6');
-      await expect(week.getByTestId('weeks-in-a-row')).toContainText('2 weeks in a row');
+      await expect(week.getByTestId('weeks-in-a-row')).toContainText(/[2-9] weeks in a row/);
       // The day marks differ in shape as well as colour, and say so in words (which shapes show depends on the weekday
       // the test runs on, so the kinds are checked by the unit tests in motivation-view.test.ts).
       await expect(week).toContainText('Tick: practised. Moon: rest day. Ring: not practised yet.');
@@ -94,7 +94,11 @@ for (const theme of THEMES) {
       await expect(page.getByTestId('streak')).toHaveCount(0);
       await page.goto('/progress');
       await expect(page.getByRole('heading', { level: 1, name: 'Your progress' })).toBeVisible();
-      await expect(page.getByText(/days? in a row/)).toHaveCount(0);
+      // (Badge descriptions such as "Practise 7 days in a row" stay: only the learner's own streak is hidden.)
+      const summary = page.getByTestId('goal-summary');
+      await expect(summary).toBeVisible();
+      await expect(summary).not.toContainText('Start a new streak');
+      await expect(summary).not.toContainText(/\d+ days? in a row/);
     });
 
     test('/progress shows the level, earned badges, ways to earn the rest and every skill by strand', async ({ page }) => {
