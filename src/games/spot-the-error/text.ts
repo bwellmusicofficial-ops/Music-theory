@@ -35,7 +35,7 @@ export function restsText(durations: readonly Duration[], t: Terminology): strin
     if (last && last.name === name) last.n += 1;
     else runs.push({ name, n: 1 });
   }
-  const parts = runs.map((r) => (r.n === 1 ? `a ${r.name}` : `${NUMBER_WORDS[r.n]} ${r.name}s`));
+  const parts = runs.map((r) => (r.n === 1 ? `${/^[aeiou]/i.test(r.name) ? 'an' : 'a'} ${r.name}` : `${NUMBER_WORDS[r.n]} ${r.name}s`));
   return parts.length <= 1 ? (parts[0] ?? 'nothing') : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`;
 }
 
