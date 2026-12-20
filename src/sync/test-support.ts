@@ -10,16 +10,18 @@ import { createFetchTransport } from './transport';
 
 export const PASSWORD = 'purple elephants';
 
-export function createServer() {
+export function createServer(opts: { checkpoints?: boolean } = {}) {
   const backend = new MemoryAccountBackend();
-  const requests: { path: string; method: string }[] = [];
-  const state = { down: false, failNext: 0 };
+  const requests: { path: string; method: string; body?: unknown }[] = [];
+  /** `beforeMerge` runs just before a merge request is handled (to imitate another device writing meanwhile). */
+  const state = { down: false, failNext: 0, beforeMerge: null as null | ((jar: TestJar) => Promise<void>) };
+  const routeOpts = { checkpoints: opts.checkpoints ?? false };
 
   /** A `fetch` for one browser (its own cookie jar), answered by the real handlers. */
   const fetchFor = (jar: TestJar): typeof fetch =>
     (async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = new URL(String(input), 'http://localhost:3000');
-      requests.push({ path: url.pathname, method: init?.method ?? 'GET' });
+      requests.push({ path: url.pathname, method: init?.method ?? 'GET', body: typeof init?.body === 'string' ? JSON.parse(init.body) : undefined });
       if (state.down) throw new TypeError('offline');
       if (state.failNext > 0) {
         state.failNext--;
@@ -27,9 +29,12 @@ export function createServer() {
       }
       const req = new Request(url, init);
       const load = async () => ({ backend, jar });
-      if (url.pathname === '/api/account/progress') return handleProgressGet(req, load);
-      if (url.pathname === '/api/account/progress/sync') return handleProgressSync(req, load);
-      if (url.pathname === '/api/account/progress/merge') return handleProgressMerge(req, load);
+      if (url.pathname === '/api/account/progress') return handleProgressGet(req, load, routeOpts);
+      if (url.pathname === '/api/account/progress/sync') return handleProgressSync(req, load, routeOpts);
+      if (url.pathname === '/api/account/progress/merge') {
+        if (state.beforeMerge) await state.beforeMerge(jar);
+        return handleProgressMerge(req, load, routeOpts);
+      }
       return new Response(null, { status: 404 });
     }) as typeof fetch;
 

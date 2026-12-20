@@ -201,3 +201,71 @@ describe('merge', () => {
     expect(bSnap).toEqual({ lessons: [], attempts: [], games: {}, mocks: [] });
   });
 });
+
+describe('mastery checkpoint (0007)', () => {
+  const ON = { checkpoints: true };
+  const T = Date.UTC(2026, 9, 5);
+  const checkpoint = (xp = 120, over: Record<string, unknown> = {}) => ({
+    version: 1, settledThrough: T,
+    skills: { 'rhythm.note.value': { skill: 'rhythm.note.value', halfLifeDays: 4, accuracy: 0.8, lastAt: T - 86_400_000, sessions: 2, lapses: 0, masteredAt: null, source: 'practice' } },
+    totals: { xp, streakDays: 1, streakLastDay: 20366, bestStreakDays: 1, goalWeeksMet: 0, goalRunWeeks: 0, goalLastWeek: null, weeklyGoalDays: 3, badges: [], placementAt: null },
+    ...over,
+  });
+
+  it('switch off (0007 not applied): the snapshot has no checkpoint field, a sent checkpoint is ignored, and the store is never asked', async () => {
+    const { jar } = await learner('CpOff');
+    const store = (await backend.progress(jar))!;
+    const touched: string[] = [];
+    const spy = new Proxy(store, { get: (t, k) => (k === 'checkpoint' || k === 'saveCheckpoint' ? (touched.push(String(k)), () => { throw new Error('must not be called'); }) : Reflect.get(t, k)) });
+    const fake = { progress: async () => spy, throttle: { hit: async () => 0 } } as unknown as MemoryAccountBackend;
+    const load: LoadDeps = async () => ({ backend: fake, jar });
+    const g = await read(await handleProgressGet(get(), load, { checkpoints: false }));
+    expect(g.body).not.toHaveProperty('checkpoint');
+    const s = await read(await handleProgressSync(post('/sync', { attempts: [attempt(1)], checkpoint: checkpoint() }), load, { checkpoints: false }));
+    expect(s).toMatchObject({ status: 200, body: { ok: true, skipped: { attempts: 0, checkpoint: 1 } } });
+    const m = await handleProgressMerge(post('/merge', { lessons: [], attempts: [], checkpoint: checkpoint(), baseRevision: 0 }), load, { checkpoints: false });
+    expect(m.status).toBe(200);
+    expect(touched).toEqual([]);
+  });
+
+  it('switch on: null at first, then the saved checkpoint and its revision', async () => {
+    const { load } = await learner('CpOn');
+    expect((await read(await handleProgressGet(get(), load, ON))).body.checkpoint).toBeNull();
+    const s = await read(await handleProgressSync(post('/sync', { checkpoint: checkpoint(150) }), load, ON));
+    expect(s.body.skipped.checkpoint).toBe(0);
+    const g = (await read(await handleProgressGet(get(), load, ON))).body.checkpoint;
+    expect(g).toMatchObject({ revision: 1, checkpoint: { settledThrough: T, totals: { xp: 150 } } });
+  });
+
+  it('a malformed or forged checkpoint is skipped, never fatal: the answers in the same request are still saved', async () => {
+    const { load } = await learner('CpBad');
+    for (const bad of [checkpoint(-5), checkpoint(1, { userId: 'someone-else' }), checkpoint(1, { settledThrough: Date.now() + 30 * 86_400_000 }), 'x', [checkpoint()]]) {
+      const s = await read(await handleProgressSync(post('/sync', { attempts: [attempt(1)], checkpoint: bad }), load, ON));
+      expect(s).toMatchObject({ status: 200, body: { ok: true, skipped: { checkpoint: 1 } } });
+    }
+    const snap = (await read(await handleProgressGet(get(), load, ON))).body;
+    expect(snap.checkpoint).toBeNull();
+    expect(snap.attempts).toHaveLength(5); // one per request (the helper stamps each with its own time)
+  });
+
+  it('a rate-limited checkpoint does not hold back the rest of the batch (no 429)', async () => {
+    const { jar } = await learner('CpLimited');
+    const real = (await backend.progress(jar))!;
+    const limited = Object.assign(Object.create(Object.getPrototypeOf(real)), real, { saveCheckpoint: async () => { throw new RateLimitedError(60); } }) as ProgressStore;
+    const fake = { progress: async () => limited, throttle: { hit: async () => 0 } } as unknown as MemoryAccountBackend;
+    const s = await read(await handleProgressSync(post('/sync', { attempts: [attempt(2)], checkpoint: checkpoint() }), async () => ({ backend: fake, jar }), ON));
+    expect(s).toMatchObject({ status: 200, body: { skipped: { checkpoint: 1, attempts: 0 } } });
+  });
+
+  it('merge: saves the merged checkpoint at the revision the device saw; 409 when the account changed; 400 when malformed or without a revision', async () => {
+    const { load } = await learner('CpMerge');
+    const ok = await handleProgressMerge(post('/merge', { lessons: [lesson], attempts: [], checkpoint: checkpoint(300), baseRevision: 0 }), load, ON);
+    expect(ok.status).toBe(200);
+    const stale = await read(await handleProgressMerge(post('/merge', { lessons: [], attempts: [], checkpoint: checkpoint(999), baseRevision: 0 }), load, ON));
+    expect(stale).toEqual({ status: 409, body: { error: 'conflict' } });
+    expect((await read(await handleProgressGet(get(), load, ON))).body.checkpoint.checkpoint.totals.xp).toBe(300);
+    expect((await handleProgressMerge(post('/merge', { lessons: [], attempts: [], checkpoint: checkpoint(1) }), load, ON)).status).toBe(400);
+    expect((await handleProgressMerge(post('/merge', { lessons: [], attempts: [], checkpoint: checkpoint(1), baseRevision: -1 }), load, ON)).status).toBe(400);
+    expect((await handleProgressMerge(post('/merge', { lessons: [], attempts: [], checkpoint: { version: 1 }, baseRevision: 1 }), load, ON)).status).toBe(400);
+  });
+});

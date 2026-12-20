@@ -94,3 +94,13 @@ describe('buildExportFile', () => {
     expect(JSON.parse(text)).toEqual(buildExportFile(raw(), NOW));
   });
 });
+
+describe('mastery checkpoint section (0007)', () => {
+  it('is kept as one object without the repeated account id, and is null when there is none', () => {
+    const withCp = { ...raw(), mastery_checkpoint: { user_id: UID, xp: 120, badges: ['first-steps'], skills: { 'rhythm.note.value': { accuracy: 0.9 } }, revision: 2 } };
+    const out = buildExportFile(withCp, NOW) as Record<string, unknown>;
+    expect(out.mastery_checkpoint).toEqual({ xp: 120, badges: ['first-steps'], skills: { 'rhythm.note.value': { accuracy: 0.9 } }, revision: 2 });
+    expect((buildExportFile(raw(), NOW) as Record<string, unknown>).mastery_checkpoint).toBeNull();
+    expect(EXPORT_SECTIONS).toContain('mastery_checkpoint');
+  });
+});
