@@ -82,3 +82,15 @@ describe('result wording', () => {
     expect(none.why).toMatch(/stopped early/);
   });
 });
+
+import { MASTERY_KEY } from '../mastery/store';
+import { PROGRESS_STORAGE_KEYS } from '../sync/local-cache';
+import { CHECKPOINT_KEY, PLACEMENT_CARD_KEY, PLACEMENT_KEY } from './keys';
+
+describe('keys', () => {
+  it('match the checkpoint key and are wiped with the other progress', () => {
+    expect(CHECKPOINT_KEY).toBe(MASTERY_KEY);
+    expect(PROGRESS_STORAGE_KEYS).toContain(PLACEMENT_KEY);
+    expect(PROGRESS_STORAGE_KEYS).toContain(PLACEMENT_CARD_KEY);
+  });
+});

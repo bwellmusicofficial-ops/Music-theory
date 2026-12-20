@@ -8,6 +8,7 @@ import { GAMES } from '@/components/site/games';
 import type { AttemptEvent, LessonProgress } from '@/lesson/contracts';
 import { ATTEMPTS_KEY, MAX_ATTEMPTS, PROGRESS_KEY } from '@/lesson/progress/local';
 import { MASTERY_KEY, MIX_KEY } from '@/mastery/store';
+import { PLACEMENT_CARD_KEY, PLACEMENT_KEY } from '@/placement/keys';
 import { STEP_ORDER } from '@/lesson/vocab';
 import { mockAttemptSchema } from '@/mock/attempt-schema';
 import { MAX_MOCK_ATTEMPTS, MOCK_RESULTS_KEY, type MockAttempt } from '@/mock/store';
@@ -29,6 +30,8 @@ export const PROGRESS_STORAGE_KEYS: readonly string[] = [
   MOCK_RESULTS_KEY,
   MASTERY_KEY,
   MIX_KEY,
+  PLACEMENT_KEY,
+  PLACEMENT_CARD_KEY,
   ...GAMES.flatMap((g) => (g.best ? [g.best.key] : [])),
 ];
 

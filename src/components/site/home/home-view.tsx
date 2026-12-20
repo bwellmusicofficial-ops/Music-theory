@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { PlacementCard } from '@/placement/offer-card';
 import { useSettings } from '@/settings';
 import { TodayCardLive, type TodayMixSummary } from '@/mix/today-card-live';
 import { buildCourse, hasAnyProgress, journeyPosition, nextLesson, recentlyOpened, type LessonMeta } from '@/progress-view';
@@ -69,6 +70,7 @@ export function HomeView({ lessons, demo }: { lessons: readonly LessonMeta[]; de
           hideActions={demoFinished}
           demo={demo ? <LazyLandingDemo content={demo} startHref={startHref} defaultOpen onFinishChange={setDemoFinished} /> : undefined}
         />
+        <PlacementCard completed={0} />
         <PracticeCards bests={bests} />
       </PageContainer>
     );
