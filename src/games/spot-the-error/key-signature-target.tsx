@@ -1,6 +1,6 @@
 'use client';
 
-import { useLayoutEffect, useState, type RefObject } from 'react';
+import { useEffect, useState, type RefObject } from 'react';
 import { getStaveLayout } from '@/components/stave/layout-registry';
 
 export interface KeySignatureTargetProps {
@@ -27,7 +27,8 @@ interface Box {
 export function KeySignatureTarget({ holder, label, mark, disabled, onTap }: KeySignatureTargetProps) {
   const [box, setBox] = useState<Box | null>(null);
 
-  useLayoutEffect(() => {
+  // An effect, not a layout effect: the holder's ref is attached after its children's layout effects have run.
+  useEffect(() => {
     const host = holder.current;
     if (!host) return;
     let raf = 0;

@@ -196,7 +196,7 @@ for (const theme of THEMES) {
     await press(page, 'answer');
     await expect(page.getByTestId('se-result')).toBeVisible();
     await expectNoAxeViolations(page, `Spot the Error found (${theme})`);
-    for (let i = 0; i < 10 && !(await page.getByTestId('se-final-score').isVisible()); i++) {
+    for (let i = 0; i < 40 && !(await page.getByTestId('se-final-score').isVisible()); i++) {
       if (await next(page).isVisible()) await next(page).click();
       else await page.getByRole('button', { name: 'Show me' }).click();
     }
