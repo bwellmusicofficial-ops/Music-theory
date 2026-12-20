@@ -167,6 +167,7 @@ export function TestScreen({ setup, initialAnswers, lessons, glossary, settings,
           onSkip={() => accept({ correct: false, msTaken: Date.now() - shownAt.current, at: Date.now() })}
           onContinue={() => pending && accept(pending)}
           continueLabel="Next"
+          hideCheckWhenLocked
         />
       </div>
     );

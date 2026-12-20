@@ -102,6 +102,7 @@ test.describe('a real test in the browser', () => {
       expect(await answerQuietly(page, info), `a scripted answer for ${info.type}`).toBe(true);
       await expect(page.locator('[data-kind="correct"], [data-kind="wrong"]')).toHaveCount(0);
       if (n === 1) {
+        await expect(page.getByRole('button', { name: 'Check' })).toHaveCount(0);
         await shot(page, 'dark-question-answered');
         await expectNoAxeViolations(page, 'placement question answered');
       }

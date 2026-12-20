@@ -220,7 +220,7 @@ export function Ordering({
           </Button>
         </div>
       ) : null}
-      {result === null && moved && hideCheck ? (
+      {result === null && moved && hideCheck && !locked ? (
         <p className="text-sm text-fg-secondary">Your answer is this order. Move an item to change it.</p>
       ) : null}
       {hideCheck ? null : (

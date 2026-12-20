@@ -26,6 +26,8 @@ export interface QuestionStageProps {
   onBack?: () => void;
   /** Label of the primary button while feedback shows (not used when a hint retry). */
   continueLabel?: string;
+  /** Take the type's own Check button away once the answer is locked in (the placement test, which shows no marking). */
+  hideCheckWhenLocked?: boolean;
 }
 
 /**
@@ -46,6 +48,7 @@ export function QuestionStage({
   onContinue,
   onBack,
   continueLabel = 'Continue',
+  hideCheckWhenLocked = false,
 }: QuestionStageProps) {
   const [markError, setMarkError] = useState<string | null>(null);
   const answered = useRef(false);
@@ -147,6 +150,7 @@ export function QuestionStage({
               payload={parsed.data}
               terminology={terminology}
               locked={feedback}
+              hideCheck={hideCheckWhenLocked && feedback ? true : undefined}
               result={feedback ? run.result : null}
               onAnswer={handleAnswer}
             />
