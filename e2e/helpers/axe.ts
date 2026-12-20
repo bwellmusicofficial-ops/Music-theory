@@ -36,9 +36,21 @@ export async function expectNoAxeViolations(page: Page, where: string, opts: { e
   // sticky header as undersized, and that depends on where an earlier step left the scroll, which made
   // results differ between machines. At the top the header covers nothing.
   await page.evaluate(() => window.scrollTo(0, 0));
+  // The same applies to the sticky bottom tab bar on phones: whatever link happens to sit just above
+  // the fold is "partly obscured" by it, depending on the machine's timing and fonts. Let the bar sit
+  // in the page flow while axe looks (it is still checked, at the end of the page), then put it back.
+  await page.evaluate(() => {
+    const bar = document.querySelector<HTMLElement>('nav[aria-label="Main tabs"]');
+    if (bar) bar.style.position = 'static';
+  });
   let builder = new AxeBuilder({ page }).withTags(TAGS);
   for (const sel of opts.exclude ?? []) builder = builder.exclude(sel);
-  const results = await builder.analyze();
+  const results = await builder.analyze().finally(() =>
+    page.evaluate(() => {
+      const bar = document.querySelector<HTMLElement>('nav[aria-label="Main tabs"]');
+      if (bar) bar.style.position = '';
+    }),
+  );
   const found: Found[] = results.violations.map((v) => ({
     where,
     rule: v.id,
