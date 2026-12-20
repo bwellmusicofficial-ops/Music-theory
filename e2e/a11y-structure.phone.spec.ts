@@ -33,10 +33,13 @@ test.describe('structure', () => {
         expect(level, `heading "${text}" (h${level}) follows h${prev} on ${route}`).toBeLessThanOrEqual(prev + 1);
         prev = level;
       }
-      await expect(page.getByRole('banner'), 'banner landmark').toHaveCount(1);
+      // Full-screen flows (the placement test, like a lesson or the mix) show their own top bar inside main
+      // instead of the site banner.
+      const fullScreen = /^\/(placement|mix)(\/|$)/.test(route);
+      if (!fullScreen) await expect(page.getByRole('banner'), 'banner landmark').toHaveCount(1);
       await expect(page.getByRole('main'), 'main landmark').toHaveCount(1);
       // Full-screen game rounds and mock papers deliberately drop the tab bar; every other page has a navigation landmark.
-      if (!/^\/(games|mock)\/[^/]+/.test(route)) await expect(page.getByRole('navigation').first(), 'navigation landmark').toBeAttached();
+      if (!fullScreen && !/^\/(games|mock)\/[^/]+/.test(route)) await expect(page.getByRole('navigation').first(), 'navigation landmark').toBeAttached();
       const title = await page.title();
       expect(title.length).toBeGreaterThan(3);
       // The library tabs and the unit pages share a template but must not share a title with another route.
