@@ -107,6 +107,30 @@ describe.each(Object.keys(makers))('%s progress store', (kind) => {
     expect(attempts.find((a) => a.questionId === 'q-1')).not.toHaveProperty('seed');
   });
 
+  it('mastery checkpoint: none at first; saved and read back; an older one does not replace it; nothing goes down; replay is unchanged', async () => {
+    const { store } = await signedIn(make());
+    expect(await store.checkpoint()).toBeNull();
+    const T = Date.UTC(2026, 4, 25);
+    const sk = (h: number, masteredAt: number | null) => ({
+      'rhythm.note.value': { skill: 'rhythm.note.value', halfLifeDays: h, accuracy: 0.9, lastAt: T - 86_400_000, sessions: 4, lapses: 0, masteredAt, source: 'practice' as const },
+    });
+    const totals = { xp: 400, streakDays: 3, streakLastDay: 20597, bestStreakDays: 6, goalWeeksMet: 2, goalRunWeeks: 1, goalLastWeek: 2942, weeklyGoalDays: 3, badges: ['first-steps'], placementAt: null };
+    const newer = { version: 1 as const, settledThrough: T + 7 * 86_400_000, skills: sk(9, T - 3 * 86_400_000), totals };
+    expect(await store.saveCheckpoint(newer)).toEqual({ status: 'saved', revision: 1 });
+    expect(await store.saveCheckpoint(newer)).toEqual({ status: 'unchanged', revision: 1 });
+    const older = { version: 1 as const, settledThrough: T, skills: sk(20, T - 9 * 86_400_000), totals: { ...totals, xp: 100, bestStreakDays: 1, badges: ['placed'], weeklyGoalDays: 5 } };
+    expect((await store.saveCheckpoint(older)).status).toBe('saved');
+    const got = (await store.checkpoint())!;
+    expect(got.revision).toBe(2);
+    expect(got.checkpoint.settledThrough).toBe(newer.settledThrough);
+    expect(got.checkpoint.skills['rhythm.note.value']).toMatchObject({ halfLifeDays: 9, masteredAt: T - 9 * 86_400_000 });
+    expect(got.checkpoint.totals).toMatchObject({ xp: 400, bestStreakDays: 6, badges: ['first-steps', 'placed'], weeklyGoalDays: 5 });
+    // A guest merge against an old revision changes nothing.
+    expect(await store.saveCheckpoint({ ...newer, totals: { ...totals, xp: 9999 } }, 1)).toEqual({ status: 'conflict', revision: 2 });
+    expect((await store.checkpoint())!.checkpoint.totals.xp).toBe(400);
+    expect((await store.saveCheckpoint({ ...newer, totals: { ...totals, xp: 9999 } }, 2)).status).toBe('saved');
+  });
+
   it('keeps a game best only when beaten', async () => {
     const { store } = await signedIn(make());
     expect(await store.saveGameBests([{ gameId: 'note-rush', score: 120 }])).toEqual({ saved: 1 });

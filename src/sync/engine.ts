@@ -11,15 +11,22 @@
  * person on a shared computer starts where the device was before anyone signed in. Settings are never touched.
  */
 import type { AttemptEvent, LessonProgress } from '@/lesson/contracts';
+import { emptyCheckpoint, mergeCheckpoints } from '@/mastery/checkpoint';
+import { attemptKey } from '@/mastery/model';
 import {
-  applySnapshot, attemptToWire, defaultStorage, guestPayload, hasProgress, hasStash, lessonToWire, mockToWire,
-  readOwner, stashProgress, unsyncedAgainst, wipeAccountCache, writeOwner, STASH_KEY,
+  localDayClock, readAttempts as readModelAttempts, readMocks as readModelMocks, readOptions,
+} from '@/mastery/store';
+import type { Checkpoint, DayClock } from '@/mastery/types';
+import { isEmptyCheckpoint, normaliseCheckpoint, reconcileCheckpoints, sameCheckpoint } from './checkpoint';
+import {
+  applySnapshot, attemptToWire, checkpointToWire, defaultStorage, guestPayload, hasProgress, hasStash, lessonToWire, mockToWire,
+  readCheckpoint, readOwner, stashProgress, unsyncedAgainst, wipeAccountCache, writeCheckpoint, writeOwner, STASH_KEY,
 } from './local-cache';
 import type { MockAttempt } from '@/mock/store';
 import { Outbox } from './outbox';
 import { Syncer, type SyncerOptions } from './syncer';
 import { createFetchTransport, type Transport } from './transport';
-import { encodeGameId, gameWireSchema, type BatchWire } from './wire';
+import { CHECKPOINT_SYNC, encodeGameId, gameWireSchema, type BatchWire, type MergeWire, type SnapshotWire } from './wire';
 
 export type Phase = 'idle' | 'offered' | 'adding';
 
@@ -44,6 +51,10 @@ export interface EngineOptions {
   /** Called after something on this device changed because of the account, so screens re-read it. */
   onLocalChange?: () => void;
   now?: () => number;
+  /** Sync the mastery checkpoint. Defaults to CHECKPOINT_SYNC (off until migration 0007 is applied). */
+  checkpoints?: boolean;
+  /** Local days and weeks for the guest checkpoint merge. Defaults to this device's. */
+  clock?: DayClock;
 }
 
 /** Same rule as the server's `normaliseCodeName`; inlined to keep the common-password list out of this chunk. */
@@ -60,6 +71,8 @@ export function createEngine(options: EngineOptions = {}) {
   const outbox = new Outbox(storage);
   const syncer = new Syncer({ outbox, send: (b) => transport.send(b), ...options.syncer });
   const notifyLocal = options.onLocalChange ?? (() => {});
+  const checkpoints = options.checkpoints ?? CHECKPOINT_SYNC;
+  const clock = options.clock ?? localDayClock;
 
   let phase: Phase = 'idle';
   let error: string | null = null;
@@ -129,6 +142,16 @@ export function createEngine(options: EngineOptions = {}) {
     queued();
   }
 
+  /** The device's checkpoint changed (the mastery store saved it): queue it for the account. */
+  function enqueueCheckpoint() {
+    if (!checkpoints || !holdsAccount()) return;
+    const cp = readCheckpoint(storage);
+    const w = cp ? checkpointToWire(cp, now) : null;
+    if (!w) return;
+    outbox.add([{ k: 'checkpoint', v: w }]);
+    queued();
+  }
+
   function enqueueBatch(batch: BatchWire) {
     outbox.add([
       ...batch.lessons.map((v) => ({ k: 'lesson' as const, v })),
@@ -148,7 +171,9 @@ export function createEngine(options: EngineOptions = {}) {
       const r = await transport.snapshot();
       if (r.kind !== 'ok' || !holdsAccount()) return;
       const pendingLessons = new Set(outbox.entries().flatMap((e) => (e.k === 'lesson' ? [e.v.lessonId] : [])));
-      if (applySnapshot(storage, r.snapshot, pendingLessons)) notifyLocal();
+      let changed = applySnapshot(storage, r.snapshot, pendingLessons);
+      if (reconcileWithAccount(r.snapshot)) changed = true;
+      if (changed) notifyLocal();
       enqueueBatch(unsyncedAgainst(storage, r.snapshot));
       syncer.kick();
       refresh();
@@ -156,6 +181,31 @@ export function createEngine(options: EngineOptions = {}) {
       pulling = null;
     });
     return pulling;
+  }
+
+  /**
+   * The account's checkpoint and this device's copy are the same learner's history: keep the better of the two
+   * (reconcileCheckpoints, the database's own rule), store it here, and send it if the account lacks something.
+   * A checkpoint waiting in the outbox is this device's newest word, so it is the "incoming" side. Returns true
+   * when this device's copy changed.
+   */
+  function reconcileWithAccount(snap: SnapshotWire): boolean {
+    if (!checkpoints || snap.checkpoint === undefined) return false; // the server does not sync checkpoints
+    const local = readCheckpoint(storage);
+    const remote = snap.checkpoint ? normaliseCheckpoint(snap.checkpoint.checkpoint) : null;
+    let next: Checkpoint | null = local;
+    if (remote && local) next = outbox.has('checkpoint') ? reconcileCheckpoints(remote, local) : reconcileCheckpoints(local, remote);
+    else if (remote) next = remote;
+    let changed = false;
+    if (next && !sameCheckpoint(next, local)) {
+      writeCheckpoint(storage, next);
+      changed = true;
+    }
+    if (next && !isEmptyCheckpoint(next) && !sameCheckpoint(next, remote)) {
+      const w = checkpointToWire(next, now);
+      if (w) outbox.add([{ k: 'checkpoint', v: w }]);
+    }
+    return changed;
   }
 
   function start() {
@@ -201,16 +251,66 @@ export function createEngine(options: EngineOptions = {}) {
 
   // --- the offer ------------------------------------------------------------------
 
+  /**
+   * Sends guest progress held in `guest` to the account. When checkpoints sync, the guest's checkpoint (and its
+   * answers) is merged on this device with the account's (mergeCheckpoints: never lowers a skill, keeps the earliest
+   * mastered time, adds XP once) and saved only if the account's checkpoint has not changed meanwhile; if it has, the
+   * account is fetched again and the merge redone (lessons and attempts merge idempotently). `accountLocal` is this
+   * device's own copy of the account's checkpoint, if it holds one. Returns the merged checkpoint to keep, if any.
+   */
+  async function mergeGuest(
+    guest: Storage | undefined,
+    accountLocal: Checkpoint | null,
+  ): Promise<{ kind: 'ok'; checkpoint: Checkpoint | null } | { kind: 'signed-out' | 'failed' }> {
+    const payload = guestPayload(guest, now);
+    const base: MergeWire = { lessons: payload.lessons, attempts: payload.attempts };
+    const guestCp = readCheckpoint(guest);
+    const guestAttempts = readModelAttempts(guest);
+    const wantCheckpoint = checkpoints && ((guestCp !== null && !isEmptyCheckpoint(guestCp)) || guestAttempts.length > 0);
+    for (let tries = 0; tries < 3; tries++) {
+      let body: MergeWire = base;
+      let merged: Checkpoint | null = null;
+      if (wantCheckpoint) {
+        const snap = await transport.snapshot();
+        if (snap.kind === 'signed-out') return { kind: 'signed-out' };
+        if (snap.kind !== 'ok') return { kind: 'failed' };
+        if (snap.snapshot.checkpoint !== undefined) {
+          const remote = snap.snapshot.checkpoint ? normaliseCheckpoint(snap.snapshot.checkpoint.checkpoint) : null;
+          const account = remote && accountLocal ? reconcileCheckpoints(accountLocal, remote) : (remote ?? accountLocal);
+          // The account's answers, without any that came from this guest device (a redo after a conflict finds the
+          // guest's answers already merged into the account; they must count on the guest side only).
+          const guestKeys = new Set(guestAttempts.map(attemptKey));
+          const accountAttempts = snap.snapshot.attempts.map((a) => ({ ...a }) as AttemptEvent).filter((a) => !guestKeys.has(attemptKey(a)));
+          merged = mergeCheckpoints(
+            { checkpoint: guestCp ?? emptyCheckpoint(), attempts: guestAttempts, mocks: readModelMocks(guest) },
+            { checkpoint: account ?? emptyCheckpoint(), attempts: accountAttempts, mocks: [] },
+            readOptions(storage),
+            clock,
+          );
+          const w = isEmptyCheckpoint(merged) ? null : checkpointToWire(merged, now);
+          if (w) body = { ...base, checkpoint: w, baseRevision: snap.snapshot.checkpoint?.revision ?? 0 };
+          else merged = null;
+        }
+      }
+      const r = await transport.merge(body);
+      if (r.kind === 'conflict') continue;
+      if (r.kind !== 'ok') return { kind: r.kind };
+      return { kind: 'ok', checkpoint: merged };
+    }
+    return { kind: 'failed' };
+  }
+
   async function addGuestProgress(): Promise<boolean> {
     if (signedInKey === null) return false;
     const key = signedInKey;
     setPhase('adding');
     const payload = guestPayload(storage, now);
-    const r = await transport.merge({ lessons: payload.lessons, attempts: payload.attempts });
+    const r = await mergeGuest(storage, null);
     if (r.kind !== 'ok') {
       setPhase('offered', r.kind === 'signed-out' ? 'You were signed out. Please sign in again.' : "We couldn't add it just now. Check your connection and try again.");
       return false;
     }
+    if (r.checkpoint) writeCheckpoint(storage, r.checkpoint);
     writeOwner(storage, key);
     enqueueBatch(payload); // best scores and mock results travel the ordinary way
     start();
@@ -232,10 +332,17 @@ export function createEngine(options: EngineOptions = {}) {
     const temp = memoryStorageFrom(raw);
     const payload = guestPayload(temp, now);
     setPhase('adding');
-    const r = await transport.merge({ lessons: payload.lessons, attempts: payload.attempts });
+    const r = await mergeGuest(temp, readCheckpoint(storage));
     if (r.kind !== 'ok') {
       setPhase('idle', "We couldn't add it just now. Check your connection and try again.");
       return false;
+    }
+    if (r.checkpoint) {
+      // The saved merge already holds this device's copy of the account's checkpoint: an older one still waiting
+      // to be sent would only be reconciled away.
+      outbox.removeKind('checkpoint');
+      writeCheckpoint(storage, r.checkpoint);
+      notifyLocal();
     }
     enqueueBatch(payload);
     try {
@@ -270,7 +377,7 @@ export function createEngine(options: EngineOptions = {}) {
   }
 
   return {
-    enqueueLesson, enqueueAttempt, enqueueGameBest, enqueueMock,
+    enqueueLesson, enqueueAttempt, enqueueGameBest, enqueueMock, enqueueCheckpoint,
     signedIn, confirmedSignedOut, addGuestProgress, keepSeparate, addSetAsideProgress,
     prepareSignOut, afterSignOut, pull,
     /** Network came back: send now, and look at the account again. */
@@ -334,3 +441,4 @@ export const enqueueLesson = (p: LessonProgress) => getEngine().enqueueLesson(p)
 export const enqueueAttempt = (a: AttemptEvent) => getEngine().enqueueAttempt(a);
 export const enqueueGameBest = (game: string, variant: string | null, score: number) => getEngine().enqueueGameBest(game, variant, score);
 export const enqueueMock = (a: MockAttempt) => getEngine().enqueueMock(a);
+export const enqueueCheckpoint = () => getEngine().enqueueCheckpoint();

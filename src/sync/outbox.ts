@@ -4,12 +4,13 @@
  * Kept in localStorage (key `mtn:v1:outbox`, so "Clear everything on this device" clears it too) and
  * re-read for every operation, so a refresh loses nothing and two tabs share one queue. It is a log with
  * a little coalescing: a lesson's newer save replaces its older one, a game's lower score is dropped for
- * its higher one. Attempts and mock results are appended. Nothing here talks to the network.
+ * its higher one, and only the newest mastery checkpoint is kept (it is the whole summary, and the account keeps
+ * the better of two anyway). Attempts and mock results are appended. Nothing here talks to the network.
  *
  * Replaying any entry is harmless (the routes are idempotent), which is what lets a retry after a lost
  * answer be simple: send it again.
  */
-import { LIMITS, type AttemptWire, type BatchWire, type GameWire, type LessonWire, type MockWire } from './wire';
+import { LIMITS, type AttemptWire, type BatchWire, type CheckpointWire, type GameWire, type LessonWire, type MockWire } from './wire';
 
 export const OUTBOX_KEY = 'mtn:v1:outbox';
 /** The most entries kept. Past this the oldest attempts go first: they are history, not progress. */
@@ -19,13 +20,15 @@ export type OutboxEntry =
   | { id: number; k: 'lesson'; v: LessonWire }
   | { id: number; k: 'attempt'; v: AttemptWire }
   | { id: number; k: 'game'; v: GameWire }
-  | { id: number; k: 'mock'; v: MockWire };
+  | { id: number; k: 'mock'; v: MockWire }
+  | { id: number; k: 'checkpoint'; v: CheckpointWire };
 
 type NewEntry =
   | { k: 'lesson'; v: LessonWire }
   | { k: 'attempt'; v: AttemptWire }
   | { k: 'game'; v: GameWire }
-  | { k: 'mock'; v: MockWire };
+  | { k: 'mock'; v: MockWire }
+  | { k: 'checkpoint'; v: CheckpointWire };
 
 interface Saved {
   v: 1;
@@ -102,6 +105,8 @@ export class Outbox {
         const same = s.entries.find((e) => e.k === 'game' && e.v.gameId === item.v.gameId);
         if (same && same.k === 'game' && same.v.score >= item.v.score) continue;
         s.entries = s.entries.filter((e) => !(e.k === 'game' && e.v.gameId === item.v.gameId));
+      } else if (item.k === 'checkpoint') {
+        s.entries = s.entries.filter((e) => e.k !== 'checkpoint');
       } else if (item.k === 'attempt' || item.k === 'mock') {
         const key = dedupeKey(item);
         if (seen.has(key)) continue;
@@ -116,7 +121,7 @@ export class Outbox {
   nextBatch(): { batch: BatchWire; ids: number[] } | null {
     const batch: BatchWire = { lessons: [], attempts: [], games: [], mocks: [] };
     const ids: number[] = [];
-    const room = { lesson: LIMITS.syncLessons, attempt: LIMITS.syncAttempts, game: LIMITS.syncGames, mock: LIMITS.syncMocks };
+    const room = { lesson: LIMITS.syncLessons, attempt: LIMITS.syncAttempts, game: LIMITS.syncGames, mock: LIMITS.syncMocks, checkpoint: 1 };
     for (const e of this.load().entries) {
       if (room[e.k] <= 0) continue;
       room[e.k]--;
@@ -124,9 +129,20 @@ export class Outbox {
       if (e.k === 'lesson') batch.lessons.push(e.v);
       else if (e.k === 'attempt') batch.attempts.push(e.v);
       else if (e.k === 'game') batch.games.push(e.v);
+      else if (e.k === 'checkpoint') batch.checkpoint = e.v;
       else batch.mocks.push(e.v);
     }
     return ids.length ? { batch, ids } : null;
+  }
+
+  /** Whether an entry of this kind is waiting. */
+  has(k: OutboxEntry['k']): boolean {
+    return this.load().entries.some((e) => e.k === k);
+  }
+
+  /** Drops every waiting entry of one kind (a guest merge has just saved a checkpoint that supersedes it). */
+  removeKind(k: OutboxEntry['k']): void {
+    this.remove(this.load().entries.filter((e) => e.k === k).map((e) => e.id));
   }
 
   remove(ids: readonly number[]): void {
@@ -152,5 +168,5 @@ export class Outbox {
 function isEntry(e: unknown): e is OutboxEntry {
   if (typeof e !== 'object' || e === null) return false;
   const x = e as { id?: unknown; k?: unknown; v?: unknown };
-  return typeof x.id === 'number' && ['lesson', 'attempt', 'game', 'mock'].includes(x.k as string) && typeof x.v === 'object' && x.v !== null;
+  return typeof x.id === 'number' && ['lesson', 'attempt', 'game', 'mock', 'checkpoint'].includes(x.k as string) && typeof x.v === 'object' && x.v !== null;
 }

@@ -3,15 +3,16 @@
  * never throws. The fetch function is injectable so tests can point it straight at the route handlers.
  */
 import type { SendResult } from './syncer';
-import type { BatchWire, SnapshotWire } from './wire';
+import type { BatchWire, MergeWire, SnapshotWire } from './wire';
 
 export type SnapshotResult = { kind: 'ok'; snapshot: SnapshotWire } | { kind: 'signed-out' } | { kind: 'retry' };
-export type MergeResult = { kind: 'ok' } | { kind: 'signed-out' } | { kind: 'failed' };
+/** `conflict`: the account's checkpoint changed while the device was merging into it; fetch it again and redo. */
+export type MergeResult = { kind: 'ok' } | { kind: 'signed-out' } | { kind: 'conflict' } | { kind: 'failed' };
 
 export interface Transport {
   snapshot(): Promise<SnapshotResult>;
   send(batch: BatchWire): Promise<SendResult>;
-  merge(payload: Pick<BatchWire, 'lessons' | 'attempts'>): Promise<MergeResult>;
+  merge(payload: MergeWire): Promise<MergeResult>;
 }
 
 const BASE = '/api/account/progress';
@@ -69,6 +70,7 @@ export function createFetchTransport(fetchFn: typeof fetch = (...a) => fetch(...
       try {
         const res = await post(`${BASE}/merge`, payload);
         if (res.ok) return { kind: 'ok' };
+        if (res.status === 409) return { kind: 'conflict' };
         return res.status === 401 ? { kind: 'signed-out' } : { kind: 'failed' };
       } catch {
         return { kind: 'failed' };
