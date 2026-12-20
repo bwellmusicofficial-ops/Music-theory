@@ -401,7 +401,7 @@ export function PlayScreen({ settings, config, seed, onFinished, onExit }: PlayS
               </div>
             ) : (
               <p className="m-0 text-sm font-semibold text-fg-secondary">
-                Tap the {word}, note{hasKeySig ? ' or key signature' : ''} you think is wrong. You can have {tries} {tries === 1 ? 'try' : 'tries'}. With a keyboard, use the arrow keys and Enter.
+                Tap the {word}, {hasKeySig ? 'note or key signature' : 'note or rest'} you think is wrong. You can have {tries} {tries === 1 ? 'try' : 'tries'}. With a keyboard, use the arrow keys and Enter.
               </p>
             )}
           </div>

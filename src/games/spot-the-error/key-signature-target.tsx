@@ -43,8 +43,8 @@ export function KeySignatureTarget({ holder, label, mark, disabled, onTap }: Key
         observed = canvas;
       }
       if (!canvas || !model) {
-        // The stave draws after VexFlow loads: look again for a couple of seconds.
-        if (tries++ < 120) raf = requestAnimationFrame(measure);
+        // The stave draws after VexFlow loads: look again for up to fifteen seconds.
+        if (tries++ < 900) raf = requestAnimationFrame(measure);
         return;
       }
       const a = canvas.getBoundingClientRect();
