@@ -159,7 +159,7 @@ export function TestScreen({ setup, initialAnswers, lessons, glossary, settings,
           mode="practice"
           item={asked.question}
           run={run}
-          eyebrow={`Question ${n}`}
+          eyebrow="Find your level"
           settings={settings}
           glossary={glossary}
           questionTypes={current.types}
