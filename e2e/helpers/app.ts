@@ -81,6 +81,7 @@ export const STATIC_ROUTES = [
   '/mock',
   '/mock/grade-1',
   '/settings',
+  '/placement',
   '/accessibility',
   '/privacy',
   '/terms',

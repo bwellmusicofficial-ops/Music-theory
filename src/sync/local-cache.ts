@@ -10,6 +10,7 @@ import { ATTEMPTS_KEY, MAX_ATTEMPTS, PROGRESS_KEY } from '@/lesson/progress/loca
 import type { Checkpoint } from '@/mastery/types';
 import { MASTERY_KEY, MIX_KEY, parseCheckpoint } from '@/mastery/store';
 import { isEmptyCheckpoint, normaliseCheckpoint } from './checkpoint';
+import { PLACEMENT_CARD_KEY, PLACEMENT_KEY } from '@/placement/keys';
 import { STEP_ORDER } from '@/lesson/vocab';
 import { mockAttemptSchema } from '@/mock/attempt-schema';
 import { MAX_MOCK_ATTEMPTS, MOCK_RESULTS_KEY, type MockAttempt } from '@/mock/store';
@@ -31,6 +32,8 @@ export const PROGRESS_STORAGE_KEYS: readonly string[] = [
   MOCK_RESULTS_KEY,
   MASTERY_KEY,
   MIX_KEY,
+  PLACEMENT_KEY,
+  PLACEMENT_CARD_KEY,
   ...GAMES.flatMap((g) => (g.best ? [g.best.key] : [])),
 ];
 

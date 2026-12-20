@@ -13,6 +13,11 @@ export default function SettingsPage() {
       <SettingsForm />
       <AccountSettings />
       <ClearDeviceData />
+      <p>
+        <Link href="/placement" className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-2">
+          Take the placement test again
+        </Link>
+      </p>
       <p className="flex flex-wrap gap-x-6 text-fg-secondary">
         <Link href="/accessibility" className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-2">
           Accessibility statement

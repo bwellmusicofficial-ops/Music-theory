@@ -3,11 +3,13 @@
 import Link from 'next/link';
 import { Badge, ProgressBar } from '@/components/ui';
 import type { Terminology } from '@/engine/types';
+import { PlacementCard } from '@/placement/offer-card';
 import { useSettings } from '@/settings';
 import {
   buildCourse,
   comingSoonGrades,
   gradeCompletion,
+  isDone,
   journeyPosition,
   lessonTitle,
   nextLesson,
@@ -30,6 +32,7 @@ export function CourseMap({ lessons }: { lessons: readonly LessonMeta[] }) {
   const terminology: Terminology = settings.terminology;
   const ready = stored.status === 'ready';
   const next = ready ? nextLesson(lessons, stored.progress) : null;
+  const doneCount = ready ? [...stored.progress.values()].filter((p) => isDone(p.state)).length : 0;
   const journey = ready ? journeyPosition(lessons, stored.progress) : null;
 
   return (
@@ -37,6 +40,8 @@ export function CourseMap({ lessons }: { lessons: readonly LessonMeta[] }) {
       <PageTitle title="Learn" eyebrow="Your path">
         From your first note towards Grade 8. Everything is open, so start where you like.
       </PageTitle>
+
+      {ready ? <PlacementCard completed={doneCount} /> : null}
 
       <div className="flex flex-col gap-3" aria-busy={!ready}>
         {journey ? (
