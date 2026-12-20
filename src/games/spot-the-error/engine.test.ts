@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createRng } from '@/engine/rng';
-import { createGame, isHit, multiplierForStreak, next, passageMs, tap, tick, MAX_WRONG_TAPS, type GameState, type Tap } from './engine';
+import { createGame, giveUp, isHit, multiplierForStreak, next, passageMs, tap, tick, MAX_WRONG_TAPS, type GameState, type Tap } from './engine';
 
 const hitFor = (s: GameState): Tap => {
   const t = s.item.target;
@@ -58,8 +58,8 @@ describe('spot the error engine', () => {
   it('a timed find moves on by itself after the reveal; untimed has no clock and waits', () => {
     let s = newGame();
     s = tap(s, hitFor(s)).state;
-    expect(tick(s, 2000).state.phase).toBe('reveal');
-    expect(tick(s, 2800).state.number).toBe(2);
+    expect(tick(s, 4000).state.phase).toBe('reveal');
+    expect(tick(s, 4500).state.number).toBe(2);
     let u = newGame({ untimed: true });
     expect(u.leftMs).toBeNull();
     expect(tick(u, 60000).state).toBe(u);
@@ -95,6 +95,14 @@ describe('spot the error engine', () => {
     expect(result).toMatchObject({ found: 2, missed: 1, timedOut: 0, untimed: true, deck: 'grade-2' });
     expect(result.accuracy).toBeCloseTo(2 / 3);
     expect(result.slips).toEqual([{ kind: missedKind, found: 0, missed: 1 }]);
+  });
+
+  it('showing the answer counts as missed and resets the streak', () => {
+    let s = newGame({ untimed: true });
+    s = next(tap(s, hitFor(s)).state).state;
+    const out = giveUp(s);
+    expect(out.state).toMatchObject({ phase: 'reveal', outcome: 'missed', missed: 1, streak: 0 });
+    expect(giveUp(out.state).state).toBe(out.state);
   });
 
   it('never repeats a kind twice running', () => {

@@ -15,7 +15,7 @@
  *   with the streak before this passage.
  * - A tap elsewhere is wrong: the streak resets and the learner tries again. The second wrong tap gives the passage
  *   up (`missed`). Running out of time gives it up too (`timeout`). Either way the mistake is shown and explained.
- * - After a find, a timed round moves on by itself after `REVEAL_MS`; after a miss or timeout, and always in an
+ * - After a find, a timed round moves on by itself after `REVEAL_MS` (4.5 s); after a miss or timeout, and always in an
  *   untimed round, the learner presses Next. The clock stops while a passage is being explained.
  * - Level (1 to 5) rises after every 3 passages found at a level; it never falls.
  */
@@ -44,7 +44,7 @@ export const STREAK_STEP = 3;
 export const MAX_MULTIPLIER = 3;
 export const LEVEL_UP_FOUND = 3;
 export const MAX_WRONG_TAPS = 2;
-export const REVEAL_MS = 2800;
+export const REVEAL_MS = 4500;
 const EPS = 1e-9;
 const PASSAGE_MS: readonly number[] = [30000, 26000, 22000, 19000, 16000];
 
@@ -293,6 +293,16 @@ export function tap(state: GameState, at: Tap): Step {
   events.push({ type: 'missed' });
   return {
     state: { ...state, phase: 'reveal', outcome: 'missed', wrongTaps, streak: 0, missed: state.missed + 1, stats: withStat(state, false), revealLeftMs: null },
+    events,
+  };
+}
+
+/** The learner asks to be shown: the passage counts as missed. */
+export function giveUp(state: GameState): Step {
+  const events: GameEvent[] = [{ type: 'missed' }];
+  if (state.phase !== 'asking') return { state, events: [] };
+  return {
+    state: { ...state, phase: 'reveal', outcome: 'missed', streak: 0, missed: state.missed + 1, stats: withStat(state, false), revealLeftMs: null },
     events,
   };
 }
