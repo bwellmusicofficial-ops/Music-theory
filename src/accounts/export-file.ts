@@ -16,10 +16,11 @@
 
 export const EXPORT_SECTIONS = [
   'account', 'profile', 'adult_contact', 'account_secrets', 'lesson_progress', 'attempts', 'game_scores', 'mock_results',
+  'mastery_checkpoint',
 ] as const;
 
 const LIST_SECTIONS = ['lesson_progress', 'attempts', 'game_scores', 'mock_results'] as const;
-const OBJECT_SECTIONS = ['profile', 'adult_contact'] as const;
+const OBJECT_SECTIONS = ['profile', 'adult_contact', 'mastery_checkpoint'] as const;
 
 const SYNTHETIC = /@accounts\.invalid/i;
 /** Column names that hold or look like a credential. None of the real columns match. */
@@ -66,6 +67,8 @@ export const README = {
   attempts: 'Every answer you gave in a lesson: which question it was, whether it was right, your score, and how many thousandths of a second (milliseconds) you took.',
   game_scores: 'Your best scores in the games.',
   mock_results: 'Your results in practice tests: the grade, your score, and how you did on each skill.',
+  mastery_checkpoint:
+    'A summary of how well you know each skill, worked out from your answers: for each skill how strong it is (half_life_days), how often you got it right (accuracy, 0 to 1), when you last practised it and when you mastered it (both in milliseconds since 1 January 1970). Also your XP, day streak, the weeks you met your weekly goal, the goal you chose, and your badges. It is empty if you have none yet.',
   not_in_this_file:
     'Settings on the device you are using, such as the theme and sound, belong to that device and not to your account, so they are not here.',
 } as const;
@@ -92,6 +95,8 @@ export function buildExportFile(raw: unknown, now: Date): Record<string, Json> {
     : null;
 
   for (const k of OBJECT_SECTIONS) out[k] = isObject(src[k]) ? scrub(src[k]) : null;
+  // The checkpoint is the learner's progress, like the lists below: the account id is already in `account`.
+  out.mastery_checkpoint = withoutUserId(out.mastery_checkpoint ?? null);
 
   const secrets = isObject(src.account_secrets) ? src.account_secrets : null;
   out.account_secrets = secrets

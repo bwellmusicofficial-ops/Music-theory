@@ -105,6 +105,12 @@ function attacks(table: string): { op: string; sql: string; params: unknown[] }[
         { op: 'update', sql: `update public.mock_results set score = 0 where user_id = $1`, params: [bid] },
         { op: 'delete', sql: `delete from public.mock_results where user_id = $1`, params: [bid] },
       ];
+    case 'mastery_checkpoints':
+      return [
+        { op: 'insert', sql: `insert into public.mastery_checkpoints (user_id, settled_through) values ($1, now())`, params: [bid] },
+        { op: 'update', sql: `update public.mastery_checkpoints set xp = 0 where user_id = $1`, params: [bid] },
+        { op: 'delete', sql: `delete from public.mastery_checkpoints where user_id = $1`, params: [bid] },
+      ];
     case 'blocked_names':
       return [
         { op: 'insert', sql: `insert into public.blocked_names (word) values ('zzz')`, params: [] },
@@ -119,7 +125,7 @@ function attacks(table: string): { op: string; sql: string; params: unknown[] }[
 const sub = (params: unknown[]) => params.map((p) => (p === 'VICTIM' ? b : p));
 
 /** Tables on which the signed-in user may read own rows. */
-const READABLE = ['profiles', 'adult_contacts', 'lesson_progress', 'attempts', 'game_scores', 'mock_results'];
+const READABLE = ['profiles', 'adult_contacts', 'lesson_progress', 'attempts', 'game_scores', 'mock_results', 'mastery_checkpoints'];
 const SERVICE_ONLY = ['account_secrets', 'blocked_names'];
 
 describe('Acceptance 1: user A cannot select, insert, update or delete user B rows (every table)', () => {

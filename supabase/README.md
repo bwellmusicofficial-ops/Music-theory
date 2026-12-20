@@ -192,3 +192,49 @@ To apply:
 If it stops with an error mentioning `auth.sessions` or `auth.refresh_tokens`, tell the developer: those are
 Supabase's own tables and the function that signs people out is the one part that could only be proved against the
 real project.
+
+## Apply 0006 (the place-notes question type)
+
+`migrations/0006_place_notes.sql` adds `place-notes` to the `question_type` enum. Run it once in the SQL Editor
+(safe to run twice), then move `'place-notes'` from `PENDING_DB_QUESTION_TYPES` to `DB_QUESTION_TYPES` in
+`src/sync/wire.ts`. Until then the app keeps those answers on the device.
+
+## Apply 0007 (mastery checkpoints: skills, XP, streak, weekly goal, badges)
+
+`migrations/0007_mastery.sql` lets a signed-in learner's **skill summary** follow them between devices: how strong
+each skill is, when it was mastered, XP, day streak, weeks the goal was met, the chosen weekly goal and badges
+(docs/mastery-and-retention.md, section 8). Until it is applied, and until the code change in step 4, all of this
+stays on each device, exactly as for a learner without an account. Accounts are off in production, so nothing the
+public sees changes either way.
+
+What it adds:
+
+- One table, `mastery_checkpoints`, **one row per learner**. A learner can read only their own row. Nobody signed
+  out can read anything. The learner cannot write the table directly: only through `save_my_checkpoint`, which
+  writes the caller's own row, checks every field, and never lowers anything (XP, best streak, weeks met, badges,
+  the date a skill was mastered). An older summary from a slow device does not replace a newer one.
+- Limits: 60 changes an hour and 400 a day per learner, 1000 skills, 200 badges, a 320 KB request. Over a limit the
+  database answers "try later" (53400) or "invalid" (22023) / "too large" (54000).
+- The row is deleted with the account, and "Download my data" now includes it (`mastery_checkpoint`).
+- `export_my_data()` is replaced by a version with the new section; nothing else about it changes.
+
+To apply:
+
+1. Make sure 0001 to 0006 have been applied (0007 checks for 0005 and stops with a clear message if it is missing).
+2. Open the project, SQL Editor, New query.
+3. Paste the whole of `supabase/migrations/0007_mastery.sql` and run it. Check: "Success. No rows returned". Running
+   it again is safe.
+4. Tell the developer (or a Claude session) it is applied. The one code change is in `src/sync/wire.ts`: move
+   `'checkpoint'` from `PENDING_DB_SYNC_KINDS` to `DB_SYNC_KINDS`. Then the app starts saving and loading the
+   summary for signed-in learners. Before that change the server never touches the new table, so applying 0007
+   early is harmless.
+
+If you ever re-run `0001_init.sql` after 0007 (you should not need to), run 0007 again afterwards: 0001 contains the
+older `export_my_data()` without the checkpoint.
+
+## Apply 0008 (keep the free project awake)
+
+`migrations/0008_keep_alive.sql` adds a tiny function, `keep_alive()`, that returns the number 1 and reads no
+table. The scheduled keep-alive job calls it so the free Supabase project is not paused for inactivity. It gives
+nobody access to any data. **Apply it** (it was numbered 0008 because 0007 was reserved): SQL Editor, New query,
+paste the whole file, run it. Safe to run twice; it does not depend on 0007, so it can go in before or after.

@@ -14,7 +14,7 @@ const ident = (c: string) => {
   if (!IDENT.test(c)) throw new Error(`fake user client: bad identifier ${c}`);
   return c;
 };
-const TABLES = new Set(['lesson_progress', 'attempts', 'game_scores', 'mock_results']);
+const TABLES = new Set(['lesson_progress', 'attempts', 'game_scores', 'mock_results', 'mastery_checkpoints']);
 
 type Err = { message: string; code?: string } | null;
 type Result = { data: unknown; error: Err };

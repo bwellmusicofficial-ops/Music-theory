@@ -28,6 +28,11 @@ export async function seedUserData(h: Harness, uid: string): Promise<void> {
                  values ($1, '1', 0.75, '{"rhythm": 0.5, "pitch.treble": 1}'::jsonb)`, [uid]);
     await s.run(`insert into public.account_secrets (user_id, recovery_code_hash, failed_attempts)
                  values ($1, $2, 2)`, [uid, BCRYPT_SAMPLE]);
+    // 0007: the mastery checkpoint (one row per learner).
+    await s.run(`insert into public.mastery_checkpoints (user_id, settled_through, skills, xp, badges)
+                 values ($1, '2026-11-02T00:00:00Z', $2::jsonb, 150, '{first-steps}')`, [uid, JSON.stringify({
+      'rhythm.note.value': { skill: 'rhythm.note.value', halfLifeDays: 4, accuracy: 0.9, lastAt: 1762000000000, sessions: 3, lapses: 0, masteredAt: null, source: 'practice' },
+    })]);
   });
 }
 
@@ -46,6 +51,7 @@ export const USER_TABLES = [
   'attempts',
   'game_scores',
   'mock_results',
+  'mastery_checkpoints',
 ] as const;
 
 export const ALL_TABLES = [...USER_TABLES, 'blocked_names'] as const;

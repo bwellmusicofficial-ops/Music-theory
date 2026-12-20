@@ -1,7 +1,10 @@
 import 'server-only';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { LIMITS, type AttemptWire, type GameWire, type LessonWire, type MockWire, type SnapshotWire } from '@/sync/wire';
-import { RateLimitedError, type MergeCounts, type ProgressStore } from './types';
+import {
+  LIMITS, type AttemptWire, type CheckpointSnapshotWire, type CheckpointWire, type GameWire, type LessonWire, type MockWire, type SnapshotWire,
+} from '@/sync/wire';
+import { CHECKPOINT_COLUMNS, checkpointFromRow } from './checkpoint-row';
+import { RateLimitedError, RejectedError, type MergeCounts, type ProgressStore, type SaveCheckpointResult } from './types';
 
 if (typeof window !== 'undefined') {
   throw new Error('SupabaseProgressStore must never be imported in the browser.');
@@ -13,6 +16,8 @@ function must<T>(what: string, r: { data: unknown; error: Failure }): T {
   if (r.error) {
     // 53400 is the database's own "too many attempts in the last minute" (and merge's hourly cap).
     if (r.error.code === '53400') throw new RateLimitedError(60);
+    // 22023 malformed, 54000 too large: the database will never take this as it is.
+    if (r.error.code === '22023' || r.error.code === '54000') throw new RejectedError(what);
     throw new Error(`${what}: ${r.error.message}`);
   }
   return r.data as T;
@@ -144,6 +149,20 @@ export class SupabaseProgressStore implements ProgressStore {
 
   mergeGuest(payload: { lessons: readonly LessonWire[]; attempts: readonly AttemptWire[] }) {
     return this.mergeRpc(payload);
+  }
+
+  /** RLS returns only the caller's row; there is at most one (the primary key is the user id). */
+  async checkpoint(): Promise<CheckpointSnapshotWire | null> {
+    const r = await this.client.from('mastery_checkpoints').select(CHECKPOINT_COLUMNS).limit(1);
+    const row = must<Record<string, unknown>[]>('mastery_checkpoints select', r)[0];
+    return row ? checkpointFromRow(row) : null;
+  }
+
+  /** Through `save_my_checkpoint` only: the learner has no INSERT or UPDATE privilege on the table. */
+  async saveCheckpoint(cp: CheckpointWire, baseRevision?: number): Promise<SaveCheckpointResult> {
+    const r = await this.client.rpc('save_my_checkpoint', { cp, base_revision: baseRevision ?? null });
+    const out = must<{ status: SaveCheckpointResult['status']; revision: number }>('save_my_checkpoint', r);
+    return { status: out.status, revision: Number(out.revision) };
   }
 }
 

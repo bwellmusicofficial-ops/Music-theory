@@ -194,7 +194,7 @@ export class MemoryAccountBackend implements AccountBackend {
       },
       adult_contact: null,
       account_secrets: { has_recovery_code: true, failed_attempts: 0, last_failed_at: null, locked_until: null, created_at: row.createdAt, updated_at: row.createdAt },
-      ...(store ? store.exportRows(id) : { lesson_progress: [], attempts: [], game_scores: [], mock_results: [] }),
+      ...(store ? store.exportRows(id) : { lesson_progress: [], attempts: [], game_scores: [], mock_results: [], mastery_checkpoint: null }),
     };
   }
 

@@ -20,6 +20,7 @@ export const QUESTION_TYPES_MIGRATION_PATH = join(ROOT, 'supabase', 'migrations'
 export const PLACE_NOTES_MIGRATION_PATH = join(ROOT, 'supabase', 'migrations', '0006_place_notes.sql');
 export const PROFILE_METADATA_MIGRATION_PATH = join(ROOT, 'supabase', 'migrations', '0004_profile_from_metadata.sql');
 export const SECURITY_HARDENING_MIGRATION_PATH = join(ROOT, 'supabase', 'migrations', '0005_security_hardening.sql');
+export const MASTERY_MIGRATION_PATH = join(ROOT, 'supabase', 'migrations', '0007_mastery.sql');
 export const SEED_PATH = join(ROOT, 'supabase', 'seed', 'blocked_names.sql');
 
 /** What Supabase gives the migration before it runs (roles, auth schema, default privileges). */
@@ -141,7 +142,7 @@ function makeSession(db: PGlite): Session {
 }
 
 /** Boot PGlite, build the Supabase-shaped environment, apply the migration file as written. */
-export async function createHarness(options: { migrationSql?: string; seed?: boolean; throttle?: boolean; profileMetadata?: boolean; placeNotes?: boolean } = {}): Promise<Harness> {
+export async function createHarness(options: { migrationSql?: string; seed?: boolean; throttle?: boolean; profileMetadata?: boolean; placeNotes?: boolean; mastery?: boolean } = {}): Promise<Harness> {
   const db = new PGlite();
   await db.waitReady;
   await db.exec(SUPABASE_SHAPE);
@@ -160,6 +161,9 @@ export async function createHarness(options: { migrationSql?: string; seed?: boo
     if (options.throttle !== false) {
       await db.exec(readFileSync(THROTTLE_MIGRATION_PATH, 'utf8'));
       await db.exec(readFileSync(SECURITY_HARDENING_MIGRATION_PATH, 'utf8'));
+      // 0007 (mastery checkpoints) waits for the owner to apply it; the harness mirrors it so the app's checkpoint
+      // sync is tested against the real SQL. `mastery: false` keeps the database as it was before 0007.
+      if (options.mastery !== false) await db.exec(readFileSync(MASTERY_MIGRATION_PATH, 'utf8'));
     }
   } else if (options.throttle) await db.exec(readFileSync(THROTTLE_MIGRATION_PATH, 'utf8'));
   if (options.seed) await db.exec(readFileSync(SEED_PATH, 'utf8'));
