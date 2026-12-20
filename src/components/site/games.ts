@@ -66,4 +66,13 @@ export const GAMES: readonly GameInfo[] = [
     // Same key as BEST_SCORE_KEY in src/app/(site)/games/bar-builder/runner.tsx (a JSON map of family and timing to score).
     best: { key: 'mtn:v1:bar-builder-best', shape: 'by-deck' },
   },
+  {
+    id: 'spot-the-error',
+    name: 'Spot the Error',
+    description: 'One mistake is hiding in the music: a bar that does not add up, a wrong note, a wrong key signature. Tap it before the bar runs out.',
+    strand: 'score-reading',
+    href: '/games/spot-the-error',
+    // Same key as BEST_SCORE_KEY in src/app/(site)/games/spot-the-error/runner.tsx (a JSON map of deck and timing to score).
+    best: { key: 'mtn:v1:spot-the-error-best', shape: 'by-deck' },
+  },
 ];
