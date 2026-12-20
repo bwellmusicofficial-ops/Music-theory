@@ -6,7 +6,7 @@
  * A store is already bound to one signed-in user: there is no user id to pass, and so none to get wrong.
  * Every method is safe to repeat with the same input (the browser replays after a lost answer).
  */
-import type { AttemptWire, GameWire, LessonWire, MockWire, SnapshotWire } from '@/sync/wire';
+import type { AttemptWire, CheckpointSnapshotWire, CheckpointWire, GameWire, LessonWire, MockWire, SnapshotWire } from '@/sync/wire';
 
 export interface MergeCounts {
   lessons_merged: number;
@@ -21,6 +21,19 @@ export class RateLimitedError extends Error {
   constructor(readonly retryAfterSeconds = 60) {
     super('rate limited');
   }
+}
+
+/** The database refused a checkpoint as malformed or too large (22023, 54000). Not worth retrying as it is. */
+export class RejectedError extends Error {
+  constructor(what: string) {
+    super(`${what} rejected`);
+  }
+}
+
+export interface SaveCheckpointResult {
+  /** saved: the account's checkpoint changed; unchanged: it already held all of this; conflict: see `baseRevision`. */
+  status: 'saved' | 'unchanged' | 'conflict';
+  revision: number;
 }
 
 export interface ProgressStore {
@@ -38,4 +51,11 @@ export interface ProgressStore {
   saveMockResults(items: readonly MockWire[]): Promise<{ saved: number }>;
   /** `merge_guest_progress`: lessons and attempts from a device that was used before the account existed. */
   mergeGuest(payload: { lessons: readonly LessonWire[]; attempts: readonly AttemptWire[] }): Promise<MergeCounts>;
+  /** The account's mastery checkpoint (0007) and its revision, or null when it has none. Only call when 0007 is applied. */
+  checkpoint(): Promise<CheckpointSnapshotWire | null>;
+  /**
+   * `save_my_checkpoint`: keeps the later checkpoint and lowers nothing (see src/sync/checkpoint.ts). With
+   * `baseRevision` (a guest merge) nothing is written if the account's checkpoint has changed since that revision.
+   */
+  saveCheckpoint(cp: CheckpointWire, baseRevision?: number): Promise<SaveCheckpointResult>;
 }

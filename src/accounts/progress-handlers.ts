@@ -2,9 +2,10 @@ import { accountsEnabled } from './enabled';
 import { fail, json, rateLimited, readBody, sameSite, type LoadDeps } from './handlers';
 import { isKnownGameId, knownLessonIds } from './known-ids.server';
 import { MERGE_REQUESTS_PER_HOUR, SYNC_REQUESTS_PER_HOUR } from './throttle';
-import { RateLimitedError, type ProgressStore } from './progress/types';
+import { RateLimitedError, RejectedError, type ProgressStore } from './progress/types';
 import {
-  LIMITS, attemptWireSchema, gameWireSchema, keepValid, lessonWireSchema, mockWireSchema, type SkippedCounts,
+  CHECKPOINT_SYNC, LIMITS, attemptWireSchema, checkpointWireSchema, gameWireSchema, keepValid, lessonWireSchema, mockWireSchema,
+  type CheckpointWire, type SkippedCounts,
 } from '@/sync/wire';
 
 /**
@@ -18,6 +19,17 @@ import {
 const SYNC_BODY_CHARS = 512 * 1024;
 /** 5000 attempts are about 1.3 MB of JSON; the database refuses a merge over 2 MiB (0005), so refuse earlier here. */
 const MERGE_BODY_CHARS = 2 * 1024 * 1024;
+/** With checkpoint sync on, room for one checkpoint as well (0007 takes at most 320 KiB). */
+const MERGE_CHECKPOINT_CHARS = 330 * 1024;
+
+/**
+ * Whether the routes read and write the mastery checkpoint. Off until migration 0007 is applied (see
+ * PENDING_DB_SYNC_KINDS in src/sync/wire.ts); while off the routes never touch the table, the snapshot has no
+ * `checkpoint` field and a checkpoint in a request is ignored. Tests turn it on.
+ */
+export interface ProgressRouteOptions {
+  checkpoints?: boolean;
+}
 
 const notSignedIn = () => fail(401, 'not-signed-in');
 
@@ -67,15 +79,27 @@ function section(body: Record<string, unknown>, key: Section, max: number): unkn
 }
 
 /** GET /api/account/progress -> the snapshot */
-export function handleProgressGet(req: Request, load: LoadDeps): Promise<Response> {
-  return withStore(req, load, async (store) => json(await store.snapshot()));
+export function handleProgressGet(req: Request, load: LoadDeps, opts: ProgressRouteOptions = {}): Promise<Response> {
+  const checkpoints = opts.checkpoints ?? CHECKPOINT_SYNC;
+  return withStore(req, load, async (store) => {
+    const snapshot = await store.snapshot();
+    return json(checkpoints ? { ...snapshot, checkpoint: await store.checkpoint() } : snapshot);
+  });
+}
+
+/** A checkpoint field: absent, valid, or invalid (null). */
+function readCheckpoint(v: unknown): CheckpointWire | undefined | null {
+  if (v === undefined) return undefined;
+  const r = checkpointWireSchema().safeParse(v);
+  return r.success ? r.data : null;
 }
 
 /**
  * POST /api/account/progress/sync  { lessons?, attempts?, games?, mocks? } -> { ok, skipped }
  * Items that fail validation are counted and left out, never fatal: one bad item must not block the queue.
  */
-export function handleProgressSync(req: Request, load: LoadDeps): Promise<Response> {
+export function handleProgressSync(req: Request, load: LoadDeps, opts: ProgressRouteOptions = {}): Promise<Response> {
+  const checkpoints = opts.checkpoints ?? CHECKPOINT_SYNC;
   if (!accountsEnabled()) return Promise.resolve(new Response(null, { status: 404 }));
   if (!sameSite(req)) return Promise.resolve(fail(403, 'forbidden'));
   return withStore(req, load, async (store) => {
@@ -108,23 +132,60 @@ export function handleProgressSync(req: Request, load: LoadDeps): Promise<Respon
       games: games.skipped,
       mocks: mocks.skipped,
     };
+    // The checkpoint last, and never fatal: a refused or rate-limited checkpoint must not hold back the answers
+    // queued behind it. The device sends it again at its next sign-in check, which compares it with the account's.
+    if (body.checkpoint !== undefined) {
+      const cp = checkpoints ? readCheckpoint(body.checkpoint) : null;
+      skipped.checkpoint = 1;
+      if (cp) {
+        try {
+          await store.saveCheckpoint(cp);
+          skipped.checkpoint = 0;
+        } catch (err) {
+          if (!(err instanceof RateLimitedError || err instanceof RejectedError)) throw err;
+        }
+      }
+    }
     return json({ ok: true, skipped });
   }, { kind: 'sync', perHour: SYNC_REQUESTS_PER_HOUR });
 }
 
-/** POST /api/account/progress/merge  { lessons, attempts } -> merge_guest_progress's counts */
-export function handleProgressMerge(req: Request, load: LoadDeps): Promise<Response> {
+/**
+ * POST /api/account/progress/merge  { lessons, attempts, checkpoint?, baseRevision? } -> merge_guest_progress's counts
+ *
+ * `checkpoint` is the guest's checkpoint already merged on the device with the account's checkpoint of revision
+ * `baseRevision` (mergeCheckpoints: XP added once). It is saved only if the account's checkpoint is still that
+ * revision; otherwise 409 and the device fetches the account again and redoes the merge. Lessons and attempts are
+ * merged first either way (idempotent), so redoing is safe.
+ */
+export function handleProgressMerge(req: Request, load: LoadDeps, opts: ProgressRouteOptions = {}): Promise<Response> {
+  const checkpoints = opts.checkpoints ?? CHECKPOINT_SYNC;
   if (!accountsEnabled()) return Promise.resolve(new Response(null, { status: 404 }));
   if (!sameSite(req)) return Promise.resolve(fail(403, 'forbidden'));
   return withStore(req, load, async (store) => {
-    const body = await readBody(req, MERGE_BODY_CHARS);
+    const body = await readBody(req, MERGE_BODY_CHARS + (checkpoints ? MERGE_CHECKPOINT_CHARS : 0));
     if (body instanceof Response) return body;
     const lessonsRaw = section(body, 'lessons', LIMITS.mergeLessons);
     const attemptsRaw = section(body, 'attempts', LIMITS.mergeAttempts);
     if (!lessonsRaw || !attemptsRaw) return fail(400, 'bad-request');
+    const cp = checkpoints ? readCheckpoint(body.checkpoint) : undefined;
+    const base = body.baseRevision;
+    if (cp === null || (cp && !(typeof base === 'number' && Number.isInteger(base) && base >= 0 && base < 2 ** 31))) {
+      return fail(400, 'bad-request');
+    }
     const lessons = onlyKnownLessons(keepValid(lessonWireSchema, lessonsRaw));
     const attempts = onlyKnownAttempts(keepValid(attemptWireSchema(), attemptsRaw));
     const counts = await store.mergeGuest({ lessons: lessons.ok, attempts: attempts.ok });
+    if (cp) {
+      let saved;
+      try {
+        saved = await store.saveCheckpoint(cp, base as number);
+      } catch (err) {
+        if (err instanceof RejectedError) return fail(400, 'bad-request');
+        throw err;
+      }
+      if (saved.status === 'conflict') return json({ error: 'conflict' }, 409);
+    }
     return json({
       ...counts,
       lessons_skipped: counts.lessons_skipped + lessons.skipped,

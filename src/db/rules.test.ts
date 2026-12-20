@@ -481,6 +481,7 @@ describe('structure: FORCE RLS, policies, privileges, function grants', () => {
       'attempts:INSERT', 'attempts:SELECT',
       'game_scores:INSERT', 'game_scores:SELECT',
       'lesson_progress:INSERT', 'lesson_progress:SELECT', 'lesson_progress:UPDATE',
+      'mastery_checkpoints:SELECT',
       'mock_results:INSERT', 'mock_results:SELECT',
       'profiles:SELECT', 'profiles:UPDATE',
     ]);
@@ -510,6 +511,8 @@ describe('structure: FORCE RLS, policies, privileges, function grants', () => {
       attempts: { select: ['*'], insert: ['user_id', 'lesson_id', 'step', 'question_id', 'skill', 'type', 'correct', 'score', 'ms_taken', 'seed', 'source', 'occurred_at'], update: [] },
       game_scores: { select: ['*'], insert: ['user_id', 'game_id', 'score', 'summary'], update: [] },
       mock_results: { select: ['*'], insert: ['user_id', 'grade', 'score', 'breakdown'], update: [] },
+      // 0007: read own; written only through save_my_checkpoint().
+      mastery_checkpoints: { select: ['*'], insert: [], update: [] },
     };
     void COLS;
     await h.asOwner(async (s) => {

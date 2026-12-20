@@ -73,6 +73,11 @@ async function learner(backend: AccountBackend, stem: string) {
   await store.recordAttempts([attempt(1), attempt(2)]);
   await store.saveGameBests([{ gameId: 'note-rush', score: 120 }]);
   await store.saveMockResults([{ grade: '1', score: 0.75, breakdown: { 'rhythm.note.value': 0.5 } }]);
+  await store.saveCheckpoint({
+    version: 1, settledThrough: Date.UTC(2026, 4, 25),
+    skills: { 'rhythm.note.value': { skill: 'rhythm.note.value', halfLifeDays: 4, accuracy: 0.9, lastAt: Date.UTC(2026, 4, 20), sessions: 3, lapses: 0, masteredAt: null, source: 'practice' } },
+    totals: { xp: 150, streakDays: 2, streakLastDay: 20597, bestStreakDays: 2, goalWeeksMet: 0, goalRunWeeks: 0, goalLastWeek: null, weeklyGoalDays: 3, badges: ['first-steps'], placementAt: null },
+  });
   return { jar, codeName };
 }
 const loader = (backend: AccountBackend, jar: CookieJar): LoadDeps => async (): Promise<Deps> => ({ backend, jar });
@@ -110,6 +115,9 @@ describe.each(Object.keys(makers))('%s backend: export', (kind) => {
     expect(file.attempts).toHaveLength(2);
     expect(file.game_scores.map((g: { game_id: string }) => g.game_id)).toEqual(['note-rush']);
     expect(file.mock_results).toHaveLength(1);
+    expect(file.mastery_checkpoint).toMatchObject({ xp: 150, badges: ['first-steps'], weekly_goal_days: 3 });
+    expect(file.mastery_checkpoint.skills['rhythm.note.value']).toMatchObject({ halfLifeDays: 4, accuracy: 0.9 });
+    expect(file.README.mastery_checkpoint).toMatch(/how well you know each skill/);
     expect(file.account_secrets).toMatchObject({ has_recovery_code: true });
     expect(text).not.toMatch(/accounts\.invalid/i);
     // (The README may use the word "password"; what must be absent is any column that holds one.)

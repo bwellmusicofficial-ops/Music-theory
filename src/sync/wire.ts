@@ -40,6 +40,19 @@ export const DB_QUESTION_TYPES = [
  */
 export const PENDING_DB_QUESTION_TYPES = ['place-notes'] as const;
 
+/**
+ * Kinds of progress the account database can hold. `checkpoint` (the mastery checkpoint, docs/mastery-and-retention.md
+ * 8) needs migration 0007. While it is in PENDING_DB_SYNC_KINDS the app keeps checkpoints on the device only: the
+ * engine queues none, the routes neither read nor write the table, and the snapshot has no `checkpoint` field. To
+ * release it: apply supabase/migrations/0007_mastery.sql, then move 'checkpoint' from PENDING_DB_SYNC_KINDS to
+ * DB_SYNC_KINDS. `src/db/mastery-migration.test.ts` fails unless the two lists together are every kind.
+ */
+export const DB_SYNC_KINDS = ['lessons', 'attempts', 'games', 'mocks'] as const;
+export const PENDING_DB_SYNC_KINDS = ['checkpoint'] as const;
+export const ALL_SYNC_KINDS = ['lessons', 'attempts', 'games', 'mocks', 'checkpoint'] as const;
+/** True once 'checkpoint' is in DB_SYNC_KINDS (0007 applied). The default for the engine and the routes. */
+export const CHECKPOINT_SYNC: boolean = (DB_SYNC_KINDS as readonly string[]).includes('checkpoint');
+
 /** Per-request bounds. The sync route takes small batches; guest merge takes what the database function allows. */
 export const LIMITS = {
   syncLessons: 100,
@@ -120,6 +133,71 @@ export const mockWireSchema = z.object({
 });
 export type MockWire = z.infer<typeof mockWireSchema>;
 
+// --- mastery checkpoint (0007) ----------------------------------------------------
+// The same rules as private.checkpoint_skills_ok and save_my_checkpoint in 0007_mastery.sql, so a checkpoint the
+// route accepts is one the database accepts. Times are epoch milliseconds, as on the device.
+
+export const CHECKPOINT_LIMITS = { skills: 1000, skillsBytes: 262_144, badges: 200 } as const;
+const MAX_MS = 4_102_444_800_000; // 2100-01-01
+const int = (lo: number, hi: number) => z.number().int().min(lo).max(hi);
+export const BADGE_ID = /^[a-z0-9]+(-[a-z0-9]+)*(:[a-z0-9]+(-[a-z0-9]+)*)?$/;
+
+export const skillStateWireSchema = z
+  .object({
+    skill,
+    halfLifeDays: z.number().min(0.25).max(365),
+    accuracy: fraction,
+    lastAt: int(0, MAX_MS),
+    sessions: int(0, 1_000_000),
+    lapses: int(0, 1_000_000),
+    masteredAt: int(0, MAX_MS).nullable(),
+    source: z.enum(['practice', 'placement']),
+  })
+  .strict();
+
+export function checkpointWireSchema(now: () => number = Date.now) {
+  const notAhead = (ms: number) => ms <= now() + DAY_MS;
+  return z
+    .object({
+      version: z.literal(1),
+      settledThrough: int(0, MAX_MS).refine(notAhead),
+      skills: z
+        .record(skill, skillStateWireSchema)
+        .refine((rec) => {
+          const entries = Object.entries(rec);
+          return (
+            entries.length <= CHECKPOINT_LIMITS.skills &&
+            entries.every(([k, v]) => k === v.skill) &&
+            new TextEncoder().encode(JSON.stringify(rec)).length <= CHECKPOINT_LIMITS.skillsBytes
+          );
+        }),
+      totals: z
+        .object({
+          xp: int(0, 100_000_000),
+          streakDays: int(0, 100_000),
+          streakLastDay: int(0, 100_000).nullable(),
+          bestStreakDays: int(0, 100_000),
+          freezeWeek: int(0, 20_000).nullable().optional(),
+          freezeUsed: int(0, 7).optional(),
+          goalWeeksMet: int(0, 10_000),
+          goalRunWeeks: int(0, 10_000),
+          goalLastWeek: int(0, 20_000).nullable(),
+          weeklyGoalDays: int(1, 7),
+          badges: z.array(z.string().max(60).regex(BADGE_ID)).max(CHECKPOINT_LIMITS.badges),
+          placementAt: int(0, MAX_MS).refine(notAhead).nullable(),
+        })
+        .strict(),
+    })
+    .strict();
+}
+export type CheckpointWire = z.infer<ReturnType<typeof checkpointWireSchema>>;
+
+/** The account's checkpoint and its revision (a guest merge says which revision it merged against). */
+export interface CheckpointSnapshotWire {
+  checkpoint: CheckpointWire;
+  revision: number;
+}
+
 /** What GET /progress returns. Times are ISO strings. */
 export interface SnapshotWire {
   lessons: {
@@ -134,6 +212,11 @@ export interface SnapshotWire {
   /** Best score per game id. */
   games: Record<string, number>;
   mocks: { grade: (typeof GRADES)[number]; score: number; at: string }[];
+  /**
+   * Only when checkpoint sync is on (0007 applied): the account's checkpoint, or null when it has none. Absent
+   * means the server does not sync checkpoints, and the device must leave its own alone.
+   */
+  checkpoint?: CheckpointSnapshotWire | null;
 }
 
 export interface BatchWire {
@@ -141,6 +224,8 @@ export interface BatchWire {
   attempts: AttemptWire[];
   games: GameWire[];
   mocks: MockWire[];
+  /** The device's latest checkpoint, at most one per request (only when checkpoint sync is on). */
+  checkpoint?: CheckpointWire;
 }
 
 export interface SkippedCounts {
@@ -148,6 +233,17 @@ export interface SkippedCounts {
   attempts: number;
   games: number;
   mocks: number;
+  /** 1 when a checkpoint was sent and not stored (malformed, or over the write cap: the next sync tries again). */
+  checkpoint?: number;
+}
+
+/** POST /merge: guest lessons and attempts, and optionally the guest checkpoint already merged with the account's. */
+export interface MergeWire {
+  lessons: LessonWire[];
+  attempts: AttemptWire[];
+  checkpoint?: CheckpointWire;
+  /** The account checkpoint revision the device merged against (0 when the account had none). */
+  baseRevision?: number;
 }
 
 /** Keeps the items that pass `schema`; counts the rest. Never throws. */

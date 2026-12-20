@@ -1,6 +1,11 @@
 import { STEP_ORDER } from '@/lesson/schema';
-import { LESSON_STATES, LIMITS, type AttemptWire, type GameWire, type LessonWire, type MockWire, type SnapshotWire } from '@/sync/wire';
-import type { MergeCounts, ProgressStore } from './types';
+import type { Checkpoint } from '@/mastery/types';
+import { normaliseCheckpoint, reconcileCheckpoints, sameCheckpoint } from '@/sync/checkpoint';
+import {
+  LESSON_STATES, LIMITS, type AttemptWire, type CheckpointSnapshotWire, type CheckpointWire, type GameWire, type LessonWire, type MockWire,
+  type SnapshotWire,
+} from '@/sync/wire';
+import type { MergeCounts, ProgressStore, SaveCheckpointResult } from './types';
 
 const rank = (s: LessonWire['state']) => LESSON_STATES.indexOf(s);
 const position = (l: LessonWire) => [rank(l.state), STEP_ORDER.indexOf(l.step), l.questionIndex] as const;
@@ -22,6 +27,7 @@ export class MemoryProgressStore implements ProgressStore {
   private readonly attempts = new Map<string, AttemptWire>();
   private readonly games = new Map<string, number>();
   private readonly mocks: StoredMock[] = [];
+  private cp: { checkpoint: Checkpoint; revision: number; createdAt: string; updatedAt: string } | null = null;
 
   constructor(private readonly now: () => number = Date.now, readonly userId: string = 'memory-user') {}
 
@@ -59,7 +65,29 @@ export class MemoryProgressStore implements ProgressStore {
       mock_results: this.mocks.map((m, i) => ({
         id: i + 1, user_id: userId, grade: m.grade, score: m.score, breakdown: m.breakdown, created_at: m.at,
       })),
+      mastery_checkpoint: this.cp ? checkpointRow(userId, this.cp) : null,
     };
+  }
+
+  async checkpoint(): Promise<CheckpointSnapshotWire | null> {
+    return this.cp ? { checkpoint: normaliseCheckpoint(this.cp.checkpoint), revision: this.cp.revision } : null;
+  }
+
+  /** The rules of save_my_checkpoint and its trigger (0007), without the write caps. */
+  async saveCheckpoint(cp: CheckpointWire, baseRevision?: number): Promise<SaveCheckpointResult> {
+    const current = this.cp;
+    if (baseRevision !== undefined && baseRevision !== (current?.revision ?? 0)) {
+      return { status: 'conflict', revision: current?.revision ?? 0 };
+    }
+    const stamp = new Date(this.now()).toISOString();
+    if (!current) {
+      this.cp = { checkpoint: normaliseCheckpoint(cp), revision: 1, createdAt: stamp, updatedAt: stamp };
+      return { status: 'saved', revision: 1 };
+    }
+    const next = reconcileCheckpoints(current.checkpoint, cp);
+    if (sameCheckpoint(next, current.checkpoint)) return { status: 'unchanged', revision: current.revision };
+    this.cp = { checkpoint: next, revision: current.revision + 1, createdAt: current.createdAt, updatedAt: stamp };
+    return { status: 'saved', revision: this.cp.revision };
   }
 
   private mergeLesson(l: LessonWire): void {
@@ -135,6 +163,19 @@ export class MemoryProgressStore implements ProgressStore {
       attempts_skipped: 0,
     };
   }
+}
+
+/** The checkpoint as `export_my_data()` returns the row (same column names). */
+function checkpointRow(userId: string, s: { checkpoint: Checkpoint; revision: number; createdAt: string; updatedAt: string }) {
+  const c = normaliseCheckpoint(s.checkpoint);
+  const t = c.totals;
+  const iso = (ms: number | null) => (ms === null ? null : new Date(ms).toISOString());
+  return {
+    user_id: userId, version: 1, settled_through: iso(c.settledThrough), skills: c.skills, xp: t.xp, streak_days: t.streakDays,
+    streak_last_day: t.streakLastDay, best_streak_days: t.bestStreakDays, freeze_week: t.freezeWeek ?? null, freeze_used: t.freezeUsed ?? null,
+    goal_weeks_met: t.goalWeeksMet, goal_run_weeks: t.goalRunWeeks, goal_last_week: t.goalLastWeek, weekly_goal_days: t.weeklyGoalDays,
+    badges: t.badges, placement_at: iso(t.placementAt), revision: s.revision, created_at: s.createdAt, updated_at: s.updatedAt,
+  };
 }
 
 function sortKeys(o: Record<string, number>) {

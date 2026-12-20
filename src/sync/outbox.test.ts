@@ -136,3 +136,26 @@ describe('Outbox', () => {
     expect(firstAttempt.k === 'attempt' && firstAttempt.v.questionId).toBe('q-11');
   });
 });
+
+describe('Outbox: mastery checkpoint', () => {
+  const cp = (xp: number) => ({
+    version: 1 as const, settledThrough: Date.UTC(2026, 9, 5), skills: {},
+    totals: { xp, streakDays: 0, streakLastDay: null, bestStreakDays: 0, goalWeeksMet: 0, goalRunWeeks: 0, goalLastWeek: null, weeklyGoalDays: 3, badges: [], placementAt: null },
+  });
+
+  it('keeps only the newest checkpoint, sends it in a batch of its own kind, and survives a reload', () => {
+    const storage = new MemoryStorage();
+    const o = new Outbox(storage);
+    o.add([{ k: 'checkpoint', v: cp(1) }, { k: 'attempt', v: attempt(1) }]);
+    o.add([{ k: 'checkpoint', v: cp(2) }]);
+    expect(o.entries().filter((e) => e.k === 'checkpoint')).toHaveLength(1);
+    const again = new Outbox(storage);
+    const next = again.nextBatch()!;
+    expect(next.batch.checkpoint?.totals.xp).toBe(2);
+    expect(next.batch.attempts).toHaveLength(1);
+    expect(again.has('checkpoint')).toBe(true);
+    again.removeKind('checkpoint');
+    expect(again.has('checkpoint')).toBe(false);
+    expect(again.size()).toBe(1);
+  });
+});

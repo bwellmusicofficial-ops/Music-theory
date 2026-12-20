@@ -22,6 +22,7 @@ import type { AttemptEvent } from '../lesson/contracts';
 import { MAX_ATTEMPTS, ATTEMPTS_KEY } from '../lesson/progress/local';
 import { MOCK_RESULTS_KEY, parseMockAttempt } from '../mock/store';
 import { parseSettings, SETTINGS_KEY } from '../settings/storage';
+import { syncCheckpoint } from '../sync';
 import { currentModel, emptyCheckpoint, emptyTotals, settle } from './checkpoint';
 import { mistakeBank } from './mistakes';
 import { attemptTime, runsOf } from './model';
@@ -423,7 +424,8 @@ export function createMasteryStore(options: MasteryStoreOptions = {}): MasterySt
   }
   function writeCheckpoint(cp: Checkpoint): void {
     const text = JSON.stringify(cp);
-    if (get(backing, MASTERY_KEY) !== text) put(backing, MASTERY_KEY, text);
+    // A changed checkpoint is also queued for the account (a no-op without accounts; see src/sync/index.ts).
+    if (get(backing, MASTERY_KEY) !== text && put(backing, MASTERY_KEY, text)) syncCheckpoint();
   }
 
   function open(now: number): OpenResult {
@@ -491,7 +493,7 @@ export function createMasteryStore(options: MasteryStoreOptions = {}): MasterySt
           opts: readOptions(s),
           clock,
         });
-        if (result.checkpoint !== cp) put(s, MASTERY_KEY, JSON.stringify(result.checkpoint));
+        if (result.checkpoint !== cp && put(s, MASTERY_KEY, JSON.stringify(result.checkpoint))) syncCheckpoint();
         return result.kept;
       } catch {
         return all.slice(-cap);

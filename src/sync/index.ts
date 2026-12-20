@@ -34,6 +34,14 @@ export function syncMockResult(attempt: MockAttempt): void {
   engine?.then((m) => m.enqueueMock(attempt)).catch((e) => warn('queueing a mock result', e));
 }
 
+/**
+ * The device's mastery checkpoint (`mtn:v1:mastery`) was just saved. The engine reads it from storage itself and
+ * queues it for the account (only on a device holding an account's progress, and only once checkpoint sync is on).
+ */
+export function syncCheckpoint(): void {
+  engine?.then((m) => m.enqueueCheckpoint()).catch((e) => warn('queueing the skill summary', e));
+}
+
 /** The local sink, plus the call that queues each write for the account. The local write always happens first. */
 export function withAccountSync(local: LocalProgressSink): LocalProgressSink;
 export function withAccountSync(local: ProgressSink): ProgressSink;

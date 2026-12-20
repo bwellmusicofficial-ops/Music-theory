@@ -7,14 +7,16 @@
 import { GAMES } from '@/components/site/games';
 import type { AttemptEvent, LessonProgress } from '@/lesson/contracts';
 import { ATTEMPTS_KEY, MAX_ATTEMPTS, PROGRESS_KEY } from '@/lesson/progress/local';
-import { MASTERY_KEY, MIX_KEY } from '@/mastery/store';
+import type { Checkpoint } from '@/mastery/types';
+import { MASTERY_KEY, MIX_KEY, parseCheckpoint } from '@/mastery/store';
+import { isEmptyCheckpoint, normaliseCheckpoint } from './checkpoint';
 import { STEP_ORDER } from '@/lesson/vocab';
 import { mockAttemptSchema } from '@/mock/attempt-schema';
 import { MAX_MOCK_ATTEMPTS, MOCK_RESULTS_KEY, type MockAttempt } from '@/mock/store';
 import { lessonAheadOf, mergeAttempts, mergeBests, mergeLessonLists } from './merge';
 import {
-  LESSON_STATES, LIMITS, attemptWireSchema, decodeGameId, encodeGameId, gameWireSchema, gradeOfMockConfig,
-  keepValid, mockConfigIdFor, type AttemptWire, type BatchWire, type SnapshotWire,
+  LESSON_STATES, LIMITS, attemptWireSchema, checkpointWireSchema, decodeGameId, encodeGameId, gameWireSchema, gradeOfMockConfig,
+  keepValid, mockConfigIdFor, type AttemptWire, type BatchWire, type CheckpointWire, type SnapshotWire,
 } from './wire';
 
 /** Which account's progress the device's progress keys currently hold, if any. Absent means guest data. */
@@ -127,10 +129,26 @@ export function readGameBests(s: Storage | undefined): Record<string, number> {
   return out;
 }
 
+/** The device's mastery checkpoint (`mtn:v1:mastery`), or null when there is none or it is unreadable. */
+export function readCheckpoint(s: Storage | undefined): Checkpoint | null {
+  return parseCheckpoint(get(s, MASTERY_KEY));
+}
+
+export function writeCheckpoint(s: Storage | undefined, cp: Checkpoint): void {
+  set(s, MASTERY_KEY, JSON.stringify(normaliseCheckpoint(cp)));
+}
+
+/** The checkpoint as the routes take it, or null when the database could not hold it (see checkpointWireSchema). */
+export function checkpointToWire(cp: Checkpoint, now: () => number = Date.now): CheckpointWire | null {
+  const r = checkpointWireSchema(now).safeParse(normaliseCheckpoint(cp));
+  return r.success ? r.data : null;
+}
+
 export function hasProgress(s: Storage | undefined): boolean {
+  const cp = readCheckpoint(s);
   return (
     readLessons(s).length > 0 || readAttempts(s).length > 0 || readMocks(s).length > 0 ||
-    Object.keys(readGameBests(s)).length > 0
+    Object.keys(readGameBests(s)).length > 0 || (cp !== null && !isEmptyCheckpoint(cp))
   );
 }
 

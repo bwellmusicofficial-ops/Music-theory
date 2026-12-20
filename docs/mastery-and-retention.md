@@ -647,6 +647,13 @@ inferred traits (no "ability score", no age use, no profiling for anything but c
 
 ### 8.4 Account: migration 0007 (future)
 
+> **As built (D1/D2, Dec 2026):** `supabase/migrations/0007_mastery.sql` stores the checkpoint as **one row per
+> learner** (`public.mastery_checkpoints`: skills as a checked JSON object, totals as columns), not the two tables
+> below, so a checkpoint is always written and read whole with one settled point. Writes go only through
+> `save_my_checkpoint(cp, base_revision)`; the trigger keeps the later checkpoint and lowers nothing (the same rule as
+> `reconcileCheckpoints` in `src/sync/checkpoint.ts`). Sync kind `checkpoint` is pending in `src/sync/wire.ts` until
+> the owner applies 0007 (`supabase/README.md`, "Apply 0007"). The sketch below is kept for the reasoning.
+
 Two tables, planned in `docs/accounts-and-data.md` ("Later phases add `skill_mastery` ... `achievements`"). The
 plan's `review_queue` is **not needed**: what is due is computed from `skill_mastery`. `achievements` becomes a
 column (badge ids in `learner_totals`), because badges never go away and one row is simpler than many.
