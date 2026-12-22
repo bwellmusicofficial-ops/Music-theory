@@ -164,11 +164,11 @@ export function renderReport(results: readonly JobResult[]): string {
     table(
       ['Turns up like', 'Rules', 'Days to master (median, 9 in 10)', 'Sessions (median)', 'by day 14', 'by day 28', 'at the end'],
       ['daily', 'keen', 'regular'].flatMap((id) =>
-        ['current', 'warmup2'].map((v) => {
+        ['warmup1', 'current'].map((v) => {
           const m = pick((r) => r.group === 'perfect' && r.profile === id && r.variant === v);
           return [
             PROFILES.find((p) => p.id === id)!.name,
-            v === 'current' ? 'As now' : 'Warm-ups ask two',
+            v === 'current' ? 'As now' : 'Before the fix (one warm-up question)',
             `${f(quantile(m.daysToMaster, 0.5))}, ${f(quantile(m.daysToMaster, 0.9))}`,
             f(quantile(m.sessionsToMaster, 0.5)),
             f(m.masteredBy[1]! / m.runs),

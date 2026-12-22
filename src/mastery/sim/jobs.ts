@@ -22,9 +22,9 @@ export interface Variant {
 export const VARIANTS: readonly Variant[] = [
   { id: 'current', label: 'Current numbers', edits: [] },
   {
-    id: 'warmup2',
-    label: 'Warm-ups ask two questions when that could master the skill (rule change in review.ts)',
-    edits: [["'warmup', 1, s);\n  }", "'warmup', confirming(s) ? 2 : 1, s);\n  }", 'review.ts']],
+    id: 'warmup1',
+    label: 'Warm-ups ask one question only (the rule before the fix in review.ts)',
+    edits: [['const need = confirming(s) ?', 'const need = false ?', 'review.ts']],
   },
   { id: 'due33', label: 'Due at a third of the half-life (now a half)', edits: [['DUE_FRACTION_OF_HALF_LIFE = 0.5', 'DUE_FRACTION_OF_HALF_LIFE = 0.33']] },
   { id: 'due75', label: 'Due at three quarters of the half-life', edits: [['DUE_FRACTION_OF_HALF_LIFE = 0.5', 'DUE_FRACTION_OF_HALF_LIFE = 0.75']] },
@@ -60,7 +60,7 @@ export function allJobs(): Job[] {
   for (const v of VARIANTS) for (const curve of CURVES) for (const id of VARIANT_PROFILES) push('trial', v.id, curve, id, 2);
   for (const id of ['keen', 'regular']) push('course', 'current', 'exponential', id, 3);
   for (const id of ['daily', 'keen']) push('wait', 'current', 'exponential', id, 3);
-  for (const v of ['current', 'warmup2']) for (const id of ['daily', 'keen', 'regular']) push('perfect', v, 'exponential', id, 1);
+  for (const v of ['warmup1', 'current']) for (const id of ['daily', 'keen', 'regular']) push('perfect', v, 'exponential', id, 1);
   return jobs;
 }
 

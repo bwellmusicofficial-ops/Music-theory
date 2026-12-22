@@ -23,6 +23,7 @@ import {
 } from '@/mastery/motivation';
 import { GOAL_WEEKS_BADGE_COUNTS, MASTERED_SKILL_BADGE_COUNTS, STEADY_BADGE_DAYS } from '@/mastery/params';
 import { localDayClock } from '@/mastery/store';
+import { parseMockAttempt } from '@/mock/store';
 import type { Checkpoint, DayClock, LearnerModel, SkillState, StatusWord } from '@/mastery/types';
 import {
   buildCourse,
@@ -249,12 +250,24 @@ export interface BadgeView {
   fresh: string[];
 }
 
+/** Whether the stored mock results (the text under `MOCK_RESULTS_KEY`) hold a pass or better. */
+export function hasMockPass(raw: string | null): boolean {
+  if (!raw) return false;
+  try {
+    const rows: unknown = JSON.parse(raw);
+    return Array.isArray(rows) && rows.some((row) => (parseMockAttempt(row)?.band ?? 'not-yet') !== 'not-yet');
+  } catch {
+    return false;
+  }
+}
+
 /** Which badges the learner has. The figures behind every rule only go up; held badges are always kept. */
 export function buildBadgeView(
   learner: Pick<LearnerInput, 'model'>,
   lessons: readonly LessonMeta[],
   progress: ProgressMap,
   week: Pick<WeekView, 'streak'>,
+  mockPassed: boolean,
 ): BadgeView {
   const held = [...learner.model.totals.badges];
   const path = pathLessons(lessons);
@@ -275,7 +288,7 @@ export function buildBadgeView(
   const earned = badgesEarned({
     held,
     lessonsComplete: path.filter(done).length,
-    // Not known on the home page: a finished mix is saved only for the day (the mix end screen awards this one).
+    // Nothing to count here: a finished mix is recorded as its badge when it ends (src/mix/finished.ts), so it is in `held`.
     mixesFinished: 0,
     placementDone: totals.placementAt !== null,
     completeUnits,
@@ -283,7 +296,7 @@ export function buildBadgeView(
     skillsMastered: Object.values(learner.model.skills).filter((s) => s.masteredAt !== null).length,
     goalWeeksMet: totals.goalWeeksMet,
     bestStreakDays: Math.max(totals.bestStreakDays, week.streak.best),
-    mockPassed: false,
+    mockPassed,
   });
   const heldSet = new Set(held);
   return { held, earned, fresh: earned.filter((b) => !heldSet.has(b)) };

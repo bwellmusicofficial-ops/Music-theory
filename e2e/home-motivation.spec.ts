@@ -58,7 +58,9 @@ for (const theme of THEMES) {
       const [mixBox, lessonBox] = [await mix.boundingBox(), await lesson.boundingBox()];
       expect(mixBox!.y).toBeLessThan(lessonBox!.y);
       const week = page.getByRole('region', { name: 'This week' });
-      await expect(week.getByTestId('week-goal')).toContainText('2 of 3 days');
+      // The seed practised yesterday and the day before; only those since Monday count towards this week.
+      const thisWeek = await page.evaluate(() => Math.min(2, (new Date().getDay() + 6) % 7));
+      await expect(week.getByTestId('week-goal')).toContainText(`${thisWeek} of 3 days`);
       await expect(week.getByRole('list', { name: /Practice days this week/ }).getByRole('listitem')).toHaveCount(7);
       await expect(week.getByTestId('streak')).toBeVisible();
       await expect(page.getByRole('region', { name: 'Strands' })).toContainText('ready for review');
@@ -147,6 +149,23 @@ for (const theme of THEMES) {
     });
   });
 }
+
+test('/progress awards Mock pass from a stored mock result and keeps it', async ({ page }) => {
+  await seeded(page, 'streak', 'dark');
+  await page.evaluate(() => {
+    const row = {
+      configId: 'grade-1', at: new Date().toISOString(), seed: 1, score: 0.7, correct: 7, total: 10, band: 'pass',
+      timedOut: false, elapsedMs: 1000, sections: [], skills: [],
+    };
+    localStorage.setItem('mtn:v1:mock-results', JSON.stringify([row]));
+  });
+  const badge = page.getByTestId('earned-badges').locator('[data-badge="mock-pass"]');
+  await page.goto('/progress');
+  await expect(badge).toBeVisible();
+  await page.evaluate(() => localStorage.removeItem('mtn:v1:mock-results'));
+  await page.reload();
+  await expect(badge).toBeVisible();
+});
 
 test('reduced motion: the level bar does not animate', async ({ page }) => {
   await seeded(page, 'streak', 'dark', { reducedMotion: true });

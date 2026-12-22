@@ -5,7 +5,7 @@ import { emptyCheckpoint } from '@/mastery/checkpoint';
 import { BADGE } from '@/mastery/motivation';
 import { attempt, DAY, fresh, T0, utcClock } from '@/mastery/test-util';
 import type { LearnerModel, SkillState } from '@/mastery/types';
-import { badgeInfo, buildBadgeView, buildWeekView, skillRows, strandSentence, strandStatuses, waysToEarn, type LearnerInput } from './motivation-view';
+import { badgeInfo, buildBadgeView, buildWeekView, hasMockPass, skillRows, strandSentence, strandStatuses, waysToEarn, type LearnerInput } from './motivation-view';
 
 /** Wednesday of the week of T0 (a Monday), 12:00 UTC. */
 const NOW = T0 + 2 * DAY + 12 * 3_600_000;
@@ -98,7 +98,7 @@ describe('badges', () => {
   const week = { streak: { current: 0, best: 0, practisedToday: false } };
 
   it('earns first steps and a unit badge as the lessons are finished, and marks them fresh', () => {
-    const v = buildBadgeView(learner(), lessons, done('start/a', 'start/b'), week);
+    const v = buildBadgeView(learner(), lessons, done('start/a', 'start/b'), week, false);
     expect(v.earned).toContain(BADGE.firstSteps);
     expect(v.earned).toContain('unit:start/u1');
     expect(v.earned).toContain('grade:start');
@@ -107,9 +107,24 @@ describe('badges', () => {
   });
 
   it('never drops a badge that is already held, even when the progress behind it has gone', () => {
-    const v = buildBadgeView(learner({ totals: { badges: ['grade:1', 'steady-7'] } }), lessons, done(), week);
+    const v = buildBadgeView(learner({ totals: { badges: ['grade:1', 'steady-7'] } }), lessons, done(), week, false);
     expect(v.earned).toEqual(['grade:1', 'steady-7']);
     expect(v.fresh).toEqual([]);
+  });
+
+  it('earns Mock pass from a stored pass or better, and keeps it when the result has gone', () => {
+    const row = (band: string) => ({
+      configId: 'grade-1', at: '2026-12-01T10:00:00.000Z', seed: 1, score: 0.7, correct: 7, total: 10, band,
+      timedOut: false, elapsedMs: 1000, sections: [], skills: [],
+    });
+    expect(hasMockPass(null)).toBe(false);
+    expect(hasMockPass('not json')).toBe(false);
+    expect(hasMockPass(JSON.stringify([row('not-yet'), { band: 'pass' }]))).toBe(false);
+    for (const band of ['pass', 'merit', 'distinction']) expect(hasMockPass(JSON.stringify([row('not-yet'), row(band)]))).toBe(true);
+    expect(buildBadgeView(learner(), lessons, done(), week, true).fresh).toEqual([BADGE.mockPass]);
+    const kept = buildBadgeView(learner({ totals: { badges: [BADGE.mockPass] } }), lessons, done(), week, false);
+    expect(kept.earned).toEqual([BADGE.mockPass]);
+    expect(kept.fresh).toEqual([]);
   });
 
   it('names badges, including unit and grade badges, and lists only the unearned ones as ways to earn', () => {

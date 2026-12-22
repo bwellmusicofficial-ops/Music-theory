@@ -5,11 +5,13 @@ import type { LessonMeta } from '@/progress-view';
 import type { StoredProgress } from '@/progress-view/hooks';
 import { useLearnerModel, type LearnerModelState } from '@/mastery/hooks';
 import { emptyCheckpoint } from '@/mastery/checkpoint';
-import { createMasteryStore } from '@/mastery/store';
+import { createMasteryStore, defaultStorage } from '@/mastery/store';
+import { MOCK_RESULTS_KEY } from '@/mock/store';
 import { useSettings } from '@/settings';
 import {
   buildBadgeView,
   buildWeekView,
+  hasMockPass,
   skillRows,
   strandStatuses,
   type BadgeView,
@@ -17,6 +19,14 @@ import {
   type StrandStatus,
   type WeekView,
 } from './motivation-view';
+
+function storedMockPass(): boolean {
+  try {
+    return hasMockPass(defaultStorage()?.getItem(MOCK_RESULTS_KEY) ?? null);
+  } catch {
+    return false;
+  }
+}
 
 export interface Motivation {
   /** False until the learner model and the lesson progress have both been read. */
@@ -47,7 +57,10 @@ export function useMotivation(lessons: readonly LessonMeta[], stored: StoredProg
   );
   const rows = useMemo(() => skillRows(lessons, learner.model.skills, learner.now), [lessons, learner.model.skills, learner.now]);
   const strands = useMemo(() => strandStatuses(rows), [rows]);
-  const badges = useMemo(() => buildBadgeView(learner, lessons, stored.progress, week), [learner, lessons, stored.progress, week]);
+  const badges = useMemo(
+    () => buildBadgeView(learner, lessons, stored.progress, week, ready && storedMockPass()),
+    [learner, lessons, stored.progress, week, ready],
+  );
 
   const [announced, setAnnounced] = useState<string[]>([]);
   const fresh = ready ? badges.fresh : [];

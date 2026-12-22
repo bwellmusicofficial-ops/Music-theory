@@ -198,6 +198,55 @@ describe('buildDailyMix: worked examples', () => {
     expect(plan.plannedSeconds).toBeLessThanOrEqual(MIX_BUDGET_SECONDS);
   });
 
+  // The simulation's case (docs/mastery-sim-report.md): a single warm-up question took a skill past the mastery
+  // half-life without the two-question sitting, and it then waited more than a week for another chance.
+  it('gives a warm-up two questions when one success could master the skill', () => {
+    const [a, b, c] = distinctLessons(3);
+    const near = fresh({ skill: b!.skill, halfLifeDays: 14, accuracy: 0.9, lastAt: NOW - 2 * DAY });
+    const single = applyEvidence(near, { skill: near.skill, at: NOW, quality: 1, runs: 1 });
+    expect(single.halfLifeDays).toBeGreaterThanOrEqual(16);
+    expect(single.masteredAt).toBeNull();
+    const early = fresh({ skill: c!.skill, halfLifeDays: 4, accuracy: 0.9, lastAt: NOW - DAY });
+    for (const mode of ['daily', 'another-round', 'quick-warmup'] as const) {
+      // The third skill is due for the daily mix and practised today otherwise.
+      const states = [mode === 'daily' ? dueState(a!.skill) : todayState(a!.skill), near, early];
+      const plan = buildDailyMix(input({ states, mode }));
+      const count = (s: string) => plan.items.filter((i) => i.skill === s && i.kind === 'warmup').length;
+      expect(count(near.skill)).toBe(MIX_QUESTIONS_PER_SKILL.double);
+      expect(count(early.skill)).toBe(MIX_QUESTIONS_PER_SKILL.normal);
+    }
+    expect(applyEvidence(near, { skill: near.skill, at: NOW, quality: 1, runs: 2 }).masteredAt).not.toBeNull();
+  });
+
+  it('leaves a confirming skill out of the warm-up rather than asking it once, when two do not fit', () => {
+    const states = distinctLessons(14).map((x, i) => restingState(x.skill, 1 + i));
+    const plan = buildDailyMix(input({ states, mode: 'quick-warmup' }));
+    expect(plan.plannedSeconds).toBeLessThanOrEqual(MIX_WARMUP_BUDGET_SECONDS);
+    expect(plan.plannedSeconds).toBe(plan.items.reduce((n, i) => n + i.seconds, 0));
+    const counts = new Map<string, number>();
+    for (const i of plan.items) counts.set(i.skill, (counts.get(i.skill) ?? 0) + 1);
+    expect(counts.size).toBeGreaterThan(1);
+    expect([...counts.values()].every((n) => n === MIX_QUESTIONS_PER_SKILL.double)).toBe(true);
+  });
+
+  it('does not pick a confirming warm-up skill that has only one question to ask', () => {
+    const [a] = distinctLessons(1);
+    const q = a!.lesson.steps.practice.questions[0]!;
+    const one: Lesson = {
+      ...a!.lesson,
+      steps: {
+        ...a!.lesson.steps,
+        practice: { ...a!.lesson.steps.practice, questions: [{ ...q, source: 'authored' } as typeof q] },
+        challenge: { ...a!.lesson.steps.challenge, questions: [] },
+      },
+    };
+    const lessons = [one];
+    const run = (state: SkillState) => buildDailyMix(input({ states: [state, fresh({ skill: 'x.one' }), fresh({ skill: 'x.two' })], lessons, mode: 'quick-warmup' }));
+    // The same question as a warm-up that cannot master the skill is fine.
+    expect(run(fresh({ skill: a!.skill, halfLifeDays: 4, lastAt: NOW - DAY })).items.length).toBeLessThanOrEqual(1);
+    expect(run(restingState(a!.skill)).items).toEqual([]);
+  });
+
   it('interleaves: opens and closes on a strong skill, never the same skill twice in a row', () => {
     const six = distinctLessons(6);
     const states = six.map((x, i) => dueState(x.skill, { lastAt: NOW - (3 + i) * DAY, accuracy: 0.7 + i * 0.05, halfLifeDays: 1 }));
