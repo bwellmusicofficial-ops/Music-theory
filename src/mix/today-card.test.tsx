@@ -45,6 +45,13 @@ describe('TodayCard', () => {
     expect(screen.getByRole('link', { name: 'Quick warm-up (2 minutes)' })).toHaveAttribute('href', '/mix?mode=quick-warmup');
   });
 
+  it('caught up on a page that already offers the next lesson: only the warm-up', () => {
+    render(<TodayCard {...cases[2]![1]} hideNext />);
+    expect(screen.queryByRole('link', { name: /Next lesson/ })).toBeNull();
+    expect(screen.getAllByRole('link')).toHaveLength(1);
+    expect(screen.getByRole('link', { name: 'Quick warm-up (2 minutes)' })).toBeInTheDocument();
+  });
+
   it('caught up with no warm-up and no next lesson has no buttons', () => {
     render(<TodayCard state="all-caught-up" next={null} warmupHref={null} />);
     expect(screen.queryByRole('link')).toBeNull();

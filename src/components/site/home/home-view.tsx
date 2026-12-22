@@ -86,7 +86,8 @@ export function HomeView({ lessons, demo }: { lessons: readonly LessonMeta[]; de
   const mixHidden = mix?.state === 'new-learner';
   const mixPlace = (
     <div key="mix" hidden={mixHidden} className="flex min-w-0 flex-col gap-6 empty:hidden" data-testid="mix-slot">
-      <TodayCardLive lessonMetas={lessons} onSummary={onSummary} />
+      {/* The lesson card beside it is the one offer of the next lesson. */}
+      <TodayCardLive lessonMetas={lessons} onSummary={onSummary} hideNext />
       {mix === null && !mixWaited ? <Skeleton className="h-60 rounded-3xl" /> : null}
     </div>
   );
