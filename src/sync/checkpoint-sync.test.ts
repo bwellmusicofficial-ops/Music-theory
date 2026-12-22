@@ -225,3 +225,16 @@ describe('switch: until 0007 is applied nothing about checkpoints is sent or rea
     expect(g.storage.getItem(MASTERY_KEY)).toBe(before);
   });
 });
+
+describe('badge ids', () => {
+  it('accepts the ids motivation writes, including grade/unit for unit badges, and rejects others', async () => {
+    const { BADGE_ID } = await import('./wire');
+    const { unitBadge, gradeBadge } = await import('@/mastery/motivation');
+    for (const ok of ['first-steps', 'mastered-10', unitBadge('start/pulse'), unitBadge('2/rhythm-3'), gradeBadge('start'), gradeBadge('3')]) {
+      expect(BADGE_ID.test(ok), ok).toBe(true);
+    }
+    for (const bad of ['Unit:start', 'unit:start/', 'unit:/pulse', 'unit:a/b/c', 'unit:start pulse', '../x']) {
+      expect(BADGE_ID.test(bad), bad).toBe(false);
+    }
+  });
+});

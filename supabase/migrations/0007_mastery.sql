@@ -102,7 +102,7 @@ begin
 end
 $$;
 
--- Badge ids: `first-steps`, `mastered-10`, `unit:harmony-1`, `grade:start` (src/mastery/motivation.ts).
+-- Badge ids: `first-steps`, `mastered-10`, `unit:start/pulse` (grade/unit), `grade:start` (src/mastery/motivation.ts).
 create or replace function private.checkpoint_badges_ok(b text[]) returns boolean
   language sql immutable security definer set search_path = ''
   as $$
@@ -111,7 +111,7 @@ create or replace function private.checkpoint_badges_ok(b text[]) returns boolea
       and not exists (
         select 1 from pg_catalog.unnest(b) x
         where x is null or pg_catalog.char_length(x) > 60
-           or x !~ '^[a-z0-9]+(-[a-z0-9]+)*(:[a-z0-9]+(-[a-z0-9]+)*)?$')
+           or x !~ '^[a-z0-9]+(-[a-z0-9]+)*(:[a-z0-9]+(-[a-z0-9]+)*(/[a-z0-9]+(-[a-z0-9]+)*)?)?$')
   $$;
 
 -- -----------------------------------------------------------------------------

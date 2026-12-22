@@ -196,7 +196,7 @@ describe('every field is checked', () => {
     const id = await u();
     const big = cp({
       skills: Array.from({ length: 400 }, (_, i) => skill(`strand-${i % 9}.topic-${i}.part`, { halfLifeDays: 2.8284271247461903, accuracy: 0.8123456789, masteredAt: i % 3 ? null : T0 - i })),
-      totals: { badges: ['first-steps', 'mastered-50', 'unit:harmony-1', 'grade:start', 'weeks-12', 'steady-30'] },
+      totals: { badges: ['first-steps', 'mastered-50', 'unit:harmony-1', 'unit:start/pulse', 'unit:2/rhythm-3', 'grade:start', 'weeks-12', 'steady-30'] },
     });
     expect((await save(id, big)).status).toBe('saved');
     expect((await readOwn(id))?.checkpoint).toEqual(normaliseCheckpoint(big));

@@ -140,7 +140,8 @@ export type MockWire = z.infer<typeof mockWireSchema>;
 export const CHECKPOINT_LIMITS = { skills: 1000, skillsBytes: 262_144, badges: 200 } as const;
 const MAX_MS = 4_102_444_800_000; // 2100-01-01
 const int = (lo: number, hi: number) => z.number().int().min(lo).max(hi);
-export const BADGE_ID = /^[a-z0-9]+(-[a-z0-9]+)*(:[a-z0-9]+(-[a-z0-9]+)*)?$/;
+// Unit badges carry the grade and unit, e.g. `unit:start/pulse` (src/mastery/motivation.ts unitBadge).
+export const BADGE_ID = /^[a-z0-9]+(-[a-z0-9]+)*(:[a-z0-9]+(-[a-z0-9]+)*(\/[a-z0-9]+(-[a-z0-9]+)*)?)?$/;
 
 export const skillStateWireSchema = z
   .object({
