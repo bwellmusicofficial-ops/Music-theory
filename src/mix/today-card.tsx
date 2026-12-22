@@ -65,7 +65,8 @@ function NextLink({ next, variant = 'primary' }: { next: NextTarget; variant?: '
   );
 }
 
-export function TodayCard(props: TodayCardProps) {
+/** `hideNext`: the page around the card already offers the next lesson (the home page), so the card does not repeat it. */
+export function TodayCard(props: TodayCardProps & { hideNext?: boolean }) {
   switch (props.state) {
     case 'ready':
       return (
@@ -134,9 +135,9 @@ export function TodayCard(props: TodayCardProps) {
           </h2>
           <p className="relative text-fg-secondary">Nothing to review today.</p>
           <div className="relative flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            {props.next ? <NextLink next={props.next} /> : null}
+            {props.next && !props.hideNext ? <NextLink next={props.next} /> : null}
             {props.warmupHref ? (
-              <Link href={props.warmupHref} className={buttonClasses(props.next ? 'secondary' : 'primary', 'lg', 'w-full py-2 text-center sm:w-auto')}>
+              <Link href={props.warmupHref} className={buttonClasses(props.next ? 'secondary' : 'primary', 'lg', 'w-full px-3! py-2 text-center sm:w-auto sm:px-7!')}>
                 Quick warm-up (2 minutes)
               </Link>
             ) : null}
@@ -155,7 +156,7 @@ export function TodayCard(props: TodayCardProps) {
           <p className="relative text-fg-secondary">
             There are no review questions ready for what you have learned so far. They appear as more lessons are checked, so carry on with your lessons.
           </p>
-          {props.next ? <NextLink next={props.next} /> : null}
+          {props.next && !props.hideNext ? <NextLink next={props.next} /> : null}
         </section>
       );
 

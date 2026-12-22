@@ -22,6 +22,8 @@ export interface TodayCardLiveProps {
   lessonMetas: readonly LessonMeta[];
   /** Told once the plan is known, so the home page can order its cards. Called again only when the answer changes. */
   onSummary?: (summary: TodayMixSummary) => void;
+  /** Passed to the card: leave out its own next lesson button. */
+  hideNext?: boolean;
 }
 
 /**
@@ -29,7 +31,7 @@ export interface TodayCardLiveProps {
  * questions of the lessons the learner has completed (static files, only those), plans today's mix with its
  * generators loaded on demand, and shows the matching `TodayCard`. Renders nothing until all of that is known.
  */
-export function TodayCardLive({ lessonMetas, onSummary }: TodayCardLiveProps) {
+export function TodayCardLive({ lessonMetas, onSummary, hideNext }: TodayCardLiveProps) {
   const inputs = useMixInputs();
   const { learner, stored, settings, completedLessonIds } = inputs;
   const terminology = settings.terminology;
@@ -58,5 +60,5 @@ export function TodayCardLive({ lessonMetas, onSummary }: TodayCardLiveProps) {
   }, [ready, hasMix, backlog, state, onSummary]);
 
   if (!ready || !card) return null;
-  return <TodayCard {...card} />;
+  return <TodayCard {...card} hideNext={hideNext} />;
 }
