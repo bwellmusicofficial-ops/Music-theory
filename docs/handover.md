@@ -134,7 +134,34 @@ feedback while tapping, has been built.
 The Phase 1 gate in the plan: twenty learners complete Grade 1 and most pass the
 mock test.
 
-### Phases 2 to 5: not started
+### Phase 2: Grades 2 and 3 plus retention. NEARLY DONE (state at 22 Dec 2026)
+
+Built and on `main` (all lessons and both mock papers are `draft` until the owner reviews them):
+- Engine, stave, audio and question types for Grades 2-3 (new signs, triplets, compound time,
+  `place-notes`); every Grade 2-3 generator (docs/generators-grades-2-3.md); term-meaning generator.
+- 51 draft lessons: Grade 2 (25) and Grade 3 (26), all units. Grade 2 and 3 mock papers (draft).
+- Games: Bar Builder and Spot the Error (games never count towards skills, ruling 26).
+- Retention: mastery model, motivation, mistake bank, Daily Mix (/mix), device store, home page
+  (Today card, This week, strands, badges), /progress, Settings Goals, placement engine and
+  /placement screens.
+- Account sync for the mastery checkpoint (migration 0007) is built but switched off:
+  `'checkpoint'` sits in `PENDING_DB_SYNC_KINDS` and `'place-notes'` in `PENDING_DB_QUESTION_TYPES`
+  (src/sync/wire.ts) until the owner applies 0006 and 0007. See supabase/README.md.
+- Performance: generators and question types load on demand (docs/architecture.md, Performance budget).
+- Supabase keep-alive: daily GitHub workflow calling `keep_alive()` (migration 0008).
+
+Waiting on the owner:
+- Supabase project was paused by Supabase (free plan) around 16 Dec. Owner to restore it, then run
+  0006, 0007, 0008 in the SQL Editor. Then: move the two pending ids into their DB lists, test on Preview.
+- Review the 51 Grade 2-3 draft lessons and both mocks (the Mix and placement only use reviewed lessons).
+- Open music questions: docs/grades-2-3-platform.md section 7, docs/generators-grades-2-3.md section 8
+  (defaults are built in and isolated as named constants); compound-time semiquaver figures (default:
+  none in compound generators, lessons and Bar Builder); listening checks of the new signs.
+
+Remaining Phase 2 build: M2 (simulated learners report), M11 (lesson mastered + unit skill lists),
+polish (duplicate "Next lesson" on home; a stave measured at zero width once under load).
+
+### Phases 3 to 5: not started
 
 See section 8 for the task lists.
 
