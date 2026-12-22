@@ -112,7 +112,8 @@ function questionKey(lessonId: string, questionId: string): string {
  * Priority order: fix-ups (oldest first, at most 2, one per skill), due skills (earliest due first, ties by
  * lower strength), weak skills (accuracy under 0.6, not practised today), then, only when those fill less than
  * half the budget, warm-up skills (soonest to be due). One question per skill; two for a weak skill and two when
- * one success could make the skill mastered; at most 3 in one mix. Only reviewed lessons the learner has completed
+ * one success could make the skill mastered (due and warm-up skills alike; a warm-up skill that cannot
+ * have both is left out); at most 3 in one mix. Only reviewed lessons the learner has completed
  * or been placed into supply questions. `another-round` and `quick-warmup` use warm-up skills only.
  */
 export function buildDailyMix(input: MixInput): MixPlan {
@@ -265,8 +266,27 @@ export function buildDailyMix(input: MixInput): MixPlan {
     .filter((s) => hasItems(s.skill) && !isDue(s, now) && !practisedToday(s))
     .sort((a, b) => cmp(dueAt(a), dueAt(b)) || byStrength(a, b));
 
+  /**
+   * Adds one warm-up skill. When one success could make it mastered, a single question would grow its half-life
+   * without the confirming sitting that "mastered" needs, so it gets two questions (counting any already in the
+   * mix) or, if two do not fit, none.
+   */
+  const addWarmup = (s: SkillState): void => {
+    const have = perSkill.get(s.skill) ?? 0;
+    const need = confirming(s) ? Math.max(1, MIX_QUESTIONS_PER_SKILL.double - have) : 1;
+    const before = { seconds, entries: entries.length, slot: slotOfSkill.get(s.skill) ?? 0, used: new Set(used) };
+    if (addSkill(s.skill, 'warmup', need, s) === need) return;
+    // Take back the part that did fit.
+    seconds = before.seconds;
+    entries.length = before.entries;
+    perSkill.set(s.skill, have);
+    slotOfSkill.set(s.skill, before.slot);
+    used.clear();
+    for (const key of before.used) used.add(key);
+  };
+
   if (mode !== 'daily') {
-    for (const s of warmups) if (seconds < budget) addSkill(s.skill, 'warmup', 1, s);
+    for (const s of warmups) if (seconds < budget) addWarmup(s);
     const items = arrange(entries);
     return plan(items.length > 0 ? 'ready' : 'all-caught-up', items);
   }
@@ -333,7 +353,7 @@ export function buildDailyMix(input: MixInput): MixPlan {
   // 4. Warm-up, only to top up a mix that has something in it. A learner with nothing due gets "all caught up";
   // the quick warm-up is a separate, small mix (4.5): nothing is made due just to fill the day.
   if (entries.length > 0 && seconds < budget * MIX_WARMUP_BELOW_BUDGET_SHARE) {
-    for (const s of warmups) if (seconds < budget) addSkill(s.skill, 'warmup', 1, s);
+    for (const s of warmups) if (seconds < budget) addWarmup(s);
   }
 
   const items = arrange(entries);
