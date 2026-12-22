@@ -160,6 +160,10 @@ for (const theme of THEMES) {
         expect(all[1]!.questionId).toBe(all[0]!.questionId);
       }
 
+      // Finishing it earned the First mix badge, kept with the learner's totals.
+      const badges = await page.evaluate(() => JSON.parse(localStorage.getItem('mtn:v1:mastery') ?? '{}').totals?.badges ?? []);
+      expect(badges).toContain('first-mix');
+
       // A reload does not start another mix: it shows how this one went.
       await page.reload();
       await waitReady(page);

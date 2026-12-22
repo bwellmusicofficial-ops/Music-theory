@@ -14,6 +14,7 @@ import { localDayClock } from '../mastery/store';
 import type { MixMode, MixPlan } from '../mastery/types';
 import { nextLesson, lessonHref, lessonTitle, type LessonMeta } from '../progress-view';
 import { EndScreen } from './end-screen';
+import { recordFinishedMix } from './finished';
 import { MixShell } from './mix-shell';
 import { useMixPlan } from './use-mix-plan';
 import { createSession, firstUnsettled, progressOf, questionNumber, reduceSession, totalQuestions, type SessionAction, type SessionState } from './session';
@@ -109,6 +110,10 @@ export function MixPlayer({ launch, questionTypes, inputs, mix, lessons, lessonM
 
   const finished = state.position >= state.items.length;
   const finishedAt = session.finishedAt;
+  // Declared before the refresh below, so the model read for the end screen already holds it.
+  useEffect(() => {
+    if (finished && plan.mode === 'daily') recordFinishedMix();
+  }, [finished, plan.mode]);
   // A mix that was already over when this page opened (a reload) needs no fanfare and no second read.
   const refreshed = useRef(finished);
   const { refresh } = learner;
