@@ -267,7 +267,12 @@ function StaveImpl(props: InnerProps) {
     if (!root) return;
     const measure = () => {
       const w = Math.floor(root.getBoundingClientRect().width);
+      // In a shrink-to-fit parent the box is exactly as wide as our own drawing. Redrawing to that (floored) width
+      // would make it narrower again, about 1px a pass, until the music is tiny. The drawing already fits: keep it.
+      const model = modelRef.current;
+      const drawn = model ? Math.floor(model.width * model.scale) : 0;
       setAvailablePx((prev) => {
+        if (prev > 0 && drawn > 0 && w <= prev && Math.abs(w - drawn) <= 1) return prev;
         const next = w > 0 ? w : FALLBACK_WIDTH_PX;
         return Math.floor(prev / baseScale) === Math.floor(next / baseScale) && prev === next ? prev : next;
       });

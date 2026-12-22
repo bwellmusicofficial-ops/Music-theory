@@ -46,7 +46,8 @@ export function FaceView({ face, renderGlyph, renderPassage }: FaceViewProps) {
       );
     case 'passage':
       return (
-        <span data-face="passage">
+        // Full width, not shrink-to-fit: a stave fits itself to its box, so a box sized by the stave would chase itself.
+        <span data-face="passage" className="block w-full min-w-0">
           {renderPassage ? (
             renderPassage(face.passage, { hideClef: face.hideClef, hideTime: face.hideTime })
           ) : (
