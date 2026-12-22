@@ -40,7 +40,7 @@ function Library({ lessons, recaps, glossary }: LibraryData) {
     setSeenUrlTab(urlTab);
     setTab(urlTab);
   }
-  const stored = useStoredProgress();
+  const stored = useStoredProgress(undefined, lessons);
   const { settings } = useSettings();
   const terminology = settings.terminology;
   const refs = useRef<Record<string, HTMLButtonElement | null>>({});

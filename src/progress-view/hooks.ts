@@ -5,6 +5,7 @@ import type { GameInfo } from '@/components/site/games';
 import type { AttemptEvent } from '@/lesson/contracts';
 import { createLocalProgressSink, type LocalProgressSink } from '@/lesson/progress';
 import { bestOf, createLocalMockResultSink, type MockAttempt, type MockResultSink } from '@/mock/store';
+import { upgradeCandidates, type SkilledLesson } from './mastered';
 import { toProgressMap, type ProgressMap } from './progress';
 
 export interface StoredProgress {
@@ -39,8 +40,12 @@ function useReloadTick(): number {
   return tick;
 }
 
-/** Reads lesson progress and attempts from the local sink after mount. */
-export function useStoredProgress(sink?: LocalProgressSink): StoredProgress {
+/**
+ * Reads lesson progress and attempts from the local sink after mount. Pages that show lesson states pass their
+ * `lessons`: complete ones whose skills are all mastered are then saved and shown as 'mastered' (mastered.ts).
+ * `lessons` should keep the same identity between renders.
+ */
+export function useStoredProgress(sink?: LocalProgressSink, lessons?: readonly SkilledLesson[]): StoredProgress {
   const [state, setState] = useState<StoredProgress>(EMPTY);
   const tick = useReloadTick();
   useEffect(() => {
@@ -55,6 +60,22 @@ export function useStoredProgress(sink?: LocalProgressSink): StoredProgress {
       cancelled = true;
     };
   }, [sink, tick]);
+
+  useEffect(() => {
+    if (!lessons || state.status !== 'ready' || upgradeCandidates(lessons, state.progress).length === 0) return;
+    let cancelled = false;
+    import('./mastered-run')
+      .then((m) => m.upgradeMasteredLessons(lessons, { sink }))
+      .then((rows) => {
+        if (cancelled || rows.length === 0) return;
+        setState((s) => ({ ...s, progress: new Map([...s.progress, ...rows.map((r) => [r.lessonId, r] as const)]) }));
+      })
+      // The lesson stays shown as complete; the next visit tries again.
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [sink, lessons, state]);
   return state;
 }
 
