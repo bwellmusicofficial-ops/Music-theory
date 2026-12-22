@@ -25,6 +25,8 @@ async function shot(page: Page, name: string): Promise<void> {
 }
 
 async function seeded(page: Page, scenario: string, theme: Theme, settings: Record<string, unknown> = {}): Promise<void> {
+  // A Thursday, so "yesterday and the day before" are both in this week. On the real clock this failed every Monday and Tuesday.
+  await page.clock.setFixedTime(new Date(2026, 11, 17, 12));
   await seedSettings(page, { theme, ...settings });
   await page.goto(`/dev/home?scenario=${scenario}`);
   await expect(page.getByTestId('home-seeded')).toHaveText(`seeded ${scenario}`);
