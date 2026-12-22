@@ -56,7 +56,9 @@ for (const theme of THEMES) {
       const [mixBox, lessonBox] = [await mix.boundingBox(), await lesson.boundingBox()];
       expect(mixBox!.y).toBeLessThan(lessonBox!.y);
       const week = page.getByRole('region', { name: 'This week' });
-      await expect(week.getByTestId('week-goal')).toContainText('2 of 3 days');
+      // The seed practised yesterday and the day before; only those since Monday count towards this week.
+      const thisWeek = await page.evaluate(() => Math.min(2, (new Date().getDay() + 6) % 7));
+      await expect(week.getByTestId('week-goal')).toContainText(`${thisWeek} of 3 days`);
       await expect(week.getByRole('list', { name: /Practice days this week/ }).getByRole('listitem')).toHaveCount(7);
       await expect(week.getByTestId('streak')).toBeVisible();
       await expect(page.getByRole('region', { name: 'Strands' })).toContainText('ready for review');
