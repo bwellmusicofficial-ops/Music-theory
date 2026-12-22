@@ -32,7 +32,7 @@ const MIX_WAIT_MS = 4000;
  * is no flash of the wrong one and no hydration mismatch.
  */
 export function HomeView({ lessons, demo }: { lessons: readonly LessonMeta[]; demo?: LandingDemoContent }) {
-  const stored = useStoredProgress();
+  const stored = useStoredProgress(undefined, lessons);
   const motivation = useMotivation(lessons, stored);
   // While the demo's finish card shows, the page's own "Start here" buttons would duplicate it, so they step aside.
   const [demoFinished, setDemoFinished] = useState(false);

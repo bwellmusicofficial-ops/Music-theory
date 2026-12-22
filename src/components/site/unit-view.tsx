@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Badge, ProgressBar, StrandTag } from '@/components/ui';
 import { buttonClasses } from './button-link';
 import { useSettings } from '@/settings';
+import { lazy, Suspense } from 'react';
 import {
   lessonHref,
   lessonState,
@@ -20,9 +21,12 @@ import { Skeleton } from './skeleton';
 import { StateLabel, StateMark } from './state-mark';
 import { strandColour } from './strand-colour';
 
-/** A unit page: what it covers, a Start/Continue button, and its lessons in order with their state. */
+// The skill list needs the mastery code, so it is fetched after the page. If that fails the page works without it.
+const UnitSkills = lazy(() => import('./unit-skills').catch(() => ({ default: () => null })));
+
+/** A unit page: what it covers, a Start/Continue button, its lessons in order with their state, and its skills. */
 export function UnitView({ unit, gradeTitle }: { unit: CourseUnit; gradeTitle: string }) {
-  const stored = useStoredProgress();
+  const stored = useStoredProgress(undefined, unit.lessons);
   const { settings } = useSettings();
   const terminology = settings.terminology;
   const ready = stored.status === 'ready';
@@ -107,6 +111,12 @@ export function UnitView({ unit, gradeTitle }: { unit: CourseUnit; gradeTitle: s
           })}
         </ol>
       </section>
+
+      {ready && unit.lessons.length > 0 ? (
+        <Suspense fallback={<Skeleton className="h-48 rounded-3xl" />}>
+          <UnitSkills lessons={unit.lessons} />
+        </Suspense>
+      ) : null}
     </PageContainer>
   );
 }

@@ -27,7 +27,7 @@ import { IconArrowRight } from './icons';
 export function CourseMap({ lessons }: { lessons: readonly LessonMeta[] }) {
   const course = useMemo(() => buildCourse(lessons), [lessons]);
   const soon = useMemo(() => comingSoonGrades(course), [course]);
-  const stored = useStoredProgress();
+  const stored = useStoredProgress(undefined, lessons);
   const { settings } = useSettings();
   const terminology: Terminology = settings.terminology;
   const ready = stored.status === 'ready';

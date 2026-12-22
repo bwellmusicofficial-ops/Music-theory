@@ -8,9 +8,10 @@ import { ATTEMPTS_KEY } from '@/lesson/progress/local';
 import type { Lesson } from '@/lesson/schema';
 import { DAY_MS } from '@/mastery/params';
 import { localDayClock, MASTERY_KEY } from '@/mastery/store';
+import type { Checkpoint } from '@/mastery/types';
 import { seedScenario } from '@/mix/dev-seed';
 
-export const HOME_SCENARIOS = ['new', 'due', 'caught-up', 'streak'] as const;
+export const HOME_SCENARIOS = ['new', 'due', 'caught-up', 'streak', 'mastered'] as const;
 type HomeScenario = (typeof HOME_SCENARIOS)[number];
 
 /** Ten correct answers on each of the given local days (a practice day is ten runs), noon, on one skill. */
@@ -37,12 +38,37 @@ function practiceAttempts(lesson: Lesson, skill: string, daysAgo: readonly numbe
   return out;
 }
 
+/**
+ * On top of the caught-up learner: every skill of the first two reviewed lessons is mastered (both stay saved as
+ * complete, so the app's own upgrade has to mark them), and the next skills stand at the other status words.
+ */
+function seedMastered(lessons: readonly Lesson[], now: number): void {
+  const reviewed = lessons.filter((l) => l.status === 'reviewed');
+  const cp = JSON.parse(localStorage.getItem(MASTERY_KEY) ?? '{}') as Checkpoint;
+  const mastered = new Set(reviewed.slice(0, 2).flatMap((l) => l.skills));
+  const rest = [...new Set(reviewed.slice(2, 8).flatMap((l) => l.skills))].filter((s) => !mastered.has(s));
+  const set = (skill: string, halfLifeDays: number, accuracy: number, masteredAt: number | null, ago = 1) => {
+    cp.skills[skill] = { skill, halfLifeDays, accuracy, lastAt: now - ago * DAY_MS, sessions: 4, lapses: 0, masteredAt, source: 'practice' };
+  };
+  mastered.forEach((s) => set(s, 32, 0.95, now - 2 * DAY_MS));
+  rest.forEach((s, i) => {
+    if (i % 3 === 0) set(s, 10, 0.9, null);
+    else if (i % 3 === 1) set(s, 5, 0.85, null, 4);
+    else set(s, 2, 0.5, null);
+  });
+  localStorage.setItem(MASTERY_KEY, JSON.stringify(cp));
+}
+
 function seed(scenario: HomeScenario, lessons: readonly Lesson[], now: number): void {
   if (scenario === 'new') {
     for (const key of Object.keys(localStorage)) if (key.startsWith('mtn:v1:') && key !== 'mtn:v1:settings') localStorage.removeItem(key);
     return;
   }
   seedScenario(scenario === 'due' ? 'due' : 'caught-up', lessons, now);
+  if (scenario === 'mastered') {
+    seedMastered(lessons, now);
+    return;
+  }
   const reviewed = lessons.filter((l) => l.status === 'reviewed');
   const lesson = reviewed[0]!;
   // A skill the made-up learner has not been tested on elsewhere, so these answers do not change what is due.
